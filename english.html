@@ -727,6 +727,18 @@
             cursor: default;
         }
 
+        .cloze-option-zh {
+            display: none;
+            font-size: 0.75em;
+            font-weight: normal;
+            margin-top: 4px;
+            opacity: 0.85;
+        }
+
+        .cloze-option.answered .cloze-option-zh {
+            display: block;
+        }
+
         .cloze-option.correct {
             background: #4CAF50;
             border-color: #4CAF50;
@@ -2601,6 +2613,8 @@
         let clozeWords = [];
         let clozeIndex = 0;
         let clozePool = []; // 干擾選項來源
+        let clozeAnswer = ''; // 目前題目的正解選項文字
+        let clozeProperNouns = null; // 專有名詞集合（第一次出題時建立）
 
         // 單字視窗相關變數
         let currentFilteredWords = [];
@@ -6192,6 +6206,38 @@
             return spans.length ? spans : null;
         }
 
+        // 專有名詞集合（小寫）：單字表中單獨一個大寫開頭的字，以及例句中「句子中間」大寫出現的字
+        function buildClozeProperNouns(list) {
+            const set = new Set();
+            const re = /([a-z,;:])\s+([A-Z][a-zA-Z]*)/g;
+            list.forEach(w => {
+                const word = String(w.單字 || '').trim();
+                if (/^[A-Z][a-zA-Z]*$/.test(word)) set.add(word.toLowerCase());
+                const s = w.例句 || '';
+                let m;
+                while ((m = re.exec(s))) {
+                    if (m[2] !== 'I') set.add(m[2].toLowerCase());
+                }
+            });
+            return set;
+        }
+
+        function isClozeProperToken(tok, set) {
+            if (!/^[A-Z]/.test(tok)) return false;
+            if (/^[A-Z]{2,}/.test(tok) || /^[A-Z]-/.test(tok)) return true; // TV、T-shirt 等
+            const lw = tok.toLowerCase();
+            const stems = [lw, lw.replace(/s$/, ''), lw.replace(/es$/, ''), lw.replace(/'s$/, '')];
+            return stems.some(s => set.has(s));
+        }
+
+        // 選項文字：去掉結尾句號，專有名詞保留大寫，其餘轉小寫
+        function normClozeOption(s, set) {
+            return String(s).trim().replace(/[.。]+$/, '').trim()
+                .split(/(\s+)/)
+                .map(t => /^\s+$/.test(t) || isClozeProperToken(t, set) ? t : t.toLowerCase())
+                .join('');
+        }
+
         function clozeShuffle(arr) {
             const a = [...arr];
             for (let i = a.length - 1; i > 0; i--) {
@@ -6220,7 +6266,7 @@
                     if (picked.size >= n) break;
                     const k = keyOf(w);
                     if (!k || k === answerKey || picked.has(k)) continue;
-                    picked.set(k, w.單字);
+                    picked.set(k, w);
                 }
             }
             return [...picked.values()];
@@ -6273,15 +6319,16 @@
 
             // 題目：挖空例句；找不到單字時退回「看中文選英文」
             const sentenceEl = document.getElementById('clozeSentence');
+            let answerText = word.單字;
             if (spans) {
-                let html = '';
-                let cur = 0;
-                spans.forEach(([a, b]) => {
-                    html += clozeEscapeHtml(sentence.slice(cur, a));
-                    html += `<span class="cloze-blank" data-text="${clozeEscapeHtml(sentence.slice(a, b))}">&nbsp;</span>`;
-                    cur = b;
-                });
-                html += clozeEscapeHtml(sentence.slice(cur));
+                // 不管片語有幾個字，從第一個字到最後一個字只用一條線
+                const a = spans[0][0];
+                const b = spans[spans.length - 1][1];
+                // 正解選項顯示例句中的實際樣子
+                answerText = sentence.slice(a, b);
+                const html = clozeEscapeHtml(sentence.slice(0, a)) +
+                    `<span class="cloze-blank" data-text="${clozeEscapeHtml(sentence.slice(a, b))}">&nbsp;</span>` +
+                    clozeEscapeHtml(sentence.slice(b));
                 sentenceEl.className = 'cloze-sentence';
                 sentenceEl.innerHTML = html;
                 sentenceEl.onclick = () => playPronunciation(sentence);
@@ -6301,15 +6348,34 @@
             hintBtn.style.display = word.翻譯 ? 'inline-block' : 'none';
 
             // 選項：1 正解 + 3 干擾，每次重新抽並洗牌
-            const options = clozeShuffle([word.單字, ...pickClozeDistractors(word)]);
+            // 選項去掉結尾句號，除了專有名詞以外一律小寫
+            if (!clozeProperNouns) clozeProperNouns = buildClozeProperNouns(allWords);
+            const normOpt = s => normClozeOption(s, clozeProperNouns);
+            // 單字原本是小寫開頭的，句首大寫一律轉回小寫
+            if (/^[a-z]/.test(String(word.單字).trim())) {
+                answerText = answerText.charAt(0).toLowerCase() + answerText.slice(1);
+            }
+            answerText = normOpt(answerText);
+            clozeAnswer = answerText;
+            const distractors = pickClozeDistractors(word)
+                .map(d => ({ text: normOpt(d.單字), zh: d.中文 || '' }))
+                .filter((d, i, arr) => d.text && d.text !== answerText && arr.findIndex(x => x.text === d.text) === i);
+            const options = clozeShuffle([{ text: answerText, zh: word.中文 || '' }, ...distractors]);
             const optionsEl = document.getElementById('clozeOptions');
             optionsEl.innerHTML = '';
             options.forEach((opt, i) => {
                 const btn = document.createElement('button');
                 btn.className = 'cloze-option';
-                btn.textContent = `(${String.fromCharCode(65 + i)}) ${opt}`;
-                btn.dataset.value = opt;
-                btn.onclick = () => handleClozeAnswer(opt);
+                btn.dataset.value = opt.text;
+                const label = document.createElement('div');
+                label.textContent = `(${String.fromCharCode(65 + i)}) ${opt.text}`;
+                // 中文：作答後才顯示
+                const zh = document.createElement('div');
+                zh.className = 'cloze-option-zh';
+                zh.textContent = opt.zh;
+                btn.appendChild(label);
+                btn.appendChild(zh);
+                btn.onclick = () => handleClozeAnswer(opt.text);
                 optionsEl.appendChild(btn);
             });
 
@@ -6326,16 +6392,16 @@
         }
 
         function handleClozeAnswer(choice) {
-            const word = clozeWords[clozeIndex];
             if (quizResults[clozeIndex].isCorrect !== null) return;
-            const isCorrect = choice === word.單字;
+            const isCorrect = choice === clozeAnswer;
             quizResults[clozeIndex].isCorrect = isCorrect;
             quizResults[clozeIndex].userAnswer = choice;
 
             // 標示選項對錯
             document.querySelectorAll('#clozeOptions .cloze-option').forEach(btn => {
                 btn.disabled = true;
-                if (btn.dataset.value === word.單字) btn.classList.add('correct');
+                btn.classList.add('answered');
+                if (btn.dataset.value === clozeAnswer) btn.classList.add('correct');
                 else if (btn.dataset.value === choice) btn.classList.add('wrong');
             });
 
