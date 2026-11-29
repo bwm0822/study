@@ -648,6 +648,11 @@
             font-size: 1.5em;
             line-height: 1.6;
             text-align: center;
+            cursor: default;
+        }
+
+        /* 作答後才可點擊發音 */
+        .cloze-sentence.answered {
             cursor: pointer;
         }
 
@@ -719,12 +724,8 @@
             transition: background 0.2s;
         }
 
-        .cloze-option:hover:not(:disabled) {
+        .cloze-option:hover:not(.answered) {
             background: #3a3a62;
-        }
-
-        .cloze-option:disabled {
-            cursor: default;
         }
 
         .cloze-option-zh {
@@ -6331,13 +6332,16 @@
                     clozeEscapeHtml(sentence.slice(b));
                 sentenceEl.className = 'cloze-sentence';
                 sentenceEl.innerHTML = html;
-                sentenceEl.onclick = () => playPronunciation(sentence);
             } else {
                 sentenceEl.className = 'cloze-sentence cloze-fallback';
                 sentenceEl.innerHTML = `<span>${clozeEscapeHtml(word.中文 || '')}</span>` +
                     (word.詞性 ? `<span class="quiz-pos">${clozeEscapeHtml(word.詞性)}</span>` : '');
-                sentenceEl.onclick = null;
             }
+            // 作答後才可點擊發音：填空題念整句，退回題念英文答案
+            sentenceEl.onclick = () => {
+                if (quizResults[clozeIndex].isCorrect === null) return;
+                playPronunciation(spans ? sentence : word.單字);
+            };
 
             // 提示：例句翻譯，每題預設隱藏
             const hintBtn = document.getElementById('clozeHintBtn');
@@ -6375,7 +6379,11 @@
                 zh.textContent = opt.zh;
                 btn.appendChild(label);
                 btn.appendChild(zh);
-                btn.onclick = () => handleClozeAnswer(opt.text);
+                // 作答前：選答案；作答後：只念選項英文
+                btn.onclick = () => {
+                    if (quizResults[clozeIndex].isCorrect === null) handleClozeAnswer(opt.text);
+                    else playPronunciation(opt.text);
+                };
                 optionsEl.appendChild(btn);
             });
 
@@ -6399,11 +6407,12 @@
 
             // 標示選項對錯
             document.querySelectorAll('#clozeOptions .cloze-option').forEach(btn => {
-                btn.disabled = true;
                 btn.classList.add('answered');
                 if (btn.dataset.value === clozeAnswer) btn.classList.add('correct');
                 else if (btn.dataset.value === choice) btn.classList.add('wrong');
             });
+
+            document.getElementById('clozeSentence').classList.add('answered');
 
             // 把例句中的空格填回原文
             document.querySelectorAll('#clozeSentence .cloze-blank').forEach(el => {
