@@ -82,6 +82,72 @@
             font-size: 1em;
         }
 
+        .round-picker {
+            position: relative;
+            width: 200px;
+            max-width: 100%;
+        }
+
+        .round-trigger,
+        .round-panel {
+            border: 1px solid #667eea;
+            border-radius: 4px;
+            background: #2a2a52;
+            color: #e8e8e8;
+        }
+
+        .round-trigger {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            padding: 8px 10px;
+            font: inherit;
+            text-align: start;
+            cursor: pointer;
+        }
+
+        .round-trigger::after {
+            content: '';
+            width: 6px;
+            height: 6px;
+            margin: 4px 2px 0 8px;
+            border: solid currentColor;
+            border-width: 0 1px 1px 0;
+            transform: rotate(45deg);
+        }
+
+        .round-trigger:disabled {
+            opacity: 0.65;
+            cursor: default;
+        }
+
+        .round-panel {
+            position: absolute;
+            z-index: 1;
+            inset: calc(100% + 4px) 0 auto;
+            padding: 8px;
+            box-shadow: 0 4px 10px #0005;
+        }
+
+        .round-actions {
+            display: flex;
+            gap: 6px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #667eea;
+        }
+
+        .round-actions button {
+            flex: 1;
+            padding: 4px;
+        }
+
+        .round-panel label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 4px 2px;
+        }
+
         .math-container {
             flex: 1;
             overflow-y: auto;
@@ -102,37 +168,6 @@
             margin: 0 0 6px;
         }
 
-        .math-unit-meta {
-            font-size: 1em;
-            color: #888;
-            margin: 0 0 20px;
-        }
-
-        .math-key-points {
-            background: #2a2a52;
-            border-left: 4px solid #ffcc66;
-            border-radius: 8px;
-            padding: 16px 18px;
-            margin: 0 0 20px;
-        }
-
-        .math-key-points-summary {
-            font-size: 1.1em;
-            color: #e8e8e8;
-            line-height: 1.8;
-            margin-bottom: 12px;
-        }
-
-        .math-key-points-example {
-            color: #e8e8e8;
-            line-height: 1.8;
-            margin-bottom: 8px;
-        }
-
-        .math-key-points .math-answer + .math-key-points-example {
-            margin-top: 16px;
-        }
-
         .math-question-card {
             background: #2a2a52;
             border-radius: 8px;
@@ -143,12 +178,19 @@
         .math-question-number {
             color: #ffa500;
             font-weight: bold;
+            white-space: nowrap;
         }
 
-        .math-question-text {
+        .math-question-text,
+        .math-solution,
+        .math-options {
             font-size: 1.15em;
             color: #e8e8e8;
             line-height: 1.8;
+        }
+
+        .math-question-text,
+        .math-solution {
             min-width: 0;
             overflow-wrap: anywhere;
         }
@@ -158,6 +200,18 @@
             grid-template-columns: auto minmax(0, 1fr);
             align-items: start;
             gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .math-question-labels {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px 8px;
+            min-height: 36px;
+        }
+
+        .math-question-text {
             margin-bottom: 12px;
         }
 
@@ -171,24 +225,67 @@
             cursor: pointer;
         }
 
-        .math-difficulty {
+        .math-difficulty,
+        .math-category {
             display: inline-block;
-            margin-right: 8px;
-            padding: 3px 8px;
+            padding: 2px 8px;
             border-radius: 4px;
-            background: #414174;
-            color: #fff;
+            font-size: 0.85em;
             white-space: nowrap;
         }
 
-        .math-difficulty[data-level="進階"] {
-            background: #bbf7d0;
-            color: #14532d;
+        .math-difficulty {
+            background: #414174;
+            color: #fff;
         }
 
-        .math-difficulty[data-level="挑戰"] {
-            background: #fecaca;
-            color: #7f1d1d;
+        .math-difficulty[data-level="基本"] {
+            background: #e5e7eb;
+            color: #1f2937;
+        }
+
+        .math-difficulty[data-level="困難"] {
+            background: #fce7f3;
+            color: #831843;
+        }
+
+        .math-difficulty[data-level="放棄"] {
+            background: #b91c1c;
+            color: #fff;
+        }
+
+        .math-category {
+            background: #dbeafe;
+            color: #1e3a5f;
+        }
+
+        .math-question-figure {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin: 0 0 12px;
+            background: #fff;
+            border-radius: 4px;
+        }
+
+        .math-options {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 18px;
+            list-style: none;
+            margin: 0 0 14px;
+            overflow-x: auto;
+        }
+
+        .math-options li {
+            flex: 0 0 auto;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 480px) {
+            .math-container {
+                padding: 10px;
+            }
         }
 
         #reviewButton[aria-pressed="true"] {
@@ -220,45 +317,61 @@
             display: block;
         }
 
-        .math-solution-label {
+        .math-solution-heading {
             color: #ffcc66;
             font-weight: bold;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
 
-        .math-solution-steps {
-            list-style: decimal;
-            padding-left: 22px;
-            margin: 0 0 12px;
-            color: #d8d8d8;
-            line-height: 1.8;
+        .math-solution p {
+            margin-bottom: 6px;
         }
 
-        .math-solution-steps li {
-            margin-bottom: 4px;
-        }
-
-        .math-solution-steps.plain {
-            list-style: none;
-            padding-left: 0;
-        }
-
-        .math-solution-steps li.math-solution-idea {
-            background: rgba(255, 204, 102, 0.15);
-            border-left: 3px solid #ffcc66;
+        .math-solution-idea {
+            width: fit-content;
+            max-width: 100%;
+            background: #fff2cc;
+            color: #49320c;
+            padding: 4px 10px;
             border-radius: 4px;
-            padding: 6px 10px;
-            margin-bottom: 8px;
-            color: #ffe2a8;
         }
 
-        .math-answer {
-            background: #33335c;
-            border-radius: 6px;
-            padding: 10px 14px;
-            color: #4CAF50;
-            font-weight: bold;
-            font-size: 1.05em;
+        .math-fraction {
+            display: inline-grid;
+            grid-template-rows: auto auto;
+            text-align: center;
+            vertical-align: middle;
+            line-height: 1.2;
+            white-space: nowrap;
+        }
+
+        .math-fraction > span {
+            padding: 0 0.16em;
+        }
+
+        .math-fraction > span:first-child {
+            border-bottom: 1px solid currentColor;
+        }
+
+        .math-fraction s {
+            text-decoration-color: #ffaeae;
+        }
+
+        .math-solution-table {
+            border-collapse: collapse;
+            margin: 0 0 10px;
+            max-width: 100%;
+        }
+
+        .math-solution-table th,
+        .math-solution-table td {
+            border: 1px solid #687096;
+            padding: 4px 8px;
+            text-align: center;
+        }
+
+        .math-solution-table th {
+            background: #414174;
         }
 
         .math-hl {
@@ -298,6 +411,25 @@
                     <option>載入中...</option>
                 </select>
             </label>
+            <label class="unit-picker" for="difficultySelect">
+                <span>篩選</span>
+                <select id="difficultySelect" disabled>
+                    <option value="">全部</option>
+                    <option value="基本">基本</option>
+                    <option value="困難">困難</option>
+                    <option value="放棄">放棄</option>
+                    <option value="starred">星號</option>
+                </select>
+            </label>
+            <div id="roundPicker" class="round-picker">
+                <button id="roundTrigger" type="button" class="round-trigger" aria-expanded="false" aria-controls="roundPanel" disabled>範圍：全部</button>
+                <div id="roundPanel" class="round-panel" role="group" aria-label="範圍" hidden>
+                    <div class="round-actions">
+                        <button id="selectAllRounds" type="button" class="math-reveal-btn">全選</button>
+                        <button id="clearRounds" type="button" class="math-reveal-btn">清除</button>
+                    </div>
+                </div>
+            </div>
             <button type="button" id="reviewButton" class="math-reveal-btn" aria-pressed="false" disabled>複習</button>
             <label class="unit-picker" for="answerSelect">
                 <span>解答</span>
@@ -313,7 +445,9 @@
     <script>
         // 解答 PDF 清單：新增解答時把檔案放進 math/answers/ 並在此加一筆
         const ANSWER_PDFS = [
+            { title: '第一回', file: './math/answers/第一回.pdf' },
             { title: '第二回', file: './math/answers/第二回.pdf' },
+            { title: '第三回', file: './math/answers/第三回.pdf' },
             { title: '第四回', file: './math/answers/第四回.pdf' },
             { title: '第七回', file: './math/answers/第七回.pdf' }
         ];
@@ -375,11 +509,22 @@
         async function loadMath() {
             const container = document.getElementById('mathContainer');
             const unitSelect = document.getElementById('unitSelect');
+            const difficultySelect = document.getElementById('difficultySelect');
             const reviewButton = document.getElementById('reviewButton');
+            const roundPicker = document.getElementById('roundPicker');
+            const roundTrigger = document.getElementById('roundTrigger');
+            const roundPanel = document.getElementById('roundPanel');
+            const showRoundPanel = open => {
+                roundPanel.hidden = !open;
+                roundTrigger.setAttribute('aria-expanded', String(open));
+            };
             try {
-                const response = await fetch('./json/math.json');
+                const response = await fetch('./json/math.json?format=html-answers&revision=12');
                 if (!response.ok) throw new Error(`HTTP ${response.status}`);
-                const units = await response.json();
+                const { units, questions } = await response.json();
+                if (!Array.isArray(questions) || !Array.isArray(units)) {
+                    throw new Error('題庫格式不正確');
+                }
                 const storageKey = 'mathStarredQuestions';
                 const starred = new Set();
                 try {
@@ -396,6 +541,11 @@
                     } catch (err) {
                         console.warn('無法儲存數學星號', err);
                     }
+                    if (difficultySelect.value === 'starred') {
+                        const scrollTop = container.scrollTop;
+                        show();
+                        container.scrollTop = scrollTop;
+                    }
                 };
                 unitSelect.innerHTML = '';
                 if (!units.length) {
@@ -403,35 +553,104 @@
                     container.innerHTML = '<div class="math-loading">尚無單元資料</div>';
                     return;
                 }
-                units.forEach((unit, index) => {
-                    unitSelect.add(new Option(unit.tag || unit.title || `單元 ${index + 1}`, String(index)));
+                const ungroupedOption = new Option('不分類', '');
+                unitSelect.add(ungroupedOption);
+                const unitOptions = units.map(unit => new Option(unit.title, unit.id));
+                unitOptions.forEach(option => unitSelect.add(option));
+                const roundNames = new Set(questions.map(question => question.round));
+                const roundChoices = Array.from(roundNames, round => {
+                    const option = document.createElement('label');
+                    const input = document.createElement('input');
+                    input.type = 'checkbox';
+                    input.name = 'round';
+                    input.value = round;
+                    input.checked = true;
+                    option.append(input, document.createTextNode(round));
+                    roundPanel.appendChild(option);
+                    return input;
                 });
                 const answerSelect = document.getElementById('answerSelect');
+                let reviewing = false;
                 ANSWER_PDFS.forEach((pdf, index) => answerSelect.add(new Option(pdf.title, String(index))));
                 answerSelect.onchange = () => {
-                    const pdf = ANSWER_PDFS[Number(answerSelect.value)];
-                    if (!pdf) return show(false);
+                    const pdf = ANSWER_PDFS[answerSelect.selectedIndex];
+                    if (!pdf) return show();
+                    reviewing = false;
                     reviewButton.setAttribute('aria-pressed', 'false');
                     reviewButton.textContent = '複習';
+                    difficultySelect.disabled = true;
+                    roundTrigger.disabled = true;
+                    showRoundPanel(false);
                     renderAnswerPdf(pdf, container);
                     container.scrollTop = 0;
                 };
                 answerSelect.disabled = false;
-                const show = reviewing => {
+                const show = () => {
                     answerSelect.selectedIndex = -1;
                     pdfRenderToken++;
+                    difficultySelect.disabled = false;
+                    roundTrigger.disabled = reviewing;
+                    if (reviewing) showRoundPanel(false);
                     reviewButton.setAttribute('aria-pressed', String(reviewing));
                     reviewButton.textContent = reviewing ? '返回單元' : '複習';
-                    const shownUnits = reviewing ? units : [units[Number(unitSelect.value)]];
-                    renderMath(shownUnits, container, starred, toggleStar, reviewing);
+                    const unit = units.find(item => item.id === unitSelect.value);
+                    const filter = difficultySelect.value;
+                    const matchingFilter = questions.filter(question =>
+                        filter === 'starred'
+                            ? starred.has(question.id)
+                            : !filter || question.difficulty === filter
+                    );
+                    const selectedRounds = new Set(roundChoices.filter(choice => choice.checked).map(choice => choice.value));
+                    let range = Array.from(selectedRounds).join('、') || '未選';
+                    if (selectedRounds.size === roundChoices.length) range = '全部';
+                    roundTrigger.textContent = `範圍：${range}`;
+                    const matchingRounds = matchingFilter.filter(question => selectedRounds.has(question.round));
+                    ungroupedOption.text = `不分類（${matchingRounds.length} 題）`;
+                    units.forEach((item, index) => {
+                        const count = matchingRounds.filter(question => question.categories.includes(item.title)).length;
+                        unitOptions[index].text = `${item.title}（${count} 題）`;
+                    });
+                    const unitQuestions = unit
+                        ? matchingRounds.filter(question => question.categories.includes(unit.title))
+                        : matchingRounds;
+                    const visible = reviewing
+                        ? matchingFilter.filter(question => starred.has(question.id))
+                        : unitQuestions;
+                    let empty = '目前沒有符合篩選條件的題目';
+                    if (reviewing && (!filter || filter === 'starred')) empty = '目前沒有加星號的題目';
+                    if (!reviewing && !selectedRounds.size) empty = '請至少勾選一回';
+                    renderMath(reviewing ? '複習' : unit?.title || '不分類', visible, container, starred, toggleStar, empty);
                     container.scrollTop = 0;
                 };
-                unitSelect.onchange = () => show(false);
-                reviewButton.onclick = () => show(reviewButton.getAttribute('aria-pressed') !== 'true');
+                unitSelect.onchange = () => {
+                    reviewing = false;
+                    show();
+                };
+                difficultySelect.onchange = show;
+                const setAllRounds = checked => {
+                    roundChoices.forEach(choice => { choice.checked = checked; });
+                    show();
+                };
+                document.getElementById('selectAllRounds').onclick = () => setAllRounds(true);
+                document.getElementById('clearRounds').onclick = () => setAllRounds(false);
+                roundChoices.forEach(choice => { choice.onchange = show; });
+                roundTrigger.onclick = () => showRoundPanel(roundPanel.hidden);
+                document.addEventListener('click', event => {
+                    if (!roundPanel.hidden && !roundPicker.contains(event.target)) showRoundPanel(false);
+                });
+                roundPicker.addEventListener('keydown', event => {
+                    if (event.key !== 'Escape' || roundPanel.hidden) return;
+                    showRoundPanel(false);
+                    roundTrigger.focus();
+                });
+                reviewButton.onclick = () => {
+                    reviewing = !reviewing;
+                    show();
+                };
                 unitSelect.disabled = false;
                 reviewButton.disabled = false;
-                unitSelect.value = '0';
-                show(false);
+                unitSelect.value = '';
+                show();
             } catch (err) {
                 unitSelect.innerHTML = '';
                 unitSelect.add(new Option('載入失敗', ''));
@@ -458,158 +677,193 @@
             return el;
         }
 
-        // 詳解以「想法：」開頭時，想法加底色，步驟不編號（第七回解答格式）
-        function renderSolutionSteps(steps) {
-            steps = steps || [];
-            const hasIdea = steps.length > 0 && String(steps[0]).startsWith('想法：');
-            const stepsList = document.createElement('ol');
-            stepsList.className = hasIdea ? 'math-solution-steps plain' : 'math-solution-steps';
-            steps.forEach((step, i) => {
-                const li = document.createElement('li');
-                if (hasIdea && i === 0) li.className = 'math-solution-idea';
-                appendRich(li, step);
-                stepsList.appendChild(li);
-            });
-            return stepsList;
-        }
-
-        function renderKeyPoints(keyPoints) {
-            const box = document.createElement('div');
-            box.className = 'math-key-points';
-
-            const label = document.createElement('div');
-            label.className = 'math-solution-label';
-            label.textContent = '重點';
-            box.appendChild(label);
-
-            if (keyPoints.summary) {
-                const summaryEl = document.createElement('div');
-                summaryEl.className = 'math-key-points-summary';
-                summaryEl.textContent = keyPoints.summary;
-                box.appendChild(summaryEl);
-            }
-
-            const examples = keyPoints.examples || (keyPoints.example ? [keyPoints.example] : []);
-            examples.forEach((example, i) => {
-                const questionEl = document.createElement('div');
-                questionEl.className = 'math-key-points-example';
-                const tag = document.createElement('span');
-                tag.className = 'math-question-number';
-                tag.textContent = examples.length > 1 ? `例${i + 1}：` : '例：';
-                questionEl.appendChild(tag);
-                appendRich(questionEl, example.question);
-                box.appendChild(questionEl);
-
-                box.appendChild(renderSolutionSteps(example.solution));
-
-                if (example.answer) {
-                    const answerEl = document.createElement('div');
-                    answerEl.className = 'math-answer';
-                    appendRich(answerEl, `答：${example.answer}`);
-                    box.appendChild(answerEl);
-                }
-            });
-
-            return box;
-        }
-
-        function questionKey(unit, question) {
-            return JSON.stringify([unit.id, question.number]);
-        }
-
-        function renderMath(units, container, starred, toggleStar, reviewing) {
-            container.innerHTML = '';
-
-            units.forEach(unit => {
-                const questions = (unit.questions || []).filter(q =>
-                    !reviewing || starred.has(questionKey(unit, q))
-                );
-                if (reviewing && !questions.length) return;
-                const titleEl = document.createElement('div');
-                titleEl.className = 'math-unit-title';
-                titleEl.textContent = unit.title;
-                container.appendChild(titleEl);
-
-                if (!reviewing && unit.meta) {
-                    const metaEl = document.createElement('div');
-                    metaEl.className = 'math-unit-meta';
-                    metaEl.textContent = unit.meta;
-                    container.appendChild(metaEl);
+        function appendMath(el, text) {
+            const fractions = /(⟦[^⟧]+⟧|(?:\d+(?:\.\d+)?|[A-Za-z])\/(?:\d+(?:\.\d+)?|[A-Za-z]))/g;
+            text.split(fractions).forEach((part, index) => {
+                if (!part) return;
+                if (index % 2 === 0) {
+                    appendRich(el, part);
+                    return;
                 }
 
-                if (!reviewing && unit.keyPoints) {
-                    container.appendChild(renderKeyPoints(unit.keyPoints));
-                }
-
-                questions.forEach(q => {
-                    const card = document.createElement('div');
-                    card.className = 'math-question-card';
-
-                    const questionEl = document.createElement('div');
-                    questionEl.className = 'math-question-text';
-                    const numberSpan = document.createElement('span');
-                    numberSpan.className = 'math-question-number';
-                    numberSpan.textContent = `${q.number}. `;
-                    const star = document.createElement('button');
-                    star.type = 'button';
-                    star.className = 'math-star';
-                    star.setAttribute('aria-label', `標記第 ${q.number} 題以供複習`);
-                    const key = questionKey(unit, q);
-                    const refreshStar = () => {
-                        const active = starred.has(key);
-                        star.textContent = active ? '★' : '☆';
-                        star.setAttribute('aria-pressed', String(active));
-                    };
-                    star.onclick = () => {
-                        toggleStar(key);
-                        refreshStar();
-                    };
-                    refreshStar();
-
-                    const difficulty = document.createElement('span');
-                    difficulty.className = 'math-difficulty';
-                    difficulty.textContent = q.difficulty;
-                    difficulty.dataset.level = q.difficulty;
-                    questionEl.append(difficulty, numberSpan);
-                    appendRich(questionEl, q.question);
-
-                    const heading = document.createElement('div');
-                    heading.className = 'math-question-heading';
-                    heading.append(star, questionEl);
-                    card.appendChild(heading);
-
-                    const revealBtn = document.createElement('button');
-                    revealBtn.className = 'math-reveal-btn';
-                    revealBtn.textContent = '顯示詳解';
-
-                    const solutionEl = document.createElement('div');
-                    solutionEl.className = 'math-solution';
-
-                    const solutionLabel = document.createElement('div');
-                    solutionLabel.className = 'math-solution-label';
-                    solutionLabel.textContent = '詳解';
-                    solutionEl.appendChild(solutionLabel);
-
-                    solutionEl.appendChild(renderSolutionSteps(q.solution));
-
-                    const answerEl = document.createElement('div');
-                    answerEl.className = 'math-answer';
-                    appendRich(answerEl, `答：${q.answer}`);
-                    solutionEl.appendChild(answerEl);
-
-                    revealBtn.onclick = () => {
-                        const showing = solutionEl.classList.toggle('show');
-                        revealBtn.textContent = showing ? '隱藏詳解' : '顯示詳解';
-                    };
-
-                    card.appendChild(revealBtn);
-                    card.appendChild(solutionEl);
-                    container.appendChild(card);
+                const terms = part.startsWith('⟦')
+                    ? part.slice(1, -1).split('¦')
+                    : part.split('/');
+                const fraction = document.createElement('span');
+                fraction.className = 'math-fraction';
+                fraction.setAttribute('role', 'math');
+                fraction.setAttribute('aria-label', `${terms[1].replace(/~(\d+)(?::\d+)?~/g, '$1')} 分之 ${terms[0].replace(/~(\d+)(?::\d+)?~/g, '$1')}`);
+                terms.forEach((term, position) => {
+                    const line = document.createElement('span');
+                    term.split(/(~\d+(?::\d+)?~)/g).forEach((piece, pieceIndex) => {
+                        if (pieceIndex % 2 === 0) {
+                            line.appendChild(document.createTextNode(piece));
+                            return;
+                        }
+                        const [original, reduced] = piece.slice(1, -1).split(':');
+                        const canceled = document.createElement('s');
+                        canceled.textContent = original;
+                        line.appendChild(canceled);
+                        if (reduced) {
+                            const note = document.createElement(position === 0 ? 'sup' : 'sub');
+                            note.textContent = reduced;
+                            line.appendChild(note);
+                        }
+                    });
+                    fraction.appendChild(line);
                 });
+                el.appendChild(fraction);
             });
-            if (reviewing && !container.firstChild) {
-                container.innerHTML = '<div class="math-loading">目前沒有加星號的題目</div>';
+        }
+
+        function createMathFigure({ src, alt, width, height }) {
+            const figure = document.createElement('img');
+            figure.className = 'math-question-figure';
+            figure.src = src;
+            figure.alt = alt;
+            figure.width = width;
+            figure.height = height;
+            figure.loading = 'lazy';
+            return figure;
+        }
+
+        function renderSolution(container, explanation) {
+            const heading = document.createElement('div');
+            heading.className = 'math-solution-heading';
+            heading.textContent = explanation.heading;
+            container.appendChild(heading);
+
+            explanation.blocks.forEach(block => {
+                if (typeof block === 'string') {
+                    const paragraph = document.createElement('p');
+                    if (block.startsWith('想法：')) {
+                        paragraph.className = 'math-solution-idea';
+                    }
+                    appendMath(paragraph, block);
+                    container.appendChild(paragraph);
+                    return;
+                }
+                if (block.figure) {
+                    container.appendChild(createMathFigure(block.figure));
+                    return;
+                }
+
+                const { headers, rows, label } = block.table;
+                const table = document.createElement('table');
+                table.className = 'math-solution-table';
+                if (label) table.setAttribute('aria-label', label);
+                if (headers) {
+                    const header = table.createTHead().insertRow();
+                    headers.forEach(value => {
+                        const cell = document.createElement('th');
+                        cell.scope = 'col';
+                        cell.textContent = value;
+                        header.appendChild(cell);
+                    });
+                }
+                const body = table.createTBody();
+                rows.forEach(values => {
+                    const row = body.insertRow();
+                    values.forEach(value => appendMath(row.insertCell(), value));
+                });
+                container.appendChild(table);
+            });
+        }
+
+        function renderMath(title, questions, container, starred, toggleStar, emptyMessage) {
+            const titleEl = document.createElement('h1');
+            titleEl.className = 'math-unit-title';
+            titleEl.textContent = title;
+            container.replaceChildren(titleEl);
+
+            if (!questions.length) {
+                const empty = document.createElement('div');
+                empty.className = 'math-loading';
+                empty.textContent = emptyMessage;
+                container.appendChild(empty);
+                return;
             }
+
+            questions.forEach(question => {
+                const card = document.createElement('article');
+                card.className = 'math-question-card';
+
+                const labels = document.createElement('div');
+                labels.className = 'math-question-labels';
+                const number = document.createElement('span');
+                number.className = 'math-question-number';
+                number.textContent = `${question.round}第 ${question.number} 題`;
+                const difficulty = document.createElement('span');
+                difficulty.className = 'math-difficulty';
+                difficulty.textContent = question.difficulty;
+                difficulty.dataset.level = question.difficulty;
+                labels.append(number, difficulty);
+                question.categories.forEach(category => {
+                    const label = document.createElement('span');
+                    label.className = 'math-category';
+                    label.textContent = category;
+                    labels.appendChild(label);
+                });
+
+                const star = document.createElement('button');
+                star.type = 'button';
+                star.className = 'math-star';
+                star.setAttribute('aria-label', `標記${question.round}第 ${question.number} 題以供複習`);
+                const refreshStar = () => {
+                    const active = starred.has(question.id);
+                    star.textContent = active ? '★' : '☆';
+                    star.setAttribute('aria-pressed', String(active));
+                };
+                star.onclick = () => {
+                    toggleStar(question.id);
+                    refreshStar();
+                };
+                refreshStar();
+
+                const heading = document.createElement('div');
+                heading.className = 'math-question-heading';
+                heading.append(star, labels);
+                const questionEl = document.createElement('p');
+                questionEl.className = 'math-question-text';
+                appendMath(questionEl, question.question);
+                card.append(heading, questionEl);
+
+                if (question.figure) {
+                    card.appendChild(createMathFigure(question.figure));
+                }
+
+                const options = document.createElement('ul');
+                options.className = 'math-options';
+                options.tabIndex = 0;
+                options.setAttribute('aria-label', '選項');
+                question.options.forEach((option, index) => {
+                    const item = document.createElement('li');
+                    appendMath(item, `(${'ABCD'[index]}) ${option}`);
+                    options.appendChild(item);
+                });
+                card.appendChild(options);
+
+                const revealBtn = document.createElement('button');
+                revealBtn.type = 'button';
+                revealBtn.className = 'math-reveal-btn';
+                revealBtn.textContent = '顯示詳解';
+                revealBtn.setAttribute('aria-expanded', 'false');
+
+                const solutionEl = document.createElement('div');
+                solutionEl.className = 'math-solution';
+                let rendered = false;
+                revealBtn.onclick = () => {
+                    const showing = solutionEl.classList.toggle('show');
+                    revealBtn.textContent = showing ? '隱藏詳解' : '顯示詳解';
+                    revealBtn.setAttribute('aria-expanded', String(showing));
+                    if (showing && !rendered) {
+                        renderSolution(solutionEl, question.explanation);
+                        rendered = true;
+                    }
+                };
+                card.append(revealBtn, solutionEl);
+                container.appendChild(card);
+            });
         }
 
         loadMath();
