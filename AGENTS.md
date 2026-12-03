@@ -54,6 +54,11 @@ at a nonexistent `convert.js` at the repo root) — use `node script/run.js` ins
 3. 依原題順序將新一回接到題庫末尾，延續 PDF 頁碼，保留既有回次的版面及頁碼。分類沿用索引判準，必要時新增分類。跨類題可列在多個分類，總題數與難度統計每題只計一次。
 4. 依合併後的 PDF 頁碼更新索引，核對分類題數、整體題數及難度統計。逐頁檢視新版，確認題目及選項齊全、標籤無重疊、文字可選取、圖形維持向量，再更新題庫與索引。
 
+## 短除法排版
+
+- 以第二回第 25 題為版型。算式整塊往內縮，除數放在左側，除數及左側直線逐列往右縮排，形成階梯。每一步在右側數字下畫一條橫線，最後一列只列出商。
+- 網頁詳解的短除法表格使用 `layout: "shortDivision"`，沿用 `math.html` 的階梯樣式。PDF 詳解也採用相同版式。
+
 ## Architecture
 
 ### Data pipeline
@@ -95,11 +100,13 @@ the user asks for a version update. Use today's date in the user's time zone in 
 format. The first update on a new date has no suffix. For subsequent updates on the same date,
 append `.a`, then increment to `.b`, `.c`, and so on. For example, `2026.11.19` becomes
 `2026.11.19.a`, then `2026.11.19.b` on the same day, and `2026.11.20` on the next day.
+As part of the same release update, increment the patch number in `service-worker.js`'s
+`CACHE_VERSION`. A request to update the release version authorizes both changes.
 
 ### PWA / service worker
 `service-worker.js` implements a cache-first strategy keyed by `CACHE_VERSION`. Changing the version
-invalidates old caches on deploy. Always ask the user and obtain approval before changing
-`CACHE_VERSION`. `self.skipWaiting()` is intentionally commented out so a new worker
+invalidates old caches on deploy. Ask for approval before changing `CACHE_VERSION` outside
+an authorized release update. `self.skipWaiting()` is intentionally commented out so a new worker
 sits in "waiting" state until the user confirms via the update UI in `index.html`
 (`checkForUpdates()` / `updateApp()`, driven by a `SKIP_WAITING` postMessage). `manifest.json` sets
 `start_url`/`scope` to `/study/`, so the app is expected to be served from a `/study/` subpath, not
