@@ -41,6 +41,13 @@
             flex-wrap: wrap;
         }
 
+        .math-edit-tools {
+            display: flex;
+            gap: 15px;
+            max-width: 100%;
+            margin-inline-start: auto;
+        }
+
         .home-btn {
             background: #4CAF50;
             color: white;
@@ -149,6 +156,7 @@
         }
 
         .math-container {
+            --math-notation-gray: #a3a3a3;
             flex: 1;
             overflow-y: auto;
             background: #3a3a52;
@@ -189,21 +197,203 @@
             line-height: 1.8;
         }
 
+        #clearEdits { background: #b91c1c; }
+        #clearEdits:enabled:hover { background: #991b1b; }
+        .math-reveal-btn.math-edit-trigger {
+            background: #fbcfe8;
+            color: #500724;
+        }
+        .math-reveal-btn.math-edit-trigger:enabled:hover { background: #f9a8d4; }
+        #clearEdits:disabled,
+        .math-edit-trigger:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .math-editable { cursor: pointer; }
+        .math-editable:hover { outline: 1px dashed #aeb8ff; }
+        .math-edit-categories label { display: block; }
+        .math-category-list,
+        .math-edit-categories summary {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 8px;
+        }
+        .math-edit-categories summary {
+            cursor: pointer;
+            list-style: none;
+        }
+        .math-edit-categories summary::-webkit-details-marker { display: none; }
+        .math-edit-category-panel {
+            position: absolute;
+            z-index: 2;
+            top: 100%;
+            left: clamp(0px, var(--category-offset, 0px), calc(100% - min(17rem, 100%)));
+            width: min(17rem, 100%);
+            box-sizing: border-box;
+            padding: 10px max(10px, var(--math-collapse-size)) 10px 10px;
+            border: 1px solid #667eea;
+            border-radius: 6px;
+            background: #2a2a52;
+            box-shadow: 0 4px 12px #0006;
+        }
+        .math-edit-category-row,
+        .math-edit-category-add {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .math-edit-category-add { margin-top: 6px; }
+        .math-edit-category-add input {
+            flex: 1;
+            min-width: 0;
+        }
+        .math-edit-category-remove {
+            padding: 0 5px;
+        }
+        .math-edit-text {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            font: inherit;
+            background: #000;
+            color: #fff;
+            border: 1px solid #aeb8ff;
+            border-radius: 4px;
+        }
+        .math-edit-actions { display: inline-flex; gap: 6px; }
+        .math-collapsible-editor {
+            --math-collapse-size: 1.75rem;
+            position: relative;
+            min-width: 0;
+        }
+        .math-collapsible-editor.math-category-editor { position: static; }
+        .math-collapsible-editor > .math-edit-text { padding-inline-end: var(--math-collapse-size); }
+        .math-edit-text.math-notation-input {
+            color: transparent;
+            caret-color: #fff;
+        }
+        .math-notation-input::selection { background: #394977; color: transparent; }
+        .math-notation-mirror {
+            position: absolute;
+            z-index: 1;
+            box-sizing: border-box;
+            overflow: hidden;
+            color: #fff;
+            font: inherit;
+            white-space: pre-wrap;
+            overflow-wrap: break-word;
+            pointer-events: none;
+        }
+        .math-notation-mark { color: var(--math-notation-gray); }
+        .math-difficulty-editor {
+            display: inline-flex;
+            align-items: center;
+            min-block-size: var(--math-collapse-size);
+            box-sizing: border-box;
+            padding-inline-end: var(--math-collapse-size);
+            border: 1px solid #aeb8ff;
+            border-radius: 4px;
+            background: #000;
+        }
+        .math-difficulty-editor > select {
+            border: 0;
+            border-radius: 4px;
+            background: #000;
+            color: #fff;
+            font: inherit;
+        }
+        .math-collapsible-editor > .math-edit-division {
+            position: relative;
+            padding-inline-end: var(--math-collapse-size);
+        }
+        .math-editor-collapse {
+            position: absolute;
+            z-index: 2;
+            inset-block-start: 0;
+            inset-inline-end: 0;
+            display: grid;
+            place-items: start end;
+            inline-size: var(--math-collapse-size);
+            block-size: var(--math-collapse-size);
+            box-sizing: border-box;
+            padding: 4px;
+            border: 0;
+            border-radius: 4px;
+            background: transparent;
+            color: #aeb8ff;
+            cursor: pointer;
+        }
+        .math-editor-collapse::before {
+            content: '';
+            inline-size: 14px;
+            block-size: 14px;
+            background: currentColor;
+            clip-path: polygon(0 0, 100% 0, 100% 100%);
+        }
+        .math-editor-collapse:hover,
+        .math-editor-collapse:focus-visible { color: #fff; }
+        .math-fraction-menu,
+        .math-solution-menu {
+            position: fixed;
+            z-index: 5;
+            box-sizing: border-box;
+            max-width: calc(100vw - 16px);
+            padding: 8px;
+            border: 1px solid #667eea;
+            border-radius: 6px;
+            background: #2a2a52;
+            color: #fff;
+            box-shadow: 0 4px 12px #0006;
+        }
+        .math-fraction-menu label { display: block; margin-bottom: 6px; }
+        .math-fraction-menu label input { max-width: 65vw; }
+        .math-solution-menu { display: grid; gap: 6px; }
+        .math-cancellation-selection {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            margin-top: 4px;
+            color: #ffd278;
+            font-size: 0.85em;
+        }
+        .math-cancellation-selection button:disabled { opacity: 0.5; }
+        .math-field-changed {
+            margin-inline-start: 0.35em;
+            color: #ffd278;
+            font-size: 0.82em;
+        }
+        .math-undo-field {
+            margin-inline-start: 0.25em;
+            padding: 1px 4px;
+            font-size: inherit;
+        }
+        .math-reveal-btn.math-undo-field {
+            background: transparent;
+        }
+        .math-edit-error { color: #ffb2a9; }
+
         .math-question-text,
         .math-solution {
             min-width: 0;
             overflow-wrap: anywhere;
         }
 
+        p.math-question-text,
+        .math-options li > span:last-child,
+        .math-solution-heading,
+        .math-solution p[data-edit-block] {
+            white-space: pre-line;
+        }
+
         .math-question-heading {
             display: grid;
-            grid-template-columns: auto minmax(0, 1fr);
+            grid-template-columns: auto minmax(0, 1fr) auto;
             align-items: start;
             gap: 8px;
             margin-bottom: 6px;
         }
 
         .math-question-labels {
+            position: relative;
             display: flex;
             flex-wrap: wrap;
             align-items: center;
@@ -270,16 +460,19 @@
 
         .math-options {
             display: flex;
-            flex-wrap: nowrap;
-            gap: 18px;
+            flex-wrap: wrap;
+            gap: 4px 18px;
             list-style: none;
             margin: 0 0 14px;
-            overflow-x: auto;
+            padding-block: 2px;
         }
 
         .math-options li {
-            flex: 0 0 auto;
-            white-space: nowrap;
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            column-gap: 0.3em;
+            max-width: 100%;
+            overflow-wrap: anywhere;
         }
 
         @media (max-width: 480px) {
@@ -317,10 +510,17 @@
             display: block;
         }
 
+        .math-solution-header {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: start;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
         .math-solution-heading {
             color: #ffcc66;
             font-weight: bold;
-            margin-bottom: 6px;
         }
 
         .math-solution p {
@@ -338,7 +538,7 @@
 
         .math-fraction {
             display: inline-grid;
-            grid-template-rows: auto auto;
+            grid-template-rows: 1fr 1fr;
             text-align: center;
             vertical-align: middle;
             line-height: 1.2;
@@ -350,11 +550,65 @@
         }
 
         .math-fraction > span:first-child {
-            border-bottom: 1px solid currentColor;
+            align-self: end;
+            border-bottom: 1px solid var(--math-notation-gray);
+        }
+        .math-fraction > span:last-child { align-self: start; }
+        .math-fraction .math-fraction {
+            margin: 0.12em 0.08em;
+            font-size: 0.9em;
         }
 
-        .math-fraction s {
-            text-decoration-color: #ffaeae;
+        .math-cancellation-range {
+            --math-notation-gray: #707070;
+            display: inline-block;
+            max-width: 100%;
+            box-sizing: border-box;
+            padding: 0.12em 0.35em;
+            border-radius: 4px;
+            background: #fff;
+            color: #222;
+        }
+
+        .math-cancellation {
+            position: relative;
+            display: inline-block;
+            text-align: center;
+            vertical-align: baseline;
+        }
+
+        .math-cancellation-above { padding-block-start: calc(var(--cancellation-note-count) * 0.86em + 0.24em); }
+        .math-cancellation-below { padding-block-end: calc(var(--cancellation-note-count) * 0.86em + 0.24em); }
+
+        .math-cancellation-notes {
+            position: absolute;
+            inset-inline-start: 50%;
+            display: grid;
+            justify-items: center;
+            inline-size: max-content;
+            color: var(--math-notation-gray);
+            font-size: 0.72em;
+            line-height: 1.15;
+            white-space: nowrap;
+            transform: translateX(-50%);
+        }
+
+        .math-cancellation-above .math-cancellation-notes { inset-block-start: 0; }
+        .math-cancellation-below .math-cancellation-notes { inset-block-end: 0; }
+
+        .math-cancellation s {
+            position: relative;
+            text-decoration: none;
+        }
+
+        .math-cancellation s::after {
+            position: absolute;
+            top: 50%;
+            left: -0.08em;
+            right: -0.08em;
+            border-top: 0.13em solid var(--math-notation-gray);
+            transform: rotate(24deg);
+            content: '';
         }
 
         .math-solution-table {
@@ -374,33 +628,97 @@
             background: #414174;
         }
 
-        .math-short-division {
-            margin-inline-start: 0.6em;
+        .math-short-division,
+        .math-edit-division {
+            margin: 0 0 10px 0.6em;
+            min-width: 0;
         }
 
-        .math-short-division td {
-            border: 0;
-            padding: 2px 10px;
+        .math-division-diagram {
+            overflow-x: auto;
+            padding-block: 2px;
             font-variant-numeric: tabular-nums;
         }
 
-        .math-short-division tr:not(:last-child) td:nth-child(n+2) {
+        .math-division-row {
+            display: grid;
+            grid-template-columns: calc(var(--division-gutter) + var(--division-cell-width) + 1em)
+                repeat(var(--division-columns), var(--division-cell-width));
+            grid-auto-columns: max-content;
+            grid-auto-flow: column;
+            width: max-content;
+        }
+
+        .math-division-cell {
+            padding: 2px 0.35em;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .math-division-step .math-division-cell {
             border-bottom: 1px solid currentColor;
         }
 
-        .math-short-division tr:not(:last-child) td:first-child {
+        .math-division-step .math-division-divisor {
             position: relative;
-            padding-inline: var(--division-indent) 1.2em;
+            padding-inline: var(--division-indent) 0;
+            border: 0;
             text-align: start;
         }
 
-        .math-short-division tr:not(:last-child) td:first-child::after {
+        .math-division-step .math-division-divisor::after {
             content: '';
             position: absolute;
-            inset-block: 2px -0.5px;
-            inset-inline: calc(var(--division-indent) + 1em) 0;
+            inset-block: 2px 0;
+            inset-inline: calc(var(--division-indent) + var(--division-cell-width)) 0;
             border-inline-start: 1px solid currentColor;
             border-bottom: 1px solid currentColor;
+            pointer-events: none;
+        }
+
+        .math-division-cell input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 2px;
+            border: 1px solid #687096;
+            border-radius: 4px;
+            background: #000;
+            color: inherit;
+            font: inherit;
+            text-align: center;
+        }
+
+        .math-division-divisor input { width: calc(var(--division-cell-width) - 0.35em); }
+        .math-division-divisor input::placeholder { color: #a8a8b6; opacity: 1; }
+        .math-division-edit-row {
+            grid-template-columns: calc(var(--division-gutter) + var(--division-cell-width) + 0.8em)
+                clamp(10ch, var(--division-values-width), 30ch) max-content;
+        }
+
+        .math-division-edit-row .math-division-divisor {
+            padding-inline: var(--division-indent) 0;
+            text-align: start;
+        }
+
+        .math-division-remove-step {
+            align-self: center;
+            margin-inline-start: 0.5em;
+            padding: 2px 8px;
+            font-size: 1em;
+        }
+
+        .math-division-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .math-division-actions label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
 
         .math-hl {
@@ -464,6 +782,10 @@
                 <span>解答</span>
                 <select id="answerSelect" disabled></select>
             </label>
+            <div class="math-edit-tools" role="group" aria-label="題目修改">
+                <button type="button" id="exportEdits" class="math-reveal-btn" disabled>匯出修改</button>
+                <button type="button" id="clearEdits" class="math-reveal-btn" disabled>清除修改</button>
+            </div>
         </div>
 
         <div class="math-container" id="mathContainer">
@@ -471,6 +793,35 @@
         </div>
     </div>
 
+    <template id="editQuestionTemplate">
+        <form class="math-edit-form" aria-label="編輯題目" hidden>
+            <select id="editQuestionDifficulty" aria-label="難度">
+                <option>基本</option>
+                <option>困難</option>
+                <option>放棄</option>
+            </select>
+            <details class="math-edit-categories">
+                <summary></summary>
+                <div class="math-edit-category-panel">
+                    <div id="editQuestionCategories"></div>
+                    <div class="math-edit-category-add">
+                        <input id="newQuestionCategory" type="text" aria-label="新增分類" placeholder="新增分類">
+                        <button id="addQuestionCategory" type="button" class="math-reveal-btn" aria-label="新增分類">+</button>
+                    </div>
+                </div>
+            </details>
+            <textarea id="editQuestionText" class="math-edit-text math-question-text" aria-label="題幹" rows="4"></textarea>
+            <textarea class="math-edit-text edit-question-option" aria-label="選項 (A)" rows="1"></textarea>
+            <textarea class="math-edit-text edit-question-option" aria-label="選項 (B)" rows="1"></textarea>
+            <textarea class="math-edit-text edit-question-option" aria-label="選項 (C)" rows="1"></textarea>
+            <textarea class="math-edit-text edit-question-option" aria-label="選項 (D)" rows="1"></textarea>
+            <p id="editQuestionError" class="math-edit-error" role="alert" hidden></p>
+            <span class="math-edit-actions">
+                <button type="button" class="math-reveal-btn" data-save>儲存</button>
+                <button type="button" class="math-reveal-btn" data-cancel>取消</button>
+            </span>
+        </form>
+    </template>
     <script>
         // 解答 PDF 清單：新增解答時把檔案放進 math/answers/ 並在此加一筆
         const ANSWER_PDFS = [
@@ -548,12 +899,20 @@
                 roundTrigger.setAttribute('aria-expanded', String(open));
             };
             try {
-                const response = await fetch('./json/math.json?format=html-answers&revision=24');
+                const response = await fetch('./json/math.json?format=html-answers&revision=32');
                 if (!response.ok) throw new Error(`HTTP ${response.status}`);
                 const { units, questions } = await response.json();
                 if (!Array.isArray(questions) || !Array.isArray(units)) {
                     throw new Error('題庫格式不正確');
                 }
+                const editQuestion = setupQuestionEdits(units, questions, openSolutionId => {
+                    const scrollTop = container.scrollTop;
+                    show();
+                    if (openSolutionId) {
+                        container.querySelector(`[data-question-id="${CSS.escape(openSolutionId)}"] .math-toggle-solution`)?.click();
+                    }
+                    container.scrollTop = scrollTop;
+                });
                 const storageKey = 'mathStarredQuestions';
                 const starred = new Set();
                 try {
@@ -584,8 +943,6 @@
                 }
                 const ungroupedOption = new Option('不分類', '');
                 unitSelect.add(ungroupedOption);
-                const unitOptions = units.map(unit => new Option(unit.title, unit.id));
-                unitOptions.forEach(option => unitSelect.add(option));
                 const roundNames = new Set(questions.map(question => question.round));
                 const roundChoices = Array.from(roundNames, round => {
                     const option = document.createElement('label');
@@ -600,10 +957,12 @@
                 });
                 const answerSelect = document.getElementById('answerSelect');
                 let reviewing = false;
+                let selectedUnit = '';
                 ANSWER_PDFS.forEach((pdf, index) => answerSelect.add(new Option(pdf.title, String(index))));
                 answerSelect.onchange = () => {
                     const pdf = ANSWER_PDFS[answerSelect.selectedIndex];
                     if (!pdf) return show();
+                    unitSelect.selectedIndex = -1;
                     reviewing = false;
                     reviewButton.setAttribute('aria-pressed', 'false');
                     reviewButton.textContent = '複習';
@@ -622,7 +981,7 @@
                     if (reviewing) showRoundPanel(false);
                     reviewButton.setAttribute('aria-pressed', String(reviewing));
                     reviewButton.textContent = reviewing ? '返回單元' : '複習';
-                    const unit = units.find(item => item.id === unitSelect.value);
+                    const unit = units.find(item => item.id === selectedUnit);
                     const filter = difficultySelect.value;
                     const matchingFilter = questions.filter(question =>
                         filter === 'starred'
@@ -635,10 +994,12 @@
                     roundTrigger.textContent = `範圍：${range}`;
                     const matchingRounds = matchingFilter.filter(question => selectedRounds.has(question.round));
                     ungroupedOption.text = `不分類（${matchingRounds.length} 題）`;
-                    units.forEach((item, index) => {
+                    unitSelect.replaceChildren(ungroupedOption, ...units.map(item => {
                         const count = matchingRounds.filter(question => question.categories.includes(item.title)).length;
-                        unitOptions[index].text = `${item.title}（${count} 題）`;
-                    });
+                        return new Option(`${item.title}（${count} 題）`, item.id);
+                    }));
+                    selectedUnit = unit?.id ?? '';
+                    unitSelect.value = selectedUnit;
                     const unitQuestions = unit
                         ? matchingRounds.filter(question => question.categories.includes(unit.title))
                         : matchingRounds;
@@ -648,10 +1009,11 @@
                     let empty = '目前沒有符合篩選條件的題目';
                     if (reviewing && (!filter || filter === 'starred')) empty = '目前沒有加星號的題目';
                     if (!reviewing && !selectedRounds.size) empty = '請至少勾選一回';
-                    renderMath(reviewing ? '複習' : unit?.title || '不分類', visible, container, starred, toggleStar, empty);
+                    renderMath(reviewing ? '複習' : unit?.title || '不分類', visible, container, starred, toggleStar, editQuestion, empty);
                     container.scrollTop = 0;
                 };
                 unitSelect.onchange = () => {
+                    selectedUnit = unitSelect.value;
                     reviewing = false;
                     show();
                 };
@@ -678,7 +1040,6 @@
                 };
                 unitSelect.disabled = false;
                 reviewButton.disabled = false;
-                unitSelect.value = '';
                 show();
             } catch (err) {
                 unitSelect.innerHTML = '';
@@ -687,6 +1048,942 @@
                 container.innerHTML = '<div class="math-loading">❌ 無法讀取 math.json</div>';
                 console.error(err);
             }
+        }
+
+        function setupQuestionEdits(units, questions, refresh) {
+            const storageKey = 'mathQuestionEdits';
+            const exportButton = document.getElementById('exportEdits');
+            const clearButton = document.getElementById('clearEdits');
+            const template = document.getElementById('editQuestionTemplate');
+            const officialUnits = [...units];
+            const officialTitles = new Set(units.map(unit => unit.title));
+            const snapshot = ({ difficulty, categories, question, options, explanation }) =>
+                ({ difficulty, categories: [...categories], question, options: [...options], explanation: structuredClone(explanation) });
+            const sameContent = (left, right) => left.question === right.question
+                && left.options.length === right.options.length
+                && left.options.every((option, index) => option === right.options[index]);
+            const needsSolutionReview = (left, right) => !sameContent(left, right)
+                || JSON.stringify(left.explanation) !== JSON.stringify(right.explanation);
+            const same = (left, right) => !needsSolutionReview(left, right) && left.difficulty === right.difficulty
+                && left.categories.length === right.categories.length
+                && left.categories.every(category => right.categories.includes(category));
+            const official = new Map(questions.map(question => [question.id, snapshot(question)]));
+            const byId = new Map(questions.map(question => [question.id, question]));
+            let entries = new Map();
+            let hasStoredEdits = false;
+            const newCategories = edits => [...new Set([...edits].flatMap(entry => entry.after.categories))]
+                .filter(title => !officialTitles.has(title));
+            const updateUnits = () => {
+                const titles = questions.flatMap(question => question.categories);
+                const localTitles = [...new Set(titles)].filter(title => !officialTitles.has(title));
+                units.splice(0, units.length, ...officialUnits,
+                    ...localTitles.map(title => ({ id: `draft-category:${title}`, title })));
+            };
+            const updateEditButtons = () => {
+                exportButton.textContent = entries.size ? `匯出修改（${entries.size}）` : '匯出修改';
+                exportButton.disabled = !hasStoredEdits;
+                clearButton.disabled = !hasStoredEdits;
+            };
+            const valid = value => value && ['基本', '困難', '放棄'].includes(value.difficulty)
+                && Array.isArray(value.categories) && value.categories.length > 0
+                && value.categories.every(category => typeof category === 'string' && category.trim())
+                && typeof value.question === 'string' && value.question.trim()
+                && Array.isArray(value.options) && value.options.length === 4
+                && value.options.every(option => typeof option === 'string' && option.trim())
+                && typeof value.explanation?.heading === 'string' && value.explanation.heading.trim()
+                && Array.isArray(value.explanation.blocks);
+            try {
+                const raw = localStorage.getItem(storageKey);
+                hasStoredEdits = raw !== null;
+                const saved = JSON.parse(raw);
+                if (Array.isArray(saved)) {
+                    for (const entry of saved) {
+                        if (!entry) continue;
+                        const question = byId.get(entry.id);
+                        const base = official.get(entry.id);
+                        if (question && (question.round !== entry.round || question.number !== entry.number)) continue;
+                        // Fill fields missing from older drafts using the official question.
+                        const before = { ...base, ...entry.before };
+                        const after = { ...base, ...entry.after };
+                        if (!valid(before) || !valid(after) || (base && same(base, after))) continue;
+                        entries.set(entry.id, { ...entry, before, after, needsSolutionReview: needsSolutionReview(before, after) });
+                        if (base && same(base, before)) {
+                            Object.assign(question, snapshot(after));
+                        }
+                    }
+                }
+            } catch (err) {
+                console.warn('無法讀取題目修改', err);
+            }
+            updateUnits();
+            updateEditButtons();
+            clearButton.onclick = () => {
+                try {
+                    localStorage.removeItem(storageKey);
+                } catch (err) {
+                    alert('無法清除本機修改，請確認瀏覽器允許使用本機儲存。');
+                    return;
+                }
+                hasStoredEdits = false;
+                entries.clear();
+                questions.forEach(question => Object.assign(question, snapshot(official.get(question.id))));
+                updateUnits();
+                updateEditButtons();
+                refresh();
+            };
+            exportButton.onclick = () => {
+                const changes = [...entries.values()].map(({ undo, blockOrigins, ...change }) => change);
+                const batch = { version: 3, newCategories: newCategories(changes), changes };
+                const blob = new Blob([JSON.stringify(batch, null, 2) + '\n'], { type: 'application/json' });
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = 'math-question-edits.json';
+                link.click();
+                setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+            };
+
+            let activeForm;
+            let openField;
+            let activeSolutionEditor;
+            const setEditButtonsDisabled = disabled => {
+                document.querySelectorAll('#mathContainer .math-edit-trigger').forEach(button => {
+                    button.disabled = disabled;
+                });
+            };
+            document.addEventListener('click', event => {
+                if (openField?.editor.isConnected && !openField.editor.contains(event.target)) {
+                    openField.collapse();
+                }
+            }, true);
+            return (question, card, button, solution, runSolutionAction) => {
+                if (activeForm?.isConnected) {
+                    if (solution && solution === activeSolutionEditor?.solution && runSolutionAction) {
+                        runSolutionAction(activeSolutionEditor);
+                    } else {
+                        card.closest('#mathContainer').querySelector('.math-edit-actions [data-save]').focus();
+                    }
+                    return;
+                }
+                const form = template.content.firstElementChild.cloneNode(true);
+                const difficulty = form.querySelector('#editQuestionDifficulty');
+                const fieldset = form.querySelector('#editQuestionCategories');
+                const categoryInput = form.querySelector('#newQuestionCategory');
+                const questionText = form.querySelector('#editQuestionText');
+                const options = [...form.querySelectorAll('.edit-question-option')];
+                const error = form.querySelector('#editQuestionError');
+                const actions = form.querySelector('.math-edit-actions');
+                const categoryMenu = fieldset.closest('details');
+                const summary = categoryMenu.querySelector('summary');
+                const restoreFields = [];
+                const commitFieldHistory = [];
+                const { id, round, number } = question;
+                const before = official.get(id);
+                const pending = entries.get(id);
+                const pendingApplies = pending && same(before, pending.before);
+                const undo = pendingApplies && pending.undo ? structuredClone(pending.undo) : {};
+                const sameValue = (left, right) => JSON.stringify(left) === JSON.stringify(right);
+                const bindField = (primary, control, focusTarget, collapsible) => {
+                    const originalNodes = [...primary.childNodes];
+                    const editor = document.createElement('div');
+                    editor.className = 'math-collapsible-editor';
+                    if (primary.hasAttribute('data-solution-block')) editor.dataset.solutionBlock = primary.dataset.solutionBlock;
+                    const isCategory = control === categoryMenu;
+                    const notation = collapsible.notation;
+                    let cornerObserver;
+                    const initial = collapsible.read();
+                    const { key, officialValue, read, write, preview, upgradeHistoryEntry } = collapsible;
+                    const savedHistory = upgradeHistoryEntry && Array.isArray(undo[key])
+                        ? undo[key].map(upgradeHistoryEntry) : undo[key];
+                    const history = [];
+                    if (key) {
+                        if (Array.isArray(savedHistory) && sameValue(savedHistory[0], officialValue)
+                            && sameValue(savedHistory.at(-1), initial)) {
+                            history.push(...savedHistory);
+                        } else {
+                            history.push(officialValue);
+                            if (!sameValue(initial, officialValue)) history.push(initial);
+                        }
+                    }
+                    const record = () => {
+                        if (!key) return;
+                        const current = read();
+                        if (sameValue(current, officialValue)) history.splice(1);
+                        else if (!sameValue(current, history.at(-1))) history.push(current);
+                        if (history.length > 1) undo[key] = history;
+                        else delete undo[key];
+                    };
+                    commitFieldHistory.push(record);
+                    const renderPreview = () => {
+                        const current = read();
+                        const usesOriginal = sameValue(current, initial);
+                        primary.replaceChildren(...(usesOriginal ? originalNodes : []));
+                        if (!usesOriginal) preview(primary, current);
+                        if (history.length <= 1) return;
+                        const marker = document.createElement('span');
+                        marker.className = 'math-field-changed';
+                        marker.textContent = '✎';
+                        marker.title = '已修改';
+                        marker.setAttribute('aria-label', '已修改');
+                        const discard = document.createElement('button');
+                        discard.type = 'button';
+                        discard.className = 'math-reveal-btn math-undo-field';
+                        discard.textContent = '🗑';
+                        discard.title = '復原上一筆欄位修改';
+                        discard.setAttribute('aria-label', discard.title);
+                        discard.onclick = event => {
+                            event.stopPropagation();
+                            history.pop();
+                            write(history.at(-1));
+                            record();
+                            renderPreview();
+                            (primary.querySelector('.math-undo-field') || primary).focus();
+                        };
+                        marker.appendChild(discard);
+                        primary.appendChild(marker);
+                    };
+                    const collapse = () => {
+                        cornerObserver?.disconnect();
+                        editor.querySelector('.math-fraction-menu')?.remove();
+                        control.dispatchEvent(new Event('math-editor-closed'));
+                        collapsible.normalize?.();
+                        record();
+                        renderPreview();
+                        if (isCategory) categoryMenu.open = false;
+                        editor.replaceWith(primary);
+                        form.appendChild(editor);
+                        openField = null;
+                    };
+                    const collapseAndFocus = () => {
+                        collapse();
+                        primary.focus({ preventScroll: true });
+                    };
+                    const collapseButton = document.createElement('button');
+                    collapseButton.type = 'button';
+                    collapseButton.className = 'math-editor-collapse';
+                    collapseButton.title = '收合編輯框';
+                    collapseButton.setAttribute('aria-label', collapseButton.title);
+                    collapseButton.onclick = collapseAndFocus;
+                    const alignTextCorner = () => {
+                        if (!editor.isConnected) {
+                            cornerObserver?.disconnect();
+                            return;
+                        }
+                        const box = control.getBoundingClientRect();
+                        const wrapper = editor.getBoundingClientRect();
+                        collapseButton.style.insetInlineEnd = `${wrapper.right - box.right}px`;
+                        collapseButton.style.insetBlockStart = `${box.top - wrapper.top}px`;
+                        notation?.layout();
+                    };
+                    if (isCategory) {
+                        editor.classList.add('math-category-editor');
+                        categoryMenu.querySelector('.math-edit-category-panel').prepend(collapseButton);
+                        summary.onclick = event => {
+                            event.preventDefault();
+                            collapseAndFocus();
+                        };
+                    } else if (control.matches('.math-edit-division')) {
+                        control.prepend(collapseButton);
+                    } else {
+                        if (control === difficulty) editor.classList.add('math-difficulty-editor');
+                        editor.appendChild(collapseButton);
+                    }
+                    editor.addEventListener('keydown', event => {
+                        if (event.key === 'Escape') {
+                            event.preventDefault();
+                            collapseAndFocus();
+                        }
+                    });
+                    editor.appendChild(control);
+                    if (notation) editor.appendChild(notation.element);
+                    form.appendChild(editor);
+                    renderPreview();
+                    const activate = () => {
+                        if (openField?.editor.isConnected && openField.editor !== editor) openField.collapse();
+                        if (primary.isConnected) primary.replaceWith(editor);
+                        openField = { editor, collapse };
+                        if (isCategory) {
+                            categoryMenu.style.setProperty('--category-offset', `${editor.offsetLeft}px`);
+                            categoryMenu.open = true;
+                        }
+                        if (control.matches('textarea')) {
+                            cornerObserver ??= new ResizeObserver(alignTextCorner);
+                            cornerObserver.observe(control);
+                            cornerObserver.observe(editor);
+                            alignTextCorner();
+                        }
+                        notation?.refresh();
+                        (typeof focusTarget === 'function' ? focusTarget() : focusTarget)
+                            .focus({ preventScroll: control === categoryMenu });
+                        if (control === difficulty) {
+                            try {
+                                difficulty.showPicker?.();
+                            } catch (err) {
+                                // The focused select remains usable when the browser blocks showPicker.
+                            }
+                        }
+                    };
+                    const onKeyDown = event => {
+                        if (event.target.closest('.math-undo-field')) return;
+                        if (event.key === 'Enter' || event.key === ' ') {
+                            event.preventDefault();
+                            activate();
+                        }
+                    };
+                    const tabIndex = primary.getAttribute('tabindex');
+                    const role = primary.getAttribute('role');
+                    primary.classList.add('math-editable');
+                    primary.tabIndex = 0;
+                    primary.setAttribute('role', 'button');
+                    primary.addEventListener('click', activate);
+                    primary.addEventListener('keydown', onKeyDown);
+                    restoreFields.push(() => {
+                        cornerObserver?.disconnect();
+                        if (!form.contains(editor)) editor.replaceWith(primary);
+                        primary.replaceChildren(...originalNodes);
+                        primary.classList.remove('math-editable');
+                        if (tabIndex === null) primary.removeAttribute('tabindex');
+                        else primary.setAttribute('tabindex', tabIndex);
+                        if (role === null) primary.removeAttribute('role');
+                        else primary.setAttribute('role', role);
+                        primary.removeEventListener('click', activate);
+                        primary.removeEventListener('keydown', onKeyDown);
+                    });
+                    return activate;
+                };
+                const bindText = (reader, input, key, officialValue, render = appendMath) => {
+                    const notation = render === appendMath ? createMathNotationMirror(input) : undefined;
+                    if (notation) setupMathMenu(input);
+                    return bindField(reader, input, input, {
+                        key,
+                        notation,
+                        officialValue,
+                        read: () => input.value,
+                        write: value => { input.value = value; },
+                        normalize: render === appendMath ? () => {
+                            input.value = input.value.replace(/(?<=[\d⟧~])[ \t]*[xX][ \t]*(?=[\d⟦~])/g, ' × ');
+                        } : undefined,
+                        preview: (target, value) => render(target, value || '（空白）')
+                    });
+                };
+                const showError = message => {
+                    error.textContent = message;
+                    error.hidden = !message;
+                };
+                const categories = new Map();
+                const selectedCategories = () => [...categories]
+                    .filter(([, input]) => input.checked).map(([title]) => title);
+                const renderCategoryLabels = (target, selected) => {
+                    const labels = selected.length ? selected : ['分類'];
+                    target.replaceChildren(...labels.map(title => {
+                        const label = document.createElement('span');
+                        label.className = 'math-category';
+                        label.textContent = title;
+                        return label;
+                    }));
+                };
+                const previewCategories = () => {
+                    const selected = selectedCategories();
+                    renderCategoryLabels(summary, selected);
+                    summary.setAttribute('aria-label', `分類：${selected.join('、') || '尚未選取'}`);
+                };
+                const addCategory = (title, checked) => {
+                    const existing = categories.get(title);
+                    if (existing) {
+                        if (checked) {
+                            existing.checked = true;
+                            existing.dispatchEvent(new Event('change'));
+                        }
+                        return;
+                    }
+                    const row = document.createElement('div');
+                    row.className = 'math-edit-category-row';
+                    const label = document.createElement('label');
+                    const checkbox = document.createElement('input');
+                    checkbox.type = 'checkbox';
+                    checkbox.checked = checked;
+                    label.append(checkbox, ` ${title}`);
+                    row.appendChild(label);
+                    fieldset.appendChild(row);
+                    categories.set(title, checkbox);
+                    checkbox.onchange = previewCategories;
+                    if (!officialTitles.has(title)) {
+                        const remove = document.createElement('button');
+                        remove.type = 'button';
+                        remove.className = 'math-reveal-btn math-edit-category-remove';
+                        remove.textContent = '−';
+                        remove.setAttribute('aria-label', `從本題移除分類：${title}`);
+                        remove.onclick = () => {
+                            if (units.some(unit => unit.title === title)) {
+                                checkbox.checked = false;
+                                checkbox.dispatchEvent(new Event('change'));
+                                checkbox.focus();
+                            } else {
+                                categories.delete(title);
+                                row.remove();
+                                previewCategories();
+                                categoryInput.focus();
+                            }
+                        };
+                        row.appendChild(remove);
+                    }
+                };
+                const addTypedCategory = () => {
+                    const title = categoryInput.value.trim();
+                    if (title) {
+                        addCategory(title, true);
+                        previewCategories();
+                    }
+                    categoryInput.value = '';
+                };
+                form.querySelector('#addQuestionCategory').onclick = addTypedCategory;
+                categoryInput.onkeydown = event => {
+                    if (event.key === 'Enter' && !event.isComposing) {
+                        event.preventDefault();
+                        addTypedCategory();
+                    }
+                };
+                let openCategories;
+                if (!solution) {
+                    difficulty.value = question.difficulty;
+                    questionText.value = question.question;
+                    options.forEach((input, index) => { input.value = question.options[index]; });
+                    units.forEach(unit => addCategory(unit.title, question.categories.includes(unit.title)));
+                    question.categories.forEach(title => addCategory(title, true));
+                    const difficultyLabel = card.querySelector('.math-difficulty');
+                    difficulty.onchange = () => { difficultyLabel.dataset.level = difficulty.value; };
+                    restoreFields.push(() => { difficultyLabel.dataset.level = question.difficulty; });
+                    bindField(difficultyLabel, difficulty, difficulty, {
+                        read: () => difficulty.value,
+                        preview: (target, value) => { target.textContent = value; }
+                    });
+                    previewCategories();
+                    openCategories = bindField(card.querySelector('.math-category-list'), categoryMenu, summary, {
+                        read: selectedCategories,
+                        preview: renderCategoryLabels
+                    });
+                    bindText(card.querySelector('.math-question-text'), questionText, 'question', before.question);
+                    card.querySelectorAll('.math-options li > span:last-child').forEach((reader, index) => {
+                        bindText(reader, options[index], `option:${index}`, before.options[index]);
+                    });
+                }
+                const makeSolutionField = (reader, value, label, key, officialValue) => {
+                    const input = document.createElement('textarea');
+                    input.className = 'math-edit-text';
+                    input.rows = 2;
+                    input.value = value;
+                    input.setAttribute('aria-label', label);
+                    const open = bindText(reader, input, key, officialValue, reader.classList.contains('math-solution-heading')
+                        ? (target, text) => { target.textContent = text; }
+                        : appendMath);
+                    return { input, open };
+                };
+                const answerTitle = solution && makeSolutionField(solution.querySelector('.math-solution-heading'),
+                    question.explanation.heading, '答案標題', 'heading', before.explanation.heading).input;
+                const officialBlocks = before.explanation.blocks;
+                const storedOrigins = pendingApplies ? pending.blockOrigins : undefined;
+                const blockOrigins = Array.isArray(storedOrigins) && storedOrigins.length === question.explanation.blocks.length
+                    ? [...storedOrigins]
+                    : question.explanation.blocks.map((_, index) => index < officialBlocks.length ? index : null);
+                const draftBlocks = solution ? [...question.explanation.blocks] : [];
+                const readBlocks = new Map();
+                const divisionEditors = new Map();
+                const bindDivision = (reader, block, index) => {
+                    const origin = blockOrigins[index];
+                    const officialTable = officialBlocks[origin]?.table;
+                    const editor = createShortDivisionEditor(block.table, officialTable ? undefined : () => {
+                        openField?.collapse();
+                        draftBlocks[index] = null;
+                        readBlocks.delete(index);
+                        divisionEditors.delete(index);
+                        reader.hidden = true;
+                        restoreFields.push(() => { reader.hidden = false; });
+                        actions.querySelector('[data-save]').focus();
+                    });
+                    editor.open = bindField(reader, editor.element, editor.focusTarget, {
+                        key: officialTable ? `block:${origin}` : undefined,
+                        officialValue: officialTable && shortDivisionState(officialTable),
+                        read: editor.readState,
+                        write: editor.writeState,
+                        upgradeHistoryEntry: value => Array.isArray(value) ? shortDivisionState({ rows: value }) : value,
+                        preview: fillShortDivision
+                    });
+                    divisionEditors.set(index, editor);
+                    readBlocks.set(index, () => {
+                        const table = { ...block.table, ...editor.readState() };
+                        if (!table.calculation) delete table.calculation;
+                        if (!table.automaticRows.length) delete table.automaticRows;
+                        return { ...block, table };
+                    });
+                    return editor;
+                };
+                const bindSolutionParagraph = (reader, value, index, label) => {
+                    const origin = blockOrigins[index];
+                    const key = origin === null ? undefined : `block:${origin}`;
+                    const { input, open } = makeSolutionField(reader, value, label, key, officialBlocks[origin]);
+                    readBlocks.set(index, () => input.value);
+                    return open;
+                };
+                solution?.querySelectorAll('[data-edit-block]').forEach(reader => {
+                    const index = Number(reader.dataset.editBlock);
+                    const block = draftBlocks[index];
+                    if (typeof block === 'string') {
+                        bindSolutionParagraph(reader, block, index, `詳解段落 ${index + 1}`);
+                    } else {
+                        bindDivision(reader, block, index);
+                    }
+                });
+                const addShortDivision = () => {
+                    const index = draftBlocks.length;
+                    const table = { label: '短除法', layout: 'shortDivision', rows: [['', '']] };
+                    const block = { table };
+                    const reader = createShortDivision(table, index);
+                    draftBlocks.push(block);
+                    blockOrigins.push(null);
+                    solution.appendChild(reader);
+                    bindDivision(reader, block, index).open();
+                    restoreFields.push(() => reader.remove());
+                };
+                const insertSolutionParagraph = after => {
+                    if (openField?.editor.isConnected) openField.collapse();
+                    const index = draftBlocks.length;
+                    const reader = createSolutionParagraph('（空白）', index);
+                    const anchor = after === undefined ? null : solution.querySelector(`[data-solution-block="${after}"]`);
+                    draftBlocks.push('');
+                    blockOrigins.push(null);
+                    if (anchor) anchor.after(reader);
+                    else solution.appendChild(reader);
+                    bindSolutionParagraph(reader, '', index, '新增詳解段落')();
+                    restoreFields.push(() => reader.remove());
+                };
+                if (pending && !pendingApplies) {
+                    showError('正式題庫已有變更。儲存會依目前正式資料更新這筆待同步修改。');
+                }
+                const close = () => {
+                    restoreFields.forEach(restore => restore());
+                    actions.replaceWith(button);
+                    error.remove();
+                    form.remove();
+                    activeForm = null;
+                    openField = null;
+                    activeSolutionEditor = null;
+                    setEditButtonsDisabled(false);
+                };
+                form.querySelector('[data-cancel]').onclick = () => {
+                    close();
+                    button.focus();
+                };
+                form.onsubmit = event => event.preventDefault();
+                actions.querySelector('[data-save]').onclick = () => {
+                    if (openField?.editor.isConnected) openField.collapse();
+                    const after = snapshot(question);
+                    let nextBlockOrigins = blockOrigins;
+                    if (solution) {
+                        const blocks = [...solution.children].filter(reader => reader.hasAttribute('data-solution-block') && !reader.hidden)
+                            .map(reader => {
+                                const index = Number(reader.dataset.solutionBlock);
+                                return { value: readBlocks.get(index)?.() ?? draftBlocks[index], origin: blockOrigins[index] };
+                            })
+                            .filter(({ value, origin }) => origin !== null || typeof value !== 'string' || value.trim());
+                        nextBlockOrigins = blocks.map(({ origin }) => origin);
+                        after.explanation = {
+                            heading: answerTitle.value,
+                            blocks: blocks.map(({ value }) => value)
+                        };
+                    } else {
+                        addTypedCategory();
+                        after.difficulty = difficulty.value;
+                        after.categories = selectedCategories();
+                        after.question = questionText.value;
+                        after.options = options.map(input => input.value);
+                    }
+                    if (!valid(after)) {
+                        showError(solution ? '請填寫答案標題。' : '請填寫題幹與所有選項，並至少選取一個分類。');
+                        if (!after.categories.length) openCategories?.();
+                        return;
+                    }
+                    const invalidDivision = [...divisionEditors.values()].find(editor => !editor.isValid());
+                    if (invalidDivision) {
+                        showError('短除法每列右欄須有相同數量的正整數。除數可留白，填寫時須大於 1。最後一列若填了除數，請按 Enter 或「計算」補上商。');
+                        invalidDivision.open();
+                        return;
+                    }
+                    const next = new Map(entries);
+                    const reverted = same(before, after);
+                    commitFieldHistory.forEach(record => record());
+                    if (reverted) next.delete(id);
+                    else next.set(id, { id, round, number, before, after, undo, blockOrigins: nextBlockOrigins,
+                        needsSolutionReview: needsSolutionReview(before, after) });
+                    try {
+                        localStorage.setItem(storageKey, JSON.stringify([...next.values()]));
+                    } catch (err) {
+                        showError('無法儲存修改，請確認瀏覽器允許使用本機儲存。');
+                        return;
+                    }
+                    entries = next;
+                    hasStoredEdits = true;
+                    Object.assign(question, snapshot(reverted ? before : after));
+                    const openSolutionId = card.querySelector('.math-solution.show') ? id : undefined;
+                    close();
+                    updateUnits();
+                    updateEditButtons();
+                    refresh(openSolutionId);
+                };
+                activeForm = form;
+                card.appendChild(form);
+                (solution?.querySelector('.math-solution-header') || card.querySelector('.math-question-heading')).after(error);
+                button.replaceWith(actions);
+                setEditButtonsDisabled(true);
+                if (solution) {
+                    activeSolutionEditor = { solution, addShortDivision, insertSolutionParagraph,
+                        editShortDivision: index => divisionEditors.get(index)?.open() };
+                }
+                if (runSolutionAction) runSolutionAction(activeSolutionEditor);
+                else actions.querySelector('[data-save]').focus();
+            };
+        }
+
+        function readCancellationProduct(text) {
+            const numerator = [];
+            const denominator = [];
+            const readNumber = (token, factors, start) => {
+                const steps = /^~[\da-f@,:]+~$/.test(token) ? token.slice(1, -1).split(':') : null;
+                const value = steps ? (steps.length > 1 ? steps.at(-1) : '') : token;
+                if (!/^\d+$/.test(value) || !Number.isSafeInteger(Number(value)) || Number(value) < 1) return null;
+                const factor = { token, value: Number(value), steps,
+                    start: start + (steps ? token.lastIndexOf(':') + 1 : 0),
+                    end: start + token.length - (steps ? 1 : 0) };
+                factors.push(factor);
+                return () => factor.token;
+            };
+            const readProduct = (source, readTerm, offset = 0) => {
+                const pieces = [];
+                let start = 0;
+                for (let index = 0; index <= source.length; index++) {
+                    if (source[index] === '⟦') {
+                        const fraction = readBracketFraction(source, index);
+                        if (!fraction) return null;
+                        index = fraction.end - 1;
+                        continue;
+                    }
+                    const symbol = source[index];
+                    if (index < source.length && !'×*·⋅xX'.includes(symbol)) continue;
+                    const raw = source.slice(start, index);
+                    const token = raw.trim();
+                    if (!token) return null;
+                    const render = readTerm(token, offset + start + raw.indexOf(token));
+                    if (!render) return null;
+                    pieces.push(() => raw.replace(token, render()) + (symbol ?? ''));
+                    start = index + 1;
+                }
+                return () => pieces.map(render => render()).join('');
+            };
+            const render = readProduct(text, (token, start) => {
+                const fraction = token.startsWith('⟦') ? readBracketFraction(token, 0) : null;
+                if (fraction && fraction.end !== token.length) return null;
+                const terms = fraction?.terms || (/^\d+\s*[/／]\s*\d+$/.test(token) ? token.split(/[/／]/) : null);
+                if (!terms) return readNumber(token, numerator, start);
+                const topStart = start + (fraction ? 1 : 0);
+                const top = readProduct(terms[0], (value, offset) => readNumber(value, numerator, offset), topStart);
+                const bottom = readProduct(terms[1], (value, offset) => readNumber(value, denominator, offset),
+                    topStart + terms[0].length + 1);
+                return top && bottom ? () => `⟦${top()}¦${bottom()}⟧` : null;
+            });
+            return render && numerator.length && denominator.length ? { numerator, denominator, render } : null;
+        }
+
+        function findCancellationFactors(text, range) {
+            const pattern = /⟦|~[\da-f@,:]+~|\d+(?:\s*[/／]\s*\d+)?/g;
+            const spans = [];
+            let match;
+            while ((match = pattern.exec(text))) {
+                const start = match.index;
+                const bracket = match[0] === '⟦' && readBracketFraction(text, start);
+                if (bracket) pattern.lastIndex = bracket.end;
+                else if (match[0] === '⟦' || /[\d./／¦~]/.test(text[start - 1] ?? '')
+                    || /[\d./／¦~]/.test(text[pattern.lastIndex] ?? '')) continue;
+                const end = pattern.lastIndex;
+                const previous = spans.at(-1);
+                if (previous && /^\s*[×*·⋅xX]\s*$/.test(text.slice(previous.end, start))) previous.end = end;
+                else spans.push({ start, end });
+            }
+            const span = spans.find(({ start, end }) => range.start >= start && range.end <= end);
+            if (!span) return null;
+            const product = readCancellationProduct(text.slice(span.start, span.end));
+            if (!product) return null;
+            const matches = factor => range.start === span.start + factor.start && range.end === span.start + factor.end;
+            const numerator = product.numerator.find(matches);
+            const chosen = numerator || product.denominator.find(matches);
+            if (!chosen) return null;
+            return {
+                ...span, render: product.render, chosen,
+                candidates: numerator ? product.denominator : product.numerator
+            };
+        }
+
+        function greatestCommonDivisor(a, b) {
+            while (b) [a, b] = [b, a % b];
+            return a;
+        }
+
+        function listCommonDivisors(a, b) {
+            const gcd = greatestCommonDivisor(a, b);
+            if (gcd <= 1) return [];
+            const small = [];
+            const large = [gcd];
+            for (let divisor = 2; divisor <= gcd / divisor; divisor++) {
+                if (gcd % divisor) continue;
+                small.push(divisor);
+                const counterpart = gcd / divisor;
+                if (counterpart !== divisor) large.push(counterpart);
+            }
+            return small.concat(large.reverse());
+        }
+
+        function setupCancellationPicker(input) {
+            let panel;
+            let ranges = [];
+            let priorSelection;
+            const clearSelection = () => {
+                panel?.remove();
+                panel = null;
+                ranges = [];
+                priorSelection = null;
+            };
+            const readSelection = () => {
+                const selected = input.value.slice(input.selectionStart, input.selectionEnd);
+                const value = selected.trim();
+                if (!/^\d+$/.test(value)) return null;
+                const start = input.selectionStart + selected.indexOf(value);
+                return { start, end: start + value.length, value };
+            };
+            const sameRange = (left, right) => left.start === right.start && left.end === right.end;
+            const updatePicker = () => {
+                panel?.remove();
+                panel = null;
+                if (!ranges.length) return;
+                panel = document.createElement('div');
+                panel.className = 'math-cancellation-selection';
+                const status = document.createElement('span');
+                status.setAttribute('role', 'status');
+                status.textContent = `已選：${ranges.map(range => range.value).join('、')}`;
+                panel.appendChild(status);
+                input.parentElement.appendChild(panel);
+                if (ranges.length === 1) {
+                    panel.append('按住 Ctrl 選取另一個數字');
+                    return;
+                }
+                const match = findCancellationFactors(input.value, ranges[0]);
+                const factor = match?.candidates.find(candidate => sameRange(ranges[1], {
+                    start: match.start + candidate.start, end: match.start + candidate.end
+                }));
+                const divisors = factor ? listCommonDivisors(match.chosen.value, factor.value) : [];
+                const label = document.createElement('label');
+                const picker = document.createElement('select');
+                label.append('公因數 ', picker);
+                const placeholder = !factor ? '請選同一乘法項的分子與分母'
+                    : divisors.length ? '請選取' : '沒有大於 1 的公因數';
+                picker.add(new Option(placeholder, ''));
+                divisors.forEach(divisor => picker.add(new Option(String(divisor), String(divisor))));
+                picker.disabled = divisors.length === 0;
+                picker.value = String(divisors.at(-1) ?? '');
+                const apply = document.createElement('button');
+                apply.type = 'button';
+                apply.className = 'math-reveal-btn';
+                apply.textContent = '約分';
+                apply.disabled = picker.value === '';
+                picker.onchange = () => { apply.disabled = picker.value === ''; };
+                apply.onclick = () => {
+                    const divisor = Number(picker.value);
+                    const palette = ['dc2626', '2563eb', '16a34a', 'ea7c00', '9333ea', '0f766e'];
+                    const source = input.value.slice(match.start, match.end);
+                    const color = palette.find(value => !source.includes(`@${value}`)) || palette[0];
+                    [match.chosen, factor].forEach(item => {
+                        const steps = item.steps || [item.token];
+                        item.token = `~${steps.join(':')}@${color}:${item.value / divisor}~`;
+                    });
+                    input.setRangeText(match.render(), match.start, match.end, 'end');
+                    input.dispatchEvent(new Event('input', { bubbles: true }));
+                    input.focus({ preventScroll: true });
+                };
+                panel.append(label, apply);
+            };
+            input.addEventListener('input', clearSelection);
+            input.addEventListener('math-editor-closed', clearSelection);
+            input.addEventListener('pointerdown', event => {
+                if (event.button !== 0) return;
+                if (event.ctrlKey) priorSelection = readSelection();
+                else clearSelection();
+            });
+            input.addEventListener('pointerup', event => {
+                if (event.button !== 0) return;
+                const range = readSelection();
+                if (!range) return;
+                if (event.ctrlKey) {
+                    if (!ranges.length && priorSelection && !sameRange(priorSelection, range)) ranges.push(priorSelection);
+                    ranges = [...ranges.filter(item => !sameRange(item, range)), range].slice(-2);
+                } else {
+                    ranges = [range];
+                }
+                updatePicker();
+            });
+        }
+
+        function placeMathMenu(menu, event, anchor) {
+            const bounds = menu.getBoundingClientRect();
+            const origin = anchor.getBoundingClientRect();
+            const x = event.clientX || origin.left;
+            const y = event.clientY || origin.top;
+            menu.style.left = `${Math.max(8, Math.min(x, window.innerWidth - bounds.width - 8))}px`;
+            menu.style.top = `${Math.max(8, Math.min(y, window.innerHeight - bounds.height - 8))}px`;
+        }
+
+        function showSolutionMenu(event, anchor, items) {
+            event.preventDefault();
+            const menu = document.createElement('div');
+            menu.className = 'math-solution-menu';
+            menu.setAttribute('role', 'group');
+            menu.setAttribute('aria-label', '詳解編輯操作');
+            const listeners = new AbortController();
+            const close = () => {
+                menu.remove();
+                listeners.abort();
+            };
+            items.forEach(([label, action]) => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'math-reveal-btn';
+                button.textContent = label;
+                button.onclick = () => {
+                    close();
+                    action();
+                };
+                menu.appendChild(button);
+            });
+            menu.addEventListener('keydown', event => {
+                if (event.key !== 'Escape') return;
+                event.preventDefault();
+                close();
+                anchor.focus({ preventScroll: true });
+            });
+            document.body.appendChild(menu);
+            placeMathMenu(menu, event, anchor);
+            menu.firstElementChild.focus({ preventScroll: true });
+            const options = { capture: true, signal: listeners.signal };
+            const closeOutside = event => {
+                if (!menu.contains(event.target)) close();
+            };
+            document.addEventListener('pointerdown', closeOutside, options);
+            document.addEventListener('focusin', closeOutside, options);
+            document.addEventListener('contextmenu', close, options);
+            document.addEventListener('scroll', close, options);
+        }
+
+        function setupMathMenu(input) {
+            setupCancellationPicker(input);
+            input.addEventListener('pointerdown', () => input.parentElement.querySelector('.math-fraction-menu')?.remove());
+            input.addEventListener('contextmenu', event => {
+                const start = input.selectionStart;
+                const end = input.selectionEnd;
+                const selected = input.value.slice(start, end);
+                if (!selected.trim()) return;
+                event.preventDefault();
+                const editor = input.parentElement;
+                editor.querySelector('.math-fraction-menu')?.remove();
+                const menu = document.createElement('div');
+                menu.className = 'math-fraction-menu';
+                const addButton = (label, action) => {
+                    const button = document.createElement('button');
+                    button.type = 'button';
+                    button.className = 'math-reveal-btn';
+                    button.textContent = label;
+                    button.onclick = action;
+                    menu.appendChild(button);
+                    return button;
+                };
+                const place = () => placeMathMenu(menu, event, input);
+                const close = () => {
+                    menu.remove();
+                    input.focus({ preventScroll: true });
+                };
+                menu.addEventListener('keydown', event => {
+                    if (event.key === 'Escape') {
+                        event.stopPropagation();
+                        close();
+                    }
+                });
+                const validTerm = value => {
+                    const wrapped = `⟦${value.trim()}¦1⟧`;
+                    return !/[\n\r]/.test(value) && readBracketFraction(wrapped, 0)?.end === wrapped.length;
+                };
+                const replaceSelection = value => {
+                    input.setRangeText(value, start, end, 'select');
+                    input.dispatchEvent(new Event('input', { bubbles: true }));
+                    close();
+                };
+                if (selected === '/') {
+                    const button = addButton('轉成 ÷', () => {
+                        const left = start > 0 && !/\s/.test(input.value[start - 1]) ? ' ' : '';
+                        const right = end < input.value.length && !/\s/.test(input.value[end]) ? ' ' : '';
+                        replaceSelection(`${left}÷${right}`);
+                    });
+                    editor.appendChild(menu);
+                    place();
+                    button.focus({ preventScroll: true });
+                    return;
+                }
+                const insert = (numerator, denominator) => replaceSelection(`⟦${numerator.trim()}¦${denominator.trim()}⟧`);
+                const button = addButton('分數', () => {
+                    const separators = [];
+                    for (let index = 0; index < selected.length; index++) {
+                        const fraction = selected[index] === '⟦' && readBracketFraction(selected, index);
+                        if (fraction) index = fraction.end - 1;
+                        else if (selected[index] === '/' || selected[index] === '／') separators.push(index);
+                    }
+                    const split = separators[0] ?? selected.length;
+                    const first = selected.slice(0, split);
+                    const rest = selected.slice(split + 1);
+                    if (separators.length === 1 && validTerm(first) && validTerm(rest)) {
+                        insert(first, rest);
+                        return;
+                    }
+                    menu.replaceChildren();
+                    const addTerm = (label, value) => {
+                        const field = document.createElement('input');
+                        field.type = 'text';
+                        field.value = value.trim();
+                        const wrapper = document.createElement('label');
+                        wrapper.append(label, ' ', field);
+                        menu.appendChild(wrapper);
+                        return field;
+                    };
+                    const numerator = addTerm('分子', first);
+                    const denominator = addTerm('分母', rest);
+                    const error = document.createElement('div');
+                    error.setAttribute('role', 'alert');
+                    menu.appendChild(error);
+                    const confirm = () => {
+                        if (validTerm(numerator.value) && validTerm(denominator.value)) {
+                            insert(numerator.value, denominator.value);
+                        } else {
+                            error.textContent = '請輸入有效的分子和分母。';
+                            place();
+                        }
+                    };
+                    addButton('插入', confirm);
+                    addButton('取消', close);
+                    menu.onkeydown = event => {
+                        if (event.key === 'Enter' && event.target.matches('input') && !event.isComposing) {
+                            event.preventDefault();
+                            confirm();
+                        }
+                    };
+                    place();
+                    numerator.focus({ preventScroll: true });
+                });
+                editor.appendChild(menu);
+                place();
+                button.focus({ preventScroll: true });
+            });
         }
 
         // Append text to el, rendering <r>...</r> segments as red highlights (no innerHTML).
@@ -706,81 +2003,550 @@
             return el;
         }
 
-        function appendMath(el, text) {
-            const fractions = /(⟦[^⟧]+⟧|(?:\d+(?:\.\d+)?|[A-Za-z])\/(?:\d+(?:\.\d+)?|[A-Za-z]))/g;
-            text.split(fractions).forEach((part, index) => {
-                if (!part) return;
-                if (index % 2 === 0) {
-                    appendRich(el, part);
-                    return;
-                }
-
-                const terms = part.startsWith('⟦')
-                    ? part.slice(1, -1).split('¦')
-                    : part.split('/');
-                const fraction = document.createElement('span');
-                fraction.className = 'math-fraction';
-                fraction.setAttribute('role', 'math');
-                fraction.setAttribute('aria-label', `${terms[1].replace(/~(\d+)(?::\d+)?~/g, '$1')} 分之 ${terms[0].replace(/~(\d+)(?::\d+)?~/g, '$1')}`);
-                terms.forEach((term, position) => {
-                    const line = document.createElement('span');
-                    term.split(/(~\d+(?::\d+)?~)/g).forEach((piece, pieceIndex) => {
-                        if (pieceIndex % 2 === 0) {
-                            line.appendChild(document.createTextNode(piece));
-                            return;
-                        }
-                        const [original, reduced] = piece.slice(1, -1).split(':');
-                        const canceled = document.createElement('s');
-                        canceled.textContent = original;
-                        line.appendChild(canceled);
-                        if (reduced) {
-                            const note = document.createElement(position === 0 ? 'sup' : 'sub');
-                            note.textContent = reduced;
-                            line.appendChild(note);
-                        }
-                    });
-                    fraction.appendChild(line);
+        function appendCancellation(el, token, placement) {
+            const [value, ...steps] = token.slice(1, -1).split(':').map(step => step.split('@', 1)[0]);
+            const group = document.createElement('span');
+            group.className = 'math-cancellation';
+            const original = document.createElement('s');
+            original.textContent = value;
+            group.appendChild(original);
+            if (steps.length) {
+                group.classList.add(placement === 'above' ? 'math-cancellation-above' : 'math-cancellation-below');
+                group.style.setProperty('--cancellation-note-count', steps.length);
+                const notes = document.createElement('span');
+                notes.className = 'math-cancellation-notes';
+                steps.forEach((step, index) => {
+                    const note = document.createElement(index < steps.length - 1 ? 's' : 'span');
+                    note.className = 'math-cancellation-note';
+                    note.textContent = step;
+                    if (placement === 'above') notes.prepend(note);
+                    else notes.appendChild(note);
                 });
-                el.appendChild(fraction);
+                group.appendChild(notes);
+            }
+            el.appendChild(group);
+        }
+
+        const CANCELLATION_TOKENS = /(~\d+(?:@[\da-f]{6}(?:,[\da-f]{6})?)?(?::\d+(?:@[\da-f]{6}(?:,[\da-f]{6})?)?)*~)/g;
+        const EDITOR_NOTATION_MARKS = new RegExp(
+            `${CANCELLATION_TOKENS.source}|[⟦¦⟧~]|(?<=[\\da-zA-Z])/(?=[\\da-zA-Z])`, 'g'
+        );
+
+        function createMathNotationMirror(input) {
+            const element = document.createElement('div');
+            element.className = 'math-notation-mirror';
+            element.setAttribute('aria-hidden', 'true');
+            input.classList.add('math-notation-input');
+            const syncScroll = () => {
+                element.scrollTop = input.scrollTop;
+                element.scrollLeft = input.scrollLeft;
+            };
+            const layout = () => {
+                Object.assign(element.style, {
+                    insetInlineStart: `${input.offsetLeft + input.clientLeft}px`,
+                    insetBlockStart: `${input.offsetTop + input.clientTop}px`,
+                    width: `${input.clientWidth}px`,
+                    height: `${input.clientHeight}px`,
+                    padding: getComputedStyle(input).padding
+                });
+                syncScroll();
+            };
+            const refresh = () => {
+                const value = input.value;
+                const output = document.createDocumentFragment();
+                const mark = text => {
+                    const span = document.createElement('span');
+                    span.className = 'math-notation-mark';
+                    span.textContent = text;
+                    output.appendChild(span);
+                };
+                let end = 0;
+                for (const match of value.matchAll(EDITOR_NOTATION_MARKS)) {
+                    const [token, cancellation] = match;
+                    output.append(value.slice(end, match.index));
+                    if (cancellation) {
+                        const number = cancellation.match(/^~(\d+)/)[1];
+                        mark('~');
+                        output.append(number);
+                        mark(cancellation.slice(number.length + 1));
+                    } else {
+                        mark(token);
+                    }
+                    end = match.index + token.length;
+                }
+                output.append(value.slice(end));
+                if (value.endsWith('\n')) output.append('\u200b');
+                element.replaceChildren(output);
+                layout();
+            };
+            input.addEventListener('input', refresh);
+            input.addEventListener('scroll', syncScroll);
+            return { element, layout, refresh };
+        }
+
+        function appendMathTerms(el, text, placement) {
+            text.split(CANCELLATION_TOKENS).forEach((piece, index) => {
+                if (!piece) return;
+                if (index % 2 === 0) {
+                    appendRich(el, piece);
+                } else {
+                    appendCancellation(el, piece, placement);
+                }
             });
         }
 
-        function createMathFigure({ src, alt, width, height }) {
+        function readBracketFraction(text, start) {
+            let divider = -1;
+            for (let index = start + 1; index < text.length; index++) {
+                switch (text[index]) {
+                    case '⟦': {
+                        const nested = readBracketFraction(text, index);
+                        if (!nested) return null;
+                        index = nested.end - 1;
+                        break;
+                    }
+                    case '¦':
+                        if (divider !== -1) return null;
+                        divider = index;
+                        break;
+                    case '⟧': {
+                        if (divider === -1) return null;
+                        const terms = [text.slice(start + 1, divider), text.slice(divider + 1, index)];
+                        return terms.every(term => term.trim()) ? { terms, end: index + 1 } : null;
+                    }
+                }
+            }
+            return null;
+        }
+
+        function splitMathFractions(text, allowSlash) {
+            const pattern = allowSlash ? /⟦|(?:\d+(?:\.\d+)?|[A-Za-z])\/(?:\d+(?:\.\d+)?|[A-Za-z])/g : /⟦/g;
+            const parts = [];
+            let start = 0;
+            let match;
+            while ((match = pattern.exec(text))) {
+                const fraction = match[0] === '⟦'
+                    ? readBracketFraction(text, match.index)
+                    : { terms: match[0].split('/'), end: pattern.lastIndex };
+                if (!fraction) continue;
+                if (match.index > start) parts.push(text.slice(start, match.index));
+                parts.push(fraction);
+                start = fraction.end;
+                pattern.lastIndex = start;
+            }
+            if (start < text.length) parts.push(text.slice(start));
+            return parts;
+        }
+
+        function describeMathTerm(term) {
+            return splitMathFractions(term, false).map(part => typeof part === 'string'
+                ? part.replace(/~(\d+)[\da-f@,:]*~/g, '$1')
+                : `（${describeMathTerm(part.terms[1])} 分之 ${describeMathTerm(part.terms[0])}）`).join('');
+        }
+
+        function appendMath(el, text, placement = 'above', allowSlash = true) {
+            const renderPart = (target, part) => {
+                if (typeof part === 'string') {
+                    appendMathTerms(target, part, placement);
+                    return;
+                }
+                const { terms } = part;
+                const fraction = document.createElement('span');
+                fraction.className = 'math-fraction';
+                fraction.setAttribute('role', 'math');
+                const originalTerms = terms.map(describeMathTerm);
+                fraction.setAttribute('aria-label', `${originalTerms[1]} 分之 ${originalTerms[0]}`);
+                terms.forEach((term, position) => {
+                    const line = document.createElement('span');
+                    appendMath(line, term, position === 0 ? 'above' : 'below', false);
+                    fraction.appendChild(line);
+                });
+                target.appendChild(fraction);
+            };
+            const parts = splitMathFractions(text, allowSlash);
+            if (!allowSlash) {
+                parts.forEach(part => renderPart(el, part));
+                return;
+            }
+            const tokens = parts.flatMap(part => typeof part === 'string'
+                ? part.split(CANCELLATION_TOKENS).flatMap((piece, index) => piece ? [{ part: piece, marked: index % 2 === 1 }] : [])
+                : [{ part, marked: part.terms.some(term => term.split(CANCELLATION_TOKENS).length > 1) }]);
+            const sameProduct = /^\s*(?:[×*·⋅xX]\s*(?:#|\d+(?:\.\d+)?|⋯|…|\.\.\.)\s*)*[×*·⋅xX]\s*$/;
+            let end = -1;
+            let nextMarked = tokens.findIndex(token => token.marked);
+            let target = el;
+            tokens.forEach(({ part, marked }, index) => {
+                if (index > end) target = el;
+                if (marked && target === el) {
+                    end = index;
+                    target = document.createElement('span');
+                    target.className = 'math-cancellation-range';
+                    el.appendChild(target);
+                }
+                if (marked) {
+                    nextMarked++;
+                    while (nextMarked < tokens.length && !tokens[nextMarked].marked) nextMarked++;
+                    const between = tokens.slice(index + 1, nextMarked)
+                        .map(token => typeof token.part === 'string' ? token.part : '#').join('');
+                    if (nextMarked < tokens.length && sameProduct.test(between)) end = nextMarked;
+                }
+                renderPart(target, part);
+            });
+        }
+
+        function createMathFigure({ src, alt, width, height }, scale = 1) {
             const figure = document.createElement('img');
             figure.className = 'math-question-figure';
             figure.src = src;
             figure.alt = alt;
-            figure.width = width;
-            figure.height = height;
+            figure.width = Math.round(width * scale);
+            figure.height = Math.round(height * scale);
             figure.loading = 'lazy';
             return figure;
         }
 
-        function renderSolution(container, explanation) {
-            const heading = document.createElement('div');
-            heading.className = 'math-solution-heading';
-            heading.textContent = explanation.heading;
-            container.appendChild(heading);
+        const shortDivisionModes = { gcd: '最大公因數', lcm: '最小公倍數' };
 
-            explanation.blocks.forEach(block => {
-                if (typeof block === 'string') {
-                    const paragraph = document.createElement('p');
-                    if (block.startsWith('想法：')) {
-                        paragraph.className = 'math-solution-idea';
+        function shortDivisionState({ rows, calculation = null, automaticRows = [] }) {
+            return { rows, calculation, automaticRows };
+        }
+
+        function isPositiveDivisionInteger(value) {
+            return /^\d+$/.test(value) && /[1-9]/.test(value);
+        }
+
+        function isShortDivisionDivisor(value) {
+            return isPositiveDivisionInteger(value) && BigInt(value) > 1n;
+        }
+
+        function gcdOfPair(left, right) {
+            while (right !== 0n) {
+                [left, right] = [right, left % right];
+            }
+            return left;
+        }
+
+        function lcmOfValues(values) {
+            return values.reduce((multiple, value) => multiple / gcdOfPair(multiple, value) * value, 1n);
+        }
+
+        function commonDivisionFactor(values, mode) {
+            if (mode === 'gcd') return values.reduce(gcdOfPair);
+            for (let index = 1; index < values.length; index++) {
+                for (let prior = 0; prior < index; prior++) {
+                    const shared = gcdOfPair(values[index], values[prior]);
+                    if (shared === 1n) continue;
+                    // Find a factor that divides each value exactly or is coprime to it.
+                    return values.reduce((factor, value) => {
+                        const part = gcdOfPair(factor, value);
+                        return part === 1n ? factor : part;
+                    }, shared);
+                }
+            }
+            return 1n;
+        }
+
+        function chooseDivisionFactor(common) {
+            // Prefer small factors for the visible steps. The whole common factor also works.
+            for (let factor = 2n; factor <= 97n && factor * factor <= common; factor++) {
+                if (common % factor === 0n) return factor;
+            }
+            return common;
+        }
+
+        function suggestShortDivisionDivisor(values, mode) {
+            const factor = chooseDivisionFactor(commonDivisionFactor(values, mode));
+            return factor > 1n ? String(factor) : '';
+        }
+
+        function divideShortDivisionRow(values, factor, mode, index) {
+            const quotients = values.map(value => value % factor === 0n ? value / factor : value);
+            if (mode === 'gcd') {
+                const remainder = values.find(value => value % factor !== 0n);
+                if (remainder !== undefined) {
+                    return { error: `第 ${index + 1} 列的 ${remainder} 無法被 ${factor} 整除。請改填共同除數。` };
+                }
+            }
+            if (mode === 'lcm' && factor * lcmOfValues(quotients) !== lcmOfValues(values)) {
+                return { error: `第 ${index + 1} 列使用 ${factor} 會算錯最小公倍數。請改填合適的除數，或留空讓程式選擇。` };
+            }
+            return { quotients };
+        }
+
+        function calculateShortDivision(rows, mode) {
+            const inputs = rows[0].slice(1);
+            if (!inputs.length || !inputs.every(isPositiveDivisionInteger)) {
+                return { error: '第 1 列右欄請輸入正整數，並用空格分開數字。', row: 0 };
+            }
+            let values = inputs.map(BigInt);
+            const steps = [];
+            const automaticRows = [];
+            for (let index = 0; ; index++) {
+                const given = rows[index]?.[0];
+                if (given && !isShortDivisionDivisor(given)) {
+                    return { error: `第 ${index + 1} 列的除數須為大於 1 的整數。`, row: index, divisor: true };
+                }
+                const factor = given ? BigInt(given) : chooseDivisionFactor(commonDivisionFactor(values, mode));
+                if (factor === 1n) {
+                    const unused = rows.findIndex(([divisor], row) => row > index && divisor);
+                    if (unused >= 0) {
+                        return { error: `第 ${unused + 1} 列仍有手填除數。請清空除數，或調整前面的步驟。`, row: unused, divisor: true };
                     }
-                    appendMath(paragraph, block);
-                    container.appendChild(paragraph);
+                    break;
+                }
+                const step = divideShortDivisionRow(values, factor, mode, index);
+                if (step.error) return { error: step.error, row: index, divisor: true };
+                if (!given) automaticRows.push(index);
+                steps.push([String(factor), ...values.map(String)]);
+                values = step.quotients;
+            }
+            const factors = steps.map(([factor]) => factor);
+            if (mode === 'lcm') factors.push(...values.filter(value => value !== 1n).map(String));
+            const value = factors.reduce((product, factor) => product * BigInt(factor), 1n);
+            return { rows: [...steps, ['', ...values.map(String)]], calculation: { mode, factors, value: String(value) }, automaticRows };
+        }
+
+        function fillShortDivision(container, { rows }) {
+            const diagram = document.createElement('div');
+            diagram.className = 'math-division-diagram';
+            const width = Math.max(4, ...rows.flat().map(value => String(value).length + 2));
+            diagram.style.setProperty('--division-cell-width', `${width}ch`);
+            diagram.style.setProperty('--division-columns', rows[0].length - 1);
+            diagram.style.setProperty('--division-gutter', `${Math.max(0, rows.length - 2) * 0.35}em`);
+            diagram.replaceChildren(...rows.map((values, index) => {
+                const row = document.createElement('div');
+                const isStep = index < rows.length - 1;
+                row.className = isStep ? 'math-division-row math-division-step' : 'math-division-row';
+                row.style.setProperty('--division-indent', `${index * 0.35}em`);
+                values.forEach((value, column) => {
+                    const cell = document.createElement('div');
+                    cell.className = column === 0 ? 'math-division-cell math-division-divisor' : 'math-division-cell';
+                    if (isStep || column > 0) appendMath(cell, value);
+                    row.appendChild(cell);
+                });
+                return row;
+            }));
+            container.appendChild(diagram);
+        }
+
+        function createShortDivision(table, index) {
+            const division = document.createElement('div');
+            division.className = 'math-short-division';
+            division.dataset.solutionBlock = index;
+            division.dataset.editBlock = index;
+            division.tabIndex = 0;
+            division.setAttribute('role', 'group');
+            division.setAttribute('aria-label', table.label || '短除法');
+            fillShortDivision(division, table);
+            return division;
+        }
+
+        function createShortDivisionEditor(table, removeDivision) {
+            const element = document.createElement('fieldset');
+            element.className = 'math-edit-division';
+            element.setAttribute('aria-label', table.label || '短除法');
+            const diagram = document.createElement('div');
+            diagram.className = 'math-division-diagram';
+            const controls = document.createElement('div');
+            controls.className = 'math-division-actions';
+            const modeLabel = document.createElement('label');
+            modeLabel.textContent = '計算方式';
+            const mode = document.createElement('select');
+            for (const [key, label] of Object.entries(shortDivisionModes)) mode.add(new Option(label, key));
+            modeLabel.appendChild(mode);
+            const error = document.createElement('p');
+            error.className = 'math-edit-error';
+            error.setAttribute('role', 'alert');
+            element.append(diagram, controls, error);
+            let calculation;
+            const createButton = (label, action) => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'math-reveal-btn';
+                button.textContent = label;
+                button.onclick = action;
+                return button;
+            };
+            const readRows = () => Array.from(diagram.children, row => {
+                const [divisor, values] = row.querySelectorAll('input');
+                return [divisor.value.trim(), ...values.value.trim().split(/\s+/u)];
+            });
+            const readState = () => ({
+                rows: readRows(),
+                calculation,
+                automaticRows: Array.from(diagram.children, (row, index) => row.hasAttribute('data-automatic-divisor') ? index : -1)
+                    .filter(index => index >= 0)
+            });
+            const focusInput = (row, column = 1) => diagram.children[row]?.querySelectorAll('input')[column]?.focus();
+            const showError = message => {
+                error.textContent = message;
+                error.hidden = !message;
+            };
+            const updateCalculation = value => {
+                calculation = value;
+                showError('');
+            };
+            const refreshInputs = rows => {
+                const divisorWidths = rows.map(([divisor, ...values], index) => {
+                    const field = diagram.children[index].querySelector('.math-division-divisor input');
+                    const suggested = !divisor && values.length && values.every(isPositiveDivisionInteger)
+                        ? suggestShortDivisionDivisor(values.map(BigInt), mode.value)
+                        : '';
+                    field.placeholder = suggested;
+                    field.title = suggested ? `建議除數 ${suggested}，按 Enter 採用` : '按 Enter 計算這一列';
+                    return (divisor || suggested).length + 2;
+                });
+                const divisorWidth = Math.max(4, ...divisorWidths);
+                const valuesWidth = Math.max(10, ...rows.map(row => row.slice(1).join(' ').length + 3));
+                diagram.style.setProperty('--division-cell-width', `${Math.min(12, divisorWidth)}ch`);
+                diagram.style.setProperty('--division-values-width', `${valuesWidth}ch`);
+            };
+            diagram.addEventListener('input', event => {
+                if (event.target.closest('.math-division-divisor')) {
+                    const row = event.target.closest('.math-division-row');
+                    row.removeAttribute('data-automatic-divisor');
+                    row.classList.toggle('math-division-step', row !== diagram.lastElementChild || !!event.target.value.trim());
+                }
+                updateCalculation(null);
+                refreshInputs(readRows());
+            });
+            mode.onchange = () => {
+                updateCalculation(null);
+                refreshInputs(readRows());
+            };
+            const calculate = createButton('計算', () => {
+                const { rows, automaticRows } = readState();
+                for (const index of automaticRows) rows[index][0] = '';
+                const next = calculateShortDivision(rows, mode.value);
+                if (next.error) {
+                    showError(next.error);
+                    focusInput(next.row, next.divisor ? 0 : 1);
+                    return;
+                }
+                writeState(next);
+            });
+            const calculateRow = index => {
+                const { rows, automaticRows } = readState();
+                const [typedDivisor, ...values] = rows[index];
+                if (typedDivisor && !isShortDivisionDivisor(typedDivisor)) {
+                    showError(`第 ${index + 1} 列的除數須為大於 1 的整數。`);
+                    return;
+                }
+                if (!values.length || !values.every(isPositiveDivisionInteger)) {
+                    showError(`第 ${index + 1} 列右欄請輸入正整數，並用空格分開數字。`);
+                    focusInput(index);
+                    return;
+                }
+                const numbers = values.map(BigInt);
+                const divisor = typedDivisor || suggestShortDivisionDivisor(numbers, mode.value);
+                if (!divisor) {
+                    showError(`第 ${index + 1} 列沒有建議除數。`);
+                    return;
+                }
+                const step = divideShortDivisionRow(numbers, BigInt(divisor), mode.value, index);
+                if (step.error) {
+                    showError(step.error);
+                    return;
+                }
+                rows[index][0] = divisor;
+                rows.splice(index + 1, rows.length - index - 1, ['', ...step.quotients.map(String)]);
+                writeState({ rows, automaticRows: automaticRows.filter(row => row < index) });
+                focusInput(index + 1, 0);
+            };
+            controls.append(modeLabel, calculate);
+            if (removeDivision) controls.appendChild(createButton('移除這組短除法', removeDivision));
+            const createInputCell = (value, label, isDivisor) => {
+                const cell = document.createElement('div');
+                cell.className = isDivisor ? 'math-division-cell math-division-divisor' : 'math-division-cell';
+                const input = document.createElement('input');
+                input.type = 'text';
+                if (isDivisor) {
+                    input.inputMode = 'numeric';
+                    input.enterKeyHint = 'go';
+                } else {
+                    input.placeholder = '例：12 18';
+                }
+                input.value = value;
+                input.setAttribute('aria-label', label);
+                cell.appendChild(input);
+                return cell;
+            };
+            const writeState = ({ rows, calculation = null, automaticRows = [] }) => {
+                if (calculation) mode.value = calculation.mode;
+                updateCalculation(calculation);
+                diagram.style.setProperty('--division-gutter', `${Math.max(0, rows.length - 1) * 0.35}em`);
+                const automatic = new Set(automaticRows);
+                diagram.replaceChildren(...rows.map(([divisor, ...values], index) => {
+                    const row = document.createElement('div');
+                    row.className = 'math-division-row math-division-edit-row';
+                    if (index < rows.length - 1 || divisor) row.classList.add('math-division-step');
+                    if (automatic.has(index)) row.setAttribute('data-automatic-divisor', '');
+                    row.style.setProperty('--division-indent', `${index * 0.35}em`);
+                    const removeStep = createButton('×', () => {
+                        const draft = readState();
+                        draft.rows.splice(index, 1);
+                        if (!draft.rows.length) draft.rows.push(['', '']);
+                        const remainingAutomatic = draft.automaticRows.filter(row => row !== index)
+                            .map(row => row > index ? row - 1 : row);
+                        writeState({ rows: draft.rows, automaticRows: remainingAutomatic });
+                        focusInput(Math.min(index, draft.rows.length - 1));
+                    });
+                    removeStep.classList.add('math-division-remove-step');
+                    removeStep.setAttribute('aria-label', `刪除第 ${index + 1} 列`);
+                    const divisorCell = createInputCell(divisor, `第 ${index + 1} 列除數`, true);
+                    divisorCell.firstElementChild.addEventListener('keydown', event => {
+                        if (event.key !== 'Enter' || event.isComposing) return;
+                        event.preventDefault();
+                        if (!event.repeat) calculateRow(index);
+                    });
+                    row.append(divisorCell,
+                        createInputCell(values.join(' '), `第 ${index + 1} 列數字（以空格分開）`, false), removeStep);
+                    return row;
+                }));
+                refreshInputs(rows);
+            };
+            writeState(table);
+            return {
+                element,
+                focusTarget: () => diagram.firstElementChild.querySelectorAll('input')[1],
+                readState,
+                writeState,
+                isValid: () => readRows().every(([divisor, ...values], index, rows) =>
+                    (!divisor || (index < rows.length - 1 && isShortDivisionDivisor(divisor)))
+                    && values.length === rows[0].length - 1 && values.every(isPositiveDivisionInteger))
+            };
+        }
+
+        function createSolutionParagraph(text, index) {
+            const paragraph = document.createElement('p');
+            paragraph.dataset.solutionBlock = index;
+            paragraph.dataset.editBlock = index;
+            if (text.startsWith('想法：')) paragraph.className = 'math-solution-idea';
+            appendMath(paragraph, text);
+            return paragraph;
+        }
+
+        function renderSolution(container, explanation) {
+            explanation.blocks.forEach((block, index) => {
+                if (typeof block === 'string') {
+                    container.appendChild(createSolutionParagraph(block, index));
                     return;
                 }
                 if (block.figure) {
-                    container.appendChild(createMathFigure(block.figure));
+                    const figure = createMathFigure(block.figure, block.scale ?? 1.5);
+                    figure.dataset.solutionBlock = index;
+                    container.appendChild(figure);
                     return;
                 }
 
                 const { headers, rows, label, layout } = block.table;
+                if (layout === 'shortDivision') {
+                    container.appendChild(createShortDivision(block.table, index));
+                    return;
+                }
                 const table = document.createElement('table');
                 table.className = 'math-solution-table';
-                if (layout === 'shortDivision') table.classList.add('math-short-division');
+                table.dataset.solutionBlock = index;
                 if (label) table.setAttribute('aria-label', label);
                 if (headers) {
                     const header = table.createTHead().insertRow();
@@ -792,18 +2558,15 @@
                     });
                 }
                 const body = table.createTBody();
-                rows.forEach((values, index) => {
+                rows.forEach(values => {
                     const row = body.insertRow();
-                    if (layout === 'shortDivision') {
-                        row.style.setProperty('--division-indent', `${index * 0.35}em`);
-                    }
                     values.forEach(value => appendMath(row.insertCell(), value));
                 });
                 container.appendChild(table);
             });
         }
 
-        function renderMath(title, questions, container, starred, toggleStar, emptyMessage) {
+        function renderMath(title, questions, container, starred, toggleStar, editQuestion, emptyMessage) {
             const titleEl = document.createElement('h1');
             titleEl.className = 'math-unit-title';
             titleEl.textContent = title;
@@ -820,6 +2583,7 @@
             questions.forEach(question => {
                 const card = document.createElement('article');
                 card.className = 'math-question-card';
+                card.dataset.questionId = question.id;
 
                 const labels = document.createElement('div');
                 labels.className = 'math-question-labels';
@@ -830,15 +2594,21 @@
                 difficulty.className = 'math-difficulty';
                 difficulty.textContent = question.difficulty;
                 difficulty.dataset.level = question.difficulty;
-                labels.append(number, difficulty);
+                const categories = document.createElement('span');
+                categories.className = 'math-category-list';
+                labels.append(number, difficulty, categories);
                 question.categories.forEach(category => {
                     const label = document.createElement('span');
                     label.className = 'math-category';
                     label.textContent = category;
-                    labels.appendChild(label);
+                    categories.appendChild(label);
                 });
 
                 const star = document.createElement('button');
+                const edit = document.createElement('button');
+                edit.type = 'button';
+                edit.className = 'math-reveal-btn math-edit-trigger';
+                edit.textContent = '編輯';
                 star.type = 'button';
                 star.className = 'math-star';
                 star.setAttribute('aria-label', `標記${question.round}第 ${question.number} 題以供複習`);
@@ -855,7 +2625,7 @@
 
                 const heading = document.createElement('div');
                 heading.className = 'math-question-heading';
-                heading.append(star, labels);
+                heading.append(star, labels, edit);
                 const questionEl = document.createElement('p');
                 questionEl.className = 'math-question-text';
                 appendMath(questionEl, question.question);
@@ -867,26 +2637,29 @@
 
                 const options = document.createElement('ul');
                 options.className = 'math-options';
-                options.tabIndex = 0;
                 options.setAttribute('aria-label', '選項');
                 question.options.forEach((option, index) => {
                     const item = document.createElement('li');
-                    appendMath(item, `(${'ABCD'[index]}) ${option}`);
+                    const label = document.createElement('span');
+                    label.textContent = `(${'ABCD'[index]})`;
+                    const content = document.createElement('span');
+                    appendMath(content, option);
+                    item.append(label, content);
                     options.appendChild(item);
                 });
                 card.appendChild(options);
 
                 const revealBtn = document.createElement('button');
                 revealBtn.type = 'button';
-                revealBtn.className = 'math-reveal-btn';
+                revealBtn.className = 'math-reveal-btn math-toggle-solution';
                 revealBtn.textContent = '顯示詳解';
                 revealBtn.setAttribute('aria-expanded', 'false');
 
                 const solutionEl = document.createElement('div');
                 solutionEl.className = 'math-solution';
                 let rendered = false;
-                revealBtn.onclick = () => {
-                    const showing = solutionEl.classList.toggle('show');
+                const showSolution = showing => {
+                    solutionEl.classList.toggle('show', showing);
                     revealBtn.textContent = showing ? '隱藏詳解' : '顯示詳解';
                     revealBtn.setAttribute('aria-expanded', String(showing));
                     if (showing && !rendered) {
@@ -894,6 +2667,39 @@
                         rendered = true;
                     }
                 };
+                const editSolution = document.createElement('button');
+                editSolution.type = 'button';
+                editSolution.className = 'math-reveal-btn math-edit-trigger';
+                editSolution.textContent = '編輯';
+                editSolution.setAttribute('aria-label', '編輯解答');
+                editSolution.onclick = () => {
+                    editQuestion(question, card, editSolution, solutionEl);
+                };
+                solutionEl.addEventListener('contextmenu', event => {
+                    if (event.defaultPrevented || editSolution.disabled || event.target.closest('.math-edit-division input')) return;
+                    const division = event.target.closest('.math-short-division');
+                    const block = event.target.closest('[data-solution-block]');
+                    const after = block ? Number(block.dataset.solutionBlock) : undefined;
+                    const run = action => editQuestion(question, card, editSolution, solutionEl, action);
+                    const items = [
+                        ['插入編輯框', () => run(editor => editor.insertSolutionParagraph(after))],
+                        ['新增短除法', () => run(editor => editor.addShortDivision())]
+                    ];
+                    if (division) {
+                        const index = Number(division.dataset.editBlock);
+                        items.unshift(['編輯短除法', () => run(editor => editor.editShortDivision(index))]);
+                    }
+                    showSolutionMenu(event, division || editSolution, items);
+                });
+                edit.onclick = () => editQuestion(question, card, edit);
+                revealBtn.onclick = () => showSolution(!solutionEl.classList.contains('show'));
+                const solutionHeader = document.createElement('div');
+                solutionHeader.className = 'math-solution-header';
+                const solutionTitle = document.createElement('div');
+                solutionTitle.className = 'math-solution-heading';
+                solutionTitle.textContent = question.explanation.heading;
+                solutionHeader.append(solutionTitle, editSolution);
+                solutionEl.appendChild(solutionHeader);
                 card.append(revealBtn, solutionEl);
                 container.appendChild(card);
             });
