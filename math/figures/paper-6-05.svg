@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 115">
+<title>長 16 cm、高 12 cm、厚 4 cm 的木板，正面挖去直徑 10 cm 的圓柱孔。</title>
+<rect width="100%" height="100%" fill="white"/>
+<path d="M 25 36 L 129 36 L 129 106 L 25 106 Z" fill="#f3f4f5" stroke="#292d32"/>
+<path d="M 129 36 L 150 21 L 150 91 L 129 106 Z" fill="#e7e9eb" stroke="#292d32"/>
+<path d="M 25 36 L 46 21 L 150 21 L 129 36 Z" fill="none" stroke="#292d32"/>
+<path d="M 103 71 C 103 86.46398 90.46398 99 75 99 C 59.53602 99 47 86.46398 47 71 C 47 55.53602 59.53602 43 75 43 C 90.46398 43 103 55.53602 103 71 Z" fill="#ffffff" stroke="#292d32"/>
+<path d="M 75 43 C 94 50 94 92 75 99" fill="none" stroke="#292d32"/>
+<path d="M 75 43 L 75 99" fill="none" stroke="#292d32" stroke-dasharray="4 3"/>
+<path d="M 77.4 71 C 77.4 72.325484 76.325484 73.4 75 73.4 C 73.674516 73.4 72.6 72.325484 72.6 71 C 72.6 69.674516 73.674516 68.6 75 68.6 C 76.325484 68.6 77.4 69.674516 77.4 71 Z" fill="#292d32" stroke="#292d32"/>
+<text x="87" y="17" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">16</text>
+<text x="146" y="23" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">4</text>
+<text x="147" y="74" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">12</text>
+<text x="93" y="76" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">10</text>
+</svg>

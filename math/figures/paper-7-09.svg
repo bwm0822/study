@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 124">
+<title>甲長方體的尺寸為 12、6、8 cm；乙長方體的尺寸為 4、6、16 cm。</title>
+<rect width="100%" height="100%" fill="white"/>
+<path d="M 28 64 L 98 64 L 98 107 L 28 107 Z" fill="#f3f4f5" stroke="#292d32"/>
+<path d="M 98 64 L 122 44 L 122 87 L 98 107 Z" fill="#e7e9eb" stroke="#292d32"/>
+<path d="M 28 64 L 52 44 L 122 44 L 98 64 Z" fill="none" stroke="#292d32"/>
+<path d="M 156 43 L 184 43 L 184 110 L 156 110 Z" fill="#f3f4f5" stroke="#292d32"/>
+<path d="M 184 43 L 208 23 L 208 90 L 184 110 Z" fill="#e7e9eb" stroke="#292d32"/>
+<path d="M 156 43 L 180 23 L 208 23 L 184 43 Z" fill="none" stroke="#292d32"/>
+<text x="71" y="28" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#292d32">甲</text>
+<text x="80" y="41" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#292d32">12 cm</text>
+<text x="32" y="47" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#292d32">6 cm</text>
+<text x="118" y="78" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#292d32">8 cm</text>
+<text x="185" y="10" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#292d32">乙</text>
+<text x="198" y="20" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#292d32">4 cm</text>
+<text x="152" y="25" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#292d32">6 cm</text>
+<text x="212" y="67" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#292d32">16 cm</text>
+</svg>

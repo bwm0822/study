@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 325 87">
+<title>班別與比率表。甲 23.3%，乙 0.3，丙 1/5，丁 2/15。</title>
+<rect width="100%" height="100%" fill="white"/>
+<path d="M 3 5 L 321 5 L 321 81 L 3 81 Z" fill="none" stroke="#292d32"/>
+<path d="M 3 36 L 321 36" fill="none" stroke="#292d32"/>
+<path d="M 68 5 L 68 81" fill="none" stroke="#292d32"/>
+<path d="M 132 5 L 132 81" fill="none" stroke="#292d32"/>
+<path d="M 196 5 L 196 81" fill="none" stroke="#292d32"/>
+<path d="M 260 5 L 260 81" fill="none" stroke="#292d32"/>
+<text x="36" y="25" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">班別</text>
+<text x="100" y="25" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">甲</text>
+<text x="164" y="25" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">乙</text>
+<text x="228" y="25" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">丙</text>
+<text x="290" y="25" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">丁</text>
+<text x="36" y="63" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">比率</text>
+<text x="100" y="63" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">23.3%</text>
+<text x="164" y="63" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">0.3</text>
+<text x="228" y="55" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#292d32">1</text>
+<path d="M 220 58 L 236 58" fill="none" stroke="#292d32"/>
+<text x="228" y="70" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#292d32">5</text>
+<text x="290" y="55" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#292d32">2</text>
+<path d="M 282 58 L 298 58" fill="none" stroke="#292d32"/>
+<text x="290" y="70" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#292d32">15</text>
+</svg>

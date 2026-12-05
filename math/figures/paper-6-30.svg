@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 137 107">
+<title>空心圓柱外半徑 5 cm，內半徑 3 cm，高 10 cm。</title>
+<rect width="100%" height="100%" fill="white"/>
+<path d="M 12 32 L 12 81 C 12 110.26 90 110.26 90 81 L 90 32 Z" fill="#f3f4f5" stroke="#292d32"/>
+<path d="M 90 32 C 90 44.15027 72.53911500000001 54 51 54 C 29.460884999999998 54 12 44.15027 12 32 C 12 19.84973 29.460884999999998 10 51 10 C 72.53911500000001 10 90 19.84973 90 32 Z" fill="#ffffff" stroke="#292d32"/>
+<path d="M 70 32 C 70 37.52285 61.493415 42 51 42 C 40.506585 42 32 37.52285 32 32 C 32 26.47715 40.506585 22 51 22 C 61.493415 22 70 26.47715 70 32 Z" fill="#ffffff" stroke="#292d32"/>
+<path d="M 53.4 32 C 53.4 33.325484 52.325484 34.4 51 34.4 C 49.674516 34.4 48.6 33.325484 48.6 32 C 48.6 30.674516 49.674516 29.6 51 29.6 C 52.325484 29.6 53.4 30.674516 53.4 32 Z" fill="#292d32" stroke="#292d32"/>
+<path d="M 51 32 L 90 32" fill="none" stroke="#292d32"/>
+<path d="M 51 32 L 63 39" fill="none" stroke="#292d32"/>
+<path d="M 63 39 L 63 49" fill="none" stroke="#292d32"/>
+<text x="75" y="28" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">5 cm</text>
+<text x="64" y="62" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">3 cm</text>
+<text x="113" y="63" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">10 cm</text>
+</svg>

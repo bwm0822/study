@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 145 120">
+<title>四角柱的底面是平行四邊形，兩邊長為 7 m 和 5 m，對應 7 m 底邊的高為 4 m，柱高 10 m。</title>
+<rect width="100%" height="100%" fill="white"/>
+<path d="M 29 44 L 91 44 L 91 105 L 29 105 Z" fill="#f3f4f5" stroke="#292d32"/>
+<path d="M 91 44 L 116 23 L 116 84 L 91 105 Z" fill="#e7e9eb" stroke="#292d32"/>
+<path d="M 29 44 L 54 23 L 116 23 L 91 44 Z" fill="#f3f4f5" stroke="#292d32"/>
+<path d="M 61 23 L 61 44" fill="none" stroke="#292d32" stroke-dasharray="4 3"/>
+<path d="M 67 44 L 67 38 L 61 38" fill="none" stroke="#292d32"/>
+<text x="81" y="16" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">7 m</text>
+<text x="34" y="28" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">5 m</text>
+<text x="114" y="44" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">5 m</text>
+<text x="76" y="40" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">4 m</text>
+<text x="16" y="80" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">10 m</text>
+</svg>

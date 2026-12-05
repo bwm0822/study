@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 174 142">
+<title>小長方體尺寸 10、8、6 公分，頂面 ㄅ、前面 ㄆ、右面 ㄇ。大長方體的上表面塗色。</title>
+<rect width="100%" height="100%" fill="white"/>
+<path d="M 36 103 L 113 103 L 113 131 L 36 131 Z" fill="#f3f4f5" stroke="#292d32"/>
+<path d="M 113 103 L 146 80 L 146 108 L 113 131 Z" fill="#e7e9eb" stroke="#292d32"/>
+<path d="M 36 103 L 69 80 L 146 80 L 113 103 Z" fill="#e7e9eb" stroke="#292d32"/>
+<path d="M 61 38 L 110 38 L 110 61 L 61 61 Z" fill="#f3f4f5" stroke="#292d32"/>
+<path d="M 110 38 L 130 23 L 130 46 L 110 61 Z" fill="#e7e9eb" stroke="#292d32"/>
+<path d="M 61 38 L 81 23 L 130 23 L 110 38 Z" fill="#f3f4f5" stroke="#292d32"/>
+<text x="104" y="19" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">10</text>
+<text x="63" y="28" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">8</text>
+<text x="53" y="53" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">6</text>
+<text x="93" y="34" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">ㄅ</text>
+<text x="84" y="54" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">ㄆ</text>
+<text x="120" y="44" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">ㄇ</text>
+</svg>

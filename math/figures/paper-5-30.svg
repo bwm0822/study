@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 282 122">
+<title>甲、乙、丙、丁、戊五種正方形地磚，邊長依序為 5、6、7、12、14 cm。</title>
+<rect width="100%" height="100%" fill="white"/>
+<path d="M 32 10 L 59 10 L 59 37 L 32 37 Z" fill="none" stroke="#292d32"/>
+<text x="45.5" y="27.5" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">甲</text>
+<text x="45.5" y="50" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#292d32">5 cm</text>
+<text x="16" y="27.5" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#292d32">5 cm</text>
+<path d="M 125 10 L 156 10 L 156 41 L 125 41 Z" fill="none" stroke="#292d32"/>
+<text x="140.5" y="29.5" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">乙</text>
+<text x="140.5" y="54" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#292d32">6 cm</text>
+<text x="109" y="29.5" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#292d32">6 cm</text>
+<path d="M 220 10 L 256 10 L 256 46 L 220 46 Z" fill="none" stroke="#292d32"/>
+<text x="238.0" y="32.0" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">丙</text>
+<text x="238.0" y="59" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#292d32">7 cm</text>
+<text x="204" y="32.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#292d32">7 cm</text>
+<path d="M 73 62 L 116 62 L 116 105 L 73 105 Z" fill="none" stroke="#292d32"/>
+<text x="94.5" y="87.5" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">丁</text>
+<text x="94.5" y="118" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#292d32">12 cm</text>
+<text x="57" y="87.5" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#292d32">12 cm</text>
+<path d="M 169 57 L 218 57 L 218 106 L 169 106 Z" fill="none" stroke="#292d32"/>
+<text x="193.5" y="85.5" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">戊</text>
+<text x="193.5" y="119" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#292d32">14 cm</text>
+<text x="153" y="85.5" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#292d32">14 cm</text>
+</svg>

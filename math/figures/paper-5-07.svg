@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 147 136">
+<title>L 形直柱體，底面兩條外側長度為 6 m 和 5 m，兩臂寬 2 m，柱高 18 m。</title>
+<rect width="100%" height="100%" fill="white"/>
+<path d="M 37 34 L 49 43 L 72 30 L 97 42 L 110 34 L 110 110 L 97 118 L 72 106 L 49 119 L 37 110 Z" fill="#e7e9eb" stroke="#292d32"/>
+<path d="M 49 43 L 49 119" fill="none" stroke="#292d32"/>
+<path d="M 72 30 L 72 106" fill="none" stroke="#292d32"/>
+<path d="M 97 42 L 97 118" fill="none" stroke="#292d32"/>
+<path d="M 37 34 L 72 16 L 110 34 L 97 42 L 72 30 L 49 43 Z" fill="#f3f4f5" stroke="#292d32"/>
+<text x="45" y="17" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">6 m</text>
+<text x="105" y="18" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">5 m</text>
+<text x="129" y="82" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">18 m</text>
+<text x="32" y="133" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">2 m</text>
+<text x="111" y="133" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">2 m</text>
+<path d="M 118 42 L 118 111" fill="none" stroke="#292d32" stroke-dasharray="4 3"/>
+<path d="M 114 42 L 122 42" fill="none" stroke="#292d32"/>
+<path d="M 114 111 L 122 111" fill="none" stroke="#292d32"/>
+<path d="M 71 109 L 76 112 L 76 117" fill="none" stroke="#292d32"/>
+</svg>

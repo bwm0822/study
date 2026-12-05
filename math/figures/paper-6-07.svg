@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 101">
+<title>梯形四角柱的兩平行底為 4 cm 和 6 cm，梯形高 3 cm，柱高 5 cm。</title>
+<rect width="100%" height="100%" fill="white"/>
+<path d="M 24 43 L 86 43 L 123 20 L 123 69 L 86 92 L 24 92 Z" fill="#e7e9eb" stroke="#292d32"/>
+<path d="M 86 43 L 86 92" fill="none" stroke="#292d32"/>
+<path d="M 24 43 L 56 20 L 123 20 L 86 43 Z" fill="#f3f4f5" stroke="#292d32"/>
+<path d="M 56 20 L 56 43" fill="none" stroke="#292d32" stroke-dasharray="4 3"/>
+<path d="M 62 43 L 62 37 L 56 37" fill="none" stroke="#292d32"/>
+<text x="89" y="16" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">6 cm</text>
+<text x="44" y="36" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">3 cm</text>
+<text x="70" y="55" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">4 cm</text>
+<text x="14" y="72" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">5 cm</text>
+</svg>

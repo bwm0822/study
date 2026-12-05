@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 141">
+<title>圖（一）是正方形 ABCD；圖（二）加上以 AB、AD、BD 為直徑的三個外側半圓。</title>
+<rect width="100%" height="100%" fill="white"/>
+<path d="M 65 21 L 106 62 L 65 103 L 24 62 Z" fill="none" stroke="#292d32"/>
+<path d="M 65 21 L 65 103" fill="none" stroke="#292d32"/>
+<path d="M 24 62 L 106 62" fill="none" stroke="#292d32"/>
+<text x="65" y="17" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#292d32">A</text>
+<text x="16" y="66" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#292d32">B</text>
+<text x="65" y="115" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#292d32">C</text>
+<text x="114" y="66" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#292d32">D</text>
+<text x="65" y="136" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#292d32">圖（一）</text>
+<path d="M 202 21 L 243 62 L 202 103 L 161 62 Z" fill="none" stroke="#292d32"/>
+<path d="M 202 21 L 202 103" fill="none" stroke="#292d32"/>
+<path d="M 161 62 L 243 62" fill="none" stroke="#292d32"/>
+<text x="202" y="17" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#292d32">A</text>
+<text x="153" y="66" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#292d32">B</text>
+<text x="202" y="115" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#292d32">C</text>
+<text x="251" y="66" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#292d32">D</text>
+<text x="202" y="136" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#292d32">圖（二）</text>
+<path d="M 161 62 C 149.7 50.7 149.7 32.3 161 21 C 172.3 9.7 190.7 9.7 202 21 C 213.3 9.7 231.7 9.7 243 21 C 254.3 32.3 254.3 50.7 243 62 C 243 84.6 224.6 103 202 103 C 179.4 103 161 84.6 161 62" fill="none" stroke="#292d32"/>
+</svg>

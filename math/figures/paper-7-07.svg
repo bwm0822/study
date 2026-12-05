@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 115 113">
+<title>四角柱置於梯形底面下，圖示梯形上底 6 cm、下底 15 cm、高 8 cm。</title>
+<rect width="100%" height="100%" fill="white"/>
+<path d="M 25 44 L 91 44 L 91 104 L 25 104 Z" fill="#e7e9eb" stroke="#292d32"/>
+<path d="M 25 44 L 40 15 L 68 15 L 91 44 Z" fill="#f3f4f5" stroke="#292d32"/>
+<path d="M 49 15 L 49 44" fill="none" stroke="#292d32" stroke-dasharray="4 3"/>
+<path d="M 55 44 L 55 38 L 49 38" fill="none" stroke="#292d32"/>
+<text x="55" y="11" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">6 cm</text>
+<text x="65" y="34" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">8 cm</text>
+<text x="58" y="57" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">15 cm</text>
+</svg>

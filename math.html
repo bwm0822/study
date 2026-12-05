@@ -43,9 +43,63 @@
 
         .math-edit-tools {
             display: flex;
-            gap: 15px;
-            max-width: 100%;
-            margin-inline-start: auto;
+            flex: 0 0 100%;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .math-edit-tools[hidden] { display: none; }
+
+        .math-edits-dialog {
+            width: min(32rem, calc(100% - 24px));
+            max-height: 80vh;
+            margin: auto;
+            padding: 16px;
+            overflow: auto;
+            background: #2a2a52;
+            color: #e8e8e8;
+            border: 1px solid #60608a;
+            border-radius: 8px;
+        }
+
+        .math-edits-dialog::backdrop { background: #151524b3; }
+
+        .math-edits-dialog header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .math-edits-dialog h2 { font-size: 1.15rem; }
+
+        .math-edits-list {
+            margin-top: 12px;
+            list-style: none;
+        }
+
+        .math-edits-list li {
+            padding-block: 10px;
+            border-top: 1px solid #4a4a60;
+        }
+
+        .math-edits-entry-heading {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .math-edits-list p {
+            margin-top: 6px;
+            color: #d8d8e8;
+            font-size: 0.9em;
+        }
+
+        .math-edit-jump-target:focus {
+            outline: 2px solid #fbcfe8;
+            outline-offset: 3px;
+            scroll-margin-block-start: 8px;
         }
 
         .home-btn {
@@ -228,7 +282,7 @@
             left: clamp(0px, var(--category-offset, 0px), calc(100% - min(17rem, 100%)));
             width: min(17rem, 100%);
             box-sizing: border-box;
-            padding: 10px max(10px, var(--math-collapse-size)) 10px 10px;
+            padding: 10px;
             border: 1px solid #667eea;
             border-radius: 6px;
             background: #2a2a52;
@@ -260,12 +314,29 @@
         }
         .math-edit-actions { display: inline-flex; gap: 6px; }
         .math-collapsible-editor {
-            --math-collapse-size: 1.75rem;
             position: relative;
             min-width: 0;
         }
         .math-collapsible-editor.math-category-editor { position: static; }
-        .math-collapsible-editor > .math-edit-text { padding-inline-end: var(--math-collapse-size); }
+        .math-idea-editor {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            align-items: start;
+            background: #000;
+            border: 1px solid #aeb8ff;
+            border-radius: 4px;
+        }
+        .math-edit-idea-prefix {
+            grid-area: 1 / 1;
+            padding: 2px 0 0 4px;
+            color: var(--math-notation-gray);
+        }
+        .math-idea-editor > .math-edit-text {
+            grid-area: 1 / 2;
+            border: 0;
+            resize: vertical;
+        }
+        .math-idea-editor > .math-cancellation-selection { grid-column: 1 / -1; }
         .math-edit-text.math-notation-input {
             color: transparent;
             caret-color: #fff;
@@ -286,9 +357,8 @@
         .math-difficulty-editor {
             display: inline-flex;
             align-items: center;
-            min-block-size: var(--math-collapse-size);
+            min-block-size: 1.75rem;
             box-sizing: border-box;
-            padding-inline-end: var(--math-collapse-size);
             border: 1px solid #aeb8ff;
             border-radius: 4px;
             background: #000;
@@ -300,36 +370,6 @@
             color: #fff;
             font: inherit;
         }
-        .math-collapsible-editor > .math-edit-division {
-            position: relative;
-            padding-inline-end: var(--math-collapse-size);
-        }
-        .math-editor-collapse {
-            position: absolute;
-            z-index: 2;
-            inset-block-start: 0;
-            inset-inline-end: 0;
-            display: grid;
-            place-items: start end;
-            inline-size: var(--math-collapse-size);
-            block-size: var(--math-collapse-size);
-            box-sizing: border-box;
-            padding: 4px;
-            border: 0;
-            border-radius: 4px;
-            background: transparent;
-            color: #aeb8ff;
-            cursor: pointer;
-        }
-        .math-editor-collapse::before {
-            content: '';
-            inline-size: 14px;
-            block-size: 14px;
-            background: currentColor;
-            clip-path: polygon(0 0, 100% 0, 100% 100%);
-        }
-        .math-editor-collapse:hover,
-        .math-editor-collapse:focus-visible { color: #fff; }
         .math-fraction-menu,
         .math-solution-menu {
             position: fixed;
@@ -606,7 +646,7 @@
             top: 50%;
             left: -0.08em;
             right: -0.08em;
-            border-top: 0.13em solid var(--math-notation-gray);
+            border-top: 0.13em solid var(--math-cancellation-line, var(--math-notation-gray));
             transform: rotate(24deg);
             content: '';
         }
@@ -782,11 +822,23 @@
                 <span>解答</span>
                 <select id="answerSelect" disabled></select>
             </label>
-            <div class="math-edit-tools" role="group" aria-label="題目修改">
-                <button type="button" id="exportEdits" class="math-reveal-btn" disabled>匯出修改</button>
-                <button type="button" id="clearEdits" class="math-reveal-btn" disabled>清除修改</button>
+            <button type="button" id="returnToMathEdit" class="math-reveal-btn" hidden>回到編輯</button>
+            <div id="mathEditTools" class="math-edit-tools" role="group" aria-label="題目修改" hidden>
+                <button type="button" id="exportEdits" class="math-reveal-btn">匯出</button>
+                <button type="button" id="viewEdits" class="math-reveal-btn" aria-haspopup="dialog">檢視</button>
+                <button type="button" id="clearEdits" class="math-reveal-btn">刪除</button>
             </div>
         </div>
+
+        <dialog id="mathEditsDialog" class="math-edits-dialog" aria-labelledby="mathEditsTitle">
+            <header>
+                <h2 id="mathEditsTitle">本機修改</h2>
+                <form method="dialog">
+                    <button class="math-reveal-btn" autofocus>關閉</button>
+                </form>
+            </header>
+            <ul id="mathEditsList" class="math-edits-list"></ul>
+        </dialog>
 
         <div class="math-container" id="mathContainer">
             <div class="math-loading">載入中...</div>
@@ -829,6 +881,8 @@
             { title: '第二回', file: './math/answers/第二回.pdf' },
             { title: '第三回', file: './math/answers/第三回.pdf' },
             { title: '第四回', file: './math/answers/第四回.pdf' },
+            { title: '第五回', file: './math/answers/第五回.pdf' },
+            { title: '第六回', file: './math/answers/第六回.pdf' },
             { title: '第七回', file: './math/answers/第七回.pdf' }
         ];
 
@@ -899,20 +953,47 @@
                 roundTrigger.setAttribute('aria-expanded', String(open));
             };
             try {
-                const response = await fetch('./json/math.json?format=html-answers&revision=33');
+                const response = await fetch('./json/math.json?format=html-answers&revision=38');
                 if (!response.ok) throw new Error(`HTTP ${response.status}`);
-                const { units, questions } = await response.json();
+                const bank = await response.json();
+                const { units, questions } = bank;
                 if (!Array.isArray(questions) || !Array.isArray(units)) {
                     throw new Error('題庫格式不正確');
                 }
-                const editQuestion = setupQuestionEdits(units, questions, openSolutionId => {
+                const findQuestionCard = id => container.querySelector(`[data-question-id="${CSS.escape(id)}"]`);
+                const refreshQuestionEdits = openSolutionId => {
                     const scrollTop = container.scrollTop;
                     show();
-                    if (openSolutionId) {
-                        container.querySelector(`[data-question-id="${CSS.escape(openSolutionId)}"] .math-toggle-solution`)?.click();
-                    }
+                    if (openSolutionId) findQuestionCard(openSolutionId)?.querySelector('.math-toggle-solution').click();
                     container.scrollTop = scrollTop;
-                });
+                };
+                const jumpToEdit = (question, selector) => {
+                    let card = findQuestionCard(question.id);
+                    if (!card) {
+                        if (!matchesDifficulty(question)) difficultySelect.value = '';
+                        if (reviewing && !starred.has(question.id)) reviewing = false;
+                        if (!reviewing) {
+                            const unit = units.find(item => item.id === selectedUnit);
+                            if (unit && !question.categories.includes(unit.title)) selectedUnit = '';
+                            const round = roundChoices.find(choice => choice.value === question.round);
+                            if (round) round.checked = true;
+                        }
+                        show();
+                        card = findQuestionCard(question.id);
+                    }
+                    if (!card) return false;
+                    if (selector === '.math-solution-heading') {
+                        const reveal = card.querySelector('.math-toggle-solution');
+                        if (reveal.getAttribute('aria-expanded') === 'false') reveal.click();
+                    }
+                    const target = card.querySelector(selector) || card;
+                    target.tabIndex = -1;
+                    target.classList.add('math-edit-jump-target');
+                    target.focus({ preventScroll: true });
+                    target.scrollIntoView({ block: 'start' });
+                    return true;
+                };
+                const { editQuestion, getSolutionEditor, closeEditor } = setupQuestionEdits(bank, refreshQuestionEdits, jumpToEdit);
                 const storageKey = 'mathStarredQuestions';
                 const starred = new Set();
                 try {
@@ -962,6 +1043,7 @@
                 answerSelect.onchange = () => {
                     const pdf = ANSWER_PDFS[answerSelect.selectedIndex];
                     if (!pdf) return show();
+                    closeEditor();
                     unitSelect.selectedIndex = -1;
                     reviewing = false;
                     reviewButton.setAttribute('aria-pressed', 'false');
@@ -973,7 +1055,12 @@
                     container.scrollTop = 0;
                 };
                 answerSelect.disabled = false;
+                const matchesDifficulty = question => {
+                    const filter = difficultySelect.value;
+                    return filter === 'starred' ? starred.has(question.id) : !filter || question.difficulty === filter;
+                };
                 const show = () => {
+                    closeEditor();
                     answerSelect.selectedIndex = -1;
                     pdfRenderToken++;
                     difficultySelect.disabled = false;
@@ -983,11 +1070,7 @@
                     reviewButton.textContent = reviewing ? '返回單元' : '複習';
                     const unit = units.find(item => item.id === selectedUnit);
                     const filter = difficultySelect.value;
-                    const matchingFilter = questions.filter(question =>
-                        filter === 'starred'
-                            ? starred.has(question.id)
-                            : !filter || question.difficulty === filter
-                    );
+                    const matchingFilter = questions.filter(matchesDifficulty);
                     const selectedRounds = new Set(roundChoices.filter(choice => choice.checked).map(choice => choice.value));
                     let range = Array.from(selectedRounds).join('、') || '未選';
                     if (selectedRounds.size === roundChoices.length) range = '全部';
@@ -1009,7 +1092,7 @@
                     let empty = '目前沒有符合篩選條件的題目';
                     if (reviewing && (!filter || filter === 'starred')) empty = '目前沒有加星號的題目';
                     if (!reviewing && !selectedRounds.size) empty = '請至少勾選一回';
-                    renderMath(reviewing ? '複習' : unit?.title || '不分類', visible, container, starred, toggleStar, editQuestion, empty);
+                    renderMath(reviewing ? '複習' : unit?.title || '不分類', visible, container, starred, toggleStar, editQuestion, getSolutionEditor, empty);
                     container.scrollTop = 0;
                 };
                 unitSelect.onchange = () => {
@@ -1050,27 +1133,56 @@
             }
         }
 
-        function setupQuestionEdits(units, questions, refresh) {
+        function setupQuestionEdits({ units, questions, acceptedSolutionEdits = [], categoryAliases = {} }, refresh, jumpToEdit) {
             const storageKey = 'mathQuestionEdits';
+            const returnButton = document.getElementById('returnToMathEdit');
+            const editTools = document.getElementById('mathEditTools');
             const exportButton = document.getElementById('exportEdits');
+            const viewButton = document.getElementById('viewEdits');
             const clearButton = document.getElementById('clearEdits');
+            const editsDialog = document.getElementById('mathEditsDialog');
+            const editsList = document.getElementById('mathEditsList');
             const template = document.getElementById('editQuestionTemplate');
             const officialUnits = [...units];
             const officialTitles = new Set(units.map(unit => unit.title));
+            const canonicalCategory = title => Object.hasOwn(categoryAliases, title) ? categoryAliases[title] : title;
+            const normalizeCategories = categories => [...new Set(categories.map(canonicalCategory))];
             const snapshot = ({ difficulty, categories, question, options, explanation }) =>
                 ({ difficulty, categories: [...categories], question, options: [...options], explanation: structuredClone(explanation) });
             const sameContent = (left, right) => left.question === right.question
                 && left.options.length === right.options.length
                 && left.options.every((option, index) => option === right.options[index]);
+            const sameExplanation = (left, right) => left.heading === right.heading
+                && JSON.stringify(left.blocks) === JSON.stringify(right.blocks);
             const needsSolutionReview = (left, right) => !sameContent(left, right)
-                || JSON.stringify(left.explanation) !== JSON.stringify(right.explanation);
+                || !sameExplanation(left.explanation, right.explanation);
+            const sameCategories = (left, right) => left.length === right.length
+                && left.every(category => right.includes(category));
             const same = (left, right) => !needsSolutionReview(left, right) && left.difficulty === right.difficulty
-                && left.categories.length === right.categories.length
-                && left.categories.every(category => right.categories.includes(category));
+                && sameCategories(left.categories, right.categories);
             const official = new Map(questions.map(question => [question.id, snapshot(question)]));
             const byId = new Map(questions.map(question => [question.id, question]));
             let entries = new Map();
-            let hasStoredEdits = false;
+            const readStoredEdits = () => {
+                const raw = localStorage.getItem(storageKey);
+                try {
+                    const saved = JSON.parse(raw);
+                    return Array.isArray(saved) ? saved : [];
+                } catch (err) {
+                    console.warn('無法讀取題目修改', err);
+                    return [];
+                }
+            };
+            const persistEdits = changes => {
+                const stored = new Map(readStoredEdits().filter(entry => typeof entry?.id === 'string')
+                    .map(entry => [entry.id, entry]));
+                for (const [id, entry] of changes) {
+                    if (entry) stored.set(id, entry);
+                    else stored.delete(id);
+                }
+                if (stored.size) localStorage.setItem(storageKey, JSON.stringify([...stored.values()]));
+                else localStorage.removeItem(storageKey);
+            };
             const newCategories = edits => [...new Set([...edits].flatMap(entry => entry.after.categories))]
                 .filter(title => !officialTitles.has(title));
             const updateUnits = () => {
@@ -1080,9 +1192,10 @@
                     ...localTitles.map(title => ({ id: `draft-category:${title}`, title })));
             };
             const updateEditButtons = () => {
-                exportButton.textContent = entries.size ? `匯出修改（${entries.size}）` : '匯出修改';
-                exportButton.disabled = !hasStoredEdits;
-                clearButton.disabled = !hasStoredEdits;
+                const count = entries.size;
+                exportButton.textContent = `匯出（${count}）`;
+                viewButton.textContent = `檢視（${count}）`;
+                editTools.hidden = count === 0;
             };
             const valid = value => value && ['基本', '困難', '放棄'].includes(value.difficulty)
                 && Array.isArray(value.categories) && value.categories.length > 0
@@ -1093,23 +1206,26 @@
                 && typeof value.explanation?.heading === 'string' && value.explanation.heading.trim()
                 && Array.isArray(value.explanation.blocks);
             try {
-                const raw = localStorage.getItem(storageKey);
-                hasStoredEdits = raw !== null;
-                const saved = JSON.parse(raw);
-                if (Array.isArray(saved)) {
-                    for (const entry of saved) {
-                        if (!entry) continue;
-                        const question = byId.get(entry.id);
-                        const base = official.get(entry.id);
-                        if (question && (question.round !== entry.round || question.number !== entry.number)) continue;
-                        // Fill fields missing from older drafts using the official question.
-                        const before = { ...base, ...entry.before };
-                        const after = { ...base, ...entry.after };
-                        if (!valid(before) || !valid(after) || (base && same(base, after))) continue;
-                        entries.set(entry.id, { ...entry, before, after, needsSolutionReview: needsSolutionReview(before, after) });
-                        if (base && same(base, before)) {
-                            Object.assign(question, snapshot(after));
-                        }
+                for (const entry of readStoredEdits()) {
+                    if (!entry) continue;
+                    const question = byId.get(entry.id);
+                    const base = official.get(entry.id);
+                    if (question && (question.round !== entry.round || question.number !== entry.number)) continue;
+                    // Fill fields missing from older drafts using the official question.
+                    const before = { ...base, ...entry.before };
+                    const after = { ...base, ...entry.after };
+                    if (!valid(before) || !valid(after)) continue;
+                    before.categories = normalizeCategories(before.categories);
+                    after.categories = normalizeCategories(after.categories);
+                    if (same(before, after) || (base && same(base, after))) continue;
+                    // An accepted solution may have been corrected during review.
+                    if (base && same(before, { ...after, explanation: before.explanation })
+                        && acceptedSolutionEdits.some(edit => edit.id === entry.id
+                            && sameExplanation(edit.before, before.explanation)
+                            && sameExplanation(edit.submitted, after.explanation))) continue;
+                    entries.set(entry.id, { ...entry, before, after, needsSolutionReview: needsSolutionReview(before, after) });
+                    if (base && same(base, before)) {
+                        Object.assign(question, snapshot(after));
                     }
                 }
             } catch (err) {
@@ -1117,14 +1233,62 @@
             }
             updateUnits();
             updateEditButtons();
+            viewButton.onclick = () => {
+                editsList.replaceChildren();
+                for (const { id, round, number, before, after } of entries.values()) {
+                    const question = byId.get(id);
+                    const item = document.createElement('li');
+                    const heading = document.createElement('div');
+                    heading.className = 'math-edits-entry-heading';
+                    const title = document.createElement('strong');
+                    title.textContent = `${round}第 ${number} 題`;
+                    heading.appendChild(title);
+                    const addField = (label, selector) => {
+                        const button = document.createElement('button');
+                        button.type = 'button';
+                        button.className = 'math-reveal-btn';
+                        button.textContent = label;
+                        button.setAttribute('aria-label', `${title.textContent} ${label}`);
+                        button.disabled = !question;
+                        button.onclick = () => {
+                            if (activeEdit) {
+                                alert('請先儲存或取消目前的編輯，再跳到修改處。');
+                                return;
+                            }
+                            editsDialog.close();
+                            if (!jumpToEdit(question, selector)) alert('目前找不到這題。');
+                        };
+                        heading.appendChild(button);
+                    };
+                    if (before.difficulty !== after.difficulty) addField('難度', '.math-difficulty');
+                    if (!sameCategories(before.categories, after.categories)) addField('分類', '.math-category-list');
+                    if (before.question !== after.question) addField('題幹', '.math-question-text');
+                    after.options.forEach((option, index) => {
+                        if (option !== before.options[index]) {
+                            addField(`選項 (${'ABCD'[index]})`, `.math-options li:nth-child(${index + 1})`);
+                        }
+                    });
+                    if (!sameExplanation(before.explanation, after.explanation)) {
+                        addField('詳解', '.math-solution-heading');
+                    }
+                    item.appendChild(heading);
+                    if (!question || !same(official.get(id), before)) {
+                        const note = document.createElement('p');
+                        note.textContent = question ? '這筆修改尚未套用到目前的題庫。' : '目前的題庫找不到這題。';
+                        item.appendChild(note);
+                    }
+                    editsList.appendChild(item);
+                }
+                editsDialog.showModal();
+            };
             clearButton.onclick = () => {
+                if (!entries.size || !confirm(`要刪除這 ${entries.size} 題的本機修改嗎？`)) return;
                 try {
-                    localStorage.removeItem(storageKey);
+                    persistEdits([...entries.keys()].map(id => [id, null]));
                 } catch (err) {
                     alert('無法清除本機修改，請確認瀏覽器允許使用本機儲存。');
                     return;
                 }
-                hasStoredEdits = false;
                 entries.clear();
                 questions.forEach(question => Object.assign(question, snapshot(official.get(question.id))));
                 updateUnits();
@@ -1142,25 +1306,41 @@
                 setTimeout(() => URL.revokeObjectURL(link.href), 1000);
             };
 
-            let activeForm;
+            let activeEdit;
             let openField;
             let activeSolutionEditor;
+            const returnToEditing = () => {
+                if (!activeEdit) return;
+                const { card, saveButton } = activeEdit;
+                const solution = activeSolutionEditor?.solution;
+                if (solution && !solution.classList.contains('show')) {
+                    card.querySelector('.math-toggle-solution').click();
+                }
+                let target = saveButton;
+                if (openField) {
+                    const { editor, lastFocused, getFocusTarget } = openField;
+                    target = lastFocused && editor.contains(lastFocused) ? lastFocused : getFocusTarget();
+                }
+                target.focus({ preventScroll: true });
+                target.scrollIntoView({ block: 'center' });
+            };
+            returnButton.onclick = returnToEditing;
             const setEditButtonsDisabled = disabled => {
                 document.querySelectorAll('#mathContainer .math-edit-trigger').forEach(button => {
                     button.disabled = disabled;
                 });
             };
             document.addEventListener('click', event => {
-                if (openField?.editor.isConnected && !openField.editor.contains(event.target)) {
+                if (openField && !returnButton.contains(event.target) && !openField.editor.contains(event.target)) {
                     openField.collapse();
                 }
             }, true);
-            return (question, card, button, solution, runSolutionAction) => {
-                if (activeForm?.isConnected) {
+            const editQuestion = (question, card, button, solution, runSolutionAction) => {
+                if (activeEdit) {
                     if (solution && solution === activeSolutionEditor?.solution && runSolutionAction) {
                         runSolutionAction(activeSolutionEditor);
                     } else {
-                        card.closest('#mathContainer').querySelector('.math-edit-actions [data-save]').focus();
+                        returnToEditing();
                     }
                     return;
                 }
@@ -1187,11 +1367,12 @@
                     const editor = document.createElement('div');
                     editor.className = 'math-collapsible-editor';
                     if (primary.hasAttribute('data-solution-block')) editor.dataset.solutionBlock = primary.dataset.solutionBlock;
+                    if (primary.matches('.math-solution-heading')) editor.dataset.solutionHeadingEditor = '';
                     const isCategory = control === categoryMenu;
                     const notation = collapsible.notation;
-                    let cornerObserver;
+                    let notationObserver;
                     const initial = collapsible.read();
-                    const { key, officialValue, read, write, preview, upgradeHistoryEntry } = collapsible;
+                    const { key, officialValue, read, write, preview, upgradeHistoryEntry, prefix } = collapsible;
                     const savedHistory = upgradeHistoryEntry && Array.isArray(undo[key])
                         ? undo[key].map(upgradeHistoryEntry) : undo[key];
                     const history = [];
@@ -1242,7 +1423,7 @@
                         primary.appendChild(marker);
                     };
                     const collapse = () => {
-                        cornerObserver?.disconnect();
+                        notationObserver?.disconnect();
                         editor.querySelector('.math-fraction-menu')?.remove();
                         control.dispatchEvent(new Event('math-editor-closed'));
                         collapsible.normalize?.();
@@ -1257,35 +1438,14 @@
                         collapse();
                         primary.focus({ preventScroll: true });
                     };
-                    const collapseButton = document.createElement('button');
-                    collapseButton.type = 'button';
-                    collapseButton.className = 'math-editor-collapse';
-                    collapseButton.title = '收合編輯框';
-                    collapseButton.setAttribute('aria-label', collapseButton.title);
-                    collapseButton.onclick = collapseAndFocus;
-                    const alignTextCorner = () => {
-                        if (!editor.isConnected) {
-                            cornerObserver?.disconnect();
-                            return;
-                        }
-                        const box = control.getBoundingClientRect();
-                        const wrapper = editor.getBoundingClientRect();
-                        collapseButton.style.insetInlineEnd = `${wrapper.right - box.right}px`;
-                        collapseButton.style.insetBlockStart = `${box.top - wrapper.top}px`;
-                        notation?.layout();
-                    };
                     if (isCategory) {
                         editor.classList.add('math-category-editor');
-                        categoryMenu.querySelector('.math-edit-category-panel').prepend(collapseButton);
                         summary.onclick = event => {
                             event.preventDefault();
                             collapseAndFocus();
                         };
-                    } else if (control.matches('.math-edit-division')) {
-                        control.prepend(collapseButton);
-                    } else {
-                        if (control === difficulty) editor.classList.add('math-difficulty-editor');
-                        editor.appendChild(collapseButton);
+                    } else if (control === difficulty) {
+                        editor.classList.add('math-difficulty-editor');
                     }
                     editor.addEventListener('keydown', event => {
                         if (event.key === 'Escape') {
@@ -1293,27 +1453,38 @@
                             collapseAndFocus();
                         }
                     });
+                    editor.addEventListener('focusin', event => {
+                        if (openField?.editor === editor && event.target.matches('input, textarea, select, summary')) {
+                            openField.lastFocused = event.target;
+                        }
+                    });
+                    if (prefix) {
+                        const label = document.createElement('span');
+                        label.className = 'math-edit-idea-prefix';
+                        label.textContent = prefix;
+                        editor.classList.add('math-idea-editor');
+                        editor.appendChild(label);
+                    }
                     editor.appendChild(control);
                     if (notation) editor.appendChild(notation.element);
                     form.appendChild(editor);
                     renderPreview();
+                    const getFocusTarget = () => typeof focusTarget === 'function' ? focusTarget() : focusTarget;
                     const activate = () => {
                         if (openField?.editor.isConnected && openField.editor !== editor) openField.collapse();
                         if (primary.isConnected) primary.replaceWith(editor);
-                        openField = { editor, collapse };
+                        openField = { editor, collapse, getFocusTarget };
                         if (isCategory) {
                             categoryMenu.style.setProperty('--category-offset', `${editor.offsetLeft}px`);
                             categoryMenu.open = true;
                         }
-                        if (control.matches('textarea')) {
-                            cornerObserver ??= new ResizeObserver(alignTextCorner);
-                            cornerObserver.observe(control);
-                            cornerObserver.observe(editor);
-                            alignTextCorner();
+                        if (notation) {
+                            notationObserver ??= new ResizeObserver(notation.layout);
+                            notationObserver.observe(control);
+                            notationObserver.observe(editor);
+                            notation.refresh();
                         }
-                        notation?.refresh();
-                        (typeof focusTarget === 'function' ? focusTarget() : focusTarget)
-                            .focus({ preventScroll: control === categoryMenu });
+                        getFocusTarget().focus({ preventScroll: control === categoryMenu });
                         if (control === difficulty) {
                             try {
                                 difficulty.showPicker?.();
@@ -1337,7 +1508,7 @@
                     primary.addEventListener('click', activate);
                     primary.addEventListener('keydown', onKeyDown);
                     restoreFields.push(() => {
-                        cornerObserver?.disconnect();
+                        notationObserver?.disconnect();
                         if (!form.contains(editor)) editor.replaceWith(primary);
                         primary.replaceChildren(...originalNodes);
                         primary.classList.remove('math-editable');
@@ -1350,15 +1521,16 @@
                     });
                     return activate;
                 };
-                const bindText = (reader, input, key, officialValue, render = appendMath) => {
+                const bindText = (reader, input, key, officialValue, { render = appendMath, prefix = '' } = {}) => {
                     const notation = render === appendMath ? createMathNotationMirror(input) : undefined;
                     if (notation) setupMathMenu(input);
                     return bindField(reader, input, input, {
                         key,
                         notation,
                         officialValue,
-                        read: () => input.value,
-                        write: value => { input.value = value; },
+                        prefix,
+                        read: () => prefix + input.value,
+                        write: value => { input.value = prefix && isSolutionIdea(value) ? value.slice(prefix.length) : value; },
                         normalize: render === appendMath ? () => {
                             input.value = input.value.replace(/(?<=[\d⟧~])[ \t]*[xX][ \t]*(?=[\d⟦~])/g, ' × ');
                         } : undefined,
@@ -1428,7 +1600,7 @@
                     }
                 };
                 const addTypedCategory = () => {
-                    const title = categoryInput.value.trim();
+                    const title = canonicalCategory(categoryInput.value.trim());
                     if (title) {
                         addCategory(title, true);
                         previewCategories();
@@ -1466,15 +1638,16 @@
                         bindText(reader, options[index], `option:${index}`, before.options[index]);
                     });
                 }
-                const makeSolutionField = (reader, value, label, key, officialValue) => {
+                const makeSolutionField = (reader, value, label, key, officialValue, prefix = '') => {
                     const input = document.createElement('textarea');
                     input.className = 'math-edit-text';
                     input.rows = 2;
-                    input.value = value;
+                    input.value = value.slice(prefix.length);
                     input.setAttribute('aria-label', label);
-                    const open = bindText(reader, input, key, officialValue, reader.classList.contains('math-solution-heading')
+                    const render = reader.matches('.math-solution-heading')
                         ? (target, text) => { target.textContent = text; }
-                        : appendMath);
+                        : appendMath;
+                    const open = bindText(reader, input, key, officialValue, { render, prefix });
                     return { input, open };
                 };
                 const answerTitle = solution && makeSolutionField(solution.querySelector('.math-solution-heading'),
@@ -1485,6 +1658,7 @@
                     ? [...storedOrigins]
                     : question.explanation.blocks.map((_, index) => index < officialBlocks.length ? index : null);
                 const draftBlocks = solution ? [...question.explanation.blocks] : [];
+                let ideaIndex = draftBlocks.findIndex(isSolutionIdea);
                 const readBlocks = new Map();
                 const divisionEditors = new Map();
                 const bindDivision = (reader, block, index) => {
@@ -1519,8 +1693,9 @@
                 const bindSolutionParagraph = (reader, value, index, label) => {
                     const origin = blockOrigins[index];
                     const key = origin === null ? undefined : `block:${origin}`;
-                    const { input, open } = makeSolutionField(reader, value, label, key, officialBlocks[origin]);
-                    readBlocks.set(index, () => input.value);
+                    const prefix = isSolutionIdea(value) ? SOLUTION_IDEA_PREFIX : '';
+                    const { input, open } = makeSolutionField(reader, value, prefix ? '想法內容' : label, key, officialBlocks[origin], prefix);
+                    readBlocks.set(index, () => prefix + input.value);
                     return open;
                 };
                 solution?.querySelectorAll('[data-edit-block]').forEach(reader => {
@@ -1543,16 +1718,20 @@
                     bindDivision(reader, block, index).open();
                     restoreFields.push(() => reader.remove());
                 };
-                const insertSolutionParagraph = after => {
+                const insertSolutionParagraph = ({ after, atStart, idea }) => {
+                    if (idea && ideaIndex !== -1) return;
                     if (openField?.editor.isConnected) openField.collapse();
                     const index = draftBlocks.length;
-                    const reader = createSolutionParagraph('（空白）', index);
-                    const anchor = after === undefined ? null : solution.querySelector(`[data-solution-block="${after}"]`);
-                    draftBlocks.push('');
+                    const value = idea ? SOLUTION_IDEA_PREFIX : '';
+                    const reader = createSolutionParagraph(value || '（空白）', index);
+                    const blockAt = blockIndex => solution.querySelector(`[data-solution-block="${blockIndex}"]`);
+                    const anchor = idea ? error : atStart ? blockAt(ideaIndex) || error : blockAt(after);
+                    if (idea) ideaIndex = index;
+                    draftBlocks.push(value);
                     blockOrigins.push(null);
                     if (anchor) anchor.after(reader);
                     else solution.appendChild(reader);
-                    bindSolutionParagraph(reader, '', index, '新增詳解段落')();
+                    bindSolutionParagraph(reader, value, index, '新增詳解段落')();
                     restoreFields.push(() => reader.remove());
                 };
                 if (pending && !pendingApplies) {
@@ -1563,9 +1742,10 @@
                     actions.replaceWith(button);
                     error.remove();
                     form.remove();
-                    activeForm = null;
+                    activeEdit = null;
                     openField = null;
                     activeSolutionEditor = null;
+                    returnButton.hidden = true;
                     setEditButtonsDisabled(false);
                 };
                 form.querySelector('[data-cancel]').onclick = () => {
@@ -1573,7 +1753,8 @@
                     button.focus();
                 };
                 form.onsubmit = event => event.preventDefault();
-                actions.querySelector('[data-save]').onclick = () => {
+                const saveButton = actions.querySelector('[data-save]');
+                saveButton.onclick = () => {
                     if (openField?.editor.isConnected) openField.collapse();
                     const after = snapshot(question);
                     let nextBlockOrigins = blockOrigins;
@@ -1583,7 +1764,15 @@
                                 const index = Number(reader.dataset.solutionBlock);
                                 return { value: readBlocks.get(index)?.() ?? draftBlocks[index], origin: blockOrigins[index] };
                             })
-                            .filter(({ value, origin }) => origin !== null || typeof value !== 'string' || value.trim());
+                            .filter(({ value, origin }) => isSolutionIdea(value)
+                                ? value.slice(SOLUTION_IDEA_PREFIX.length).trim()
+                                : origin !== null || typeof value !== 'string' || value.trim());
+                        const ideaPosition = blocks.findIndex(({ value }) => isSolutionIdea(value));
+                        if (ideaPosition !== blocks.findLastIndex(({ value }) => isSolutionIdea(value))) {
+                            showError('每題只能有一個「想法」。請清空其餘「想法」的內容後再儲存。');
+                            return;
+                        }
+                        if (ideaPosition > 0) blocks.unshift(...blocks.splice(ideaPosition, 1));
                         nextBlockOrigins = blocks.map(({ origin }) => origin);
                         after.explanation = {
                             heading: answerTitle.value,
@@ -1614,13 +1803,12 @@
                     else next.set(id, { id, round, number, before, after, undo, blockOrigins: nextBlockOrigins,
                         needsSolutionReview: needsSolutionReview(before, after) });
                     try {
-                        localStorage.setItem(storageKey, JSON.stringify([...next.values()]));
+                        if (!reverted || entries.has(id)) persistEdits([[id, next.get(id)]]);
                     } catch (err) {
                         showError('無法儲存修改，請確認瀏覽器允許使用本機儲存。');
                         return;
                     }
                     entries = next;
-                    hasStoredEdits = true;
                     Object.assign(question, snapshot(reverted ? before : after));
                     const openSolutionId = card.querySelector('.math-solution.show') ? id : undefined;
                     close();
@@ -1628,18 +1816,21 @@
                     updateEditButtons();
                     refresh(openSolutionId);
                 };
-                activeForm = form;
                 card.appendChild(form);
                 (solution?.querySelector('.math-solution-header') || card.querySelector('.math-question-heading')).after(error);
                 button.replaceWith(actions);
+                activeEdit = { card, saveButton, close };
+                returnButton.hidden = false;
                 setEditButtonsDisabled(true);
                 if (solution) {
-                    activeSolutionEditor = { solution, addShortDivision, insertSolutionParagraph,
+                    activeSolutionEditor = { solution, addShortDivision, insertSolutionParagraph, hasIdea: () => ideaIndex !== -1,
                         editShortDivision: index => divisionEditors.get(index)?.open() };
                 }
                 if (runSolutionAction) runSolutionAction(activeSolutionEditor);
-                else actions.querySelector('[data-save]').focus();
+                else saveButton.focus();
             };
+            const getSolutionEditor = solution => activeSolutionEditor?.solution === solution ? activeSolutionEditor : undefined;
+            return { editQuestion, getSolutionEditor, closeEditor: () => activeEdit?.close() };
         }
 
         function readCancellationProduct(text) {
@@ -1879,6 +2070,21 @@
         }
 
         function setupMathMenu(input) {
+            const arrows = new Map([['->', '→'], ['=>', '⇒']]);
+            input.addEventListener('beforeinput', event => {
+                if (!event.cancelable || event.isComposing || event.inputType !== 'insertText' || event.data !== '>') return;
+                const start = input.selectionStart;
+                const end = input.selectionEnd;
+                if (start === 0) return;
+                const arrow = arrows.get(`${input.value[start - 1]}>`);
+                if (!arrow) return;
+                event.preventDefault();
+                // Native insertion keeps the replacement in the browser's undo history.
+                input.setSelectionRange(start - 1, end);
+                if (document.execCommand('insertText', false, arrow)) return;
+                input.setRangeText(arrow, start - 1, end, 'end');
+                input.dispatchEvent(new Event('input', { bubbles: true }));
+            });
             setupCancellationPicker(input);
             input.addEventListener('pointerdown', () => input.parentElement.querySelector('.math-fraction-menu')?.remove());
             input.addEventListener('contextmenu', event => {
@@ -1920,11 +2126,16 @@
                     input.dispatchEvent(new Event('input', { bubbles: true }));
                     close();
                 };
-                if (selected === '/') {
-                    const button = addButton('轉成 ÷', () => {
-                        const left = start > 0 && !/\s/.test(input.value[start - 1]) ? ' ' : '';
-                        const right = end < input.value.length && !/\s/.test(input.value[end]) ? ' ' : '';
-                        replaceSelection(`${left}÷${right}`);
+                const symbol = selected === '/' ? '÷' : arrows.get(selected);
+                if (symbol) {
+                    const button = addButton(`轉成 ${symbol}`, () => {
+                        if (symbol === '÷') {
+                            const left = start > 0 && !/\s/.test(input.value[start - 1]) ? ' ' : '';
+                            const right = end < input.value.length && !/\s/.test(input.value[end]) ? ' ' : '';
+                            replaceSelection(`${left}${symbol}${right}`);
+                        } else {
+                            replaceSelection(symbol);
+                        }
                     });
                     editor.appendChild(menu);
                     place();
@@ -2004,21 +2215,31 @@
         }
 
         function appendCancellation(el, token, placement) {
-            const [value, ...steps] = token.slice(1, -1).split(':').map(step => step.split('@', 1)[0]);
+            const [[value, firstColors], ...steps] = token.slice(1, -1).split(':').map(step => step.split('@'));
+            const readColors = (colors = '') => {
+                const [line, note = line] = colors.split(',');
+                return [line, note];
+            };
+            const [firstLine] = readColors(firstColors);
             const group = document.createElement('span');
             group.className = 'math-cancellation';
             const original = document.createElement('s');
             original.textContent = value;
+            if (firstLine) original.style.setProperty('--math-cancellation-line', '#' + firstLine);
             group.appendChild(original);
             if (steps.length) {
                 group.classList.add(placement === 'above' ? 'math-cancellation-above' : 'math-cancellation-below');
                 group.style.setProperty('--cancellation-note-count', steps.length);
                 const notes = document.createElement('span');
                 notes.className = 'math-cancellation-notes';
-                steps.forEach((step, index) => {
+                steps.forEach(([step, colors], index) => {
+                    const [line] = readColors(colors);
+                    const [, noteColor] = readColors(index ? steps[index - 1][1] : firstColors);
                     const note = document.createElement(index < steps.length - 1 ? 's' : 'span');
                     note.className = 'math-cancellation-note';
                     note.textContent = step;
+                    if (line) note.style.setProperty('--math-cancellation-line', '#' + line);
+                    if (noteColor) note.style.color = '#' + noteColor;
                     if (placement === 'above') notes.prepend(note);
                     else notes.appendChild(note);
                 });
@@ -2027,7 +2248,7 @@
             el.appendChild(group);
         }
 
-        const CANCELLATION_TOKENS = /(~\d+(?:@[\da-f]{6}(?:,[\da-f]{6})?)?(?::\d+(?:@[\da-f]{6}(?:,[\da-f]{6})?)?)*~)/g;
+        const CANCELLATION_TOKENS = /(~\d+(?:\.\d+)?(?:@[\da-f]{6}(?:,[\da-f]{6})?)?(?::\d+(?:@[\da-f]{6}(?:,[\da-f]{6})?)?)*~)/g;
         const EDITOR_NOTATION_MARKS = new RegExp(
             `${CANCELLATION_TOKENS.source}|[⟦¦⟧~]|(?<=[\\da-zA-Z])/(?=[\\da-zA-Z])`, 'g'
         );
@@ -2065,7 +2286,7 @@
                     const [token, cancellation] = match;
                     output.append(value.slice(end, match.index));
                     if (cancellation) {
-                        const number = cancellation.match(/^~(\d+)/)[1];
+                        const number = cancellation.match(/^~(\d+(?:\.\d+)?)/)[1];
                         mark('~');
                         output.append(number);
                         mark(cancellation.slice(number.length + 1));
@@ -2140,7 +2361,7 @@
 
         function describeMathTerm(term) {
             return splitMathFractions(term, false).map(part => typeof part === 'string'
-                ? part.replace(/~(\d+)[\da-f@,:]*~/g, '$1')
+                ? part.replace(CANCELLATION_TOKENS, token => token.slice(1, -1).split(/[@:]/, 1)[0])
                 : `（${describeMathTerm(part.terms[1])} 分之 ${describeMathTerm(part.terms[0])}）`).join('');
         }
 
@@ -2517,11 +2738,14 @@
             };
         }
 
+        const SOLUTION_IDEA_PREFIX = '想法：';
+        const isSolutionIdea = block => typeof block === 'string' && block.startsWith(SOLUTION_IDEA_PREFIX);
+
         function createSolutionParagraph(text, index) {
             const paragraph = document.createElement('p');
             paragraph.dataset.solutionBlock = index;
             paragraph.dataset.editBlock = index;
-            if (text.startsWith('想法：')) paragraph.className = 'math-solution-idea';
+            if (isSolutionIdea(text)) paragraph.className = 'math-solution-idea';
             appendMath(paragraph, text);
             return paragraph;
         }
@@ -2566,7 +2790,7 @@
             });
         }
 
-        function renderMath(title, questions, container, starred, toggleStar, editQuestion, emptyMessage) {
+        function renderMath(title, questions, container, starred, toggleStar, editQuestion, getSolutionEditor, emptyMessage) {
             const titleEl = document.createElement('h1');
             titleEl.className = 'math-unit-title';
             titleEl.textContent = title;
@@ -2676,20 +2900,26 @@
                     editQuestion(question, card, editSolution, solutionEl);
                 };
                 solutionEl.addEventListener('contextmenu', event => {
-                    if (event.defaultPrevented || editSolution.disabled || event.target.closest('.math-edit-division input')) return;
+                    const active = getSolutionEditor(solutionEl);
+                    if (event.defaultPrevented || (!active && editSolution.disabled) || event.target.closest('.math-edit-division input')) return;
                     const division = event.target.closest('.math-short-division');
                     const block = event.target.closest('[data-solution-block]');
-                    const after = block ? Number(block.dataset.solutionBlock) : undefined;
+                    const atStart = Boolean(event.target.closest('[data-solution-heading-editor]'));
                     const run = action => editQuestion(question, card, editSolution, solutionEl, action);
                     const items = [
-                        ['插入編輯框', () => run(editor => editor.insertSolutionParagraph(after))],
+                        ['插入編輯框', () => run(editor => editor.insertSolutionParagraph({ after: block?.dataset.solutionBlock, atStart }))],
                         ['新增短除法', () => run(editor => editor.addShortDivision())]
                     ];
+                    if (active && !active.hasIdea()) {
+                        items.splice(1, 0, ['插入想法編輯框', () => run(editor => editor.insertSolutionParagraph({ idea: true }))]);
+                    }
                     if (division) {
                         const index = Number(division.dataset.editBlock);
                         items.unshift(['編輯短除法', () => run(editor => editor.editShortDivision(index))]);
                     }
-                    showSolutionMenu(event, division || editSolution, items);
+                    const anchor = event.target.closest('textarea, button, .math-editable') || division
+                        || solutionEl.querySelector('[data-save]') || editSolution;
+                    showSolutionMenu(event, anchor, items);
                 });
                 edit.onclick = () => editQuestion(question, card, edit);
                 revealBtn.onclick = () => showSolution(!solutionEl.classList.contains('show'));

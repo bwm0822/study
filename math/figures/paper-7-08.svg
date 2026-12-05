@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 158 145">
+<title>四塊灰色四分之一圓呈階梯排列，每個小正方格邊長 1 cm，圖上標示 A、B、C、D、E。</title>
+<rect width="100%" height="100%" fill="white"/>
+<path d="M 33 37 L 33 12 C 46.8 12 58 23.2 58 37 Z" fill="#e7e9eb" stroke="#292d32"/>
+<path d="M 35.4 37 C 35.4 38.325484 34.325484 39.4 33 39.4 C 31.674516 39.4 30.6 38.325484 30.6 37 C 30.6 35.674516 31.674516 34.6 33 34.6 C 34.325484 34.6 35.4 35.674516 35.4 37 Z" fill="#292d32" stroke="#292d32"/>
+<path d="M 58 62 L 58 37 C 71.8 37 83 48.2 83 62 Z" fill="#e7e9eb" stroke="#292d32"/>
+<path d="M 60.4 62 C 60.4 63.325484 59.325484 64.4 58 64.4 C 56.674516 64.4 55.6 63.325484 55.6 62 C 55.6 60.674516 56.674516 59.6 58 59.6 C 59.325484 59.6 60.4 60.674516 60.4 62 Z" fill="#292d32" stroke="#292d32"/>
+<path d="M 33 62 L 58 62" fill="none" stroke="#292d32" stroke-dasharray="4 3"/>
+<path d="M 58 62 L 58 112" fill="none" stroke="#292d32" stroke-dasharray="4 3"/>
+<path d="M 83 87 L 83 62 C 96.8 62 108 73.2 108 87 Z" fill="#e7e9eb" stroke="#292d32"/>
+<path d="M 85.4 87 C 85.4 88.325484 84.325484 89.4 83 89.4 C 81.674516 89.4 80.6 88.325484 80.6 87 C 80.6 85.674516 81.674516 84.6 83 84.6 C 84.325484 84.6 85.4 85.674516 85.4 87 Z" fill="#292d32" stroke="#292d32"/>
+<path d="M 33 87 L 83 87" fill="none" stroke="#292d32" stroke-dasharray="4 3"/>
+<path d="M 83 87 L 83 112" fill="none" stroke="#292d32" stroke-dasharray="4 3"/>
+<path d="M 108 112 L 108 87 C 121.8 87 133 98.2 133 112 Z" fill="#e7e9eb" stroke="#292d32"/>
+<path d="M 110.4 112 C 110.4 113.325484 109.325484 114.4 108 114.4 C 106.674516 114.4 105.6 113.325484 105.6 112 C 105.6 110.674516 106.674516 109.6 108 109.6 C 109.325484 109.6 110.4 110.674516 110.4 112 Z" fill="#292d32" stroke="#292d32"/>
+<path d="M 33 112 L 108 112" fill="none" stroke="#292d32" stroke-dasharray="4 3"/>
+<path d="M 108 112 L 108 112" fill="none" stroke="#292d32" stroke-dasharray="4 3"/>
+<path d="M 33 12 L 33 112" fill="none" stroke="#292d32"/>
+<text x="23" y="14" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#292d32">A</text>
+<text x="24" y="117" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#292d32">B</text>
+<text x="137" y="129" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#292d32">C</text>
+<text x="83" y="129" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#292d32">D</text>
+<text x="23" y="63" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#292d32">E</text>
+<text x="17" y="105" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#292d32">1 cm</text>
+<text x="47" y="128" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#292d32">1 cm</text>
+</svg>

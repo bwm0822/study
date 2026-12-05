@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 119">
+<title>兩個三角形共享一條長 26 cm 的水平底，上方高 11 cm，下方高 19 cm。</title>
+<rect width="100%" height="100%" fill="white"/>
+<path d="M 36 20 L 113 20 L 113 107 L 36 107 L 36 20" fill="none" stroke="#292d32" stroke-dasharray="4 3"/>
+<path d="M 36 49 L 64 20 L 113 49 Z" fill="none" stroke="#292d32"/>
+<path d="M 36 49 L 113 49 L 101 107 Z" fill="none" stroke="#292d32"/>
+<path d="M 42 20 L 42 26 L 36 26" fill="none" stroke="#292d32"/>
+<path d="M 42 107 L 42 101 L 36 101" fill="none" stroke="#292d32"/>
+<text x="73" y="15" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">26 cm</text>
+<text x="17" y="37" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">11 cm</text>
+<text x="17" y="82" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">19 cm</text>
+</svg>

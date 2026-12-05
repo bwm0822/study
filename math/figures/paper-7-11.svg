@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 126">
+<title>梯形四角柱，梯形平行邊長 23 cm 和 7 cm，高 11 cm，柱高未知。</title>
+<rect width="100%" height="100%" fill="white"/>
+<path d="M 23 27 L 57 63 L 76 63 L 108 27 L 108 80 L 76 116 L 57 116 L 23 80 Z" fill="#e7e9eb" stroke="#292d32"/>
+<path d="M 57 63 L 57 116" fill="none" stroke="#292d32"/>
+<path d="M 76 63 L 76 116" fill="none" stroke="#292d32"/>
+<path d="M 23 27 L 108 27 L 76 63 L 57 63 Z" fill="#f3f4f5" stroke="#292d32"/>
+<path d="M 65 27 L 65 63" fill="none" stroke="#292d32" stroke-dasharray="4 3"/>
+<path d="M 71 63 L 71 57 L 65 57" fill="none" stroke="#292d32"/>
+<path d="M 71 27 L 71 33 L 65 33" fill="none" stroke="#292d32"/>
+<text x="66" y="23" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#292d32">23 cm</text>
+<text x="50" y="47" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#292d32">11 cm</text>
+<text x="67" y="74" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#292d32">7 cm</text>
+<text x="126" y="62" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#292d32">? cm</text>
+</svg>

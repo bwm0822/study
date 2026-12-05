@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 286 31">
+<title>方框內依序為 72、11、7、27、13、78、2、5、1。</title>
+<rect width="100%" height="100%" fill="white"/>
+<path d="M 5 5 L 280 5 L 280 26 L 5 26 Z" fill="none" stroke="#292d32"/>
+<text x="22" y="20" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">72</text>
+<text x="52" y="20" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">11</text>
+<text x="82" y="20" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">7</text>
+<text x="112" y="20" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">27</text>
+<text x="142" y="20" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">13</text>
+<text x="172" y="20" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">78</text>
+<text x="202" y="20" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">2</text>
+<text x="232" y="20" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">5</text>
+<text x="262" y="20" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">1</text>
+</svg>

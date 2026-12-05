@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 247 150">
+<title>四組短除法：(A) 12 除以 2、2，最後為 3。(B) 72 除以 2、2、2、3，最後為 3。(C) 155 左列 3、5，右列 155、25、5。(D) 86 除以 2，得 43。</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="22" y="15" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">(A)</text>
+<text x="52" y="29" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">12</text>
+<text x="30" y="29" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">2</text>
+<path d="M 37 18 L 37 32 L 67 32" fill="none" stroke="#292d32"/>
+<text x="57" y="43" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">6</text>
+<text x="35" y="43" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">2</text>
+<path d="M 42 32 L 42 46 L 72 46" fill="none" stroke="#292d32"/>
+<text x="62" y="57" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">3</text>
+<text x="138" y="15" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">(B)</text>
+<text x="168" y="29" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">72</text>
+<text x="146" y="29" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">2</text>
+<path d="M 153 18 L 153 32 L 183 32" fill="none" stroke="#292d32"/>
+<text x="173" y="43" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">36</text>
+<text x="151" y="43" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">2</text>
+<path d="M 158 32 L 158 46 L 188 46" fill="none" stroke="#292d32"/>
+<text x="178" y="57" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">18</text>
+<text x="156" y="57" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">2</text>
+<path d="M 163 46 L 163 60 L 193 60" fill="none" stroke="#292d32"/>
+<text x="183" y="71" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">9</text>
+<text x="161" y="71" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">3</text>
+<path d="M 168 60 L 168 74 L 198 74" fill="none" stroke="#292d32"/>
+<text x="188" y="85" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">3</text>
+<text x="22" y="110" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">(C)</text>
+<text x="52" y="124" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">155</text>
+<text x="30" y="124" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">3</text>
+<path d="M 37 113 L 37 127 L 67 127" fill="none" stroke="#292d32"/>
+<text x="57" y="138" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">25</text>
+<text x="35" y="138" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">5</text>
+<path d="M 42 127 L 42 141 L 72 141" fill="none" stroke="#292d32"/>
+<text x="62" y="152" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">5</text>
+<text x="138" y="110" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">(D)</text>
+<text x="168" y="124" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">86</text>
+<text x="146" y="124" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">2</text>
+<path d="M 153 113 L 153 127 L 183 127" fill="none" stroke="#292d32"/>
+<text x="173" y="138" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#292d32">43</text>
+</svg>
