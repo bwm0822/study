@@ -1472,6 +1472,12 @@
             color: #b8b8b8;
         }
 
+        .modal-note {
+            color: #b8b8b8;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
         .word-modal-footer {
             display: flex;
             justify-content: space-between;
@@ -1917,6 +1923,7 @@
                     </div>
                     <div class="modal-example" id="modalExample"></div>
                     <div class="modal-translation" id="modalTranslation"></div>
+                    <div class="modal-note" id="modalNote" hidden></div>
                 </div>
 
                 <!-- 導航按鈕 -->
@@ -4349,6 +4356,11 @@
             modalExampleEl.onclick = () => playPronunciation(word.例句);
 
             document.getElementById('modalTranslation').textContent = word.翻譯;
+
+            const note = word.備註?.trim();
+            const modalNote = document.getElementById('modalNote');
+            modalNote.textContent = note ? `備註：${note}` : '';
+            modalNote.hidden = !note;
         }
 
         function previousWord() {
