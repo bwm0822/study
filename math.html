@@ -881,8 +881,8 @@
             { title: '第二回', file: './math/answers/第二回.pdf' },
             { title: '第三回', file: './math/answers/第三回.pdf' },
             { title: '第四回', file: './math/answers/第四回.pdf' },
-            { title: '第五回', file: './math/answers/第五回.pdf' },
-            { title: '第六回', file: './math/answers/第六回.pdf' },
+            { title: '第五回', file: './math/answers/第五回.pdf', revision: 2 },
+            { title: '第六回', file: './math/answers/第六回.pdf', revision: 2 },
             { title: '第七回', file: './math/answers/第七回.pdf' }
         ];
 
@@ -917,7 +917,7 @@
 
             try {
                 const lib = await loadPdfjs();
-                const doc = await lib.getDocument({ url: pdf.file }).promise;
+                const doc = await lib.getDocument({ url: `${pdf.file}?revision=${pdf.revision ?? 1}` }).promise;
                 if (token !== pdfRenderToken) return doc.destroy();
                 status.remove();
                 const cssWidth = viewer.clientWidth;
@@ -940,6 +940,51 @@
             }
         }
 
+        function applyMathIndex(bank, index) {
+            if (!Array.isArray(bank.questions)) throw new Error('題庫格式不正確');
+
+            const units = [];
+            const titles = new Set();
+            const byQuestion = new Map();
+            let category;
+            for (const line of index.split(/\r?\n/)) {
+                if (line.startsWith('## ')) {
+                    const heading = line.match(/^## \d+\.\s+(.+?)(?:（\d+\s*題）)?\s*$/);
+                    category = heading?.[1].trim();
+                    if (!category) continue;
+                    if (titles.has(category)) throw new Error(`索引分類重複：${category}`);
+                    titles.add(category);
+                    units.push({ id: `category:${category}`, title: category });
+                    continue;
+                }
+
+                const row = line.match(/^\|\s*(第[^|]+?回)\s*\|\s*(\d+)\s*\|\s*\d+\s*\|\s*([^|]+?)\s*\|/);
+                if (!category || !row) continue;
+                const [, round, number, difficulty] = row;
+                const key = `${round}第${Number(number)}題`;
+                if (!['基本', '困難', '放棄'].includes(difficulty)) {
+                    throw new Error(`索引難度不正確：${key}`);
+                }
+                const item = byQuestion.get(key) ?? { difficulty, categories: [] };
+                if (item.difficulty !== difficulty || item.categories.includes(category)) {
+                    throw new Error(`索引資料互相衝突：${key}`);
+                }
+                item.categories.push(category);
+                byQuestion.set(key, item);
+            }
+
+            for (const question of bank.questions) {
+                const key = `${question.round}第${question.number}題`;
+                const item = byQuestion.get(key);
+                if (!item) throw new Error(`索引缺少或題庫重複：${key}`);
+                Object.assign(question, item);
+                byQuestion.delete(key);
+            }
+            if (byQuestion.size) throw new Error(`題庫缺少：${byQuestion.keys().next().value}`);
+            bank.units = units;
+            return bank;
+        }
+
         async function loadMath() {
             const container = document.getElementById('mathContainer');
             const unitSelect = document.getElementById('unitSelect');
@@ -953,13 +998,15 @@
                 roundTrigger.setAttribute('aria-expanded', String(open));
             };
             try {
-                const response = await fetch('./json/math.json?format=html-answers&revision=38');
-                if (!response.ok) throw new Error(`HTTP ${response.status}`);
-                const bank = await response.json();
+                const [questionsResponse, indexResponse] = await Promise.all([
+                    fetch('./json/math.json', { cache: 'no-cache' }),
+                    fetch('./math/數學題庫分類索引.md', { cache: 'no-cache' })
+                ]);
+                if (!questionsResponse.ok) throw new Error(`題庫 HTTP ${questionsResponse.status}`);
+                if (!indexResponse.ok) throw new Error(`分類索引 HTTP ${indexResponse.status}`);
+                const [data, index] = await Promise.all([questionsResponse.json(), indexResponse.text()]);
+                const bank = applyMathIndex(data, index);
                 const { units, questions } = bank;
-                if (!Array.isArray(questions) || !Array.isArray(units)) {
-                    throw new Error('題庫格式不正確');
-                }
                 const findQuestionCard = id => container.querySelector(`[data-question-id="${CSS.escape(id)}"]`);
                 const refreshQuestionEdits = openSolutionId => {
                     const scrollTop = container.scrollTop;
@@ -1128,7 +1175,7 @@
                 unitSelect.innerHTML = '';
                 unitSelect.add(new Option('載入失敗', ''));
                 unitSelect.disabled = true;
-                container.innerHTML = '<div class="math-loading">❌ 無法讀取 math.json</div>';
+                container.innerHTML = '<div class="math-loading">❌ 無法載入數學題庫或分類索引</div>';
                 console.error(err);
             }
         }

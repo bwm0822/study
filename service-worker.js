@@ -1,15 +1,19 @@
-const CACHE_VERSION = 'app-v1.0.62';
+const CACHE_VERSION = 'app-v1.0.63';
 const CACHE_STATIC = `${CACHE_VERSION}-static`;
+const mathDataUrls = [
+  'json/math.json',
+  'math/數學題庫分類索引.md'
+].map(path => new URL(path, self.registration.scope).href);
 
 const staticAssets = [
   '/',
   '/index.html',
   '/english.html',
   '/chinese.html',
-  '/math.html',
+  new URL('math.html', self.registration.scope).href,
   '/json/english.json',
   '/json/chinese.json',
-  '/json/math.json'
+  ...mathDataUrls
 ];
 
 // 安裝事件 - 快取靜態資源
@@ -65,6 +69,28 @@ self.addEventListener('fetch', (event) => {
 
   // 跳過非 GET 請求
   if (request.method !== 'GET') {
+    return;
+  }
+
+  // 數學題庫與分類索引上線時讀取最新版，離線時讀取最近成功載入的資料。
+  if (mathDataUrls.includes(url.href)) {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_STATIC);
+      let response;
+      try {
+        response = await fetch(request);
+      } catch {
+        return (await cache.match(request)) ?? Response.error();
+      }
+      if (response.ok) {
+        try {
+          await cache.put(request, response.clone());
+        } catch (error) {
+          console.warn('[SW] 無法快取數學題庫資料:', error);
+        }
+      }
+      return response;
+    })());
     return;
   }
 

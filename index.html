@@ -621,7 +621,6 @@
 
         let swRegistration = null;
         let swUpdateAvailable = false;
-        let currentCacheVersion = 'app-v1.0.1-static';  // 需要與 service-worker.js 保持一致
 
         // 切換離線瀏覽
         async function toggleOfflineBrowsing() {
@@ -640,36 +639,6 @@
                 .then((registration) => {
                   swRegistration = registration;
                   console.log('[🌐] 離線瀏覽已啟用');
-
-                  // 清除舊的無用快取
-                  caches.keys().then((cacheNames) => {
-                    cacheNames.forEach((cacheName) => {
-                      if (cacheName !== currentCacheVersion) {
-                        caches.delete(cacheName);
-                        console.log('[🌐] 清除舊快取:', cacheName);
-                      }
-                    });
-                  });
-
-                  // 預加載靜態資源
-                  const staticAssets = [
-                    '/',
-                    '/index.html',
-                    '/english.html',
-                    '/chinese.html',
-                    '/math.html',
-                    '/json/english.json',
-                    '/json/chinese.json',
-                    '/json/math.json'
-                  ];
-
-                  caches.open(currentCacheVersion).then((cache) => {
-                    staticAssets.forEach((url) => {
-                      cache.add(url).catch((error) => {
-                        console.log(`[SW] 預加載 ${url} 失敗:`, error.message);
-                      });
-                    });
-                  });
 
                   alert('✅ 離線瀏覽已啟用\n正在預加載資源...');
                 })
@@ -1004,7 +973,7 @@
         }
 
         function showAbout() {
-            alert('學習系統\n版本：2026.12.05.a\n\n功能：\n• 英文學習\n• 中文成語與改錯\n• 數學練習');
+            alert('學習系統\n版本：2026.12.05.b\n\n功能：\n• 英文學習\n• 中文成語與改錯\n• 數學練習');
         }
 
         function showPronunciationSettings() {
