@@ -103,6 +103,10 @@ append `.a`, then increment to `.b`, `.c`, and so on. For example, `2026.11.19` 
 As part of the same release update, increment the patch number in `service-worker.js`'s
 `CACHE_VERSION`. A request to update the release version authorizes both changes.
 
+Entering `更新` by itself or invoking `$release-study` runs the release workflow in
+`.agents/skills/release-study/SKILL.md`, including the release commit and push to the configured
+upstream. A request limited to updating the version uses the version changes above.
+
 ### PWA / service worker
 `service-worker.js` implements a cache-first strategy keyed by `CACHE_VERSION`. Changing the version
 invalidates old caches on deploy. Ask for approval before changing `CACHE_VERSION` outside
