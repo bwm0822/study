@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="185" height="111" viewBox="0 0 185 111" font-family="Arial, Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="13" fill="#222">
+        <g stroke="#222" stroke-width="1.25">
+            <path fill="#222" d="M12 10h21v21H12Z M33 31h21v21H33Z M12 52h21v21H12Z M54 52h21v21H54Z M33 73h21v21H33Z M75 73h21v21H75Z"/>
+            <path fill="white" d="M12 31h21v21H12Z M33 52h21v21H33Z M12 73h21v21H12Z M54 73h21v21H54Z"/>
+            <path fill="none" stroke-dasharray="1.6 2.8" d="M38 20.5h26 M59 41.5h26 M80 62.5h26"/>
+        </g>
+        <text x="69" y="25">第一層</text>
+        <text x="90" y="46">第二層</text>
+        <text x="111" y="67">第三層</text>
+    </svg>
