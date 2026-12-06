@@ -883,7 +883,8 @@
             { title: '第四回', file: './math/answers/第四回.pdf' },
             { title: '第五回', file: './math/answers/第五回.pdf', revision: 2 },
             { title: '第六回', file: './math/answers/第六回.pdf', revision: 2 },
-            { title: '第七回', file: './math/answers/第七回.pdf' }
+            { title: '第七回', file: './math/answers/第七回.pdf' },
+            { title: '補充題', file: './math/answers/補充題.pdf', revision: 5 }
         ];
 
         // 用 pdf.js 把每一頁畫成 canvas，讓 iPad／手機能像一般內容一樣捲動（iframe 內嵌 PDF 在 iOS 無法捲動）
@@ -958,7 +959,7 @@
                     continue;
                 }
 
-                const row = line.match(/^\|\s*(第[^|]+?回)\s*\|\s*(\d+)\s*\|\s*\d+\s*\|\s*([^|]+?)\s*\|/);
+                const row = line.match(/^\|\s*(第[^|]+?回|補充題)\s*\|\s*(\d+)\s*\|\s*\d+\s*\|\s*([^|]+?)\s*\|/);
                 if (!category || !row) continue;
                 const [, round, number, difficulty] = row;
                 const key = `${round}第${Number(number)}題`;
@@ -1007,6 +1008,7 @@
                 const [data, index] = await Promise.all([questionsResponse.json(), indexResponse.text()]);
                 const bank = applyMathIndex(data, index);
                 const { units, questions } = bank;
+                let selectedDifficulty = difficultySelect.value;
                 const findQuestionCard = id => container.querySelector(`[data-question-id="${CSS.escape(id)}"]`);
                 const refreshQuestionEdits = openSolutionId => {
                     const scrollTop = container.scrollTop;
@@ -1017,7 +1019,7 @@
                 const jumpToEdit = (question, selector) => {
                     let card = findQuestionCard(question.id);
                     if (!card) {
-                        if (!matchesDifficulty(question)) difficultySelect.value = '';
+                        if (!matchesDifficulty(question)) selectedDifficulty = '';
                         if (reviewing && !starred.has(question.id)) reviewing = false;
                         if (!reviewing) {
                             const unit = units.find(item => item.id === selectedUnit);
@@ -1057,7 +1059,7 @@
                     } catch (err) {
                         console.warn('無法儲存數學星號', err);
                     }
-                    if (difficultySelect.value === 'starred') {
+                    if (selectedDifficulty === 'starred') {
                         const scrollTop = container.scrollTop;
                         show();
                         container.scrollTop = scrollTop;
@@ -1095,28 +1097,27 @@
                     reviewing = false;
                     reviewButton.setAttribute('aria-pressed', 'false');
                     reviewButton.textContent = '複習';
-                    difficultySelect.disabled = true;
-                    roundTrigger.disabled = true;
+                    difficultySelect.selectedIndex = -1;
+                    roundTrigger.disabled = false;
                     showRoundPanel(false);
                     renderAnswerPdf(pdf, container);
                     container.scrollTop = 0;
                 };
                 answerSelect.disabled = false;
-                const matchesDifficulty = question => {
-                    const filter = difficultySelect.value;
-                    return filter === 'starred' ? starred.has(question.id) : !filter || question.difficulty === filter;
-                };
+                const matchesDifficulty = question => selectedDifficulty === 'starred'
+                    ? starred.has(question.id)
+                    : !selectedDifficulty || question.difficulty === selectedDifficulty;
                 const show = () => {
                     closeEditor();
                     answerSelect.selectedIndex = -1;
                     pdfRenderToken++;
                     difficultySelect.disabled = false;
+                    difficultySelect.value = selectedDifficulty;
                     roundTrigger.disabled = reviewing;
                     if (reviewing) showRoundPanel(false);
                     reviewButton.setAttribute('aria-pressed', String(reviewing));
                     reviewButton.textContent = reviewing ? '返回單元' : '複習';
                     const unit = units.find(item => item.id === selectedUnit);
-                    const filter = difficultySelect.value;
                     const matchingFilter = questions.filter(matchesDifficulty);
                     const selectedRounds = new Set(roundChoices.filter(choice => choice.checked).map(choice => choice.value));
                     let range = Array.from(selectedRounds).join('、') || '未選';
@@ -1137,7 +1138,7 @@
                         ? matchingFilter.filter(question => starred.has(question.id))
                         : unitQuestions;
                     let empty = '目前沒有符合篩選條件的題目';
-                    if (reviewing && (!filter || filter === 'starred')) empty = '目前沒有加星號的題目';
+                    if (reviewing && (!selectedDifficulty || selectedDifficulty === 'starred')) empty = '目前沒有加星號的題目';
                     if (!reviewing && !selectedRounds.size) empty = '請至少勾選一回';
                     renderMath(reviewing ? '複習' : unit?.title || '不分類', visible, container, starred, toggleStar, editQuestion, getSolutionEditor, empty);
                     container.scrollTop = 0;
@@ -1147,7 +1148,10 @@
                     reviewing = false;
                     show();
                 };
-                difficultySelect.onchange = show;
+                difficultySelect.onchange = () => {
+                    selectedDifficulty = difficultySelect.value;
+                    show();
+                };
                 const setAllRounds = checked => {
                     roundChoices.forEach(choice => { choice.checked = checked; });
                     show();
@@ -1155,7 +1159,11 @@
                 document.getElementById('selectAllRounds').onclick = () => setAllRounds(true);
                 document.getElementById('clearRounds').onclick = () => setAllRounds(false);
                 roundChoices.forEach(choice => { choice.onchange = show; });
-                roundTrigger.onclick = () => showRoundPanel(roundPanel.hidden);
+                roundTrigger.onclick = () => {
+                    const open = roundPanel.hidden;
+                    if (answerSelect.selectedIndex >= 0) show();
+                    showRoundPanel(open);
+                };
                 document.addEventListener('click', event => {
                     if (!roundPanel.hidden && !roundPicker.contains(event.target)) showRoundPanel(false);
                 });
@@ -1244,11 +1252,11 @@
                 viewButton.textContent = `檢視（${count}）`;
                 editTools.hidden = count === 0;
             };
-            const valid = value => value && ['基本', '困難', '放棄'].includes(value.difficulty)
+            const valid = (value, optionCount) => value && ['基本', '困難', '放棄'].includes(value.difficulty)
                 && Array.isArray(value.categories) && value.categories.length > 0
                 && value.categories.every(category => typeof category === 'string' && category.trim())
                 && typeof value.question === 'string' && value.question.trim()
-                && Array.isArray(value.options) && value.options.length === 4
+                && Array.isArray(value.options) && value.options.length === optionCount
                 && value.options.every(option => typeof option === 'string' && option.trim())
                 && typeof value.explanation?.heading === 'string' && value.explanation.heading.trim()
                 && Array.isArray(value.explanation.blocks);
@@ -1261,7 +1269,8 @@
                     // Fill fields missing from older drafts using the official question.
                     const before = { ...base, ...entry.before };
                     const after = { ...base, ...entry.after };
-                    if (!valid(before) || !valid(after)) continue;
+                    const optionCount = base?.options.length ?? 4;
+                    if (!valid(before, optionCount) || !valid(after, optionCount)) continue;
                     before.categories = normalizeCategories(before.categories);
                     after.categories = normalizeCategories(after.categories);
                     if (same(before, after) || (base && same(base, after))) continue;
@@ -1396,7 +1405,7 @@
                 const fieldset = form.querySelector('#editQuestionCategories');
                 const categoryInput = form.querySelector('#newQuestionCategory');
                 const questionText = form.querySelector('#editQuestionText');
-                const options = [...form.querySelectorAll('.edit-question-option')];
+                const options = [...form.querySelectorAll('.edit-question-option')].slice(0, question.options.length);
                 const error = form.querySelector('#editQuestionError');
                 const actions = form.querySelector('.math-edit-actions');
                 const categoryMenu = fieldset.closest('details');
@@ -1832,8 +1841,11 @@
                         after.question = questionText.value;
                         after.options = options.map(input => input.value);
                     }
-                    if (!valid(after)) {
-                        showError(solution ? '請填寫答案標題。' : '請填寫題幹與所有選項，並至少選取一個分類。');
+                    if (!valid(after, before.options.length)) {
+                        const questionError = options.length
+                            ? '請填寫題幹與所有選項，並至少選取一個分類。'
+                            : '請填寫題幹並至少選取一個分類。';
+                        showError(solution ? '請填寫答案標題。' : questionError);
                         if (!after.categories.length) openCategories?.();
                         return;
                     }
@@ -2918,7 +2930,7 @@
                     item.append(label, content);
                     options.appendChild(item);
                 });
-                card.appendChild(options);
+                if (question.options.length) card.appendChild(options);
 
                 const revealBtn = document.createElement('button');
                 revealBtn.type = 'button';
