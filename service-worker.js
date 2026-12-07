@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'app-v1.0.66';
+const CACHE_VERSION = 'app-v1.0.67';
 const CACHE_STATIC = `${CACHE_VERSION}-static`;
 const mathDataUrls = [
   'json/math.json',

@@ -469,17 +469,20 @@
             color: #fff;
         }
 
-        .math-difficulty[data-level="基本"] {
-            background: #e5e7eb;
-            color: #1f2937;
+        .math-difficulty[data-level="基本"],
+        .math-stats-segment[data-level="基本"] {
+            background: #ccfbf1;
+            color: #134e4a;
         }
 
-        .math-difficulty[data-level="困難"] {
+        .math-difficulty[data-level="困難"],
+        .math-stats-segment[data-level="困難"] {
             background: #fce7f3;
             color: #831843;
         }
 
-        .math-difficulty[data-level="放棄"] {
+        .math-difficulty[data-level="放棄"],
+        .math-stats-segment[data-level="放棄"] {
             background: #b91c1c;
             color: #fff;
         }
@@ -780,6 +783,116 @@
             background: #fff;
         }
 
+        .math-stats {
+            display: grid;
+            grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+            align-items: start;
+            gap: 12px;
+            color: #e8e8e8;
+        }
+
+        .math-stats-card {
+            min-width: 0;
+            padding: 16px;
+            border: 1px solid #4b4b70;
+            border-radius: 8px;
+            background: #2a2a52;
+        }
+
+        .math-stats-card h2 { font-size: 1.1em; }
+
+        .math-stats-category-chart {
+            display: grid;
+            justify-items: center;
+            gap: 8px;
+            margin-block-start: 12px;
+            text-align: center;
+        }
+
+        .math-stats-pie {
+            position: relative;
+            width: min(100%, 15rem);
+            aspect-ratio: 1;
+            overflow: hidden;
+            border-radius: 50%;
+            container-type: inline-size;
+        }
+
+        .math-stats-pie-slice {
+            position: absolute;
+            inset: 0;
+            appearance: none;
+            border: 0;
+            color: #1f2937;
+            cursor: pointer;
+        }
+
+        .math-stats-pie-slice:focus-visible,
+        .math-stats-pie-slice[aria-pressed="true"] { filter: brightness(0.78); }
+
+        .math-stats-pie-name {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            font-size: 0.75rem;
+            font-size: 5cqi;
+            font-weight: 700;
+            line-height: 1;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        .math-stats-table {
+            width: 100%;
+            margin-block: 12px;
+            border-collapse: collapse;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .math-stats-table th,
+        .math-stats-table td {
+            padding: 5px 4px;
+            border-bottom: 1px solid #4b4b70;
+            text-align: end;
+        }
+
+        .math-stats-table thead th { background-color: #3d3d6b; }
+
+        .math-stats-table th:first-child {
+            text-align: start;
+            overflow-wrap: anywhere;
+        }
+        .math-stats-table td { white-space: nowrap; }
+
+        .math-stats-stack {
+            display: grid;
+            height: 13rem;
+            margin-block-start: 12px;
+            overflow: hidden;
+            border-radius: 4px;
+            list-style: none;
+        }
+
+        .math-stats-segment {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            align-content: center;
+            gap: 2px 8px;
+            min-height: 2.25rem;
+            padding: 4px 10px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .math-stats-note {
+            color: #d8d8e8;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 760px) {
+            .math-stats { grid-template-columns: minmax(0, 1fr); }
+        }
+
         .math-loading {
             color: #888;
             font-size: 1.1em;
@@ -822,6 +935,10 @@
                 <span>解答</span>
                 <select id="answerSelect" disabled></select>
             </label>
+            <label class="unit-picker" for="statisticsSelect">
+                <span>統計</span>
+                <select id="statisticsSelect" disabled></select>
+            </label>
             <button type="button" id="returnToMathEdit" class="math-reveal-btn" hidden>回到編輯</button>
             <div id="mathEditTools" class="math-edit-tools" role="group" aria-label="題目修改" hidden>
                 <button type="button" id="exportEdits" class="math-reveal-btn">匯出</button>
@@ -844,6 +961,34 @@
             <div class="math-loading">載入中...</div>
         </div>
     </div>
+
+    <template id="mathStatisticsTemplate">
+        <div class="math-stats">
+            <section class="math-stats-card">
+                <h2>分類占比</h2>
+                <figure class="math-stats-category-chart">
+                    <div class="math-stats-pie" role="group" aria-label="分類占比圓圖"></div>
+                    <figcaption class="math-stats-note" aria-live="polite">點選扇區查看分類與占比</figcaption>
+                </figure>
+                <table class="math-stats-table" aria-label="各分類的題數、占比及分數">
+                    <thead>
+                        <tr>
+                            <th scope="col">分類</th>
+                            <th scope="col">題數</th>
+                            <th scope="col" aria-sort="descending">占比</th>
+                            <th scope="col">分數</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+                <p class="math-stats-note">跨分類題均分題數與配分，占比按題數計算。</p>
+            </section>
+            <section class="math-stats-card">
+                <h2>難度分布</h2>
+                <ul class="math-stats-stack" role="list" aria-label="難度累加分數（括號內為該難度的配分）" title="括號內為該難度的配分"></ul>
+            </section>
+        </div>
+    </template>
 
     <template id="editQuestionTemplate">
         <form class="math-edit-form" aria-label="編輯題目" hidden>
@@ -986,6 +1131,123 @@
             return bank;
         }
 
+        function summarizeMathStatistics(questions, units) {
+            const categories = new Map(units.map(({ title }, colorIndex) => [title, { title, colorIndex, count: 0, points: 0 }]));
+            const difficulties = new Map([['基本', 0], ['困難', 0], ['放棄', 0]]);
+            for (const { number, difficulty, categories: titles } of questions) {
+                const points = number <= 10 ? 4 : 3;
+                difficulties.set(difficulty, difficulties.get(difficulty) + points);
+                for (const title of titles) {
+                    const category = categories.get(title);
+                    category.count += 1 / titles.length;
+                    category.points += points / titles.length;
+                }
+            }
+            const rankedCategories = [...categories.values()].filter(category => category.count).sort((left, right) => {
+                const difference = right.count - left.count;
+                // Preserve index order when splitting a question introduces floating-point rounding.
+                return Math.abs(difference) < 1e-9 ? 0 : difference;
+            });
+            return { categories: rankedCategories, difficulties };
+        }
+
+        function renderMathCategoryPie(charts, categories, format) {
+            const pie = charts.querySelector('.math-stats-pie');
+            const caption = charts.querySelector('figcaption');
+            const prompt = caption.textContent;
+            const colors = ['#87b7fa', '#ffb77b', '#70d7b2', '#c4a5f5', '#f189a6', '#f3d36e',
+                '#68cfe5', '#b2d17d', '#d59ab7', '#a8a9fd', '#e9978a'];
+            const fullTurn = 2 * Math.PI;
+            const point = (angle, radius) => [50 + Math.sin(angle) * radius, 50 - Math.cos(angle) * radius];
+            let start = 0;
+            let selected;
+            categories.forEach(({ title, colorIndex, share }, index) => {
+                const end = index === categories.length - 1 ? fullTurn : start + share * fullTurn;
+                const arc = end - start;
+                const text = `${title} ${format(share * 100)}%`;
+                const slice = document.createElement('button');
+                slice.type = 'button';
+                slice.className = 'math-stats-pie-slice';
+                slice.style.backgroundColor = colors[colorIndex] ?? `hsl(${colorIndex * 137.508 % 360}, 60%, 70%)`;
+                slice.setAttribute('aria-label', text);
+                slice.setAttribute('aria-pressed', 'false');
+                slice.title = text;
+                if (categories.length > 1) {
+                    // Place the polygon's outer edges beyond the circular clipping boundary.
+                    const steps = Math.ceil(arc / (Math.PI / 4));
+                    const edge = Array.from({ length: steps + 1 }, (_, step) => {
+                        const [x, y] = point(start + arc * step / steps, 100);
+                        return `${x}% ${y}%`;
+                    });
+                    slice.style.clipPath = `polygon(50% 50%, ${edge.join(', ')})`;
+                }
+
+                // The center balances space to the outer edge and to either side of the slice.
+                const radius = categories.length === 1 ? 0 : 49 / (1 + Math.sin(Math.min(arc / 2, Math.PI / 2)));
+                const labelRadius = Math.hypot(Array.from(title).length * 2.5 + 0.75, 3);
+                if (labelRadius <= 49 - radius) {
+                    const [x, y] = point(start + arc / 2, radius);
+                    const label = document.createElement('span');
+                    label.className = 'math-stats-pie-name';
+                    label.textContent = title;
+                    label.setAttribute('aria-hidden', 'true');
+                    label.style.left = `${x}%`;
+                    label.style.top = `${y}%`;
+                    slice.appendChild(label);
+                }
+
+                slice.onclick = () => {
+                    selected?.setAttribute('aria-pressed', 'false');
+                    selected = selected === slice ? null : slice;
+                    selected?.setAttribute('aria-pressed', 'true');
+                    caption.textContent = selected ? text : prompt;
+                };
+                pie.appendChild(slice);
+                start = end;
+            });
+        }
+
+        function renderMathStatistics(round, questions, roundCount, units, container) {
+            const { categories, difficulties } = summarizeMathStatistics(questions, units);
+            const format = new Intl.NumberFormat('zh-TW', { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format;
+            const title = document.createElement('h1');
+            title.className = 'math-unit-title';
+            title.textContent = round ? `${round} 統計` : '全部回次平均';
+            const charts = document.getElementById('mathStatisticsTemplate').content.firstElementChild.cloneNode(true);
+            const shares = categories.map(category => ({ ...category, share: category.count / questions.length }));
+            renderMathCategoryPie(charts, shares, format);
+            const table = charts.querySelector('tbody');
+            for (const { title, count, points, share } of shares) {
+                const row = table.insertRow();
+                const label = document.createElement('th');
+                label.scope = 'row';
+                label.textContent = title;
+                row.appendChild(label);
+                row.insertCell().textContent = format(count / roundCount);
+                row.insertCell().textContent = `${format(share * 100)}%`;
+                row.insertCell().textContent = format(points / roundCount);
+            }
+
+            const stack = charts.querySelector('.math-stats-stack');
+            stack.style.gridTemplateRows = [...difficulties.values()]
+                .reverse().map(points => `minmax(min-content, ${points}fr)`).join(' ');
+            let cumulative = 0;
+            for (const [level, points] of difficulties) {
+                cumulative += points;
+                const segment = document.createElement('li');
+                segment.className = 'math-stats-segment';
+                segment.dataset.level = level;
+                const name = document.createElement('strong');
+                name.textContent = level;
+                const score = document.createElement('span');
+                score.textContent = `${format(cumulative / roundCount)} 分`;
+                if (level !== '基本') score.textContent += `（${format(points / roundCount)} 分）`;
+                segment.append(name, score);
+                stack.prepend(segment);
+            }
+            container.replaceChildren(title, charts);
+        }
+
         async function loadMath() {
             const container = document.getElementById('mathContainer');
             const unitSelect = document.getElementById('unitSelect');
@@ -1008,11 +1270,13 @@
                 const [data, index] = await Promise.all([questionsResponse.json(), indexResponse.text()]);
                 const bank = applyMathIndex(data, index);
                 const { units, questions } = bank;
+                const statisticsSelect = document.getElementById('statisticsSelect');
                 let selectedDifficulty = difficultySelect.value;
                 const findQuestionCard = id => container.querySelector(`[data-question-id="${CSS.escape(id)}"]`);
                 const refreshQuestionEdits = openSolutionId => {
                     const scrollTop = container.scrollTop;
-                    show();
+                    if (statisticsSelect.selectedIndex >= 0) showStatistics();
+                    else show();
                     if (openSolutionId) findQuestionCard(openSolutionId)?.querySelector('.math-toggle-solution').click();
                     container.scrollTop = scrollTop;
                 };
@@ -1086,12 +1350,11 @@
                     return input;
                 });
                 const answerSelect = document.getElementById('answerSelect');
+                const officialQuestions = questions.filter(({ round }) => /^第.+回$/.test(round));
+                const statisticsRounds = [...new Set(officialQuestions.map(({ round }) => round))];
                 let reviewing = false;
                 let selectedUnit = '';
-                ANSWER_PDFS.forEach((pdf, index) => answerSelect.add(new Option(pdf.title, String(index))));
-                answerSelect.onchange = () => {
-                    const pdf = ANSWER_PDFS[answerSelect.selectedIndex];
-                    if (!pdf) return show();
+                const showViewer = render => {
                     closeEditor();
                     unitSelect.selectedIndex = -1;
                     reviewing = false;
@@ -1100,16 +1363,37 @@
                     difficultySelect.selectedIndex = -1;
                     roundTrigger.disabled = false;
                     showRoundPanel(false);
-                    renderAnswerPdf(pdf, container);
+                    render();
                     container.scrollTop = 0;
                 };
+                ANSWER_PDFS.forEach((pdf, index) => answerSelect.add(new Option(pdf.title, String(index))));
+                answerSelect.onchange = () => {
+                    const pdf = ANSWER_PDFS[answerSelect.selectedIndex];
+                    if (!pdf) return show();
+                    statisticsSelect.selectedIndex = -1;
+                    showViewer(() => renderAnswerPdf(pdf, container));
+                };
                 answerSelect.disabled = false;
+                const showStatistics = () => {
+                    const round = statisticsSelect.value;
+                    const selected = round ? officialQuestions.filter(question => question.round === round) : officialQuestions;
+                    answerSelect.selectedIndex = -1;
+                    pdfRenderToken++;
+                    showViewer(() => renderMathStatistics(round, selected, round ? 1 : statisticsRounds.length, units, container));
+                };
+                if (statisticsRounds.length) {
+                    statisticsSelect.add(new Option('平均', ''));
+                    statisticsRounds.forEach(round => statisticsSelect.add(new Option(round, round)));
+                    statisticsSelect.onchange = showStatistics;
+                    statisticsSelect.disabled = false;
+                }
                 const matchesDifficulty = question => selectedDifficulty === 'starred'
                     ? starred.has(question.id)
                     : !selectedDifficulty || question.difficulty === selectedDifficulty;
                 const show = () => {
                     closeEditor();
                     answerSelect.selectedIndex = -1;
+                    statisticsSelect.selectedIndex = -1;
                     pdfRenderToken++;
                     difficultySelect.disabled = false;
                     difficultySelect.value = selectedDifficulty;
@@ -1161,7 +1445,7 @@
                 roundChoices.forEach(choice => { choice.onchange = show; });
                 roundTrigger.onclick = () => {
                     const open = roundPanel.hidden;
-                    if (answerSelect.selectedIndex >= 0) show();
+                    if (answerSelect.selectedIndex >= 0 || statisticsSelect.selectedIndex >= 0) show();
                     showRoundPanel(open);
                 };
                 document.addEventListener('click', event => {
