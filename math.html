@@ -775,12 +775,43 @@
             gap: 10px;
         }
 
+        .math-pdf-page {
+            position: relative;
+            container-type: inline-size;
+        }
+
         .math-pdf-viewer canvas {
             display: block;
             width: 100%;
             height: auto;
             border-radius: 6px;
             background: #fff;
+        }
+
+        .math-pdf-labels {
+            position: absolute;
+            transform: translateY(-50%);
+            display: flex;
+            align-items: center;
+            gap: 0.35em;
+            font-size: clamp(12px, 2.4cqi, 20px);
+            line-height: 1;
+            white-space: nowrap;
+        }
+
+        .math-pdf-labels > span {
+            padding: 0.1em 0.35em;
+            font-size: inherit;
+        }
+
+        @container (max-width: 320px) {
+            .math-pdf-labels {
+                line-height: 0.9;
+            }
+
+            .math-pdf-labels > span {
+                padding-block: 0;
+            }
         }
 
         .math-stats {
@@ -1044,7 +1075,49 @@
             return pdfjsLib;
         }
 
-        async function renderAnswerPdf(pdf, container) {
+        function findAnswerHeadings(items, questions, hasVisibleBadge) {
+            const textItems = items.filter(item => item.str?.trim());
+            const headings = new Map();
+
+            for (const item of textItems) {
+                const [x, y] = item.transform.slice(4);
+                const text = item.str.trim();
+                const number = Number(text);
+                // The answer templates draw the question number in a badge near the left margin.
+                if (!/^\d+$/.test(text) || !questions.has(number) || x < 54 || x > 63) continue;
+
+                const row = textItems.filter(({ transform }) => transform[4] >= 70 && Math.abs(transform[5] - y) < 0.5)
+                    .sort((a, b) => a.transform[4] - b.transform[4]);
+                const first = row[0];
+                if (!first || first.transform[4] > 120) continue;
+
+                let title = '';
+                let right = first.transform[4];
+                for (const word of row) {
+                    const left = word.transform[4];
+                    if (left < right - 1) continue;
+                    if (left > right + 5) break;
+                    title += word.str;
+                    right = left + word.width;
+                }
+                if (!/^(?:答案\s*[(（：:]|題目有疑義|原題四個等式均成立)/.test(title)) continue;
+
+                const candidates = headings.get(number) ?? [];
+                if (!candidates.some(candidate => candidate.baseline === y)) {
+                    candidates.push({ baseline: y, badgeX: x - 3, x: right + 8, y: y + first.height * 0.35 });
+                    headings.set(number, candidates);
+                }
+            }
+
+            return Array.from(headings, ([number, candidates]) => {
+                // Revised PDFs can retain shifted text underneath the visible heading.
+                candidates.sort((a, b) => b.baseline - a.baseline);
+                const visible = candidates.length > 1 ? candidates.find(hasVisibleBadge) : candidates[0];
+                return [number, visible ?? candidates[0]];
+            }).sort((a, b) => b[1].baseline - a[1].baseline);
+        }
+
+        async function renderAnswerPdf(pdf, container, questions) {
             const token = ++pdfRenderToken;
             container.innerHTML = '';
             const viewer = document.createElement('div');
@@ -1061,28 +1134,78 @@
             viewer.append(titleEl, status);
             container.appendChild(viewer);
 
+            let loadingTask;
+            const remaining = new Map(questions.filter(question => question.round === pdf.title)
+                .map(question => [question.number, question]));
             try {
                 const lib = await loadPdfjs();
-                const doc = await lib.getDocument({ url: `${pdf.file}?revision=${pdf.revision ?? 1}` }).promise;
-                if (token !== pdfRenderToken) return doc.destroy();
+                if (token !== pdfRenderToken) return;
+                loadingTask = lib.getDocument({ url: `${pdf.file}?revision=${pdf.revision ?? 1}` });
+                const doc = await loadingTask.promise;
+                if (token !== pdfRenderToken) return;
                 status.remove();
                 const cssWidth = viewer.clientWidth;
                 const dpr = Math.min(window.devicePixelRatio || 1, 3);
                 for (let i = 1; i <= doc.numPages; i++) {
                     const page = await doc.getPage(i);
-                    if (token !== pdfRenderToken) return doc.destroy();
+                    if (token !== pdfRenderToken) return;
                     const base = page.getViewport({ scale: 1 });
                     const viewport = page.getViewport({ scale: (cssWidth / base.width) * dpr });
+                    const pageEl = document.createElement('div');
+                    pageEl.className = 'math-pdf-page';
                     const canvas = document.createElement('canvas');
                     canvas.width = Math.floor(viewport.width);
                     canvas.height = Math.floor(viewport.height);
                     canvas.setAttribute('aria-label', `${pdf.title} 解答 第 ${i} 頁`);
-                    viewer.appendChild(canvas);
-                    await page.render({ canvas, canvasContext: canvas.getContext('2d'), viewport }).promise;
+                    pageEl.appendChild(canvas);
+                    const context = canvas.getContext('2d');
+                    await page.render({ canvas, canvasContext: context, viewport }).promise;
+                    if (token !== pdfRenderToken) return;
+                    const { items } = await page.getTextContent().catch(error => {
+                        console.warn('無法讀取解答 PDF 的題號', error);
+                        return { items: [] };
+                    });
+                    if (token !== pdfRenderToken) return;
+
+                    const hasVisibleBadge = ({ badgeX, y }) => {
+                        const [left, top] = viewport.convertToViewportPoint(badgeX, y);
+                        const [red, green, blue] = context.getImageData(Math.floor(left), Math.floor(top), 1, 1).data;
+                        return blue > green && green > red && red < 150;
+                    };
+                    for (const [number, heading] of findAnswerHeadings(items, remaining, hasVisibleBadge)) {
+                        const { difficulty, categories } = remaining.get(number);
+                        const [x, y] = base.convertToViewportPoint(heading.x, heading.y);
+                        const labels = document.createElement('div');
+                        labels.className = 'math-pdf-labels';
+                        labels.style.left = `${x / base.width * 100}%`;
+                        labels.style.top = `${y / base.height * 100}%`;
+                        labels.setAttribute('role', 'group');
+                        labels.setAttribute('aria-label', `第 ${number} 題，難度 ${difficulty}，分類 ${categories.join('、')}`);
+                        const level = document.createElement('span');
+                        level.className = 'math-difficulty';
+                        level.dataset.level = difficulty;
+                        level.textContent = difficulty;
+                        const categoryList = document.createElement('span');
+                        categoryList.className = 'math-category';
+                        categoryList.textContent = categories.join('、');
+                        labels.append(level, categoryList);
+                        pageEl.appendChild(labels);
+                        remaining.delete(number);
+                    }
+                    viewer.appendChild(pageEl);
+                }
+                if (remaining.size) {
+                    status.textContent = '部分題目的難度與分類無法定位';
+                    titleEl.after(status);
                 }
             } catch (err) {
                 console.error(err);
-                if (token === pdfRenderToken) status.textContent = '❌ 無法顯示解答 PDF';
+                if (token === pdfRenderToken) {
+                    status.textContent = '❌ 無法顯示解答 PDF';
+                    titleEl.after(status);
+                }
+            } finally {
+                await loadingTask?.destroy();
             }
         }
 
@@ -1371,7 +1494,7 @@
                     const pdf = ANSWER_PDFS[answerSelect.selectedIndex];
                     if (!pdf) return show();
                     statisticsSelect.selectedIndex = -1;
-                    showViewer(() => renderAnswerPdf(pdf, container));
+                    showViewer(() => renderAnswerPdf(pdf, container, questions));
                 };
                 answerSelect.disabled = false;
                 const showStatistics = () => {
