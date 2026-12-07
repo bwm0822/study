@@ -1,11 +1,11 @@
 ---
 name: release-study
-description: 在 study 專案單獨收到「更新」或叫用 $release-study 時執行發布。依使用者時區更新日期版號，遞增 service-worker 快取版本，提交發布相關變更並推送至目前分支的上游。
+description: 在 study 專案單獨收到「發布」或叫用 $release-study 時執行發布。依使用者時區更新日期版號，遞增 service-worker 快取版本，提交發布相關變更並推送至目前分支的上游。
 ---
 
 # 發布 study
 
-單獨輸入「更新」或叫用 `$release-study` 即授權本次升版、提交及一般推送，直接執行。只要求「更新版號」時，依 `AGENTS.md` 更新首頁與快取版號。
+單獨輸入「發布」或叫用 `$release-study` 即授權本次升版、提交及一般推送，直接執行。只要求「更新版號」時，依 `AGENTS.md` 更新首頁與快取版號。
 
 1. 讀取 `AGENTS.md` 的 Release version 規則。查閱 Git 狀態、既有暫存、目前分支的上游及待推送提交，抓取上游以核對是否可正常推送。確認本次發布的檔案範圍，將本機工具設定、暫存筆記和無關修改留在工作區。遇有會一起推送但範圍不明的提交或同檔混合改動，先釐清範圍。
 2. 依使用者時區的當日日期更新 `index.html` 中 `showAbout()` 的日期版號。同一天接續使用 `.a`、`.b` 等後綴。同時遞增 `service-worker.js` 的 `CACHE_VERSION` 最後一段。

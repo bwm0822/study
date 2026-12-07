@@ -27,13 +27,17 @@ Pages:
 ```bash
 npm start                 # serve the static site (http-server) on http://localhost:8000
 node script/run.js        # regenerate json/english.json and json/chinese.json from docs/*.xlsx
-node script/convert_en.js # regenerate only json/english.json
+node script/convert_en.js # regenerate json/english.json and json/pronunciation-rules.json
 node script/convert_ch.js # regenerate only json/chinese.json (成語/文章/改錯/特殊發音 + json/pronunciation.js data)
 node script/encrypt-token-simple.js  # interactive encrypt/decrypt for the GitHub PAT baked into index.html
 ```
 
 There is no test suite and no linter configured. `npm run convert` in `package.json` is stale (points
 at a nonexistent `convert.js` at the repo root) — use `node script/run.js` instead.
+
+## 全民英檢單字圖片匯入
+
+收到全民英檢英文單字表的照片、截圖或掃描圖時，讀取 [import-gept-vocab-photos](.agents/skills/import-gept-vocab-photos/SKILL.md)，先詢問是否執行。標題被裁掉但仍能辨識為全民英檢單字表時也要詢問。使用者同意後先預覽整批，確認表格後才追加到「全民英檢-補充1」工作表並更新網頁資料。匯入與驗證成功後，自動發布本批單字和版號變更。
 
 ## 數學題庫匯入
 
@@ -105,7 +109,7 @@ append `.a`, then increment to `.b`, `.c`, and so on. For example, `2026.11.19` 
 As part of the same release update, increment the patch number in `service-worker.js`'s
 `CACHE_VERSION`. A request to update the release version authorizes both changes.
 
-Entering `更新` by itself or invoking `$release-study` runs the release workflow in
+Entering `發布` by itself or invoking `$release-study` runs the release workflow in
 `.agents/skills/release-study/SKILL.md`, including the release commit and push to the configured
 upstream. A request limited to updating the version uses the version changes above.
 
