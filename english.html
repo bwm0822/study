@@ -4150,6 +4150,7 @@
                                 sound.audio = item.audio;
                                 sound.gain = item.gain;
                             }
+                            if (item.afterS) sound.afterS = item.afterS;
                             if (item.position === 'pre') sound.preVowel = item;
                             if (item.position === 'post') sound.postVowel = item;
                             kkSounds.set(item.symbol, sound);
@@ -4202,8 +4203,14 @@
             const word = document.createElement('span');
             word.className = 'kk-word';
             // 原有的分隔與重音記號優先於推估的音節邊界。
-            const syllables = phonetic.split(/[\s.·-]+|(?=[ˈˌˋˏ',])/u).filter(Boolean).flatMap(splitKKSyllables);
-            syllables.forEach(symbols => {
+            const syllables = phonetic.split(/[\s.·-]+|(?=[ˈˌˋˏ',])/u).filter(Boolean).flatMap(part => {
+                const groups = splitKKSyllables(part);
+                return groups.map((symbols, index) => ({
+                    symbols,
+                    precedingSymbol: groups[index - 1]?.slice(-1)[0]
+                }));
+            });
+            syllables.forEach(({ symbols, precedingSymbol }) => {
                 const syllable = document.createElement('span');
                 syllable.className = 'kk-syllable';
                 const nucleus = symbols.findIndex(isKKSyllableNucleus);
@@ -4222,7 +4229,9 @@
                         event.stopPropagation();
                         const afterVowel = (nucleus >= 0 && index > nucleus) || symbol.endsWith('̩');
                         const position = afterVowel ? 'postVowel' : 'preVowel';
-                        const playback = sound[position] ?? sound;
+                        const previousSymbol = symbols[index - 1] ?? precedingSymbol;
+                        const afterS = previousSymbol === 's' ? kkSounds.get(sound.afterS) : undefined;
+                        const playback = afterS ?? sound[position] ?? sound;
                         playKKAudio(playback, null, button);
                     };
                     syllable.append(button);

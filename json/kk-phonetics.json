@@ -21,9 +21,9 @@
     { "symbol": "ɔɪ", "exampleWord": "boy [bɔɪ]、toy [tɔɪ]", "audio": "docs/kk/ɔɪ.mp3", "gain": 2.818 }
   ],
   "子音": [
-    { "symbol": "p", "exampleWord": "pen [pɛn]、park [pɑrk]", "audio": "docs/kk/p.mp3", "gain": 10 },
+    { "symbol": "p", "exampleWord": "pen [pɛn]、park [pɑrk]", "audio": "docs/kk/p.mp3", "gain": 10, "afterS": "b" },
     { "symbol": "b", "exampleWord": "book [bʊk]、ball [bɔl]", "audio": "docs/kk/b.mp3", "gain": 3.311 },
-    { "symbol": "t", "exampleWord": "top [tɑp]、table [ˈtebl̩]", "audio": "docs/kk/t.mp3", "gain": 3.235 },
+    { "symbol": "t", "exampleWord": "top [tɑp]、table [ˈtebl̩]", "audio": "docs/kk/t.mp3", "gain": 3.235, "afterS": "d" },
     { "symbol": "d", "exampleWord": "dog [dɔg]、door [dɔr]", "audio": "docs/kk/d.mp3", "gain": 3.162 },
     { "symbol": "k", "exampleWord": "cat [kæt]、key [ki]", "audio": "docs/kk/k.mp3", "gain": 4.841 },
     { "symbol": "g", "exampleWord": "go [go]、gate [get]", "audio": "docs/kk/ɡ.mp3", "gain": 1.927 },
@@ -43,9 +43,9 @@
     { "symbol": "n", "position": "pre", "exampleWord": "no [no]", "audio": "docs/kk/n-pre.mp3", "gain": 2.761 },
     { "symbol": "n", "position": "post", "exampleWord": "ten [tɛn]", "audio": "docs/kk/n-post.mp3", "gain": 2.828 },
     { "symbol": "ŋ", "exampleWord": "sing [sɪŋ]、king [kɪŋ]", "audio": "docs/kk/ŋ.mp3", "gain": 3.981 },
-    { "symbol": "l", "position": "pre", "exampleWord": "leg [lɛg]", "spokenWord": "the", "audio": "docs/kk/the-weak.mp3", "gain": 1.73 },
-    { "symbol": "l", "position": "post", "exampleWord": "ball [bɔl]", "audio": "docs/kk/l.mp3", "gain": 4.841 },
-    { "symbol": "r", "position": "pre", "exampleWord": "red [rɛd]", "audio": "docs/kk/r-pre.mp3", "gain": 2.767 },
+    { "symbol": "l", "position": "pre", "exampleWord": "leg [lɛg]", "audio": "docs/kk/l-pre.mp3", "gain": 4.519 },
+    { "symbol": "l", "position": "post", "exampleWord": "ball [bɔl]", "audio": "docs/kk/l-post.mp3", "gain": 4.831 },
+    { "symbol": "r", "position": "pre", "exampleWord": "red [rɛd]", "audio": "docs/kk/r-pre.mp3", "gain": 1 },
     { "symbol": "r", "position": "post", "exampleWord": "car [kɑr]", "audio": "docs/kk/r-post.mp3", "gain": 5 },
     { "symbol": "w", "exampleWord": "wet [wɛt]、win [wɪn]", "audio": "docs/kk/w.mp3", "gain": 1.678 },
     { "symbol": "j", "exampleWord": "yes [jɛs]、year [jɪr]", "audio": "docs/kk/j.mp3", "gain": 2.54 }
