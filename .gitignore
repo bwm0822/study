@@ -33,3 +33,5 @@ temp/
 ~*.xlsx
 ~*.xlsm
 .inbox/
+
+mp3/
