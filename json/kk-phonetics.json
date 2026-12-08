@@ -49,5 +49,9 @@
     { "symbol": "r", "position": "post", "exampleWord": "car [kɑr]", "audio": "docs/kk/r-post.mp3", "gain": 5 },
     { "symbol": "w", "exampleWord": "wet [wɛt]、win [wɪn]", "audio": "docs/kk/w.mp3", "gain": 1.678 },
     { "symbol": "j", "exampleWord": "yes [jɛs]、year [jɪr]", "audio": "docs/kk/j.mp3", "gain": 2.54 }
+  ],
+  "雙子音": [
+    { "symbol": "tr", "exampleWord": "tree [tri]、train [tren]", "audio": "docs/kk/tr.mp3", "gain": 3.981 },
+    { "symbol": "dr", "exampleWord": "drive [draɪv]、drum [drʌm]", "audio": "docs/kk/dr.mp3", "gain": 2.213 }
   ]
 }

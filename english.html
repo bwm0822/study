@@ -2681,6 +2681,7 @@
         let selectedTags = new Map(); // {sheetName: Set<tag>}
         let currentMode = 'normal'; // 'normal' or 'review' or 'quiz'
         let searchKeyword = ''; // 搜尋關鍵詞
+        const KK_PHONETIC_GROUPS = ['母音', '雙母音', '子音', '雙子音'];
         let kkPhoneticsRequest = null;
         const kkSounds = new Map();
         let kkSoundPattern;
@@ -4142,10 +4143,11 @@
             kkPhoneticsRequest ??= fetch('./json/kk-phonetics.json')
                 .then(response => response.json())
                 .then(data => {
-                    for (const group of ['母音', '雙母音', '子音']) {
-                        for (const item of data[group]) {
+                    for (const group of KK_PHONETIC_GROUPS) {
+                        const vowel = group === '母音' || group === '雙母音';
+                        for (const item of data[group] ?? []) {
                             if (!item.audio) continue;
-                            const sound = kkSounds.get(item.symbol) ?? { vowel: group !== '子音' };
+                            const sound = kkSounds.get(item.symbol) ?? { vowel };
                             if (!item.spokenWord && (!sound.audio || item.position !== 'post')) {
                                 sound.audio = item.audio;
                                 sound.gain = item.gain;
@@ -4286,7 +4288,7 @@
 
             const data = await loadKKPhonetics();
 
-            ['母音', '雙母音', '子音'].forEach(groupName => {
+            KK_PHONETIC_GROUPS.forEach(groupName => {
                 const items = data[groupName];
                 if (!items || items.length === 0) return;
 
