@@ -1676,12 +1676,9 @@
             max-width: 260px;
         }
 
-        .kk-pronunciation {
-            white-space: pre-wrap;
-        }
-
         .kk-syllable {
             --kk-syllable-color: #ffa500;
+            --kk-consonant-color: #d2a376;
             display: inline-block;
             max-width: 100%;
             color: var(--kk-syllable-color);
@@ -1689,6 +1686,7 @@
 
         .kk-syllable:nth-child(even) {
             --kk-syllable-color: #9ed4ff;
+            --kk-consonant-color: #8baac4;
         }
 
         .kk-sound {
@@ -1696,17 +1694,17 @@
             border: 0;
             border-radius: 3px;
             background: transparent;
-            color: inherit;
+            color: var(--kk-consonant-color);
             font: inherit;
             line-height: 1.2;
-            min-width: max(1em, 24px);
             min-height: 24px;
-            padding: 2px 1px;
+            padding: 2px 0;
             vertical-align: baseline;
             cursor: pointer;
         }
 
         .kk-vowel {
+            color: inherit;
             font-weight: 700;
         }
 
@@ -2666,9 +2664,6 @@
         const kkSounds = new Map();
         let kkSoundPattern;
         let stopKKAudio = null;
-        const kkOnsetClusters = /^(?:[pbtdkgɡfθʃ]r|[pbkɡgfs]l|[tdkɡgθʃ]w|[pbtdkɡgfvmnslh]j|s(?:p[lr]?|t[rw]?|k[lrw]?|[fmnw]))$/u;
-        const kkStressMark = /^[ˈˌˋˏ',]/u;
-        const kkCheckedVowel = /^[ɪɛæʌʊ]$/u;
         let pronunciationRulesData = null; // 發音規則快取
         let grammarData = null; // 文法資料快取
         let grammarUnitElements = {}; // {tag: 該單元標題的 DOM 元素}，供下拉選單跳轉
@@ -4128,16 +4123,8 @@
                 if (!kkSounds.get(symbols[i])?.vowel && !symbols[i].endsWith('̩')) continue;
                 if (previousNucleus >= 0) {
                     const firstConsonant = previousNucleus + 1;
-                    let boundary = firstConsonant;
-                    // 推估未標註的音節時，先取英語允許的最長音節首子音組合。
-                    while (i - boundary > 1 && !kkOnsetClusters.test(symbols.slice(boundary, i).join(''))) {
-                        boundary++;
-                    }
-                    const stressed = kkStressMark.test(symbols[start]);
-                    const checkedVowel = kkCheckedVowel.test(kkSounds.get(symbols[previousNucleus])?.symbol);
-                    if (stressed && checkedVowel && boundary === firstConsonant && boundary < i) {
-                        boundary++;
-                    }
+                    // 子音對半分。遇到奇數，後一音節多帶一個。
+                    const boundary = firstConsonant + Math.floor((i - firstConsonant) / 2);
                     syllables.push(symbols.slice(start, boundary));
                     start = boundary;
                 }
@@ -4160,16 +4147,14 @@
             const syllables = text.split(/[\s.·-]+|(?=[ˈˌˋˏ',])/u).filter(Boolean).flatMap(splitKKSyllables);
             const content = document.createDocumentFragment();
             if (wrapped) content.append(wrapped[1], ' ');
-            syllables.forEach((symbols, syllableIndex) => {
-                if (syllableIndex) content.append('  ');
+            syllables.forEach(symbols => {
                 if (symbols.length === 1 && symbols[0] === '/') {
-                    content.append('/');
+                    content.append(' / ');
                     return;
                 }
                 const syllable = document.createElement('span');
                 syllable.className = 'kk-syllable';
-                symbols.forEach((symbol, index) => {
-                    if (index && !(index === 1 && kkStressMark.test(symbols[0]))) syllable.append(' ');
+                symbols.forEach(symbol => {
                     const sound = kkSounds.get(symbol);
                     if (!sound) {
                         syllable.append(symbol);
@@ -4189,7 +4174,6 @@
                 content.append(syllable);
             });
             if (wrapped) content.append(' ', wrapped[3]);
-            container.classList.add('kk-pronunciation');
             container.replaceChildren(content);
         }
 
