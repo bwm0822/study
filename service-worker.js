@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'app-v1.0.76';
+const CACHE_VERSION = 'app-v1.0.77';
 const CACHE_STATIC = `${CACHE_VERSION}-static`;
 const mathDataUrls = [
   'json/math.json',
@@ -220,21 +220,15 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // KK 音檔先向伺服器驗證，離線再使用快取。其他靜態資源優先使用快取。
-  const kkAudioPath = new URL('docs/kk/', self.registration.scope).pathname;
-  const refreshKKAudio = url.pathname.startsWith(kkAudioPath) && url.pathname.endsWith('.mp3');
-
+  // 靜態資源 - 快取優先，失敗才用網路
   event.respondWith(
     caches.match(request).then((cachedResponse) => {
-      if (cachedResponse && !refreshKKAudio) {
+      if (cachedResponse) {
         return cachedResponse;
       }
 
-      return fetch(request, refreshKKAudio ? { cache: 'no-cache' } : undefined)
+      return fetch(request)
         .then((response) => {
-          if (refreshKKAudio && !response.ok && cachedResponse) {
-            return cachedResponse;
-          }
           if (response && response.status === 200) {
             const copy = response.clone();
             caches.open(CACHE_STATIC).then((cache) => cache.put(request, copy));
@@ -242,7 +236,8 @@ self.addEventListener('fetch', (event) => {
           return response;
         })
         .catch(() => {
-          return cachedResponse ?? new Response(null, { status: 204 });
+          // 快取無且網路失敗
+          return new Response('', { status: 204 });
         });
     })
   );
