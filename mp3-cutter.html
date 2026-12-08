@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MP3 剪輯工具</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --background: #10171c;
+            --panel: #182329;
+            --border: #32434c;
+            --muted: #a1b4bd;
+            --text: #edf5f5;
+            --accent: #75edcc;
+            --selection: #f1ba75;
+            --error: #ffc3b8;
+            font-family: system-ui, "Microsoft JhengHei", sans-serif;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+        [hidden] { display: none !important; }
+
+        body {
+            margin: 0;
+            color: var(--text);
+            background: radial-gradient(ellipse 52rem 24rem at 50% 0, #19333a, transparent), var(--background);
+            min-height: 100vh;
+        }
+
+        main {
+            width: min(100% - 2rem, 66rem);
+            margin: auto;
+            padding: clamp(1.75rem, 6vw, 4rem) 0 2rem;
+        }
+
+        h1, h2, p { margin: 0; }
+        h1 { font-size: clamp(1.9rem, 5vw, 2.9rem); letter-spacing: -.06em; }
+        h2 { font-size: 1.05rem; }
+        small { color: var(--muted); }
+
+        .page-heading, .panel-heading, .source, .range-controls, .clip, .actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: .8rem;
+        }
+
+        .page-heading { flex-wrap: wrap; margin-bottom: 1.4rem; }
+
+        .panel, .source {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: .85rem;
+        }
+
+        .source, .panel { padding: clamp(.85rem, 3vw, 1.35rem); margin-bottom: .9rem; }
+        .source { border-style: dashed; }
+        .source.is-dragging { border-color: var(--accent); background: #203f40; }
+        .source-info { min-width: 0; }
+        #file-name { overflow-wrap: anywhere; font-weight: 650; }
+        #file-info { display: block; margin-top: .15rem; }
+        #status { margin: .45rem 0 .95rem; color: var(--muted); font-size: .875rem; }
+        #status:empty { margin: 0; }
+        #status.error, #range-error { color: var(--error); }
+
+        button, input { font: inherit; }
+        button {
+            min-height: 2.5rem;
+            border: 1px solid var(--border);
+            border-radius: .45rem;
+            padding: .35rem .7rem;
+            color: var(--text);
+            background: #26363f;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        button:hover:not(:disabled) { border-color: var(--accent); }
+        button:disabled { opacity: .45; cursor: default; }
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+        .primary {
+            background: var(--accent);
+            color: #102922;
+            border-color: transparent;
+            font-weight: 750;
+        }
+
+        .primary:hover:not(:disabled) { background: #a4f7df; }
+
+        .timeline {
+            margin-top: .8rem;
+            height: clamp(9rem, 24vw, 15rem);
+            position: relative;
+            background: #101c23;
+            border: 1px solid var(--border);
+            border-radius: .55rem;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        .timeline.ready { cursor: crosshair; touch-action: none; }
+        .timeline > * { pointer-events: none; }
+        #waveform, #markers { position: absolute; inset: 0; width: 100%; height: 100%; }
+        #wave-hint { display: grid; position: absolute; inset: 0; place-items: center; padding: 1rem; text-align: center; color: var(--muted); }
+
+        .saved-marker, #selection, #playhead { position: absolute; }
+        .saved-marker { height: 5px; top: 0; background: var(--accent); opacity: .65; }
+
+        #selection {
+            inset-block: 0;
+            border-inline: 2px solid var(--selection);
+            background: #f1ba7525;
+        }
+
+        #selection::before, #selection::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            translate: 0 -50%;
+            width: .35rem;
+            height: 1.45rem;
+            border-radius: .2rem;
+            background: var(--selection);
+        }
+
+        #selection::before { left: 0; }
+        #selection::after { right: 0; }
+        #playhead { inset-block: 0; width: 2px; background: #fff; }
+
+        #ruler {
+            min-height: 1.3rem;
+            display: flex;
+            justify-content: space-between;
+            gap: .2rem;
+            margin: .45rem 0 .7rem;
+        }
+
+        #ruler, .time-field input, .clip-time, #range-length {
+            font-family: ui-monospace, Consolas, monospace;
+        }
+
+        #ruler, .clip-time, #range-length { font-size: .81rem; color: var(--muted); }
+        .range-controls { flex-wrap: wrap; justify-content: flex-start; }
+        .time-field { display: grid; gap: .28rem; min-width: 0; flex: 0 1 7.4rem; font-size: .85rem; color: var(--muted); }
+        .time-field input, .clip-name {
+            border: 1px solid var(--border);
+            border-radius: .38rem;
+            padding: .5rem .55rem;
+            width: 100%;
+            color: var(--text);
+            background: #101c23;
+        }
+
+        .time-control {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 1.75rem;
+        }
+
+        .time-control input {
+            border-start-end-radius: 0;
+            border-end-end-radius: 0;
+        }
+
+        .time-control input:focus-visible, .time-steps button:focus-visible {
+            position: relative;
+            z-index: 1;
+            outline-offset: -2px;
+        }
+
+        .time-steps { display: grid; grid-template-rows: 1fr 1fr; }
+
+        .time-steps button {
+            min-height: 1.5rem;
+            padding: 0;
+            border-radius: 0 .38rem 0 0;
+            border-inline-start: 0;
+            font-size: .65rem;
+            line-height: 1;
+        }
+
+        .time-steps button + button {
+            border-top: 0;
+            border-radius: 0 0 .38rem 0;
+        }
+
+        #range-error { margin-top: .55rem; font-size: .85rem; }
+        #range-length { align-self: end; padding-bottom: .55rem; }
+        .range-controls .actions { margin: auto 0 0 auto; }
+        .actions { justify-content: flex-end; flex-wrap: wrap; gap: .42rem; }
+
+        #clips { list-style: none; padding: 0; margin: .65rem 0 0; }
+        #clips:empty { margin: 0; }
+        #empty-clips { margin-top: .65rem; color: var(--muted); font-size: .875rem; }
+        .clip { padding: .65rem .3rem; border-top: 1px solid var(--border); }
+        .clip.is-selected { border-top-color: var(--selection); }
+        .clip-info { flex: 1 1 10rem; min-width: 0; }
+        .clip-name { max-width: 18rem; }
+        .clip-time { display: block; margin-top: .3rem; overflow-wrap: anywhere; }
+        footer { text-align: right; font-size: .78rem; }
+        footer a { color: var(--muted); }
+
+        @media (max-width: 38rem) {
+            .clip { align-items: stretch; flex-direction: column; }
+            .clip-info { flex-basis: auto; }
+            .clip-name { max-width: none; }
+            .range-controls .actions { flex-basis: 100%; justify-content: flex-start; }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <header class="page-heading">
+            <h1>MP3 剪輯工具</h1>
+            <small>音檔在此裝置處理</small>
+        </header>
+
+        <div class="source" id="drop-zone">
+            <div class="source-info">
+                <p id="file-name">拖入 MP3 音檔</p>
+                <small id="file-info"></small>
+            </div>
+            <input id="file-input" type="file" accept=".mp3,audio/mpeg" hidden>
+            <button id="choose-file" class="primary" type="button">選擇 MP3</button>
+        </div>
+        <p id="status" role="status" aria-live="polite"></p>
+
+        <section class="panel" aria-labelledby="editor-heading">
+            <header class="panel-heading">
+                <div>
+                    <h2 id="editor-heading">波形</h2>
+                    <small id="wave-instructions" hidden>拖曳選段，拉動兩側微調</small>
+                </div>
+                <button id="play-original" type="button" disabled>播放原音</button>
+            </header>
+            <div class="timeline" id="timeline" aria-label="音訊波形，可拖曳選取範圍">
+                <canvas id="waveform" aria-hidden="true"></canvas>
+                <div id="markers" aria-hidden="true"></div>
+                <div id="selection" aria-hidden="true" hidden></div>
+                <div id="playhead" aria-hidden="true" hidden></div>
+                <p id="wave-hint">選擇音檔後，拖曳波形選取範圍。</p>
+            </div>
+            <div id="ruler" aria-hidden="true"></div>
+            <div class="range-controls">
+                <div class="time-field">
+                    <label for="range-start">起點（秒）</label>
+                    <div class="time-control">
+                        <input id="range-start" type="text" inputmode="decimal" aria-describedby="range-error" disabled>
+                        <div class="time-steps">
+                            <button type="button" aria-controls="range-start" aria-label="起點增加 0.1 秒" data-direction="1" disabled>▲</button>
+                            <button type="button" aria-controls="range-start" aria-label="起點減少 0.1 秒" data-direction="-1" disabled>▼</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="time-field">
+                    <label for="range-end">終點（秒）</label>
+                    <div class="time-control">
+                        <input id="range-end" type="text" inputmode="decimal" aria-describedby="range-error" disabled>
+                        <div class="time-steps">
+                            <button type="button" aria-controls="range-end" aria-label="終點增加 0.1 秒" data-direction="1" disabled>▲</button>
+                            <button type="button" aria-controls="range-end" aria-label="終點減少 0.1 秒" data-direction="-1" disabled>▼</button>
+                        </div>
+                    </div>
+                </div>
+                <output id="range-length" aria-label="選取長度"></output>
+                <div class="actions">
+                    <button id="play-selection" type="button" disabled>預聽選取</button>
+                    <button id="add-clip" class="primary" type="button" disabled>加入片段</button>
+                </div>
+            </div>
+            <p id="range-error" role="status" hidden></p>
+        </section>
+
+        <section class="panel" aria-labelledby="clips-heading">
+            <h2 id="clips-heading">片段</h2>
+            <p id="empty-clips">選取範圍後，按「加入片段」。</p>
+            <ul id="clips"></ul>
+        </section>
+        <footer><a href="./lib/lamejs/LICENSE">MP3 編碼器授權</a></footer>
+    </main>
+
+    <script src="./lib/lamejs/lamejs.iife.js"></script>
+    <script>
+        const fileInput = document.getElementById('file-input');
+        const chooseFile = document.getElementById('choose-file');
+        const dropZone = document.getElementById('drop-zone');
+        const status = document.getElementById('status');
+        const timeline = document.getElementById('timeline');
+        const canvas = document.getElementById('waveform');
+        const markers = document.getElementById('markers');
+        const overlay = document.getElementById('selection');
+        const playhead = document.getElementById('playhead');
+        const ruler = document.getElementById('ruler');
+        const rangeStart = document.getElementById('range-start');
+        const rangeEnd = document.getElementById('range-end');
+        const stepButtons = document.querySelectorAll('.time-steps button');
+        const rangeLength = document.getElementById('range-length');
+        const rangeError = document.getElementById('range-error');
+        const originalButton = document.getElementById('play-original');
+        const selectionButton = document.getElementById('play-selection');
+        const addButton = document.getElementById('add-clip');
+        const clipList = document.getElementById('clips');
+        const emptyClips = document.getElementById('empty-clips');
+        const minimumLength = .001;
+        const timeStep = .1;
+        const sampleRate = 44100;
+
+        let audio;
+        let fileBase;
+        let fileRequest = 0;
+        let peaks;
+        let draft;
+        let selectedClip;
+        let clipNumber = 0;
+        const clips = [];
+        let drag;
+        let audioContext;
+        let playback;
+        let playbackRequest = 0;
+        let playheadFrame;
+        let lastSavedFile;
+        const saveHistory = typeof window.showSaveFilePicker === 'function' ? openSaveHistory() : Promise.resolve(null);
+
+        saveHistory.then(db => {
+            if (!db) return;
+            const load = db.transaction('settings').objectStore('settings').get('last-saved-file');
+            load.onsuccess = () => { lastSavedFile ??= load.result; };
+        }).catch(() => {
+            // 瀏覽器仍可依儲存視窗的固定 ID 記住上次開啟的位置。
+        });
+
+        function openSaveHistory() {
+            return new Promise(resolve => {
+                const open = indexedDB.open('study-mp3-cutter', 1);
+                open.onupgradeneeded = () => open.result.createObjectStore('settings');
+                open.onsuccess = () => resolve(open.result);
+                open.onerror = open.onblocked = () => resolve(null);
+            }).catch(() => null);
+        }
+
+        async function rememberSaveLocation(file) {
+            lastSavedFile = file;
+            try {
+                const db = await saveHistory;
+                if (!db) return;
+                const transaction = db.transaction('settings', 'readwrite');
+                transaction.objectStore('settings').put(file, 'last-saved-file');
+                await new Promise(resolve => {
+                    transaction.oncomplete = transaction.onabort = transaction.onerror = resolve;
+                });
+            } catch {
+                // 暫時無法寫入瀏覽器儲存空間時，仍保留這個分頁的上次位置。
+            }
+        }
+
+        function showStatus(message, isError = false) {
+            status.textContent = message;
+            status.classList.toggle('error', isError);
+        }
+
+        function activeRange() {
+            return selectedClip || draft;
+        }
+
+        function roundTime(seconds) {
+            return Math.round(seconds * 1000) / 1000;
+        }
+
+        function position(seconds) {
+            return (seconds / audio.duration) * 100;
+        }
+
+        function timeLabel(seconds) {
+            const total = Math.round(seconds * 1000);
+            const minutes = Math.floor(total / 60000);
+            const remainder = ((total % 60000) / 1000).toFixed(3).padStart(6, '0');
+            return minutes + ':' + remainder;
+        }
+
+        function placeRegion(element, range) {
+            element.style.left = position(range.start) + '%';
+            element.style.width = position(range.end - range.start) + '%';
+        }
+
+        function makePeaks(buffer) {
+            const bins = new Float32Array(Math.min(buffer.length, 2400));
+            const channels = Array.from({ length: buffer.numberOfChannels }, (_, index) => buffer.getChannelData(index));
+            for (let i = 0; i < bins.length; i++) {
+                const from = Math.floor(i * buffer.length / bins.length);
+                const to = Math.floor((i + 1) * buffer.length / bins.length);
+                const stride = Math.max(1, Math.floor((to - from) / 96));
+                let peak = 0;
+                for (const channel of channels) {
+                    for (let sample = from; sample < to; sample += stride) {
+                        peak = Math.max(peak, Math.abs(channel[sample]));
+                    }
+                }
+                bins[i] = peak;
+            }
+            return bins;
+        }
+
+        function drawWaveform() {
+            const width = timeline.clientWidth;
+            const height = timeline.clientHeight;
+            if (!width || !height) return;
+            const scale = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = Math.round(width * scale);
+            canvas.height = Math.round(height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.scale(scale, scale);
+            const middle = height / 2;
+            ctx.strokeStyle = '#2a3e48';
+            ctx.beginPath();
+            for (let tick = 1; tick < 4; tick++) {
+                const x = width * tick / 4;
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, height);
+            }
+            ctx.moveTo(0, middle);
+            ctx.lineTo(width, middle);
+            ctx.stroke();
+            if (!peaks) return;
+
+            let maxPeak = .01;
+            for (const peak of peaks) maxPeak = Math.max(maxPeak, peak);
+            ctx.strokeStyle = '#75edcc';
+            ctx.beginPath();
+            for (let x = 1; x < width; x += 2) {
+                const from = Math.floor(x * peaks.length / width);
+                const to = Math.min(peaks.length, Math.ceil((x + 2) * peaks.length / width));
+                let peak = 0;
+                for (let i = from; i < to; i++) peak = Math.max(peak, peaks[i]);
+                const amplitude = Math.max(.5, peak / maxPeak * middle * .85);
+                ctx.moveTo(x, middle - amplitude);
+                ctx.lineTo(x, middle + amplitude);
+            }
+            ctx.stroke();
+        }
+
+        function renderMarkers() {
+            const items = document.createDocumentFragment();
+            for (const clip of clips) {
+                const marker = document.createElement('span');
+                marker.className = 'saved-marker';
+                placeRegion(marker, clip);
+                items.append(marker);
+            }
+            markers.replaceChildren(items);
+        }
+
+        function renderPlaybackControls() {
+            originalButton.textContent = playback?.key === 'original' ? '停止原音' : '播放原音';
+            selectionButton.textContent = playback && playback.key === (selectedClip || 'draft') ? '停止預聽' : '預聽選取';
+            for (const clip of clips) clip.preview.textContent = playback?.key === clip ? '停止' : '預聽';
+        }
+
+        function renderRange() {
+            const range = drag?.range || activeRange();
+            rangeError.hidden = true;
+            rangeStart.setAttribute('aria-invalid', 'false');
+            rangeEnd.setAttribute('aria-invalid', 'false');
+            if (!range) return;
+            rangeStart.value = range.start.toFixed(3);
+            rangeEnd.value = range.end.toFixed(3);
+            rangeLength.textContent = timeLabel(range.end - range.start);
+            overlay.hidden = false;
+            placeRegion(overlay, range);
+            addButton.textContent = selectedClip ? '新選取' : '加入片段';
+            for (const clip of clips) {
+                clip.row.classList.toggle('is-selected', clip === selectedClip);
+                clip.adjust.setAttribute('aria-pressed', String(clip === selectedClip));
+                clip.time.textContent = timeLabel(clip.start) + ' — ' + timeLabel(clip.end);
+            }
+            renderPlaybackControls();
+        }
+
+        function commitRange() {
+            const range = activeRange();
+            if (!range) return false;
+            const readTime = input => /^(?:\d+(?:\.\d*)?|\.\d+)$/.test(input.value.trim()) ? roundTime(Number(input.value)) : NaN;
+            const start = rangeStart.value === range.start.toFixed(3) ? range.start : readTime(rangeStart);
+            const enteredEnd = rangeEnd.value === range.end.toFixed(3) ? range.end : readTime(rangeEnd);
+            const end = Math.min(enteredEnd, audio.duration);
+            if (!(start >= 0 && enteredEnd <= roundTime(audio.duration) && end - start >= minimumLength - 1e-8)) {
+                rangeError.textContent = '請輸入有效的秒數，片段至少要 0.001 秒，且終點不可超過音檔長度。';
+                rangeError.hidden = false;
+                rangeStart.setAttribute('aria-invalid', 'true');
+                rangeEnd.setAttribute('aria-invalid', 'true');
+                return false;
+            }
+            updateRange(start, end);
+            return true;
+        }
+
+        function updateRange(start, end) {
+            const range = activeRange();
+            if (start !== range.start || end !== range.end) {
+                stopPlayback();
+                Object.assign(range, { start, end });
+                renderMarkers();
+            }
+            renderRange();
+        }
+
+        function stepTime(input, direction) {
+            if (!commitRange()) return;
+            const { start, end } = activeRange();
+            const delta = direction * timeStep;
+            if (input === rangeStart) {
+                const adjusted = Math.max(0, Math.min(roundTime(start + delta), end - minimumLength));
+                updateRange(adjusted, end);
+            } else {
+                const adjusted = Math.min(audio.duration, Math.max(roundTime(end + delta), start + minimumLength));
+                updateRange(start, adjusted);
+            }
+        }
+
+        async function loadFile(file) {
+            if (!file) return;
+            const request = ++fileRequest;
+            if (!(/\.mp3$/i.test(file.name) || file.type === 'audio/mpeg')) {
+                showStatus('請選擇 MP3 音檔。', true);
+                return;
+            }
+
+            showStatus('正在讀取 ' + file.name + '…');
+            try {
+                const Decoder = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+                const buffer = await new Decoder(1, 1, sampleRate).decodeAudioData(await file.arrayBuffer());
+                if (request !== fileRequest) return;
+                if (buffer.duration < minimumLength) throw new Error('Empty audio');
+                const nextPeaks = makePeaks(buffer);
+
+                stopPlayback();
+                audio = buffer;
+                peaks = nextPeaks;
+                drag = null;
+                selectedClip = null;
+                clips.length = 0;
+                clipNumber = 0;
+                draft = { start: 0, end: buffer.duration };
+                fileBase = file.name.replace(/\.mp3$/i, '');
+                document.getElementById('file-name').textContent = file.name;
+                document.getElementById('file-info').textContent = '長度 ' + timeLabel(buffer.duration);
+                document.getElementById('wave-hint').hidden = true;
+                document.getElementById('wave-instructions').hidden = false;
+                chooseFile.textContent = '更換音檔';
+                emptyClips.hidden = false;
+                clipList.replaceChildren();
+                timeline.classList.add('ready');
+                for (const control of [rangeStart, rangeEnd, ...stepButtons, originalButton, selectionButton, addButton]) control.disabled = false;
+                ruler.replaceChildren(...Array.from({ length: 5 }, (_, index) => {
+                    const tick = document.createElement('span');
+                    tick.textContent = timeLabel(buffer.duration * index / 4);
+                    return tick;
+                }));
+                renderMarkers();
+                renderRange();
+                drawWaveform();
+                showStatus('');
+            } catch {
+                if (request === fileRequest) showStatus('無法讀取這個 MP3，請試試其他音檔。', true);
+            }
+        }
+
+        function stopPlayback() {
+            playbackRequest++;
+            if (playback) {
+                const { source } = playback;
+                playback = null;
+                source.stop();
+                source.disconnect();
+            }
+            cancelAnimationFrame(playheadFrame);
+            playhead.hidden = true;
+            renderPlaybackControls();
+        }
+
+        function drawPlayhead() {
+            if (!playback) return;
+            const elapsed = audioContext.currentTime - playback.startedAt;
+            playhead.style.left = position(Math.min(playback.end, playback.start + elapsed)) + '%';
+            playhead.hidden = false;
+            playheadFrame = requestAnimationFrame(drawPlayhead);
+        }
+
+        async function previewRange(range, key) {
+            const samePlayback = playback?.key === key;
+            const { start, end } = range;
+            stopPlayback();
+            if (samePlayback) return;
+            const request = playbackRequest;
+            try {
+                const Player = window.AudioContext || window.webkitAudioContext;
+                audioContext ??= new Player();
+                await audioContext.resume();
+                if (request !== playbackRequest || (typeof key === 'object' && !clips.includes(key))) return;
+                const source = audioContext.createBufferSource();
+                source.buffer = audio;
+                source.connect(audioContext.destination);
+                const current = { source, key, start, end, startedAt: audioContext.currentTime };
+                source.addEventListener('ended', () => {
+                    if (playback !== current) return;
+                    playback = null;
+                    source.disconnect();
+                    cancelAnimationFrame(playheadFrame);
+                    playhead.hidden = true;
+                    renderPlaybackControls();
+                }, { once: true });
+                source.start(0, start, end - start);
+                playback = current;
+                renderPlaybackControls();
+                drawPlayhead();
+            } catch {
+                if (request === playbackRequest) showStatus('無法播放音檔，請再試一次。', true);
+            }
+        }
+
+        function timeAt(clientX) {
+            const bounds = timeline.getBoundingClientRect();
+            const fraction = (clientX - bounds.left - timeline.clientLeft) / timeline.clientWidth;
+            return Math.max(0, Math.min(audio.duration, roundTime(fraction * audio.duration)));
+        }
+
+        function beginDrag(event) {
+            if (!audio || !event.isPrimary || event.button !== 0 || drag) return;
+            const range = activeRange();
+            const anchor = timeAt(event.clientX);
+            const bounds = timeline.getBoundingClientRect();
+            const point = event.clientX - bounds.left - timeline.clientLeft;
+            const fromStart = Math.abs(point - position(range.start) * timeline.clientWidth / 100);
+            const fromEnd = Math.abs(point - position(range.end) * timeline.clientWidth / 100);
+            const handle = Math.min(fromStart, fromEnd) <= 8 && (fromStart <= fromEnd ? 'start' : 'end');
+            drag = { id: event.pointerId, x: event.clientX, anchor, handle };
+            timeline.setPointerCapture(event.pointerId);
+        }
+
+        function moveDrag(event) {
+            if (drag?.id !== event.pointerId || (!drag.range && Math.abs(event.clientX - drag.x) < 4)) return;
+            const point = timeAt(event.clientX);
+            const range = activeRange();
+            if (!drag.range) stopPlayback();
+            if (drag.handle === 'start') {
+                drag.range = { start: Math.min(point, range.end - minimumLength), end: range.end };
+            } else if (drag.handle === 'end') {
+                drag.range = { start: range.start, end: Math.max(point, range.start + minimumLength) };
+            } else {
+                drag.range = { start: Math.min(drag.anchor, point), end: Math.max(drag.anchor, point) };
+            }
+            renderRange();
+        }
+
+        function finishDrag(event, cancelled = false) {
+            if (drag?.id !== event.pointerId) return;
+            if (!cancelled) {
+                const { range, handle, anchor } = drag;
+                if (range && range.end - range.start >= minimumLength - 1e-8) {
+                    if (handle) Object.assign(activeRange(), range);
+                    else {
+                        selectedClip = null;
+                        draft = range;
+                    }
+                } else if (!range) {
+                    const clip = clips.find(item => anchor >= item.start && anchor <= item.end);
+                    if (clip) selectedClip = clip;
+                }
+            }
+            drag = null;
+            renderMarkers();
+            renderRange();
+        }
+
+        function addOrStartClip() {
+            if (!commitRange()) return;
+            if (selectedClip) {
+                draft = { start: selectedClip.start, end: selectedClip.end };
+                selectedClip = null;
+            } else {
+                const name = fileBase + '-' + String(++clipNumber).padStart(2, '0');
+                const clip = { ...draft, name };
+                clips.push(clip);
+                addClipRow(clip);
+                selectedClip = clip;
+                emptyClips.hidden = true;
+            }
+            renderMarkers();
+            renderRange();
+        }
+
+        function addClipRow(clip) {
+            const row = document.createElement('li');
+            row.className = 'clip';
+            row.innerHTML = '<div class="clip-info"><input class="clip-name" type="text" aria-label="片段名稱">' +
+                '<span class="clip-time"></span></div><div class="actions">' +
+                '<button type="button">調整</button><button type="button">預聽</button>' +
+                '<button type="button" class="primary">下載 MP3</button><button type="button">移除</button></div>';
+            const name = row.querySelector('input');
+            const [adjust, preview, download, remove] = row.querySelectorAll('button');
+            Object.assign(clip, { row, adjust, preview, download, time: row.querySelector('.clip-time') });
+            name.value = clip.name;
+            name.addEventListener('input', () => { clip.name = name.value; });
+            adjust.onclick = () => {
+                selectedClip = clip;
+                renderRange();
+                rangeStart.focus();
+            };
+            preview.onclick = () => {
+                if (selectedClip !== clip || commitRange()) previewRange(clip, clip);
+            };
+            download.onclick = () => {
+                if (selectedClip !== clip || commitRange()) downloadClip(clip);
+            };
+            remove.onclick = () => {
+                if (playback?.key === clip) stopPlayback();
+                if (selectedClip === clip) {
+                    draft = { start: clip.start, end: clip.end };
+                    selectedClip = null;
+                }
+                clips.splice(clips.indexOf(clip), 1);
+                row.remove();
+                emptyClips.hidden = clips.length > 0;
+                renderMarkers();
+                renderRange();
+            };
+            clipList.append(row);
+        }
+
+        async function encodeMp3(buffer, start, end) {
+            const channels = buffer.numberOfChannels > 1 ? 2 : 1;
+            const encoder = new lamejs.Mp3Encoder(channels, buffer.sampleRate, 192);
+            const source = Array.from({ length: channels }, (_, channel) => buffer.getChannelData(channel));
+            const frameSize = 1152;
+            const pcm = source.map(() => new Int16Array(frameSize));
+            const first = Math.round(start * buffer.sampleRate);
+            const last = Math.min(buffer.length, Math.round(end * buffer.sampleRate));
+            const chunks = [];
+            let lastYield = performance.now();
+            for (let index = first; index < last; index += frameSize) {
+                const size = Math.min(frameSize, last - index);
+                for (let channel = 0; channel < channels; channel++) {
+                    for (let sample = 0; sample < size; sample++) {
+                        const value = source[channel][index + sample];
+                        pcm[channel][sample] = 32767 * Math.max(-1, Math.min(1, value));
+                    }
+                }
+                const frame = encoder.encodeBuffer(pcm[0].subarray(0, size), pcm[1]?.subarray(0, size));
+                if (frame.length) chunks.push(frame);
+                if (performance.now() - lastYield > 16) {
+                    await new Promise(resolve => setTimeout(resolve, 0));
+                    lastYield = performance.now();
+                }
+            }
+            const tail = encoder.flush();
+            if (tail.length) chunks.push(tail);
+            return new Blob(chunks, { type: 'audio/mpeg' });
+        }
+
+        async function downloadClip(clip) {
+            const name = clip.name.trim().replace(/\.mp3$/i, '').replace(/[<>:"/\\|?*\u0000-\u001f]/g, '_').replace(/[. ]+$/, '') || '片段';
+            const filename = name + '.mp3';
+            const { start, end } = clip;
+            const buffer = audio;
+            clip.download.disabled = true;
+            try {
+                let file;
+                if (typeof window.showSaveFilePicker === 'function') {
+                    clip.download.textContent = '選擇位置…';
+                    // 先開啟儲存視窗，讓它直接由下載按鈕的點擊觸發。
+                    file = await window.showSaveFilePicker({
+                        id: 'study-mp3-cutter',
+                        startIn: lastSavedFile,
+                        suggestedName: filename,
+                        types: [{ description: 'MP3 音檔', accept: { 'audio/mpeg': ['.mp3'] } }],
+                        excludeAcceptAllOption: true
+                    });
+                }
+
+                clip.download.textContent = '編碼中…';
+                const mp3 = await encodeMp3(buffer, start, end);
+                if (file) {
+                    await mp3.stream().pipeTo(await file.createWritable());
+                    await rememberSaveLocation(file);
+                    showStatus('已儲存 ' + file.name + '。');
+                } else {
+                    const url = URL.createObjectURL(mp3);
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.download = filename;
+                    document.body.append(link);
+                    link.click();
+                    link.remove();
+                    setTimeout(() => URL.revokeObjectURL(url), 60000);
+                    showStatus('已匯出 ' + filename + '。');
+                }
+            } catch (error) {
+                if (error.name !== 'AbortError') showStatus('無法儲存 MP3，請再試一次。', true);
+            } finally {
+                clip.download.disabled = false;
+                clip.download.textContent = '下載 MP3';
+            }
+        }
+
+        chooseFile.onclick = () => fileInput.click();
+        fileInput.onchange = () => {
+            loadFile(fileInput.files[0]);
+            fileInput.value = '';
+        };
+        dropZone.ondragover = event => {
+            event.preventDefault();
+            dropZone.classList.add('is-dragging');
+        };
+        dropZone.ondragleave = event => {
+            if (!dropZone.contains(event.relatedTarget)) dropZone.classList.remove('is-dragging');
+        };
+        dropZone.ondrop = event => {
+            event.preventDefault();
+            dropZone.classList.remove('is-dragging');
+            loadFile(event.dataTransfer.files[0]);
+        };
+        rangeStart.onchange = rangeEnd.onchange = commitRange;
+        for (const button of stepButtons) {
+            const input = document.getElementById(button.getAttribute('aria-controls'));
+            button.onclick = () => stepTime(input, Number(button.dataset.direction));
+        }
+        for (const input of [rangeStart, rangeEnd]) {
+            input.addEventListener('keydown', event => {
+                if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+                    event.preventDefault();
+                    stepTime(input, event.key === 'ArrowUp' ? 1 : -1);
+                } else if (event.key === 'Enter') {
+                    commitRange();
+                }
+            });
+        }
+        originalButton.onclick = () => previewRange({ start: 0, end: audio.duration }, 'original');
+        selectionButton.onclick = () => {
+            if (commitRange()) previewRange(activeRange(), selectedClip || 'draft');
+        };
+        addButton.onclick = addOrStartClip;
+        timeline.addEventListener('pointerdown', beginDrag);
+        timeline.addEventListener('pointermove', moveDrag);
+        timeline.addEventListener('pointerup', event => finishDrag(event));
+        timeline.addEventListener('pointercancel', event => finishDrag(event, true));
+        timeline.addEventListener('lostpointercapture', event => finishDrag(event, true));
+        new ResizeObserver(drawWaveform).observe(timeline);
+    </script>
+</body>
+</html>
