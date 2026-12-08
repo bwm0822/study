@@ -1216,6 +1216,10 @@
             font-size: 1.4em;
             font-weight: bold;
             color: #ffa500;
+            background: none;
+            border: 0;
+            padding: 0;
+            text-align: left;
             cursor: pointer;
             user-select: none;
             min-width: 80px;
@@ -1231,6 +1235,10 @@
             font-weight: bold;
             color: #b8b8b8;
             user-select: none;
+        }
+
+        .phonetics-position {
+            font-size: 0.75em;
         }
 
         .phonetics-word-text {
@@ -1676,6 +1684,14 @@
             max-width: 260px;
         }
 
+        .kk-pronunciation {
+            font-size: 1.15em;
+        }
+
+        .kk-word-gap {
+            white-space: pre-wrap;
+        }
+
         .kk-syllable {
             --kk-syllable-color: #ffa500;
             --kk-consonant-color: #d2a376;
@@ -1684,7 +1700,7 @@
             color: var(--kk-syllable-color);
         }
 
-        .kk-syllable:nth-child(even) {
+        .kk-word > .kk-syllable:nth-child(even) {
             --kk-syllable-color: #9ed4ff;
             --kk-consonant-color: #8baac4;
         }
@@ -1701,6 +1717,11 @@
             padding: 2px 0;
             vertical-align: baseline;
             cursor: pointer;
+        }
+
+        .kk-syllable + .kk-syllable,
+        .kk-sound + .kk-sound {
+            margin-inline-start: 0.125em;
         }
 
         .kk-vowel {
@@ -2663,6 +2684,7 @@
         let kkPhoneticsRequest = null;
         const kkSounds = new Map();
         let kkSoundPattern;
+        let kkAudioContext;
         let stopKKAudio = null;
         let pronunciationRulesData = null; // 發音規則快取
         let grammarData = null; // 文法資料快取
@@ -4059,15 +4081,42 @@
             speechSynthesis.speak(utterance);
         }
 
-        function playKKAudio(audioPath, fallbackWord, button) {
+        function playKKAudio(sound, fallbackWord, button) {
             stopKKAudio?.();
             (window.speechSynthesis || window.webkitSpeechSynthesis)?.cancel();
 
-            const audio = new Audio(audioPath);
+            let audio = new Audio(sound.audio);
+            let source;
+            let gainNode;
+            let resumeContext;
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            if (sound.gain && AudioContext) {
+                try {
+                    kkAudioContext ??= new AudioContext();
+                    gainNode = kkAudioContext.createGain();
+                    // 預先依錄音的真峰值計算線性倍率，目標為 -1 dBTP。
+                    gainNode.gain.value = sound.gain;
+                    source = kkAudioContext.createMediaElementSource(audio);
+                    source.connect(gainNode);
+                    gainNode.connect(kkAudioContext.destination);
+                    resumeContext = kkAudioContext.resume();
+                } catch {
+                    gainNode?.disconnect();
+                    if (source) {
+                        source.disconnect();
+                        audio = new Audio(sound.audio);
+                    }
+                    source = null;
+                    gainNode = null;
+                }
+            }
+
             const stop = () => {
                 if (stopKKAudio !== stop) return;
                 stopKKAudio = null;
                 audio.pause();
+                source?.disconnect();
+                gainNode?.disconnect();
                 button?.classList.remove('is-playing');
             };
             const fallback = (err) => {
@@ -4083,6 +4132,9 @@
             button?.classList.add('is-playing');
             audio.addEventListener('ended', stop, { once: true });
             audio.addEventListener('error', fallback, { once: true });
+            resumeContext?.catch(() => {
+                if (stopKKAudio === stop) playKKAudio({ audio: sound.audio }, fallbackWord, button);
+            });
             audio.play().catch(fallback);
         }
 
@@ -4092,7 +4144,15 @@
                 .then(data => {
                     for (const group of ['母音', '雙母音', '子音']) {
                         for (const item of data[group]) {
-                            kkSounds.set(item.symbol, { ...item, vowel: group !== '子音' });
+                            if (!item.audio) continue;
+                            const sound = kkSounds.get(item.symbol) ?? { vowel: group !== '子音' };
+                            if (!item.spokenWord && (!sound.audio || item.position !== 'post')) {
+                                sound.audio = item.audio;
+                                sound.gain = item.gain;
+                            }
+                            if (item.position === 'pre') sound.preVowel = item;
+                            if (item.position === 'post') sound.postVowel = item;
+                            kkSounds.set(item.symbol, sound);
                         }
                     }
                     const aliases = {
@@ -4114,13 +4174,17 @@
             return kkPhoneticsRequest;
         }
 
+        function isKKSyllableNucleus(symbol) {
+            return kkSounds.get(symbol)?.vowel || symbol.endsWith('̩');
+        }
+
         function splitKKSyllables(part) {
             const symbols = part.match(kkSoundPattern);
             const syllables = [];
             let start = 0;
             let previousNucleus = -1;
             for (let i = 0; i < symbols.length; i++) {
-                if (!kkSounds.get(symbols[i])?.vowel && !symbols[i].endsWith('̩')) continue;
+                if (!isKKSyllableNucleus(symbols[i])) continue;
                 if (previousNucleus >= 0) {
                     const firstConsonant = previousNucleus + 1;
                     // 子音對半分。遇到奇數，後一音節多帶一個。
@@ -4134,27 +4198,16 @@
             return syllables;
         }
 
-        function renderKKPronunciation(container, phonetic, placeholder = '') {
-            const value = phonetic?.trim();
-            if (!value || !kkSoundPattern) {
-                container.textContent = value || placeholder;
-                return;
-            }
-
-            const wrapped = value.match(/^(\[|\/)\s*(.*?)\s*(\]|\/)$/u);
-            const text = (wrapped ? wrapped[2] : value).replace(/[͜͡]/gu, '').replace(/!/g, 'l̩');
+        function createKKWord(phonetic) {
+            const word = document.createElement('span');
+            word.className = 'kk-word';
             // 原有的分隔與重音記號優先於推估的音節邊界。
-            const syllables = text.split(/[\s.·-]+|(?=[ˈˌˋˏ',])/u).filter(Boolean).flatMap(splitKKSyllables);
-            const content = document.createDocumentFragment();
-            if (wrapped) content.append(wrapped[1], ' ');
+            const syllables = phonetic.split(/[\s.·-]+|(?=[ˈˌˋˏ',])/u).filter(Boolean).flatMap(splitKKSyllables);
             syllables.forEach(symbols => {
-                if (symbols.length === 1 && symbols[0] === '/') {
-                    content.append(' / ');
-                    return;
-                }
                 const syllable = document.createElement('span');
                 syllable.className = 'kk-syllable';
-                symbols.forEach(symbol => {
+                const nucleus = symbols.findIndex(isKKSyllableNucleus);
+                symbols.forEach((symbol, index) => {
                     const sound = kkSounds.get(symbol);
                     if (!sound) {
                         syllable.append(symbol);
@@ -4167,12 +4220,46 @@
                     button.setAttribute('aria-label', '播放音標 ' + symbol);
                     button.onclick = event => {
                         event.stopPropagation();
-                        playKKAudio(sound.audio, null, button);
+                        const afterVowel = (nucleus >= 0 && index > nucleus) || symbol.endsWith('̩');
+                        const position = afterVowel ? 'postVowel' : 'preVowel';
+                        const playback = sound[position] ?? sound;
+                        playKKAudio(playback, null, button);
                     };
                     syllable.append(button);
                 });
-                content.append(syllable);
+                word.append(syllable);
             });
+            return word;
+        }
+
+        function renderKKPronunciation(container, phonetic, spelling, placeholder = '') {
+            const value = phonetic?.trim();
+            if (!value || !kkSoundPattern) {
+                container.textContent = value || placeholder;
+                return;
+            }
+
+            const wrapped = value.match(/^(\[|\/)\s*(.*?)\s*(\]|\/)$/u);
+            const text = (wrapped ? wrapped[2] : value).replace(/[͜͡]/gu, '').replace(/!/g, 'l̩');
+            // 單字的音標也可能用空格標記音節，只有片語才把空格顯示成字界。
+            const isPhrase = /\S\s+\S/u.test(spelling);
+            const parts = text.split(isPhrase ? /(\s*\/\s*|\s+)/u : /(\s*\/\s*)/u);
+            const content = document.createElement('span');
+            content.className = 'kk-pronunciation';
+            if (wrapped) content.append(wrapped[1], ' ');
+            for (const part of parts.filter(Boolean)) {
+                const word = part.trim();
+                if (word === '/') {
+                    content.append(' / ');
+                } else if (word) {
+                    content.append(createKKWord(word));
+                } else {
+                    const gap = document.createElement('span');
+                    gap.className = 'kk-word-gap';
+                    gap.textContent = '  ';
+                    content.append(gap);
+                }
+            }
             if (wrapped) content.append(' ', wrapped[3]);
             container.replaceChildren(content);
         }
@@ -4212,13 +4299,27 @@
                     const card = document.createElement('div');
                     card.className = 'phonetics-card';
 
-                    const symbolEl = document.createElement('div');
+                    const symbolEl = document.createElement('button');
+                    symbolEl.type = 'button';
                     symbolEl.className = 'phonetics-symbol';
                     symbolEl.textContent = `[ ${item.symbol} ]`;
-                    symbolEl.onclick = () => playKKAudio(item.audio);
 
                     const wordEl = document.createElement('div');
                     wordEl.className = 'phonetics-word';
+
+                    let positionLabel = '';
+                    if (item.position) {
+                        positionLabel = item.position === 'pre' ? '母音前' : '母音後';
+                        const positionEl = document.createElement('span');
+                        positionEl.className = 'phonetics-position';
+                        positionEl.textContent = `${positionLabel}，`;
+                        wordEl.appendChild(positionEl);
+                    }
+                    symbolEl.setAttribute('aria-label', `播放音標 ${item.symbol} ${positionLabel}`.trim());
+                    symbolEl.onclick = item.spokenWord && !item.audio
+                        ? () => playPronunciation(item.spokenWord)
+                        : () => playKKAudio(item);
+
                     const pairRegex = /([^\s\[\]、]+)\s*\[([^\]]+)\]/g;
                     let pairMatch;
                     let isFirstPair = true;
@@ -4254,7 +4355,7 @@
             const container = document.getElementById('rulesContainer');
             container.innerHTML = '';
 
-            const sections = await loadPronunciationRules();
+            const [sections] = await Promise.all([loadPronunciationRules(), loadKKPhonetics()]);
 
             sections.forEach(section => {
                 const title = document.createElement('div');
@@ -4293,7 +4394,8 @@
                     phoneticEl.textContent = rule.音標;
                     const cleanSymbol = rule.音標.replace(/[\[\]]/g, '').trim();
                     const fallbackWord = rule.範例 && rule.範例[0];
-                    phoneticEl.onclick = () => playKKAudio(`docs/kk/${cleanSymbol}.mp3`, fallbackWord);
+                    const sound = kkSounds.get(cleanSymbol) || { audio: `docs/kk/${cleanSymbol}.mp3` };
+                    phoneticEl.onclick = () => playKKAudio(sound, fallbackWord);
                     row.appendChild(phoneticEl);
 
                     const descEl = document.createElement('div');
@@ -5083,7 +5185,7 @@
 
                 // 點單字播放整個字，音標各自播放。
                 const wordWordSpan = wordLeft.querySelector('.word-word');
-                renderKKPronunciation(wordLeft.querySelector('.word-phonetic'), word.音標, '--');
+                renderKKPronunciation(wordLeft.querySelector('.word-phonetic'), word.音標, word.單字, '--');
 
                 const handlePronunciation = (e) => {
                     e.stopPropagation();
@@ -6825,7 +6927,7 @@
             modalWordEl.onclick = () => playPronunciation(word.單字);
 
             const modalPhoneticEl = document.getElementById('modalPhonetic');
-            renderKKPronunciation(modalPhoneticEl, word.音標);
+            renderKKPronunciation(modalPhoneticEl, word.音標, word.單字);
 
             document.getElementById('modalPos').textContent = word.詞性;
             document.getElementById('modalChinese').textContent = word.中文;
@@ -6988,7 +7090,7 @@
 
                 // 發音事件
                 const wordWordSpan = wordLeft.querySelector('.word-word');
-                renderKKPronunciation(wordLeft.querySelector('.word-phonetic'), word.音標, '--');
+                renderKKPronunciation(wordLeft.querySelector('.word-phonetic'), word.音標, word.單字, '--');
                 const handlePronunciation = (e) => {
                     e.stopPropagation();
                     playPronunciation(word.單字);
@@ -7603,7 +7705,7 @@
 
             try {
                 const [details] = await Promise.all([fetchWordDetails(word), loadKKPhonetics()]);
-                renderKKPronunciation(phoneticEl, details.phonetic);
+                renderKKPronunciation(phoneticEl, details.phonetic, word);
                 posEl.textContent = details.pos;
                 chineseEl.textContent = details.chinese;
                 exampleEl.textContent = details.example;
@@ -7871,7 +7973,7 @@
 
                 // 點單字播放整個字，音標各自播放。
                 const wordWordSpan = wordLeft.querySelector('.word-word');
-                renderKKPronunciation(wordLeft.querySelector('.word-phonetic'), word.音標, '--');
+                renderKKPronunciation(wordLeft.querySelector('.word-phonetic'), word.音標, word.單字, '--');
 
                 const handlePronunciation = (e) => {
                     e.stopPropagation();
