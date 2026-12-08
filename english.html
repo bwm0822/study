@@ -2685,7 +2685,6 @@
         let kkPhoneticsRequest = null;
         const kkSounds = new Map();
         let kkSoundPattern;
-        let kkAudioContext;
         let stopKKAudio = null;
         let pronunciationRulesData = null; // 發音規則快取
         let grammarData = null; // 文法資料快取
@@ -4086,38 +4085,12 @@
             stopKKAudio?.();
             (window.speechSynthesis || window.webkitSpeechSynthesis)?.cancel();
 
-            let audio = new Audio(sound.audio);
-            let source;
-            let gainNode;
-            let resumeContext;
-            const AudioContext = window.AudioContext || window.webkitAudioContext;
-            if (sound.gain && AudioContext) {
-                try {
-                    kkAudioContext ??= new AudioContext();
-                    gainNode = kkAudioContext.createGain();
-                    // 預先依錄音的真峰值計算線性倍率，目標為 -1 dBTP。
-                    gainNode.gain.value = sound.gain;
-                    source = kkAudioContext.createMediaElementSource(audio);
-                    source.connect(gainNode);
-                    gainNode.connect(kkAudioContext.destination);
-                    resumeContext = kkAudioContext.resume();
-                } catch {
-                    gainNode?.disconnect();
-                    if (source) {
-                        source.disconnect();
-                        audio = new Audio(sound.audio);
-                    }
-                    source = null;
-                    gainNode = null;
-                }
-            }
+            const audio = new Audio(sound.audio);
 
             const stop = () => {
                 if (stopKKAudio !== stop) return;
                 stopKKAudio = null;
                 audio.pause();
-                source?.disconnect();
-                gainNode?.disconnect();
                 button?.classList.remove('is-playing');
             };
             const fallback = (err) => {
@@ -4133,9 +4106,6 @@
             button?.classList.add('is-playing');
             audio.addEventListener('ended', stop, { once: true });
             audio.addEventListener('error', fallback, { once: true });
-            resumeContext?.catch(() => {
-                if (stopKKAudio === stop) playKKAudio({ audio: sound.audio }, fallbackWord, button);
-            });
             audio.play().catch(fallback);
         }
 
@@ -4150,7 +4120,6 @@
                             const sound = kkSounds.get(item.symbol) ?? { vowel };
                             if (!item.spokenWord && (!sound.audio || item.position !== 'post')) {
                                 sound.audio = item.audio;
-                                sound.gain = item.gain;
                             }
                             if (item.afterS) sound.afterS = item.afterS;
                             if (item.position === 'pre') sound.preVowel = item;
