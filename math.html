@@ -354,6 +354,14 @@
             pointer-events: none;
         }
         .math-notation-mark { color: var(--math-notation-gray); }
+        .math-solution-highlight {
+            background: #fff6e0;
+            color: #7a5200;
+            border-radius: 2px;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+        }
+        .math-solution-highlight.math-notation-mark { color: #735d34; }
         .math-difficulty-editor {
             display: inline-flex;
             align-items: center;
@@ -1060,7 +1068,7 @@
             { title: '第五回', file: './math/answers/第五回.pdf', revision: 2 },
             { title: '第六回', file: './math/answers/第六回.pdf', revision: 2 },
             { title: '第七回', file: './math/answers/第七回.pdf' },
-            { title: '補充題', file: './math/answers/補充題.pdf', revision: 5 }
+            { title: '補充題', file: './math/answers/補充題.pdf', revision: 8 }
         ];
 
         // 用 pdf.js 把每一頁畫成 canvas，讓 iPad／手機能像一般內容一樣捲動（iframe 內嵌 PDF 在 iOS 無法捲動）
@@ -1680,6 +1688,32 @@
                     if (!valid(before, optionCount) || !valid(after, optionCount)) continue;
                     before.categories = normalizeCategories(before.categories);
                     after.categories = normalizeCategories(after.categories);
+                    const undo = entry.undo;
+                    if (base && !same(base, before)) {
+                        // Keep drafts based on the same solution before official background marks were added.
+                        const added = new Map();
+                        const blocks = before.explanation.blocks.map((value, index) => {
+                            const official = base.explanation.blocks[index];
+                            if (typeof value === 'string' && typeof official === 'string' && value !== official
+                                && !value.includes('<mark>') && readSolutionHighlights(official).text === value) {
+                                added.set(index, official);
+                                return official;
+                            }
+                            return value;
+                        });
+                        const updated = { ...before, explanation: { ...before.explanation, blocks } };
+                        if (added.size && same(base, updated)) {
+                            const original = before.explanation.blocks;
+                            const adopt = (value, origin) => added.has(origin) && value === original[origin] ? added.get(origin) : value;
+                            before.explanation = updated.explanation;
+                            after.explanation = { ...after.explanation, blocks: after.explanation.blocks.map((value, index) =>
+                                adopt(value, entry.blockOrigins ? entry.blockOrigins[index] : index)) };
+                            for (const origin of added.keys()) {
+                                const key = `block:${origin}`;
+                                if (Array.isArray(undo?.[key])) undo[key] = undo[key].map(value => adopt(value, origin));
+                            }
+                        }
+                    }
                     if (same(before, after) || (base && same(base, after))) continue;
                     // An accepted solution may have been corrected during review.
                     if (base && same(before, { ...after, explanation: before.explanation })
@@ -1985,7 +2019,8 @@
                     return activate;
                 };
                 const bindText = (reader, input, key, officialValue, { render = appendMath, prefix = '' } = {}) => {
-                    const notation = render === appendMath ? createMathNotationMirror(input) : undefined;
+                    const notation = render === appendMath || render === appendSolutionText
+                        ? createMathNotationMirror(input) : undefined;
                     if (notation) setupMathMenu(input);
                     return bindField(reader, input, input, {
                         key,
@@ -1994,9 +2029,7 @@
                         prefix,
                         read: () => prefix + input.value,
                         write: value => { input.value = prefix && isSolutionIdea(value) ? value.slice(prefix.length) : value; },
-                        normalize: render === appendMath ? () => {
-                            input.value = input.value.replace(/(?<=[\d⟧~])[ \t]*[xX][ \t]*(?=[\d⟦~])/g, ' × ');
-                        } : undefined,
+                        normalize: notation ? () => normalizeMathInput(input) : undefined,
                         preview: (target, value) => render(target, value || '（空白）')
                     });
                 };
@@ -2109,7 +2142,7 @@
                     input.setAttribute('aria-label', label);
                     const render = reader.matches('.math-solution-heading')
                         ? (target, text) => { target.textContent = text; }
-                        : appendMath;
+                        : appendSolutionText;
                     const open = bindText(reader, input, key, officialValue, { render, prefix });
                     return { input, open };
                 };
@@ -2153,23 +2186,80 @@
                     });
                     return editor;
                 };
-                const bindSolutionParagraph = (reader, value, index, label) => {
+                const bindSolutionIdea = (reader, value, index) => {
                     const origin = blockOrigins[index];
                     const key = origin === null ? undefined : `block:${origin}`;
                     const prefix = isSolutionIdea(value) ? SOLUTION_IDEA_PREFIX : '';
-                    const { input, open } = makeSolutionField(reader, value, prefix ? '想法內容' : label, key, officialBlocks[origin], prefix);
+                    const { input, open } = makeSolutionField(reader, value, '想法內容', key, officialBlocks[origin], prefix);
                     readBlocks.set(index, () => prefix + input.value);
                     return open;
                 };
-                solution?.querySelectorAll('[data-edit-block]').forEach(reader => {
-                    const index = Number(reader.dataset.editBlock);
-                    const block = draftBlocks[index];
-                    if (typeof block === 'string') {
-                        bindSolutionParagraph(reader, block, index, `詳解段落 ${index + 1}`);
-                    } else {
-                        bindDivision(reader, block, index);
+                const textGroups = new Map();
+                const blockAt = blockIndex => solution.querySelector(`[data-solution-block="${blockIndex}"]`);
+                const bindTextGroup = indexes => {
+                    const first = indexes[0];
+                    const readers = indexes.map(blockAt);
+                    const primary = document.createElement('div');
+                    primary.className = 'math-solution-text-group';
+                    primary.dataset.solutionBlock = first;
+                    readers[0].before(primary);
+                    primary.append(...readers);
+                    const blocks = indexes.map(index => ({ origin: blockOrigins[index], value: draftBlocks[index] }));
+                    const { input, read, write, notation } = createSolutionTextControl(blocks);
+                    const firstOrigin = blocks.find(({ origin }) => isSolutionText(officialBlocks[origin]))?.origin;
+                    const officialValue = [];
+                    let key;
+                    if (firstOrigin !== undefined) {
+                        let start = firstOrigin;
+                        while (isSolutionText(officialBlocks[start - 1])) start--;
+                        for (let index = start; isSolutionText(officialBlocks[index]); index++) {
+                            officialValue.push({ origin: index, value: officialBlocks[index] });
+                        }
+                        key = `solution-text:${start}`;
+                        if (undo[key] === undefined) {
+                            const legacy = [];
+                            const previous = blocks.map(block => ({ ...block }));
+                            for (const block of previous.toReversed()) {
+                                const history = undo[`block:${block.origin}`];
+                                if (Array.isArray(history) && history.at(-1) === block.value) {
+                                    for (const value of history.slice(0, -1).toReversed()) {
+                                        legacy.push(previous.map(item => ({ ...item })));
+                                        block.value = value;
+                                    }
+                                }
+                            }
+                            if (legacy.length) undo[key] = [officialValue, ...legacy.reverse()];
+                        }
                     }
-                });
+                    textGroups.set(first, read);
+                    const open = bindField(primary, input, input, {
+                        key, officialValue, notation, read, write,
+                        normalize: () => normalizeMathInput(input),
+                        preview: (target, values) => target.append(...values.map(({ value }) =>
+                            createSolutionParagraph(value || '（空白）', first)))
+                    });
+                    restoreFields.push(() => {
+                        primary.replaceWith(...readers);
+                        textGroups.delete(first);
+                    });
+                    return open;
+                };
+                const pendingText = [];
+                const bindPendingText = () => {
+                    if (pendingText.length) bindTextGroup(pendingText.splice(0));
+                };
+                if (solution) {
+                    draftBlocks.forEach((block, index) => {
+                        if (isSolutionText(block)) {
+                            pendingText.push(index);
+                            return;
+                        }
+                        bindPendingText();
+                        if (isSolutionIdea(block)) bindSolutionIdea(blockAt(index), block, index);
+                        else if (block?.table?.layout === 'shortDivision') bindDivision(blockAt(index), block, index);
+                    });
+                    bindPendingText();
+                }
                 const addShortDivision = () => {
                     const index = draftBlocks.length;
                     const table = { label: '短除法', layout: 'shortDivision', rows: [['', '']] };
@@ -2187,14 +2277,16 @@
                     const index = draftBlocks.length;
                     const value = idea ? SOLUTION_IDEA_PREFIX : '';
                     const reader = createSolutionParagraph(value || '（空白）', index);
-                    const blockAt = blockIndex => solution.querySelector(`[data-solution-block="${blockIndex}"]`);
-                    const anchor = idea ? error : atStart ? blockAt(ideaIndex) || error : blockAt(after);
+                    const previous = blockAt(after);
+                    const anchor = idea ? error : atStart ? blockAt(ideaIndex) || error
+                        : previous?.closest('.math-solution-text-group') || previous;
                     if (idea) ideaIndex = index;
                     draftBlocks.push(value);
                     blockOrigins.push(null);
                     if (anchor) anchor.after(reader);
                     else solution.appendChild(reader);
-                    bindSolutionParagraph(reader, value, index, '新增詳解段落')();
+                    if (idea) bindSolutionIdea(reader, value, index)();
+                    else bindTextGroup([index])();
                     restoreFields.push(() => reader.remove());
                 };
                 if (pending && !pendingApplies) {
@@ -2223,9 +2315,10 @@
                     let nextBlockOrigins = blockOrigins;
                     if (solution) {
                         const blocks = [...solution.children].filter(reader => reader.hasAttribute('data-solution-block') && !reader.hidden)
-                            .map(reader => {
+                            .flatMap(reader => {
                                 const index = Number(reader.dataset.solutionBlock);
-                                return { value: readBlocks.get(index)?.() ?? draftBlocks[index], origin: blockOrigins[index] };
+                                return textGroups.get(index)?.()
+                                    ?? [{ value: readBlocks.get(index)?.() ?? draftBlocks[index], origin: blockOrigins[index] }];
                             })
                             .filter(({ value, origin }) => isSolutionIdea(value)
                                 ? value.slice(SOLUTION_IDEA_PREFIX.length).trim()
@@ -2535,7 +2628,15 @@
             document.addEventListener('scroll', close, options);
         }
 
-        function setupMathMenu(input) {
+        function normalizeMathInput(input) {
+            const matches = [...input.value.matchAll(/(?<=[\d⟧~])[ \t]*[xX][ \t]*(?=[\d⟦~])/g)];
+            for (const { 0: token, index } of matches.reverse()) {
+                input.setRangeText(' × ', index, index + token.length);
+                input.dispatchEvent(new Event('input'));
+            }
+        }
+
+        function setupMathMenu(input, highlights) {
             const arrows = new Map([['->', '→'], ['=>', '⇒']]);
             input.addEventListener('beforeinput', event => {
                 if (!event.cancelable || event.isComposing || event.inputType !== 'insertText' || event.data !== '>') return;
@@ -2592,6 +2693,11 @@
                     input.dispatchEvent(new Event('input', { bubbles: true }));
                     close();
                 };
+                const highlight = highlights?.(start, end);
+                const highlightButton = highlight && addButton(highlight.label, () => {
+                    highlight.apply();
+                    close();
+                });
                 const symbol = selected === '/' ? '÷' : arrows.get(selected);
                 if (symbol) {
                     const button = addButton(`轉成 ${symbol}`, () => {
@@ -2659,7 +2765,7 @@
                 });
                 editor.appendChild(menu);
                 place();
-                button.focus({ preventScroll: true });
+                (highlightButton || button).focus({ preventScroll: true });
             });
         }
 
@@ -2719,7 +2825,7 @@
             `${CANCELLATION_TOKENS.source}|[⟦¦⟧~]|(?<=[\\da-zA-Z])/(?=[\\da-zA-Z])`, 'g'
         );
 
-        function createMathNotationMirror(input) {
+        function createMathNotationMirror(input, highlights = () => []) {
             const element = document.createElement('div');
             element.className = 'math-notation-mirror';
             element.setAttribute('aria-hidden', 'true');
@@ -2741,27 +2847,47 @@
             const refresh = () => {
                 const value = input.value;
                 const output = document.createDocumentFragment();
-                const mark = text => {
-                    const span = document.createElement('span');
-                    span.className = 'math-notation-mark';
-                    span.textContent = text;
-                    output.appendChild(span);
+                const ranges = highlights();
+                const append = (start, end, notation = false) => {
+                    const add = (from, to, marked) => {
+                        if (from >= to) return;
+                        const piece = value.slice(from, to);
+                        if (!marked && !notation) {
+                            output.append(piece);
+                            return;
+                        }
+                        const span = document.createElement(marked ? 'mark' : 'span');
+                        if (marked) span.classList.add('math-solution-highlight');
+                        if (notation) span.classList.add('math-notation-mark');
+                        span.textContent = piece;
+                        output.appendChild(span);
+                    };
+                    let cursor = start;
+                    for (const [begin, finish] of ranges) {
+                        if (finish <= start) continue;
+                        if (begin >= end) break;
+                        add(cursor, Math.min(begin, end), false);
+                        add(Math.max(start, begin), Math.min(end, finish), true);
+                        cursor = Math.min(end, finish);
+                    }
+                    add(cursor, end, false);
                 };
                 let end = 0;
                 for (const match of value.matchAll(EDITOR_NOTATION_MARKS)) {
                     const [token, cancellation] = match;
-                    output.append(value.slice(end, match.index));
+                    const start = match.index;
+                    append(end, start);
+                    end = start + token.length;
                     if (cancellation) {
                         const number = cancellation.match(/^~(\d+(?:\.\d+)?)/)[1];
-                        mark('~');
-                        output.append(number);
-                        mark(cancellation.slice(number.length + 1));
+                        append(start, start + 1, true);
+                        append(start + 1, start + 1 + number.length);
+                        append(start + 1 + number.length, end, true);
                     } else {
-                        mark(token);
+                        append(start, end, true);
                     }
-                    end = match.index + token.length;
                 }
-                output.append(value.slice(end));
+                append(end, value.length);
                 if (value.endsWith('\n')) output.append('\u200b');
                 element.replaceChildren(output);
                 layout();
@@ -3207,12 +3333,173 @@
         const SOLUTION_IDEA_PREFIX = '想法：';
         const isSolutionIdea = block => typeof block === 'string' && block.startsWith(SOLUTION_IDEA_PREFIX);
 
+        const isSolutionText = block => typeof block === 'string' && !isSolutionIdea(block);
+
+        function readSolutionHighlights(value) {
+            const ranges = [];
+            let text = '';
+            let cursor = 0;
+            for (const match of value.matchAll(/<mark>([\s\S]*?)<\/mark>/g)) {
+                text += value.slice(cursor, match.index);
+                const start = text.length;
+                text += match[1];
+                if (start < text.length) ranges.push([start, text.length]);
+                cursor = match.index + match[0].length;
+            }
+            return { text: text + value.slice(cursor), ranges };
+        }
+
+        function writeSolutionHighlights(text, ranges, start, end) {
+            if (start >= end) return '';
+            let cursor = start;
+            let value = '';
+            for (const [from, to] of ranges) {
+                if (to <= start) continue;
+                if (from >= end) break;
+                const first = Math.max(start, from);
+                const last = Math.min(end, to);
+                value += text.slice(cursor, first) + '<mark>' + text.slice(first, last) + '</mark>';
+                cursor = last;
+            }
+            return value + text.slice(cursor, end);
+        }
+
+        function appendSolutionText(target, value) {
+            const { text, ranges } = readSolutionHighlights(value);
+            let cursor = 0;
+            for (const [start, end] of ranges) {
+                appendMath(target, text.slice(cursor, start));
+                const mark = document.createElement('mark');
+                mark.className = 'math-solution-highlight';
+                appendMath(mark, text.slice(start, end));
+                target.appendChild(mark);
+                cursor = end;
+            }
+            appendMath(target, text.slice(cursor));
+            if (text.endsWith('\n')) target.append('\u200b');
+        }
+
+        function expandSolutionHighlight(text, start, end) {
+            const mathTokens = [
+                /⟦|(?:\d+(?:\.\d+)?|[A-Za-z])\/(?:\d+(?:\.\d+)?|[A-Za-z])/g,
+                CANCELLATION_TOKENS,
+                /<r>[\s\S]*?<\/r>/g
+            ];
+            for (const pattern of mathTokens) {
+                for (const match of text.matchAll(pattern)) {
+                    const from = match.index;
+                    const to = match[0] === '⟦' ? readBracketFraction(text, from)?.end : from + match[0].length;
+                    if (to > start && from < end) {
+                        start = Math.min(start, from);
+                        end = Math.max(end, to);
+                    }
+                }
+            }
+            return [start, end];
+        }
+
+        function mergeSolutionHighlights(ranges) {
+            const merged = [];
+            for (const [from, to] of ranges.sort(([a], [b]) => a - b)) {
+                if (from >= to) continue;
+                const last = merged.at(-1);
+                if (last && from <= last[1]) last[1] = Math.max(last[1], to);
+                else merged.push([from, to]);
+            }
+            return merged;
+        }
+
+        function createSolutionTextControl(blocks) {
+            const input = document.createElement('textarea');
+            input.className = 'math-edit-text';
+            input.setAttribute('aria-label', '詳解正文');
+            // Keep stored paragraph boundaries distinct from newlines typed in this textarea.
+            let text, ranges, separators, firstOrigin;
+            const write = values => {
+                text = '';
+                ranges = [];
+                separators = [];
+                firstOrigin = values[0].origin;
+                for (const [index, { value, origin }] of values.entries()) {
+                    if (index) {
+                        separators.push({ position: text.length, origin });
+                        text += '\n';
+                    }
+                    const parsed = readSolutionHighlights(value);
+                    for (const [start, end] of parsed.ranges) ranges.push([start + text.length, end + text.length]);
+                    text += parsed.text;
+                }
+                input.value = text;
+            };
+            write(blocks);
+            input.rows = Math.max(3, Math.min(12, text.split('\n').length));
+            let editedFrom;
+            input.addEventListener('beforeinput', event => {
+                const start = input.selectionStart;
+                const backwards = event.inputType.endsWith('Backward') && start === input.selectionEnd;
+                editedFrom = event.inputType.startsWith('history') ? undefined : backwards ? undefined : start;
+            });
+            input.addEventListener('input', () => {
+                const next = input.value;
+                const limit = editedFrom ?? Infinity;
+                editedFrom = undefined;
+                if (next === text) return;
+                let start = 0;
+                while (start < text.length && start < next.length && start < limit && text[start] === next[start]) start++;
+                let oldEnd = text.length;
+                let newEnd = next.length;
+                while (oldEnd > start && newEnd > start && text[oldEnd - 1] === next[newEnd - 1]) {
+                    oldEnd--;
+                    newEnd--;
+                }
+                const delta = newEnd - oldEnd;
+                separators = separators.filter(({ position }) => position < start || position >= oldEnd)
+                    .map(({ position, origin }) => ({ origin, position: position < start ? position : position + delta }));
+                ranges = mergeSolutionHighlights(ranges.flatMap(([from, to]) => {
+                    if (to <= start) return [[from, to]];
+                    if (from >= oldEnd) return [[from + delta, to + delta]];
+                    if (from <= start && to >= oldEnd) return [[from, to + delta]];
+                    return [[from, Math.min(to, start)], [Math.max(from, oldEnd) + delta, to + delta]];
+                }));
+                text = next;
+            });
+            const read = () => {
+                const normalized = mergeSolutionHighlights(ranges.map(([start, end]) =>
+                    expandSolutionHighlight(text, start, end)));
+                const values = [];
+                let start = 0;
+                let origin = firstOrigin;
+                for (const separator of [...separators, { position: text.length }]) {
+                    values.push({ origin, value: writeSolutionHighlights(text, normalized, start, separator.position) });
+                    start = separator.position + 1;
+                    origin = separator.origin;
+                }
+                return values;
+            };
+            const notation = createMathNotationMirror(input, () => ranges);
+            setupMathMenu(input, (selectionStart, selectionEnd) => {
+                const [start, end] = expandSolutionHighlight(text, selectionStart, selectionEnd);
+                const clear = !writeSolutionHighlights(text, ranges, start, end)
+                    .replace(/<mark>[\s\S]*?<\/mark>/g, '').trim();
+                return {
+                    label: clear ? '移除底色' : '底色',
+                    apply: () => {
+                        ranges = mergeSolutionHighlights(clear
+                            ? ranges.flatMap(([from, to]) => [[from, Math.min(to, start)], [Math.max(from, end), to]])
+                            : [...ranges, [start, end]]);
+                        notation.refresh();
+                    }
+                };
+            });
+            return { input, read, write, notation };
+        }
+
         function createSolutionParagraph(text, index) {
             const paragraph = document.createElement('p');
             paragraph.dataset.solutionBlock = index;
             paragraph.dataset.editBlock = index;
             if (isSolutionIdea(text)) paragraph.className = 'math-solution-idea';
-            appendMath(paragraph, text);
+            appendSolutionText(paragraph, text);
             return paragraph;
         }
 
