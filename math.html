@@ -1066,7 +1066,7 @@
             { title: '第三回', file: './math/answers/第三回.pdf' },
             { title: '第四回', file: './math/answers/第四回.pdf', revision: 5 },
             { title: '第五回', file: './math/answers/第五回.pdf', revision: 2 },
-            { title: '第六回', file: './math/answers/第六回.pdf', revision: 2 },
+            { title: '第六回', file: './math/answers/第六回.pdf', revision: 3 },
             { title: '第七回', file: './math/answers/第七回.pdf' },
             { title: '補充題', file: './math/answers/補充題.pdf', revision: 8 }
         ];
@@ -1716,7 +1716,10 @@
                     }
                     if (same(before, after) || (base && same(base, after))) continue;
                     // An accepted solution may have been corrected during review.
-                    if (base && same(before, { ...after, explanation: before.explanation })
+                    if (base
+                        && (before.difficulty === after.difficulty || base.difficulty === after.difficulty)
+                        && (sameCategories(before.categories, after.categories) || sameCategories(base.categories, after.categories))
+                        && (sameContent(before, after) || sameContent(base, after))
                         && acceptedSolutionEdits.some(edit => edit.id === entry.id
                             && sameExplanation(edit.before, before.explanation)
                             && sameExplanation(edit.submitted, after.explanation))) continue;
