@@ -554,6 +554,22 @@
             background: #5568d3;
         }
 
+        .math-filter-refresh {
+            display: grid;
+            place-items: center;
+            flex: none;
+            width: 36px;
+            height: 36px;
+            padding: 0;
+            font-size: 1.25rem;
+            line-height: 1;
+        }
+
+        .math-filter-refresh:disabled {
+            opacity: 0.55;
+            cursor: default;
+        }
+
         .math-solution {
             display: none;
             margin-top: 14px;
@@ -954,17 +970,22 @@
                     <option>載入中...</option>
                 </select>
             </label>
-            <label class="unit-picker" for="difficultySelect">
-                <span>篩選</span>
-                <select id="difficultySelect" disabled>
-                    <option value="">全部</option>
-                    <option value="基本">基本</option>
-                    <option value="困難">困難</option>
-                    <option value="放棄">放棄</option>
-                    <option value="unattempted">未做</option>
-                    <option value="starred">星號</option>
-                </select>
-            </label>
+            <div class="unit-picker">
+                <label class="unit-picker" for="difficultySelect">
+                    <span>篩選</span>
+                    <select id="difficultySelect" disabled>
+                        <option value="">全部</option>
+                        <option value="基本">基本</option>
+                        <option value="困難">困難</option>
+                        <option value="放棄">放棄</option>
+                        <option value="unattempted" data-unit-only>未做</option>
+                        <option value="completed" data-unit-only>已做</option>
+                        <option value="starred">星號</option>
+                    </select>
+                </label>
+                <button type="button" id="refreshMathFilter" class="math-reveal-btn math-filter-refresh"
+                    aria-label="重新篩選" title="重新篩選" aria-controls="mathContainer" disabled>⟳</button>
+            </div>
             <div id="roundPicker" class="round-picker">
                 <button id="roundTrigger" type="button" class="round-trigger" aria-expanded="false" aria-controls="roundPanel" disabled>範圍：全部</button>
                 <div id="roundPanel" class="round-panel" role="group" aria-label="範圍" hidden>
@@ -1394,7 +1415,11 @@
             const container = document.getElementById('mathContainer');
             const unitSelect = document.getElementById('unitSelect');
             const difficultySelect = document.getElementById('difficultySelect');
-            const unattemptedOption = difficultySelect.querySelector('option[value="unattempted"]');
+            const refreshFilterButton = document.getElementById('refreshMathFilter');
+            const unitOnlyMarkFilters = new Map(Array.from(
+                difficultySelect.querySelectorAll('option[data-unit-only]'),
+                option => [option.value, option]
+            ));
             const reviewButton = document.getElementById('reviewButton');
             const roundPicker = document.getElementById('roundPicker');
             const roundTrigger = document.getElementById('roundTrigger');
@@ -1467,7 +1492,7 @@
                 }
                 const getQuestionMark = id => questionMarks.get(id) ?? 'unattempted';
                 const isStarred = question => getQuestionMark(question.id) === 'starred';
-                const isQuestionMarkFilter = value => value === 'starred' || value === 'unattempted';
+                const isQuestionMarkFilter = value => value === 'starred' || unitOnlyMarkFilters.has(value);
                 const cycleQuestionMark = id => {
                     const next = MATH_QUESTION_MARKS[getQuestionMark(id)].next;
                     if (next === 'unattempted') questionMarks.delete(id);
@@ -1476,11 +1501,6 @@
                         localStorage.setItem(storageKey, JSON.stringify(Object.fromEntries(questionMarks)));
                     } catch (err) {
                         console.warn('無法儲存數學作答標記', err);
-                    }
-                    if (reviewing || isQuestionMarkFilter(selectedDifficulty)) {
-                        const scrollTop = container.scrollTop;
-                        show();
-                        container.scrollTop = scrollTop;
                     }
                 };
                 unitSelect.innerHTML = '';
@@ -1515,6 +1535,7 @@
                     reviewButton.setAttribute('aria-pressed', 'false');
                     reviewButton.textContent = '複習';
                     difficultySelect.selectedIndex = -1;
+                    refreshFilterButton.disabled = true;
                     roundTrigger.disabled = false;
                     showRoundPanel(false);
                     render();
@@ -1541,7 +1562,7 @@
                     statisticsSelect.onchange = showStatistics;
                     statisticsSelect.disabled = false;
                 }
-                const getActiveFilter = () => reviewing && selectedDifficulty === 'unattempted' ? '' : selectedDifficulty;
+                const getActiveFilter = () => reviewing && unitOnlyMarkFilters.has(selectedDifficulty) ? '' : selectedDifficulty;
                 const matchesFilter = question => {
                     const filter = getActiveFilter();
                     return isQuestionMarkFilter(filter)
@@ -1555,7 +1576,7 @@
                     pdfRenderToken++;
                     const activeFilter = getActiveFilter();
                     difficultySelect.disabled = false;
-                    unattemptedOption.disabled = reviewing;
+                    unitOnlyMarkFilters.forEach(option => { option.disabled = reviewing; });
                     difficultySelect.value = activeFilter;
                     roundTrigger.disabled = reviewing;
                     if (reviewing) showRoundPanel(false);
@@ -1582,11 +1603,13 @@
                         ? matchingFilter.filter(isStarred)
                         : unitQuestions;
                     let empty = '目前沒有符合篩選條件的題目';
-                    if (activeFilter === 'unattempted') empty = '目前沒有未做的題目';
+                    const markFilter = unitOnlyMarkFilters.get(activeFilter);
+                    if (markFilter) empty = `目前沒有${markFilter.text}的題目`;
                     if (reviewing && (!activeFilter || activeFilter === 'starred')) empty = '目前沒有加星號的題目';
                     if (!reviewing && !selectedRounds.size) empty = '請至少勾選一回';
                     renderMath(reviewing ? '複習' : unit?.title || '不分類', visible, container, getQuestionMark, cycleQuestionMark, editQuestion, getSolutionEditor, empty);
                     container.scrollTop = 0;
+                    refreshFilterButton.disabled = false;
                 };
                 unitSelect.onchange = () => {
                     selectedUnit = unitSelect.value;
@@ -1597,6 +1620,7 @@
                     selectedDifficulty = difficultySelect.value;
                     show();
                 };
+                refreshFilterButton.onclick = show;
                 const setAllRounds = checked => {
                     roundChoices.forEach(choice => { choice.checked = checked; });
                     show();
