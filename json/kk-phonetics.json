@@ -25,7 +25,7 @@
     { "symbol": "b", "exampleWord": "book [bʊk]、ball [bɔl]", "audio": "docs/kk/b.mp3" },
     { "symbol": "t", "exampleWord": "top [tɑp]、table [ˈtebl̩]", "audio": "docs/kk/t.mp3", "afterS": "d" },
     { "symbol": "d", "exampleWord": "dog [dɔg]、door [dɔr]", "audio": "docs/kk/d.mp3" },
-    { "symbol": "k", "exampleWord": "cat [kæt]、key [ki]", "audio": "docs/kk/k.mp3" },
+    { "symbol": "k", "exampleWord": "cat [kæt]、key [ki]", "audio": "docs/kk/k.mp3", "afterS": "g" },
     { "symbol": "g", "exampleWord": "go [go]、gate [get]", "audio": "docs/kk/ɡ.mp3" },
     { "symbol": "f", "exampleWord": "fish [fɪʃ]、fun [fʌn]", "audio": "docs/kk/f.mp3" },
     { "symbol": "v", "exampleWord": "van [væn]、voice [vɔɪs]", "audio": "docs/kk/v.mp3" },
