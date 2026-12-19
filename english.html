@@ -762,6 +762,11 @@
             margin-right: 6px;
         }
 
+        .quiz-type-label.spelling {
+            background: #2196F3;
+            color: white;
+        }
+
         .quiz-result {
             display: flex;
             flex-direction: column;
@@ -916,6 +921,58 @@
             font-size: 1.1em;
             font-weight: 600;
             white-space: nowrap;
+        }
+
+        #quizTagFilterContainer {
+            flex-wrap: wrap;
+            max-width: 100%;
+        }
+
+        .quiz-method-selector {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: white;
+            font-size: 1.1em;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .quiz-method-options {
+            display: inline-flex;
+            gap: 2px;
+            padding: 2px;
+            background: gray;
+            border-radius: 4px;
+        }
+
+        .quiz-method-options label {
+            position: relative;
+            display: flex;
+            font-size: 1em;
+            cursor: pointer;
+        }
+
+        .quiz-method-options input {
+            position: absolute;
+            opacity: 0;
+            width: 1px;
+            height: 1px;
+        }
+
+        .quiz-method-options span {
+            color: #333;
+            padding: 5px 10px;
+            border-radius: 3px;
+        }
+
+        .quiz-method-options input:checked + span {
+            background: #667eea;
+            color: white;
+        }
+
+        .quiz-method-options input:focus-visible + span {
+            outline: 2px solid white;
         }
 
         .tag-filter-dropdown {
@@ -2427,6 +2484,13 @@
                     <button class="tag-dropdown-btn" onclick="toggleQuizDropdown()">全部 <span>▼</span></button>
                     <div class="tag-dropdown-menu" id="quizTagDropdownMenu">
                         <div id="quizSheetGroupsContainer"></div>
+                    </div>
+                </div>
+                <div class="quiz-method-selector">
+                    <span>測驗方式：</span>
+                    <div class="quiz-method-options" role="radiogroup" aria-label="測驗方式">
+                        <label><input type="radio" name="quizMethod" id="quizMethodSpelling" value="spelling" checked><span>單字</span></label>
+                        <label><input type="radio" name="quizMethod" id="quizMethodCloze" value="cloze"><span>填空</span></label>
                     </div>
                 </div>
                 <span id="quizStatsText" style="color: #b8b8b8; margin-left: 15px; font-size: 1.1em;"></span>
@@ -6133,16 +6197,11 @@
                 updateQuizDropdownButton();
 
                 // 自動開始測驗
-                startQuiz();
+                startQuiz('spelling');
             }, 100);
         }
 
-        function startQuiz() {
-            // 重置為保存紀錄（正常測驗完成時會保存）
-            shouldSaveQuizSession = true;
-            quizType = 'spelling';
-            quizReturnTo = 'quiz';
-
+        function startQuiz(method = document.querySelector('input[name="quizMethod"]:checked')?.value || 'spelling') {
             // 檢查標記篩選
             const favoriteFilter = getFavoriteFilter('quiz');
             const filterByMarker = favoriteFilter.active;
@@ -6276,6 +6335,17 @@
                 return;
             }
 
+            // 填空與單字測驗共用已篩選的單詞。
+            if (method === 'cloze') {
+                startCloze(quizWords, 'quiz');
+                return;
+            }
+
+            shouldSaveQuizSession = true;
+            quizType = 'spelling';
+            quizReturnTo = 'quiz';
+            document.getElementById('quizMethodSpelling').checked = true;
+
             // 根據設定進行隨機或順序排列
             if (randomQuiz) {
                 quizWords.sort(() => Math.random() - 0.5);
@@ -6291,6 +6361,8 @@
             quizIndex = 0;
             document.getElementById('quizTagFilterContainer').style.display = 'none';
             document.getElementById('quizStartPanel').style.display = 'none';
+            document.getElementById('clozeSession').style.display = 'none';
+            document.getElementById('quizResult').style.display = 'none';
             document.getElementById('quizSession').style.display = 'flex';
             showQuizQuestion();
         }
@@ -6407,7 +6479,7 @@
                 saveQuizSession(testedResults, accuracy, correctCount, quizType);
             }
 
-            const typeLabel = quizType === 'cloze' ? '<span class="quiz-type-label">填空</span>' : '';
+            const typeLabel = renderQuizTypeLabel(quizType);
             document.getElementById('resultScore').innerHTML = `${typeLabel}正確率: ${accuracy}% (${correctCount}/${testedResults.length})`;
 
             const resultWordsDiv = document.getElementById('resultWords');
@@ -6486,7 +6558,9 @@
             document.getElementById('quizTagFilterContainer').style.display = 'flex';
             document.getElementById('quizStartPanel').style.display = 'flex';
             document.getElementById('quizSession').style.display = 'none';
+            document.getElementById('clozeSession').style.display = 'none';
             document.getElementById('quizResult').style.display = 'none';
+            updateQuizDropdownButton();
         }
 
         function cancelQuiz() {
@@ -6660,13 +6734,14 @@
 
             document.getElementById('modeSelect').value = 'quiz';
             changeMode('quiz');
-            startCloze(words);
+            startCloze(words, 'statistics');
         }
 
-        function startCloze(words) {
+        function startCloze(words, returnTo) {
             shouldSaveQuizSession = true;
             quizType = 'cloze';
-            quizReturnTo = 'statistics';
+            quizReturnTo = returnTo;
+            document.getElementById('quizMethodCloze').checked = true;
             clozePool = allWords;
 
             clozeWords = randomQuiz ? clozeShuffle(words) : [...words];
@@ -8749,6 +8824,12 @@
         }
 
         // 測驗紀錄管理函數
+        function renderQuizTypeLabel(type) {
+            return type === 'cloze'
+                ? '<span class="quiz-type-label">填空</span>'
+                : '<span class="quiz-type-label spelling">單字</span>';
+        }
+
         function saveQuizSession(testedResults, accuracy, correctCount, type = 'spelling') {
             try {
                 let englishData = {};
@@ -8761,7 +8842,7 @@
                 }
 
                 const session = {
-                    ...(type === 'cloze' ? { type: 'cloze' } : {}),
+                    type: type === 'cloze' ? 'cloze' : 'spelling',
                     timestamp: new Date().toLocaleString('zh-TW'),
                     accuracy: accuracy,
                     correctCount: correctCount,
@@ -8849,7 +8930,7 @@
                     };
 
                     item.innerHTML = `
-                        <div style="color: #b8b8b8; font-size: 0.9em; margin-bottom: 5px;">${session.type === 'cloze' ? '<span class="quiz-type-label">填空</span>' : ''}${session.timestamp}</div>
+                        <div style="color: #b8b8b8; font-size: 0.9em; margin-bottom: 5px;">${renderQuizTypeLabel(session.type)}${session.timestamp}</div>
                         <div style="color: ${session.accuracy >= 80 ? '#4CAF50' : session.accuracy >= 60 ? '#FF9800' : '#f44336'}; font-weight: bold;">
                             正確率: ${session.accuracy}% (${session.correctCount}/${session.totalCount})
                         </div>
@@ -8880,7 +8961,7 @@
                     recordDiv.innerHTML = `
                         <div style="display: flex; justify-content: space-between; align-items: center; gap: 20px;">
                             <div style="flex: 1;">
-                                <div style="color: #b8b8b8; font-size: 0.9em;">${session.type === 'cloze' ? '<span class="quiz-type-label">填空</span>' : ''}${session.timestamp}</div>
+                                <div style="color: #b8b8b8; font-size: 0.9em;">${renderQuizTypeLabel(session.type)}${session.timestamp}</div>
                                 <div style="color: #999; font-size: 0.85em; margin-top: 5px;">共 ${session.totalCount} 題</div>
                             </div>
                             <div style="text-align: right; min-width: 100px;">
@@ -8907,7 +8988,7 @@
             detailContent.innerHTML = `
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #4a4a4a;">
                     <div>
-                        <div style="color: #b8b8b8; font-size: 0.95em;">${session.type === 'cloze' ? '<span class="quiz-type-label">填空</span>' : ''}測驗時間：${session.timestamp}</div>
+                        <div style="color: #b8b8b8; font-size: 0.95em;">${renderQuizTypeLabel(session.type)}測驗時間：${session.timestamp}</div>
                     </div>
                     <div style="text-align: right;">
                         <div style="font-size: 1.5em; font-weight: bold; color: ${session.accuracy >= 80 ? '#4CAF50' : session.accuracy >= 60 ? '#FF9800' : '#f44336'};">${session.accuracy}%</div>
