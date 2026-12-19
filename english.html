@@ -1134,24 +1134,28 @@
             box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3);
         }
 
-        .search-translate-link {
+        .search-translate-link,
+        .search-paste-btn,
+        .word-translate-link,
+        .modal-translate-action {
             background: #667eea;
             color: white;
+            border: none;
             border-radius: 4px;
             padding: 6px 12px;
+            font-family: inherit;
             font-size: 1.1em;
             text-decoration: none;
             white-space: nowrap;
             flex-shrink: 0;
+            cursor: pointer;
         }
 
-        .search-translate-link[href]:hover {
+        .search-translate-link:hover,
+        .search-paste-btn:hover,
+        .word-translate-link:hover,
+        .modal-translate-action:hover {
             background: #5568d3;
-        }
-
-        .search-translate-link[aria-disabled="true"] {
-            opacity: 0.45;
-            cursor: default;
         }
 
         .stats {
@@ -1799,6 +1803,17 @@
             display: flex;
         }
 
+        .word-translate-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 44px;
+            min-height: 44px;
+            padding: 6px 7px;
+            margin-right: 6px;
+            font-size: 0.9em;
+        }
+
         .sentence-btn {
             background: #667eea;
             color: white;
@@ -1901,6 +1916,29 @@
             gap: 10px;
         }
 
+        #wordModal .word-modal-header {
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .word-modal-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-left: auto;
+        }
+
+        .modal-translate-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            margin-left: auto;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
         .modal-index {
             font-weight: bold;
             color: #999;
@@ -1985,6 +2023,18 @@
         .modal-word {
             display: flex;
             flex-direction: column;
+        }
+
+        .modal-word-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .modal-word-row .modal-word {
+            flex: 1;
+            min-width: 0;
+            overflow-wrap: anywhere;
         }
 
         .modal-word-main {
@@ -2398,7 +2448,8 @@
             </div>
             <div class="search-filter" id="searchFilterContainer">
                 <input type="text" id="searchInput" placeholder="搜尋單字..." class="search-input">
-                <a id="searchTranslateLink" class="search-translate-link" role="link" aria-disabled="true" target="_blank" rel="noopener noreferrer" aria-label="開啟 Google 翻譯">翻譯</a>
+                <a id="searchTranslateLink" class="search-translate-link" href="https://translate.google.com/?sl=en&amp;tl=zh-TW&amp;text=&amp;op=translate" target="_blank" rel="noopener noreferrer" aria-label="開啟 Google 翻譯">翻譯</a>
+                <button type="button" class="search-paste-btn" onclick="pasteSearchKeyword()">貼上搜尋</button>
             </div>
             <div class="stats" id="stats"></div>
             <button class="refresh-btn" id="refreshBtn" onclick="refreshReview()" style="display: none; margin-left: auto;">刷新</button>
@@ -2568,7 +2619,7 @@
                         </div>
                         <span id="modalWordAccuracy" class="modal-accuracy"></span>
                     </div>
-                    <div style="display: flex; gap: 8px;">
+                    <div class="word-modal-actions">
                         <button id="deleteWordBtn" onclick="deleteWord()" style="background: #f44336; color: white; border: none; border-radius: 4px; padding: 6px 16px; font-size: 0.9em; cursor: pointer; font-weight: 600; display: none;">刪除</button>
                         <button id="editWordBtn" onclick="editWord()" style="background: #FF9800; color: white; border: none; border-radius: 4px; padding: 6px 16px; font-size: 0.9em; cursor: pointer; font-weight: 600; display: none;">編輯</button>
                         <button class="modal-close-btn" onclick="closeWordModal()">離開</button>
@@ -2577,7 +2628,10 @@
 
                 <!-- 單字信息 -->
                 <div class="word-modal-body">
-                    <div class="modal-word" id="modalWord"></div>
+                    <div class="modal-word-row">
+                        <div class="modal-word" id="modalWord"></div>
+                        <a id="modalTranslateDirectLink" class="modal-translate-action" href="https://translate.google.com/?sl=en&amp;tl=zh-TW&amp;text=&amp;op=translate" target="_blank" rel="noopener noreferrer">翻譯</a>
+                    </div>
                     <div class="modal-phonetic" id="modalPhonetic"></div>
                     <div class="modal-info">
                         <span id="modalPos" class="modal-pos"></span>
@@ -2895,19 +2949,53 @@
         initializeLocalStorage();
         cleanupStoragePrefixes();
 
+        function getGoogleTranslateUrl(text) {
+            const keyword = String(text ?? '').trim();
+            return `https://translate.google.com/?sl=en&tl=zh-TW&text=${encodeURIComponent(keyword)}&op=translate`;
+        }
+
         function updateSearchTranslateLink() {
-            const keyword = document.getElementById('searchInput').value.trim();
+            const keyword = document.getElementById('searchInput').value;
             const link = document.getElementById('searchTranslateLink');
-            if (keyword) {
-                link.href = `https://translate.google.com/?sl=en&tl=zh-TW&text=${encodeURIComponent(keyword)}&op=translate`;
-                link.removeAttribute('aria-disabled');
-            } else {
-                link.removeAttribute('href');
-                link.setAttribute('aria-disabled', 'true');
+            link.href = getGoogleTranslateUrl(keyword);
+        }
+
+        function createWordTranslateLink(word) {
+            const link = document.createElement('a');
+            link.className = 'word-translate-link';
+            link.textContent = '翻譯';
+            link.href = getGoogleTranslateUrl(word);
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.setAttribute('aria-label', `Google 翻譯 ${word}`);
+            link.addEventListener('click', (e) => e.stopPropagation());
+            return link;
+        }
+
+        async function pasteSearchKeyword() {
+            const searchInput = document.getElementById('searchInput');
+            try {
+                const text = (await navigator.clipboard.readText()).trim().replace(/\s+/g, ' ');
+                if (currentMode !== 'normal') return;
+                if (!text) {
+                    alert('剪貼簿沒有可搜尋的文字');
+                    return;
+                }
+                searchInput.value = text;
+                searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+            } catch (e) {
+                if (currentMode !== 'normal') return;
+                alert('無法直接讀取剪貼簿，請長按搜尋欄並選擇貼上。');
+                searchInput.focus();
+                searchInput.select();
             }
         }
 
-        document.getElementById('searchInput').addEventListener('input', updateSearchTranslateLink);
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            searchKeyword = e.target.value.toLowerCase();
+            updateSearchTranslateLink();
+            renderWords();
+        });
         updateSearchTranslateLink();
 
         Promise.all([
@@ -3203,15 +3291,6 @@
                 });
 
                 renderWords();
-
-                // 搜尋輸入框事件監聽
-                const searchInput = document.getElementById('searchInput');
-                if (searchInput) {
-                    searchInput.addEventListener('input', (e) => {
-                        searchKeyword = e.target.value.toLowerCase();
-                        renderWords();
-                    });
-                }
 
                 // 點擊頁面其他地方時關閉所有的submenu
                 document.addEventListener('click', (e) => {
@@ -5264,6 +5343,7 @@
                 row.appendChild(indexDiv);
                 row.appendChild(starBtn);
                 row.appendChild(wordLeft);
+                row.appendChild(createWordTranslateLink(word.單字));
                 row.appendChild(sentenceBtn);
                 row.appendChild(wordRight);
                 container.appendChild(row);
@@ -6841,6 +6921,26 @@
         }
 
         // 單字視窗函數
+        function updateModalTranslateLink(text) {
+            const directLink = document.getElementById('modalTranslateDirectLink');
+            directLink.href = getGoogleTranslateUrl(text);
+            directLink.title = `Google 翻譯 ${String(text ?? '').trim()}`;
+        }
+
+        function updateModalTranslateSelection() {
+            const wordModal = document.getElementById('wordModal');
+            if (wordModal.style.display === 'none') return;
+            const body = wordModal.querySelector('.word-modal-body');
+            const selection = document.getSelection();
+            if (!selection || selection.isCollapsed || !body.contains(selection.anchorNode) || !body.contains(selection.focusNode)) return;
+            const text = selection.toString().trim().replace(/\s+/g, ' ');
+            if (text) updateModalTranslateLink(text);
+        }
+
+        document.addEventListener('selectionchange', updateModalTranslateSelection);
+        document.addEventListener('copy', updateModalTranslateSelection);
+        document.getElementById('modalTranslateDirectLink').addEventListener('pointerdown', updateModalTranslateSelection);
+
         function openWordModal(wordIndex, filteredWords) {
             currentFilteredWords = filteredWords;
             modalCurrentWordIndex = wordIndex;
@@ -6893,6 +6993,8 @@
 
             const word = filteredWords[wordIndex];
             const wordKey = `${word.sheet}/${word.tag}/${word.單字}`;
+
+            updateModalTranslateLink(word.單字);
 
             // 更新導航按鈕顯示狀態
             const wordModal = document.getElementById('wordModal');
@@ -7133,6 +7235,7 @@
                 row.appendChild(starBtn);
                 row.appendChild(wordLeft);
                 row.appendChild(wordRight);
+                row.appendChild(createWordTranslateLink(word.單字));
                 row.appendChild(sentenceBtn);
 
                 listContainer.appendChild(row);
@@ -8047,6 +8150,7 @@
                 row.appendChild(indexDiv);
                 row.appendChild(starBtn);
                 row.appendChild(wordLeft);
+                row.appendChild(createWordTranslateLink(word.單字));
                 row.appendChild(sentenceBtn);
 
                 container.appendChild(row);
