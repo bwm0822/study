@@ -1375,6 +1375,18 @@
             color: #ffa500;
         }
 
+        .favorite-empty-star {
+            color: #999;
+        }
+
+        .favorite-filled-star {
+            color: #ffa500;
+        }
+
+        .favorite-purple-pentagon {
+            color: #a855f7;
+        }
+
         .modal-tag {
             background: #667eea;
             color: white;
@@ -1899,7 +1911,7 @@
                 <div class="word-modal-header">
                     <div class="word-modal-left">
                         <span id="modalWordIndex" class="modal-index"></span>
-                        <span id="modalWordStar" class="modal-star">☆</span>
+                        <span id="modalWordStar" class="modal-star favorite-empty-star">☆</span>
                         <div id="modalWordTag" class="modal-tag">
                             <div class="modal-tag-sheet"></div>
                             <div class="modal-tag-tag"></div>
@@ -3121,20 +3133,7 @@
                 const starBtn = document.createElement('div');
                 starBtn.className = 'word-star';
                 const wordKey = `${word.sheet}/${word.tag}/${word.單字}`;
-                const isFavorited = getFavoriteFromStorage(wordKey) === true;
-                starBtn.textContent = isFavorited ? '★' : '☆';
-                starBtn.dataset.wordKey = wordKey;
-                starBtn.onclick = (e) => {
-                    e.stopPropagation();
-                    const isFav = getFavoriteFromStorage(wordKey) === true;
-                    if (isFav) {
-                        deleteFavoriteFromStorage(wordKey);
-                        starBtn.textContent = '☆';
-                    } else {
-                        saveFavoriteToStorage(wordKey, true);
-                        starBtn.textContent = '★';
-                    }
-                };
+                setupFavoriteMarker(starBtn, wordKey);
 
                 // 計算正確率
                 const historyKey = `${word.sheet}/${word.tag}/${word.單字}`;
@@ -4065,24 +4064,11 @@
 
                 const word = result.word;
                 const wordKey = `${word.sheet}/${word.tag}/${word.單字}`;
-                const isFavorited = getFavoriteFromStorage(wordKey) === true;
 
                 // 星號
                 const starSpan = document.createElement('div');
                 starSpan.className = 'result-word-star';
-                starSpan.textContent = isFavorited ? '★' : '☆';
-                starSpan.onclick = (e) => {
-                    e.stopPropagation();
-                    // 重新檢查當前狀態
-                    const currentIsFav = getFavoriteFromStorage(wordKey) === true;
-                    if (currentIsFav) {
-                        deleteFavoriteFromStorage(wordKey);
-                        starSpan.textContent = '☆';
-                    } else {
-                        saveFavoriteToStorage(wordKey, true);
-                        starSpan.textContent = '★';
-                    }
-                };
+                setupFavoriteMarker(starSpan, wordKey);
 
                 // Sheet/Tag
                 const tagDiv = document.createElement('div');
@@ -4307,19 +4293,7 @@
             document.getElementById('modalWordIndex').textContent = wordIndex + 1;
 
             const starSpan = document.getElementById('modalWordStar');
-            const isFavorited = getFavoriteFromStorage(wordKey) === true;
-            starSpan.textContent = isFavorited ? '★' : '☆';
-            starSpan.onclick = (e) => {
-                e.stopPropagation();
-                const currentIsFav = getFavoriteFromStorage(wordKey) === true;
-                if (currentIsFav) {
-                    deleteFavoriteFromStorage(wordKey);
-                    starSpan.textContent = '☆';
-                } else {
-                    saveFavoriteToStorage(wordKey, true);
-                    starSpan.textContent = '★';
-                }
-            };
+            setupFavoriteMarker(starSpan, wordKey);
 
             const tagDiv = document.getElementById('modalWordTag');
             tagDiv.querySelector('.modal-tag-sheet').textContent = word.sheet;
@@ -4937,6 +4911,7 @@
                     const data = JSON.parse(englishData);
                     if (data.favorite && data.favorite[favoriteKey] !== undefined) {
                         const value = data.favorite[favoriteKey];
+                        if (value === 'pink' || value === 'triangle' || value === 'pentagon') return 'pentagon';
                         if (typeof value === 'string') {
                             return value === 'true';
                         }
@@ -4979,9 +4954,38 @@
                     delete englishData.favorite[favoriteKey];
                     localStorage.setItem('english', JSON.stringify(englishData));
                 }
+                localStorage.removeItem(`favorite_${favoriteKey}`);
             } catch (e) {
                 console.error('刪除favorite失敗:', e);
             }
+        }
+
+        function renderFavoriteMarker(marker, value) {
+            marker.textContent = value === 'pentagon' ? '⬟' : (value === true ? '★' : '☆');
+            marker.classList.toggle('favorite-empty-star', value !== true && value !== 'pentagon');
+            marker.classList.toggle('favorite-filled-star', value === true);
+            marker.classList.toggle('favorite-purple-pentagon', value === 'pentagon');
+        }
+
+        function setupFavoriteMarker(marker, wordKey) {
+            marker.classList.add('favorite-marker');
+            marker.dataset.wordKey = wordKey;
+            renderFavoriteMarker(marker, getFavoriteFromStorage(wordKey));
+            marker.onclick = (e) => {
+                e.stopPropagation();
+                const current = getFavoriteFromStorage(wordKey);
+                if (current === true) {
+                    saveFavoriteToStorage(wordKey, 'pentagon');
+                } else if (current === 'pentagon') {
+                    deleteFavoriteFromStorage(wordKey);
+                } else {
+                    saveFavoriteToStorage(wordKey, true);
+                }
+                const value = getFavoriteFromStorage(wordKey);
+                document.querySelectorAll('.favorite-marker').forEach(item => {
+                    if (item.dataset.wordKey === wordKey) renderFavoriteMarker(item, value);
+                });
+            };
         }
 
         function getCustomWords() {
@@ -5012,20 +5016,7 @@
                 const starBtn = document.createElement('div');
                 starBtn.className = 'word-star';
                 const wordKey = `自訂/${word.tag}/${word.單字}`;
-                const isFavorited = getFavoriteFromStorage(wordKey) === true;
-                starBtn.textContent = isFavorited ? '★' : '☆';
-                starBtn.dataset.wordKey = wordKey;
-                starBtn.onclick = (e) => {
-                    e.stopPropagation();
-                    const isFav = getFavoriteFromStorage(wordKey) === true;
-                    if (isFav) {
-                        deleteFavoriteFromStorage(wordKey);
-                        starBtn.textContent = '☆';
-                    } else {
-                        saveFavoriteToStorage(wordKey, true);
-                        starBtn.textContent = '★';
-                    }
-                };
+                setupFavoriteMarker(starBtn, wordKey);
 
                 // 計算正確率
                 const historyKey = `自訂/${word.tag}/${word.單字}`;

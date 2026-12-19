@@ -1110,6 +1110,8 @@
         .search-filter {
             display: flex;
             align-items: center;
+            gap: 6px;
+            max-width: 100%;
         }
 
         .search-input {
@@ -1130,6 +1132,26 @@
         .search-input:focus {
             outline: none;
             box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3);
+        }
+
+        .search-translate-link {
+            background: #667eea;
+            color: white;
+            border-radius: 4px;
+            padding: 6px 12px;
+            font-size: 1.1em;
+            text-decoration: none;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .search-translate-link[href]:hover {
+            background: #5568d3;
+        }
+
+        .search-translate-link[aria-disabled="true"] {
+            opacity: 0.45;
+            cursor: default;
         }
 
         .stats {
@@ -1892,6 +1914,18 @@
             color: #ffa500;
         }
 
+        .favorite-empty-star {
+            color: #999;
+        }
+
+        .favorite-filled-star {
+            color: #ffa500;
+        }
+
+        .favorite-purple-pentagon {
+            color: #a855f7;
+        }
+
         .modal-tag {
             background: #667eea;
             color: white;
@@ -2364,6 +2398,7 @@
             </div>
             <div class="search-filter" id="searchFilterContainer">
                 <input type="text" id="searchInput" placeholder="搜尋單字..." class="search-input">
+                <a id="searchTranslateLink" class="search-translate-link" role="link" aria-disabled="true" target="_blank" rel="noopener noreferrer" aria-label="開啟 Google 翻譯">翻譯</a>
             </div>
             <div class="stats" id="stats"></div>
             <button class="refresh-btn" id="refreshBtn" onclick="refreshReview()" style="display: none; margin-left: auto;">刷新</button>
@@ -2499,7 +2534,7 @@
                         <strong style="color: white;">測驗功能：</strong>
                         <div style="margin-left: 10px; color: #b8b8b8;">
                             • 允許重測設定（設定菜單中切換）<br>
-                            • 支援星號篩選和正確率篩選<br>
+                            • 支援實星、紫五角形篩選和正確率篩選<br>
                             • 正確率計算：最近5次中正確的次數/5<br>
                             • 自動轉換舊格式記錄檔為新格式
                         </div>
@@ -2508,7 +2543,7 @@
                     <div>
                         <strong style="color: white;">便捷功能：</strong>
                         <div style="margin-left: 10px; color: #b8b8b8;">
-                            • ★ 標記重要單字<br>
+                            • 點擊 <span class="favorite-empty-star">☆</span> → <span class="favorite-filled-star">★</span> → <span class="favorite-purple-pentagon">⬟</span> 循環標記單字<br>
                             • 🔊 點單字聽整個字，點一個音標聽該音<br>
                             • 正確率追蹤（基於最近5次測驗）<br>
                             • 多語言發音支援<br>
@@ -2526,7 +2561,7 @@
                 <div class="word-modal-header">
                     <div class="word-modal-left">
                         <span id="modalWordIndex" class="modal-index"></span>
-                        <span id="modalWordStar" class="modal-star">☆</span>
+                        <span id="modalWordStar" class="modal-star favorite-empty-star">☆</span>
                         <div id="modalWordTag" class="modal-tag">
                             <div class="modal-tag-sheet"></div>
                             <div class="modal-tag-tag"></div>
@@ -2698,10 +2733,10 @@
         let normalModeTagStates = {}; // 保存 normal 模式 tag 的狀態 {sheetName: {tagName: checked}}
         let reviewModeCheckStates = {}; // 保存 review 模式 sheet 的狀態 {sheetName: checked}
         let reviewModeTagStates = {}; // 保存 review 模式 tag 的狀態 {sheetName: {tagName: checked}}
-        let reviewModeFilterStates = {}; // 保存 review 模式的過濾狀態 {starFilter, accuracyFilter, accuracyThreshold}
+        let reviewModeFilterStates = {}; // 保存 review 模式的過濾狀態 {starFilter, pentagonFilter, accuracyFilter, accuracyThreshold}
         let quizModeCheckStates = {}; // 保存 quiz 模式 sheet 的狀態 {sheetName: checked}
         let quizModeTagStates = {}; // 保存 quiz 模式 tag 的狀態 {sheetName: {tagName: checked}}
-        let quizModeFilterStates = {}; // 保存 quiz 模式的過濾狀態 {starFilter, accuracyFilter, accuracyThreshold}
+        let quizModeFilterStates = {}; // 保存 quiz 模式的過濾狀態 {starFilter, pentagonFilter, accuracyFilter, accuracyThreshold}
 
         // 測驗相關變數
         let quizWords = [];
@@ -2860,6 +2895,21 @@
         initializeLocalStorage();
         cleanupStoragePrefixes();
 
+        function updateSearchTranslateLink() {
+            const keyword = document.getElementById('searchInput').value.trim();
+            const link = document.getElementById('searchTranslateLink');
+            if (keyword) {
+                link.href = `https://translate.google.com/?sl=en&tl=zh-TW&text=${encodeURIComponent(keyword)}&op=translate`;
+                link.removeAttribute('aria-disabled');
+            } else {
+                link.removeAttribute('href');
+                link.setAttribute('aria-disabled', 'true');
+            }
+        }
+
+        document.getElementById('searchInput').addEventListener('input', updateSearchTranslateLink);
+        updateSearchTranslateLink();
+
         Promise.all([
             fetch('./json/english.json').then(r => r.json()),
             loadKKPhonetics()
@@ -2886,7 +2936,7 @@
                 starCheckbox.id = 'normal-star-filter';
 
                 const starLabel = document.createElement('span');
-                starLabel.textContent = '☆ 有星號';
+                starLabel.innerHTML = '<span class="favorite-filled-star">★</span> 有星號';
 
                 starItem.appendChild(starCheckbox);
                 starItem.appendChild(starLabel);
@@ -3210,10 +3260,14 @@
                 });
                 // 保存過濾器狀態
                 const reviewStarCheckbox = document.getElementById('review-star-filter');
+                const reviewPentagonCheckbox = document.getElementById('review-pentagon-filter');
                 const reviewAccuracyCheckbox = document.getElementById('review-accuracy-filter-checkbox');
                 const reviewAccuracySelect = document.getElementById('review-accuracy-filter-select');
                 if (reviewStarCheckbox) {
                     reviewModeFilterStates.starFilter = reviewStarCheckbox.checked;
+                }
+                if (reviewPentagonCheckbox) {
+                    reviewModeFilterStates.pentagonFilter = reviewPentagonCheckbox.checked;
                 }
                 if (reviewAccuracyCheckbox) {
                     reviewModeFilterStates.accuracyFilter = reviewAccuracyCheckbox.checked;
@@ -3240,10 +3294,14 @@
                 });
                 // 保存過濾器狀態
                 const starCheckbox = document.getElementById('quiz-star-filter');
+                const pentagonCheckbox = document.getElementById('quiz-pentagon-filter');
                 const accuracyCheckbox = document.getElementById('quiz-accuracy-filter-checkbox');
                 const accuracySelect = document.getElementById('quiz-accuracy-filter-select');
                 if (starCheckbox) {
                     quizModeFilterStates.starFilter = starCheckbox.checked;
+                }
+                if (pentagonCheckbox) {
+                    quizModeFilterStates.pentagonFilter = pentagonCheckbox.checked;
                 }
                 if (accuracyCheckbox) {
                     quizModeFilterStates.accuracyFilter = accuracyCheckbox.checked;
@@ -3275,6 +3333,7 @@
             if (searchFilterContainer) {
                 const searchInput = searchFilterContainer.querySelector('input');
                 if (searchInput) searchInput.value = '';
+                updateSearchTranslateLink();
             }
 
             // 除音標模式外，其餘模式一律隱藏音標容器
@@ -3613,9 +3672,9 @@
             const btn = document.querySelector('#reviewTagFilterContainer .tag-dropdown-btn');
             if (!btn) return;
 
-            // 檢查星號篩選
-            const starCheckbox = document.getElementById('review-star-filter');
-            const reviewFilterByStar = starCheckbox ? starCheckbox.checked : false;
+            // 檢查標記篩選
+            const favoriteFilter = getFavoriteFilter('review');
+            const reviewFilterByMarker = favoriteFilter.active;
 
             // 檢查正確率篩選
             const reviewAccuracyCheckbox = document.getElementById('review-accuracy-filter-checkbox');
@@ -3635,8 +3694,8 @@
                 }
             }
 
-            // 沒勾選星號且沒勾選正確率 => 無顯示
-            if (!reviewFilterByStar && reviewFilterByAccuracy === null && !reviewShowAll && !reviewShowUntested) {
+            // 沒勾選標記且沒勾選正確率 => 無顯示
+            if (!reviewFilterByMarker && reviewFilterByAccuracy === null && !reviewShowAll && !reviewShowUntested) {
                 btn.innerHTML = '清除 <span>▼</span>';
                 return;
             }
@@ -3674,15 +3733,15 @@
                     }
 
                     const wordKey = `${word.sheet}/${word.tag}/${word.單字}`;
-                    const hasStar = getFavoriteFromStorage(wordKey) === true;
+                    const matchesMarker = favoriteFilter.matches(wordKey);
 
-                    // 勾選星號且沒勾選正確率 => 顯示有星號的
-                    if (reviewFilterByStar && reviewFilterByAccuracy === null && !reviewShowAll && !reviewShowUntested) {
-                        return hasStar;
+                    // 勾選標記且沒勾選正確率 => 顯示符合標記的
+                    if (reviewFilterByMarker && reviewFilterByAccuracy === null && !reviewShowAll && !reviewShowUntested) {
+                        return matchesMarker;
                     }
 
-                    // 沒勾選星號且勾選正確率 => 顯示正確率符合的
-                    if (!reviewFilterByStar && reviewFilterByAccuracy !== null) {
+                    // 沒勾選標記且勾選正確率 => 顯示正確率符合的
+                    if (!reviewFilterByMarker && reviewFilterByAccuracy !== null) {
                         const historyKey = `${word.sheet}/${word.tag}/${word.單字}`;
                         const hasHistory = getQuizHistoryFromStorage(historyKey) !== null;
                         if (!hasHistory) {
@@ -3693,9 +3752,9 @@
                         return accuracy <= reviewFilterByAccuracy;
                     }
 
-                    // 勾選星號且勾選正確率 => 顯示有星號且正確率符合的
-                    if (reviewFilterByStar && reviewFilterByAccuracy !== null) {
-                        if (!hasStar) {
+                    // 勾選標記且勾選正確率 => 顯示符合標記且正確率符合的
+                    if (reviewFilterByMarker && reviewFilterByAccuracy !== null) {
+                        if (!matchesMarker) {
                             return false;
                         }
                         const historyKey = `${word.sheet}/${word.tag}/${word.單字}`;
@@ -3708,27 +3767,27 @@
                         return accuracy <= reviewFilterByAccuracy;
                     }
 
-                    // 勾選星號且「全部」=> 顯示有星號的（所有）
-                    if (reviewFilterByStar && reviewShowAll) {
-                        return hasStar;
+                    // 勾選標記且「全部」=> 顯示符合標記的（所有）
+                    if (reviewFilterByMarker && reviewShowAll) {
+                        return matchesMarker;
                     }
 
-                    // 勾選星號且「--」=> 顯示有星號且沒測過的
-                    if (reviewFilterByStar && reviewShowUntested) {
-                        if (!hasStar) {
+                    // 勾選標記且「--」=> 顯示符合標記且沒測過的
+                    if (reviewFilterByMarker && reviewShowUntested) {
+                        if (!matchesMarker) {
                             return false;
                         }
                         const historyKey = `${word.sheet}/${word.tag}/${word.單字}`;
                         return getQuizHistoryFromStorage(historyKey) === null;
                     }
 
-                    // 沒勾選星號且「全部」=> 顯示所有
-                    if (!reviewFilterByStar && reviewShowAll) {
+                    // 沒勾選標記且「全部」=> 顯示所有
+                    if (!reviewFilterByMarker && reviewShowAll) {
                         return true;
                     }
 
-                    // 沒勾選星號且「--」=> 顯示沒測過的
-                    if (!reviewFilterByStar && reviewShowUntested) {
+                    // 沒勾選標記且「--」=> 顯示沒測過的
+                    if (!reviewFilterByMarker && reviewShowUntested) {
                         const historyKey = `${word.sheet}/${word.tag}/${word.單字}`;
                         return getQuizHistoryFromStorage(historyKey) === null;
                     }
@@ -3763,7 +3822,7 @@
             starCheckbox.addEventListener('change', updateFilter);
 
             const starLabel = document.createElement('span');
-            starLabel.textContent = '☆ 有星號';
+            starLabel.innerHTML = '<span class="favorite-filled-star">★</span> 有星號';
 
             starItem.appendChild(starCheckbox);
             starItem.appendChild(starLabel);
@@ -3775,6 +3834,7 @@
                 }
             };
             container.appendChild(starItem);
+            appendPentagonFavoriteFilter(container, 'review', updateFilter);
 
             // 添加正確率過濾
             const accuracyFilterContainer = document.createElement('div');
@@ -3976,11 +4036,15 @@
             // 恢復過濾器狀態
             if (Object.keys(reviewModeFilterStates).length > 0) {
                 const reviewStarCheckbox = document.getElementById('review-star-filter');
+                const reviewPentagonCheckbox = document.getElementById('review-pentagon-filter');
                 const reviewAccuracyCheckbox = document.getElementById('review-accuracy-filter-checkbox');
                 const reviewAccuracySelect = document.getElementById('review-accuracy-filter-select');
 
                 if (reviewStarCheckbox && 'starFilter' in reviewModeFilterStates) {
                     reviewStarCheckbox.checked = reviewModeFilterStates.starFilter;
+                }
+                if (reviewPentagonCheckbox && 'pentagonFilter' in reviewModeFilterStates) {
+                    reviewPentagonCheckbox.checked = reviewModeFilterStates.pentagonFilter;
                 }
                 if (reviewAccuracyCheckbox && 'accuracyFilter' in reviewModeFilterStates) {
                     reviewAccuracyCheckbox.checked = reviewModeFilterStates.accuracyFilter;
@@ -4917,10 +4981,9 @@
             // 根據模式和選中的sheet+tag過濾單字
             let filteredWords;
             if (currentMode === 'review') {
-                // 複習模式：sheet/tag 決定可參與筛選的範圍，星號和正確率決定顯示
-                // 檢查星號篩選
-                const starCheckbox = document.getElementById('review-star-filter');
-                const reviewFilterByStar = starCheckbox ? starCheckbox.checked : false;
+                // 複習模式：sheet/tag 決定可參與篩選的範圍，標記和正確率決定顯示
+                const favoriteFilter = getFavoriteFilter('review');
+                const reviewFilterByMarker = favoriteFilter.active;
 
                 // 檢查正確率篩選
                 const reviewAccuracyCheckbox = document.getElementById('review-accuracy-filter-checkbox');
@@ -4941,8 +5004,8 @@
                     }
                 }
 
-                // 沒勾選星號且沒勾選正確率 => 無顯示
-                if (!reviewFilterByStar && reviewFilterByAccuracy === null && !reviewShowAll && !reviewShowUntested) {
+                // 沒勾選標記且沒勾選正確率 => 無顯示
+                if (!reviewFilterByMarker && reviewFilterByAccuracy === null && !reviewShowAll && !reviewShowUntested) {
                     filteredWords = [];
                 } else {
                     // 只在 review mode 容器中查詢 sheet checkbox
@@ -4965,7 +5028,7 @@
                         }
                     });
 
-                    // 根據勾選的星號和正確率條件篩選
+                    // 根據勾選的標記和正確率條件篩選
                     filteredWords = allWords.filter(word => {
                         // 先檢查 sheet/tag 是否在選擇範圍內
                         if (!reviewSelectedSheetTags.has(word.sheet)) {
@@ -4976,15 +5039,15 @@
                         }
 
                         const wordKey = `${word.sheet}/${word.tag}/${word.單字}`;
-                        const hasStar = getFavoriteFromStorage(wordKey) === true;
+                        const matchesMarker = favoriteFilter.matches(wordKey);
 
-                        // 勾選星號且沒勾選正確率 => 顯示有星號的
-                        if (reviewFilterByStar && reviewFilterByAccuracy === null && !reviewShowAll && !reviewShowUntested) {
-                            return hasStar;
+                        // 勾選標記且沒勾選正確率 => 顯示符合標記的
+                        if (reviewFilterByMarker && reviewFilterByAccuracy === null && !reviewShowAll && !reviewShowUntested) {
+                            return matchesMarker;
                         }
 
-                        // 沒勾選星號且勾選正確率 => 顯示正確率符合的
-                        if (!reviewFilterByStar && reviewFilterByAccuracy !== null) {
+                        // 沒勾選標記且勾選正確率 => 顯示正確率符合的
+                        if (!reviewFilterByMarker && reviewFilterByAccuracy !== null) {
                             const historyKey = `${word.sheet}/${word.tag}/${word.單字}`;
                             const hasHistory = getQuizHistoryFromStorage(historyKey) !== null;
                             if (!hasHistory) {
@@ -4995,9 +5058,9 @@
                             return accuracy <= reviewFilterByAccuracy;
                         }
 
-                        // 勾選星號且勾選正確率 => 顯示有星號且正確率符合的
-                        if (reviewFilterByStar && reviewFilterByAccuracy !== null) {
-                            if (!hasStar) {
+                        // 勾選標記且勾選正確率 => 顯示符合標記且正確率符合的
+                        if (reviewFilterByMarker && reviewFilterByAccuracy !== null) {
+                            if (!matchesMarker) {
                                 return false;
                             }
                             const historyKey = `${word.sheet}/${word.tag}/${word.單字}`;
@@ -5010,27 +5073,27 @@
                             return accuracy <= reviewFilterByAccuracy;
                         }
 
-                        // 勾選星號且「全部」=> 顯示有星號的（所有）
-                        if (reviewFilterByStar && reviewShowAll) {
-                            return hasStar;
+                        // 勾選標記且「全部」=> 顯示符合標記的（所有）
+                        if (reviewFilterByMarker && reviewShowAll) {
+                            return matchesMarker;
                         }
 
-                        // 勾選星號且「--」=> 顯示有星號且沒測過的
-                        if (reviewFilterByStar && reviewShowUntested) {
-                            if (!hasStar) {
+                        // 勾選標記且「--」=> 顯示符合標記且沒測過的
+                        if (reviewFilterByMarker && reviewShowUntested) {
+                            if (!matchesMarker) {
                                 return false;
                             }
                             const historyKey = `${word.sheet}/${word.tag}/${word.單字}`;
                             return getQuizHistoryFromStorage(historyKey) === null;
                         }
 
-                        // 沒勾選星號且「全部」=> 顯示所有
-                        if (!reviewFilterByStar && reviewShowAll) {
+                        // 沒勾選標記且「全部」=> 顯示所有
+                        if (!reviewFilterByMarker && reviewShowAll) {
                             return true;
                         }
 
-                        // 沒勾選星號且「--」=> 顯示沒測過的
-                        if (!reviewFilterByStar && reviewShowUntested) {
+                        // 沒勾選標記且「--」=> 顯示沒測過的
+                        if (!reviewFilterByMarker && reviewShowUntested) {
                             const historyKey = `${word.sheet}/${word.tag}/${word.單字}`;
                             return getQuizHistoryFromStorage(historyKey) === null;
                         }
@@ -5126,20 +5189,7 @@
                 const starBtn = document.createElement('div');
                 starBtn.className = 'word-star';
                 const wordKey = `${word.sheet}/${word.tag}/${word.單字}`;
-                const isFavorited = getFavoriteFromStorage(wordKey) === true;
-                starBtn.textContent = isFavorited ? '★' : '☆';
-                starBtn.dataset.wordKey = wordKey;
-                starBtn.onclick = (e) => {
-                    e.stopPropagation();
-                    const isFav = getFavoriteFromStorage(wordKey) === true;
-                    if (isFav) {
-                        deleteFavoriteFromStorage(wordKey);
-                        starBtn.textContent = '☆';
-                    } else {
-                        saveFavoriteToStorage(wordKey, true);
-                        starBtn.textContent = '★';
-                    }
-                };
+                setupFavoriteMarker(starBtn, wordKey);
 
                 // 計算正確率
                 const historyKey = `${word.sheet}/${word.tag}/${word.單字}`;
@@ -5502,7 +5552,7 @@
             starCheckbox.addEventListener('change', updateQuizDropdownButton);
 
             const starLabel = document.createElement('span');
-            starLabel.textContent = '☆ 僅限有星號';
+            starLabel.innerHTML = '<span class="favorite-filled-star">★</span> 有星號';
 
             starItem.appendChild(starCheckbox);
             starItem.appendChild(starLabel);
@@ -5514,6 +5564,7 @@
                 }
             };
             container.appendChild(starItem);
+            appendPentagonFavoriteFilter(container, 'quiz', updateQuizDropdownButton);
 
             // 添加正確率過濾 checkbox + 下拉菜單
             const accuracyFilterContainer = document.createElement('div');
@@ -5730,11 +5781,15 @@
             // 恢復過濾器狀態
             if (Object.keys(quizModeFilterStates).length > 0) {
                 const starCheckbox = document.getElementById('quiz-star-filter');
+                const pentagonCheckbox = document.getElementById('quiz-pentagon-filter');
                 const accuracyCheckbox = document.getElementById('quiz-accuracy-filter-checkbox');
                 const accuracySelect = document.getElementById('quiz-accuracy-filter-select');
 
                 if (starCheckbox && 'starFilter' in quizModeFilterStates) {
                     starCheckbox.checked = quizModeFilterStates.starFilter;
+                }
+                if (pentagonCheckbox && 'pentagonFilter' in quizModeFilterStates) {
+                    pentagonCheckbox.checked = quizModeFilterStates.pentagonFilter;
                 }
                 if (accuracyCheckbox && 'accuracyFilter' in quizModeFilterStates) {
                     accuracyCheckbox.checked = quizModeFilterStates.accuracyFilter;
@@ -5800,9 +5855,9 @@
             const stats = document.getElementById('stats');
             if (!btn) return;
 
-            // 檢查星號篩選
-            const starCheckbox = document.getElementById('quiz-star-filter');
-            const filterByStar = starCheckbox ? starCheckbox.checked : false;
+            // 檢查標記篩選
+            const favoriteFilter = getFavoriteFilter('quiz');
+            const filterByMarker = favoriteFilter.active;
 
             // 只在 quiz mode 容器中查詢 sheet checkbox
             const quizContainer = document.getElementById('quizSheetGroupsContainer');
@@ -5843,8 +5898,8 @@
                 }
             }
 
-            // 參考複習模式：沒勾選星號且沒勾選正確率 => 無顯示
-            if (!filterByStar && filterByAccuracy === null && !showAll && !showUntested) {
+            // 參考複習模式：沒勾選標記且沒勾選正確率 => 無顯示
+            if (!filterByMarker && filterByAccuracy === null && !showAll && !showUntested) {
                 btn.innerHTML = '清除 <span>▼</span>';
                 const quizStatsText = document.getElementById('quizStatsText');
                 if (quizStatsText) {
@@ -5866,15 +5921,15 @@
                     }
 
                     const wordKey = `${word.sheet}/${word.tag}/${word.單字}`;
-                    const hasStar = getFavoriteFromStorage(wordKey) === true;
+                    const matchesMarker = favoriteFilter.matches(wordKey);
 
-                    // 勾選星號且沒勾選正確率 => 顯示有星號的
-                    if (filterByStar && filterByAccuracy === null && !showAll && !showUntested) {
-                        return hasStar;
+                    // 勾選標記且沒勾選正確率 => 顯示符合標記的
+                    if (filterByMarker && filterByAccuracy === null && !showAll && !showUntested) {
+                        return matchesMarker;
                     }
 
-                    // 沒勾選星號且勾選正確率 => 顯示正確率符合的
-                    if (!filterByStar && filterByAccuracy !== null) {
+                    // 沒勾選標記且勾選正確率 => 顯示正確率符合的
+                    if (!filterByMarker && filterByAccuracy !== null) {
                         const historyKey = `${word.sheet}/${word.tag}/${word.單字}`;
                         const hasHistory = getQuizHistoryFromStorage(historyKey) !== null;
                         if (!hasHistory) {
@@ -5885,9 +5940,9 @@
                         return accuracy <= filterByAccuracy;
                     }
 
-                    // 勾選星號且勾選正確率 => 顯示有星號且正確率符合的
-                    if (filterByStar && filterByAccuracy !== null) {
-                        if (!hasStar) {
+                    // 勾選標記且勾選正確率 => 顯示符合標記且正確率符合的
+                    if (filterByMarker && filterByAccuracy !== null) {
+                        if (!matchesMarker) {
                             return false;
                         }
                         const historyKey = `${word.sheet}/${word.tag}/${word.單字}`;
@@ -5900,27 +5955,27 @@
                         return accuracy <= filterByAccuracy;
                     }
 
-                    // 勾選星號且「全部」=> 顯示有星號的（所有）
-                    if (filterByStar && showAll) {
-                        return hasStar;
+                    // 勾選標記且「全部」=> 顯示符合標記的（所有）
+                    if (filterByMarker && showAll) {
+                        return matchesMarker;
                     }
 
-                    // 勾選星號且「--」=> 顯示有星號且沒測過的
-                    if (filterByStar && showUntested) {
-                        if (!hasStar) {
+                    // 勾選標記且「--」=> 顯示符合標記且沒測過的
+                    if (filterByMarker && showUntested) {
+                        if (!matchesMarker) {
                             return false;
                         }
                         const historyKey = `${word.sheet}/${word.tag}/${word.單字}`;
                         return getQuizHistoryFromStorage(historyKey) === null;
                     }
 
-                    // 沒勾選星號且「全部」=> 顯示所有
-                    if (!filterByStar && showAll) {
+                    // 沒勾選標記且「全部」=> 顯示所有
+                    if (!filterByMarker && showAll) {
                         return true;
                     }
 
-                    // 沒勾選星號且「--」=> 顯示沒測過的
-                    if (!filterByStar && showUntested) {
+                    // 沒勾選標記且「--」=> 顯示沒測過的
+                    if (!filterByMarker && showUntested) {
                         const historyKey = `${word.sheet}/${word.tag}/${word.單字}`;
                         return getQuizHistoryFromStorage(historyKey) === null;
                     }
@@ -5984,11 +6039,13 @@
                     }
                 });
 
-                // 清除星號篩選，預設勾選正確率-全部
+                // 清除標記篩選，預設勾選正確率-全部
                 const starCheckbox = document.getElementById('quiz-star-filter');
+                const pentagonCheckbox = document.getElementById('quiz-pentagon-filter');
                 const accuracyCheckbox = document.getElementById('quiz-accuracy-filter-checkbox');
                 const accuracySelect = document.getElementById('quiz-accuracy-filter-select');
                 if (starCheckbox) starCheckbox.checked = false;
+                if (pentagonCheckbox) pentagonCheckbox.checked = false;
                 if (accuracyCheckbox) accuracyCheckbox.checked = true;
                 if (accuracySelect) accuracySelect.value = '全部';
 
@@ -6006,9 +6063,9 @@
             quizType = 'spelling';
             quizReturnTo = 'quiz';
 
-            // 檢查星號篩選
-            const starCheckbox = document.getElementById('quiz-star-filter');
-            const filterByStar = starCheckbox ? starCheckbox.checked : false;
+            // 檢查標記篩選
+            const favoriteFilter = getFavoriteFilter('quiz');
+            const filterByMarker = favoriteFilter.active;
 
             // 檢查正確率篩選
             const accuracyCheckbox = document.getElementById('quiz-accuracy-filter-checkbox');
@@ -6029,9 +6086,9 @@
                 }
             }
 
-            // 參考複習模式：沒勾選星號且沒勾選正確率 => 無顯示
-            if (!filterByStar && filterByAccuracy === null && !showAll && !showUntested) {
-                alert('請至少勾選「星號」或「正確率」其中一個');
+            // 參考複習模式：沒勾選標記且沒勾選正確率 => 無顯示
+            if (!filterByMarker && filterByAccuracy === null && !showAll && !showUntested) {
+                alert('請至少勾選「星號」、「紫五角形」或「正確率」其中一個');
                 return;
             }
 
@@ -6072,15 +6129,15 @@
                 }
 
                 const wordKey = `${word.sheet}/${word.tag}/${word.單字}`;
-                const hasStar = getFavoriteFromStorage(wordKey) === true;
+                const matchesMarker = favoriteFilter.matches(wordKey);
 
-                // 勾選星號且沒勾選正確率 => 顯示有星號的
-                if (filterByStar && filterByAccuracy === null && !showAll && !showUntested) {
-                    return hasStar;
+                // 勾選標記且沒勾選正確率 => 顯示符合標記的
+                if (filterByMarker && filterByAccuracy === null && !showAll && !showUntested) {
+                    return matchesMarker;
                 }
 
-                // 沒勾選星號且勾選正確率 => 顯示正確率符合的
-                if (!filterByStar && filterByAccuracy !== null) {
+                // 沒勾選標記且勾選正確率 => 顯示正確率符合的
+                if (!filterByMarker && filterByAccuracy !== null) {
                     const historyKey = `${word.sheet}/${word.tag}/${word.單字}`;
                     const hasHistory = getQuizHistoryFromStorage(historyKey) !== null;
                     if (!hasHistory) {
@@ -6091,9 +6148,9 @@
                     return accuracy <= filterByAccuracy;
                 }
 
-                // 勾選星號且勾選正確率 => 顯示有星號且正確率符合的
-                if (filterByStar && filterByAccuracy !== null) {
-                    if (!hasStar) {
+                // 勾選標記且勾選正確率 => 顯示符合標記且正確率符合的
+                if (filterByMarker && filterByAccuracy !== null) {
+                    if (!matchesMarker) {
                         return false;
                     }
                     const historyKey = `${word.sheet}/${word.tag}/${word.單字}`;
@@ -6106,27 +6163,27 @@
                     return accuracy <= filterByAccuracy;
                 }
 
-                // 勾選星號且「全部」=> 顯示有星號的（所有）
-                if (filterByStar && showAll) {
-                    return hasStar;
+                // 勾選標記且「全部」=> 顯示符合標記的（所有）
+                if (filterByMarker && showAll) {
+                    return matchesMarker;
                 }
 
-                // 勾選星號且「--」=> 顯示有星號且沒測過的
-                if (filterByStar && showUntested) {
-                    if (!hasStar) {
+                // 勾選標記且「--」=> 顯示符合標記且沒測過的
+                if (filterByMarker && showUntested) {
+                    if (!matchesMarker) {
                         return false;
                     }
                     const historyKey = `${word.sheet}/${word.tag}/${word.單字}`;
                     return getQuizHistoryFromStorage(historyKey) === null;
                 }
 
-                // 沒勾選星號且「全部」=> 顯示所有
-                if (!filterByStar && showAll) {
+                // 沒勾選標記且「全部」=> 顯示所有
+                if (!filterByMarker && showAll) {
                     return true;
                 }
 
-                // 沒勾選星號且「--」=> 顯示沒測過的
-                if (!filterByStar && showUntested) {
+                // 沒勾選標記且「--」=> 顯示沒測過的
+                if (!filterByMarker && showUntested) {
                     const historyKey = `${word.sheet}/${word.tag}/${word.單字}`;
                     return getQuizHistoryFromStorage(historyKey) === null;
                 }
@@ -6282,24 +6339,11 @@
 
                 const word = result.word;
                 const wordKey = `${word.sheet}/${word.tag}/${word.單字}`;
-                const isFavorited = getFavoriteFromStorage(wordKey) === true;
 
                 // 星號
                 const starSpan = document.createElement('div');
                 starSpan.className = 'result-word-star';
-                starSpan.textContent = isFavorited ? '★' : '☆';
-                starSpan.onclick = (e) => {
-                    e.stopPropagation();
-                    // 重新檢查當前狀態
-                    const currentIsFav = getFavoriteFromStorage(wordKey) === true;
-                    if (currentIsFav) {
-                        deleteFavoriteFromStorage(wordKey);
-                        starSpan.textContent = '☆';
-                    } else {
-                        saveFavoriteToStorage(wordKey, true);
-                        starSpan.textContent = '★';
-                    }
-                };
+                setupFavoriteMarker(starSpan, wordKey);
 
                 // Sheet/Tag
                 const tagDiv = document.createElement('div');
@@ -6872,19 +6916,7 @@
             document.getElementById('modalWordIndex').textContent = wordIndex + 1;
 
             const starSpan = document.getElementById('modalWordStar');
-            const isFavorited = getFavoriteFromStorage(wordKey) === true;
-            starSpan.textContent = isFavorited ? '★' : '☆';
-            starSpan.onclick = (e) => {
-                e.stopPropagation();
-                const currentIsFav = getFavoriteFromStorage(wordKey) === true;
-                if (currentIsFav) {
-                    deleteFavoriteFromStorage(wordKey);
-                    starSpan.textContent = '☆';
-                } else {
-                    saveFavoriteToStorage(wordKey, true);
-                    starSpan.textContent = '★';
-                }
-            };
+            setupFavoriteMarker(starSpan, wordKey);
 
             const tagDiv = document.getElementById('modalWordTag');
             tagDiv.querySelector('.modal-tag-sheet').textContent = word.sheet;
@@ -7032,19 +7064,7 @@
                 const starBtn = document.createElement('div');
                 starBtn.className = 'word-star';
                 const wordKey = `${word.sheet}/${word.tag}/${word.單字}`;
-                const isFavorited = getFavoriteFromStorage(wordKey) === true;
-                starBtn.textContent = isFavorited ? '★' : '☆';
-                starBtn.onclick = (e) => {
-                    e.stopPropagation();
-                    const isFav = getFavoriteFromStorage(wordKey) === true;
-                    if (isFav) {
-                        deleteFavoriteFromStorage(wordKey);
-                        starBtn.textContent = '☆';
-                    } else {
-                        saveFavoriteToStorage(wordKey, true);
-                        starBtn.textContent = '★';
-                    }
-                };
+                setupFavoriteMarker(starBtn, wordKey);
 
                 // 計算正確率
                 const historyKey = `${word.sheet}/${word.tag}/${word.單字}`;
@@ -7806,6 +7826,7 @@
                     const data = JSON.parse(englishData);
                     if (data.favorite && data.favorite[favoriteKey] !== undefined) {
                         const value = data.favorite[favoriteKey];
+                        if (value === 'pink' || value === 'triangle' || value === 'pentagon') return 'pentagon';
                         if (typeof value === 'string') {
                             return value === 'true';
                         }
@@ -7848,9 +7869,68 @@
                     delete englishData.favorite[favoriteKey];
                     localStorage.setItem('english', JSON.stringify(englishData));
                 }
+                localStorage.removeItem(`favorite_${favoriteKey}`);
             } catch (e) {
                 console.error('刪除favorite失敗:', e);
             }
+        }
+
+        function renderFavoriteMarker(marker, value) {
+            marker.textContent = value === 'pentagon' ? '⬟' : (value === true ? '★' : '☆');
+            marker.classList.toggle('favorite-empty-star', value !== true && value !== 'pentagon');
+            marker.classList.toggle('favorite-filled-star', value === true);
+            marker.classList.toggle('favorite-purple-pentagon', value === 'pentagon');
+        }
+
+        function setupFavoriteMarker(marker, wordKey) {
+            marker.classList.add('favorite-marker');
+            marker.dataset.wordKey = wordKey;
+            renderFavoriteMarker(marker, getFavoriteFromStorage(wordKey));
+            marker.onclick = (e) => {
+                e.stopPropagation();
+                const current = getFavoriteFromStorage(wordKey);
+                if (current === true) {
+                    saveFavoriteToStorage(wordKey, 'pentagon');
+                } else if (current === 'pentagon') {
+                    deleteFavoriteFromStorage(wordKey);
+                } else {
+                    saveFavoriteToStorage(wordKey, true);
+                }
+                const value = getFavoriteFromStorage(wordKey);
+                document.querySelectorAll('.favorite-marker').forEach(item => {
+                    if (item.dataset.wordKey === wordKey) renderFavoriteMarker(item, value);
+                });
+            };
+        }
+
+        function appendPentagonFavoriteFilter(container, mode, onChange) {
+            const item = document.createElement('label');
+            item.className = 'tag-checkbox-item';
+            item.style.borderBottom = '1px solid #eee';
+            item.style.paddingBottom = '10px';
+            item.style.marginBottom = '10px';
+
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.id = `${mode}-pentagon-filter`;
+            checkbox.addEventListener('change', onChange);
+
+            const label = document.createElement('span');
+            label.innerHTML = '<span class="favorite-purple-pentagon">⬟</span> 紫五角形';
+            item.append(checkbox, label);
+            container.appendChild(item);
+        }
+
+        function getFavoriteFilter(mode) {
+            const starChecked = document.getElementById(`${mode}-star-filter`)?.checked || false;
+            const pentagonChecked = document.getElementById(`${mode}-pentagon-filter`)?.checked || false;
+            return {
+                active: starChecked || pentagonChecked,
+                matches(wordKey) {
+                    const value = getFavoriteFromStorage(wordKey);
+                    return (starChecked && value === true) || (pentagonChecked && value === 'pentagon');
+                }
+            };
         }
 
         function getCustomWords() {
@@ -7914,20 +7994,7 @@
                 const starBtn = document.createElement('div');
                 starBtn.className = 'word-star';
                 const wordKey = `自訂/${word.tag}/${word.單字}`;
-                const isFavorited = getFavoriteFromStorage(wordKey) === true;
-                starBtn.textContent = isFavorited ? '★' : '☆';
-                starBtn.dataset.wordKey = wordKey;
-                starBtn.onclick = (e) => {
-                    e.stopPropagation();
-                    const isFav = getFavoriteFromStorage(wordKey) === true;
-                    if (isFav) {
-                        deleteFavoriteFromStorage(wordKey);
-                        starBtn.textContent = '☆';
-                    } else {
-                        saveFavoriteToStorage(wordKey, true);
-                        starBtn.textContent = '★';
-                    }
-                };
+                setupFavoriteMarker(starBtn, wordKey);
 
                 // 計算正確率
                 const historyKey = `自訂/${word.tag}/${word.單字}`;
