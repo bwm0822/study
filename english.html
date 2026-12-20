@@ -961,7 +961,8 @@
         }
 
         .quiz-method-options span {
-            color: #333;
+            color: #444;
+            font-weight: 400;
             padding: 5px 10px;
             border-radius: 3px;
         }
@@ -969,6 +970,7 @@
         .quiz-method-options input:checked + span {
             background: #667eea;
             color: white;
+            font-weight: 600;
         }
 
         .quiz-method-options input:focus-visible + span {
@@ -1171,19 +1173,45 @@
             max-width: 100%;
         }
 
+        .search-input-wrapper {
+            position: relative;
+            width: 200px;
+            min-width: 0;
+        }
+
         .search-input {
             background: gray;
             color: #333;
             border: none;
             border-radius: 4px;
-            padding: 6px 12px;
+            padding: 6px 12px 6px 32px;
             font-size: 1.1em;
-            width: 200px;
+            width: 100%;
             min-width: 0;
+            display: block;
+        }
+
+        .search-clear-btn {
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: 32px;
+            border: none;
+            background: transparent;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .search-clear-btn:disabled {
+            color: #222;
+            opacity: 0.4;
+            cursor: not-allowed;
         }
 
         .search-input::placeholder {
-            color: #333;
+            color: #555;
         }
 
         .search-input:focus {
@@ -1209,10 +1237,15 @@
         }
 
         .search-translate-link:hover,
-        .search-paste-btn:hover,
+        .search-paste-btn:not(:disabled):hover,
         .word-translate-link:hover,
         .modal-translate-action:hover {
             background: #5568d3;
+        }
+
+        .search-paste-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
         }
 
         .stats {
@@ -2489,8 +2522,8 @@
                 <div class="quiz-method-selector">
                     <span>測驗方式：</span>
                     <div class="quiz-method-options" role="radiogroup" aria-label="測驗方式">
-                        <label><input type="radio" name="quizMethod" id="quizMethodSpelling" value="spelling" checked><span>單字</span></label>
-                        <label><input type="radio" name="quizMethod" id="quizMethodCloze" value="cloze"><span>填空</span></label>
+                        <label><input type="radio" name="quizMethod" id="quizMethodSpelling" value="spelling" autocomplete="off"><span>單字</span></label>
+                        <label><input type="radio" name="quizMethod" id="quizMethodCloze" value="cloze" autocomplete="off" checked><span>填空</span></label>
                     </div>
                 </div>
                 <span id="quizStatsText" style="color: #b8b8b8; margin-left: 15px; font-size: 1.1em;"></span>
@@ -2511,9 +2544,16 @@
                 </div>
             </div>
             <div class="search-filter" id="searchFilterContainer">
-                <input type="text" id="searchInput" placeholder="搜尋單字..." class="search-input">
+                <div class="search-input-wrapper">
+                    <input type="text" id="searchInput" placeholder="搜尋單字..." class="search-input">
+                    <button type="button" id="searchClearBtn" class="search-clear-btn" onclick="clearSearchKeyword()" aria-label="清除搜尋文字" disabled>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>
+                        </svg>
+                    </button>
+                </div>
                 <a id="searchTranslateLink" class="search-translate-link" href="https://translate.google.com/?sl=en&amp;tl=zh-TW&amp;text=&amp;op=translate" target="_blank" rel="noopener noreferrer" aria-label="開啟 Google 翻譯">翻譯</a>
-                <button type="button" class="search-paste-btn" onclick="pasteSearchKeyword()">貼上搜尋</button>
+                <button type="button" id="searchPasteBtn" class="search-paste-btn" onclick="pasteSearchKeyword()" disabled>貼上</button>
             </div>
             <div class="stats" id="stats"></div>
             <button class="refresh-btn" id="refreshBtn" onclick="refreshReview()" style="display: none; margin-left: auto;">刷新</button>
@@ -2860,7 +2900,7 @@
         let quizWords = [];
         let quizIndex = 0;
         let quizResults = [];
-        let quizType = 'spelling'; // 'spelling' 拼字 | 'cloze' 填空
+        let quizType = 'cloze'; // 'spelling' 拼字 | 'cloze' 填空
         let quizReturnTo = 'quiz'; // 結果頁 [返回] 要回到哪個模式
 
         // 填空測驗相關變數
@@ -3018,10 +3058,18 @@
             return `https://translate.google.com/?sl=en&tl=zh-TW&text=${encodeURIComponent(keyword)}&op=translate`;
         }
 
-        function updateSearchTranslateLink() {
+        function updateSearchControls() {
             const keyword = document.getElementById('searchInput').value;
             const link = document.getElementById('searchTranslateLink');
             link.href = getGoogleTranslateUrl(keyword);
+            document.getElementById('searchClearBtn').disabled = !keyword;
+        }
+
+        function clearSearchKeyword() {
+            const searchInput = document.getElementById('searchInput');
+            searchInput.value = '';
+            searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+            searchInput.focus();
         }
 
         function createWordTranslateLink(word) {
@@ -3036,15 +3084,66 @@
             return link;
         }
 
+        const searchPasteBtn = document.getElementById('searchPasteBtn');
+        let clipboardReadPermission;
+        let searchPasteCheck = 0;
+
+        async function readSearchClipboard() {
+            const check = ++searchPasteCheck;
+            let text = '';
+            try {
+                text = (await navigator.clipboard.readText()).trim().replace(/\s+/g, ' ');
+                return text;
+            } finally {
+                if (check === searchPasteCheck) {
+                    searchPasteBtn.disabled = !text || clipboardReadPermission?.state === 'denied';
+                }
+            }
+        }
+
+        async function updateSearchPasteButton() {
+            if (clipboardReadPermission?.state === 'denied') {
+                searchPasteCheck++;
+                searchPasteBtn.disabled = true;
+            } else if (clipboardReadPermission?.state !== 'granted') {
+                // 部分瀏覽器須由使用者點擊才能讀取剪貼簿。
+                searchPasteBtn.disabled = false;
+            } else if (document.hasFocus() && !document.hidden) {
+                try {
+                    await readSearchClipboard();
+                } catch (e) {
+                    // 讀取失敗時由 readSearchClipboard 停用按鈕。
+                }
+            }
+        }
+
+        async function initSearchPasteButton() {
+            if (typeof navigator.clipboard?.readText !== 'function') return;
+
+            try {
+                clipboardReadPermission = await navigator.permissions?.query({ name: 'clipboard-read' });
+                clipboardReadPermission?.addEventListener('change', updateSearchPasteButton);
+            } catch (e) {
+                // Safari、Firefox 等瀏覽器可能不支援查詢此權限。
+            }
+
+            window.addEventListener('focus', updateSearchPasteButton);
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden) updateSearchPasteButton();
+            });
+            navigator.clipboard.addEventListener('clipboardchange', updateSearchPasteButton);
+            document.addEventListener('copy', () => setTimeout(updateSearchPasteButton, 0));
+            document.addEventListener('cut', () => setTimeout(updateSearchPasteButton, 0));
+            document.addEventListener('paste', updateSearchPasteButton);
+            await updateSearchPasteButton();
+        }
+
         async function pasteSearchKeyword() {
+            if (searchPasteBtn.disabled) return;
             const searchInput = document.getElementById('searchInput');
             try {
-                const text = (await navigator.clipboard.readText()).trim().replace(/\s+/g, ' ');
-                if (currentMode !== 'normal') return;
-                if (!text) {
-                    alert('剪貼簿沒有可搜尋的文字');
-                    return;
-                }
+                const text = await readSearchClipboard();
+                if (currentMode !== 'normal' || !text) return;
                 searchInput.value = text;
                 searchInput.dispatchEvent(new Event('input', { bubbles: true }));
             } catch (e) {
@@ -3057,10 +3156,11 @@
 
         document.getElementById('searchInput').addEventListener('input', (e) => {
             searchKeyword = e.target.value.toLowerCase();
-            updateSearchTranslateLink();
+            updateSearchControls();
             renderWords();
         });
-        updateSearchTranslateLink();
+        updateSearchControls();
+        initSearchPasteButton();
 
         Promise.all([
             fetch('./json/english.json').then(r => r.json()),
@@ -3476,7 +3576,7 @@
             if (searchFilterContainer) {
                 const searchInput = searchFilterContainer.querySelector('input');
                 if (searchInput) searchInput.value = '';
-                updateSearchTranslateLink();
+                updateSearchControls();
             }
 
             // 除音標模式外，其餘模式一律隱藏音標容器
@@ -6201,7 +6301,7 @@
             }, 100);
         }
 
-        function startQuiz(method = document.querySelector('input[name="quizMethod"]:checked')?.value || 'spelling') {
+        function startQuiz(method = document.querySelector('input[name="quizMethod"]:checked')?.value || 'cloze') {
             // 檢查標記篩選
             const favoriteFilter = getFavoriteFilter('quiz');
             const filterByMarker = favoriteFilter.active;
