@@ -1266,6 +1266,129 @@
             color: #b8b8b8;
         }
 
+        .analysis-container[hidden] {
+            display: none;
+        }
+
+        #analysisDropdownBtn {
+            min-width: 0;
+        }
+
+        .analysis-dropdown-menu {
+            width: 410px;
+            min-width: 0;
+            max-width: calc(100vw - 20px);
+            padding: 10px;
+            color: #e0e0e0;
+        }
+
+        .analysis-table {
+            border-collapse: collapse;
+            width: 100%;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .analysis-table th,
+        .analysis-table td {
+            padding: 9px 5px;
+            text-align: right;
+            border-bottom: 1px solid #51516b;
+        }
+
+        .analysis-table th:first-child,
+        .analysis-table td:first-child {
+            text-align: left;
+        }
+
+        .analysis-table th {
+            color: #c5c5d3;
+            font-size: 0.9em;
+        }
+
+        .analysis-table tbody tr {
+            cursor: pointer;
+        }
+
+        .analysis-table tbody tr:hover {
+            background: #4a4a68;
+        }
+
+        .analysis-table tbody tr.active {
+            background: #4c5caa;
+            color: white;
+        }
+
+        .analysis-table button {
+            font: inherit;
+            font-weight: 600;
+            color: inherit;
+            background: none;
+            border: none;
+            cursor: pointer;
+            text-align: left;
+            width: 100%;
+        }
+
+        .analysis-note {
+            margin-top: 10px;
+            color: #c5c5d3;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        .analysis-word {
+            border-bottom: 1px solid #51516b;
+        }
+
+        .analysis-word summary {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .analysis-word summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .analysis-word summary::before {
+            content: '▸';
+            color: #b8b8b8;
+        }
+
+        .analysis-word[open] summary::before {
+            content: '▾';
+        }
+
+        .analysis-word summary:hover,
+        .analysis-word[open] summary {
+            background: #4a4a68;
+        }
+
+        .analysis-word summary .analysis-word-index {
+            order: -1;
+            padding: 0;
+        }
+
+        .analysis-word-name {
+            flex: 1;
+            overflow-wrap: anywhere;
+            font-size: 1.5em;
+            font-weight: 700;
+        }
+
+        .analysis-word-count {
+            color: #ffd080;
+            white-space: nowrap;
+        }
+
+        .analysis-empty {
+            padding: 18px 14px;
+            color: #b8b8b8;
+        }
+
         .phonetics-container {
             flex: 1;
             overflow-y: auto;
@@ -2482,6 +2605,7 @@
                     <option value="review">複習</option>
                     <option value="quiz">測驗</option>
                     <option value="statistics">統計</option>
+                    <option value="analysis">分析</option>
                     <option value="phonetics">音標</option>
                     <option value="rules">發音規則</option>
                     <option value="grammar">文法</option>
@@ -2543,6 +2667,29 @@
                     </div>
                 </div>
             </div>
+            <div class="tag-filter" id="analysisFilterContainer" style="display: none;">
+                <label>分析：</label>
+                <div class="tag-filter-dropdown">
+                    <button type="button" class="tag-dropdown-btn" id="analysisDropdownBtn" aria-expanded="false" aria-controls="analysisDropdownMenu" onclick="toggleAnalysisDropdown()">
+                        <span id="analysisDropdownLabel">全部</span><span aria-hidden="true">▼</span>
+                    </button>
+                    <div class="tag-dropdown-menu analysis-dropdown-menu" id="analysisDropdownMenu">
+                        <table class="analysis-table" aria-label="單字庫分析">
+                            <thead>
+                                <tr>
+                                    <th scope="col">出現次數</th>
+                                    <th scope="col">單字數</th>
+                                    <th scope="col">資料筆數</th>
+                                    <th scope="col">重複筆數</th>
+                                </tr>
+                            </thead>
+                            <tbody id="analysisTableBody"></tbody>
+                        </table>
+                        <p class="analysis-note" id="analysisSummaryText"></p>
+                        <p class="analysis-note">重複筆數為每個單字保留一筆後，多出的紀錄數。</p>
+                    </div>
+                </div>
+            </div>
             <div class="search-filter" id="searchFilterContainer">
                 <div class="search-input-wrapper">
                     <input type="text" id="searchInput" placeholder="搜尋單字..." class="search-input">
@@ -2562,6 +2709,10 @@
         </div>
 
         <div class="words-container" id="wordsContainer"></div>
+
+        <div class="words-container analysis-container" id="analysisContainer" aria-label="分析單字清單" hidden>
+            <div id="analysisList"></div>
+        </div>
 
         <!-- 測驗界面 -->
         <div class="quiz-container" id="quizContainer" style="display: none;">
@@ -2667,6 +2818,7 @@
                             • 複習模式：根據準確率複習低分單字<br>
                             • 測驗模式：隨機測試單字拼寫<br>
                             • 統計模式：查看每個tag的熟練度統計<br>
+                            • 分析模式：統計單字出現次數、篩選、搜尋及查看來源<br>
                             • 中文模式：學習成語和成語故事<br>
                             • 自訂模式：新增、編輯、刪除自訂單字
                         </div>
@@ -2874,6 +3026,9 @@
         let selectedTags = new Map(); // {sheetName: Set<tag>}
         let currentMode = 'normal'; // 'normal' or 'review' or 'quiz'
         let searchKeyword = ''; // 搜尋關鍵詞
+        let vocabularyLoadState = 'loading';
+        let analysisGroups = [];
+        let analysisFrequency = null;
         const KK_PHONETIC_GROUPS = ['母音', '雙母音', '子音', '雙子音'];
         let kkPhoneticsRequest = null;
         const kkSounds = new Map();
@@ -3140,14 +3295,16 @@
 
         async function pasteSearchKeyword() {
             if (searchPasteBtn.disabled) return;
+            const mode = currentMode;
+            if (mode !== 'normal' && mode !== 'analysis') return;
             const searchInput = document.getElementById('searchInput');
             try {
                 const text = await readSearchClipboard();
-                if (currentMode !== 'normal' || !text) return;
+                if (currentMode !== mode || !text) return;
                 searchInput.value = text;
                 searchInput.dispatchEvent(new Event('input', { bubbles: true }));
             } catch (e) {
-                if (currentMode !== 'normal') return;
+                if (currentMode !== mode) return;
                 alert('無法直接讀取剪貼簿，請長按搜尋欄並選擇貼上。');
                 searchInput.focus();
                 searchInput.select();
@@ -3157,7 +3314,11 @@
         document.getElementById('searchInput').addEventListener('input', (e) => {
             searchKeyword = e.target.value.toLowerCase();
             updateSearchControls();
-            renderWords();
+            if (currentMode === 'analysis') {
+                renderAnalysisResults();
+            } else {
+                renderWords();
+            }
         });
         updateSearchControls();
         initSearchPasteButton();
@@ -3454,7 +3615,12 @@
                     }
                 });
 
-                renderWords();
+                vocabularyLoadState = 'ready';
+                if (currentMode === 'analysis') {
+                    renderAnalysis();
+                } else {
+                    renderWords();
+                }
 
                 // 點擊頁面其他地方時關閉所有的submenu
                 document.addEventListener('click', (e) => {
@@ -3466,7 +3632,9 @@
                 });
             })
             .catch(e => {
+                vocabularyLoadState = 'error';
                 document.getElementById('wordsContainer').innerHTML = '❌ 無法讀取 english.json';
+                if (currentMode === 'analysis') renderAnalysis();
             });
 
         function changeMode(mode) {
@@ -3585,6 +3753,9 @@
             rulesContainer.style.display = mode === 'rules' ? 'block' : 'none';
             // 除文法模式外，其餘模式一律隱藏文法容器
             grammarContainer.style.display = mode === 'grammar' ? 'block' : 'none';
+            document.getElementById('analysisContainer').hidden = mode !== 'analysis';
+            document.getElementById('analysisFilterContainer').style.display = mode === 'analysis' ? 'flex' : 'none';
+            setAnalysisDropdownOpen(false);
             // 除文法模式外，其餘模式一律隱藏文法單元篩選
             grammarTagFilterContainer.style.display = mode === 'grammar' ? 'flex' : 'none';
             // 除自訂模式外，其餘模式一律隱藏字典按鈕
@@ -3698,6 +3869,22 @@
                 document.getElementById('chineseButtonsTop').style.display = 'none';
                 document.getElementById('addWordBtn').style.display = 'none';
                 renderStatistics();
+            } else if (mode === 'analysis') {
+                stopStoryPlayback();
+                stopGrammarReading();
+                wordsContainer.style.display = 'none';
+                quizContainer.style.display = 'none';
+                tagFilterContainer.style.display = 'none';
+                document.getElementById('reviewTagFilterContainer').style.display = 'none';
+                quizTagFilterContainer.style.display = 'none';
+                searchFilterContainer.style.display = 'flex';
+                refreshBtn.style.display = 'none';
+                startQuizBtn.style.display = 'none';
+                stats.style.display = 'block';
+                document.getElementById('chineseContainer').style.display = 'none';
+                document.getElementById('chineseButtonsTop').style.display = 'none';
+                document.getElementById('addWordBtn').style.display = 'none';
+                renderAnalysis();
             } else if (mode === 'chinese') {
                 wordsContainer.style.display = 'none';
                 quizContainer.style.display = 'none';
@@ -3784,6 +3971,24 @@
         function toggleDropdown() {
             const menu = document.getElementById('tagDropdownMenu');
             menu.classList.toggle('active');
+        }
+
+        function setAnalysisDropdownOpen(open) {
+            const menu = document.getElementById('analysisDropdownMenu');
+            menu.classList.toggle('active', open);
+            document.getElementById('analysisDropdownBtn').setAttribute('aria-expanded', String(open));
+            if (!open) return;
+
+            menu.style.left = '0';
+            const rect = menu.getBoundingClientRect();
+            const overflow = rect.right - window.innerWidth + 10;
+            if (overflow > 0) menu.style.left = `-${overflow}px`;
+            menu.style.maxHeight = `${Math.max(0, window.innerHeight - rect.top - 10)}px`;
+        }
+
+        function toggleAnalysisDropdown() {
+            const menu = document.getElementById('analysisDropdownMenu');
+            setAnalysisDropdownOpen(!menu.classList.contains('active'));
         }
 
         function scrollToTag(sheetName, tag) {
@@ -4352,6 +4557,15 @@
             if (grammarFilter && !grammarFilter.contains(e.target)) {
                 const grammarMenu = document.getElementById('grammarTagDropdownMenu');
                 if (grammarMenu) grammarMenu.classList.remove('active');
+            }
+            const analysisFilter = document.getElementById('analysisFilterContainer');
+            if (!analysisFilter.contains(e.target)) setAnalysisDropdownOpen(false);
+        });
+
+        document.getElementById('analysisFilterContainer').addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                setAnalysisDropdownOpen(false);
+                document.getElementById('analysisDropdownBtn').focus();
             }
         });
 
@@ -5425,93 +5639,250 @@
                     lastTag = word.tag;
                 }
 
-                const row = document.createElement('div');
-                row.className = 'word-row';
-
-                // 創建星號按鈕
-                const starBtn = document.createElement('div');
-                starBtn.className = 'word-star';
-                const wordKey = `${word.sheet}/${word.tag}/${word.單字}`;
-                setupFavoriteMarker(starBtn, wordKey);
-
-                // 計算正確率
-                const historyKey = `${word.sheet}/${word.tag}/${word.單字}`;
-                const hasHistory = getQuizHistoryFromStorage(historyKey) !== null;
-                let accuracyDisplay = '--';
-                if (hasHistory) {
-                    const correctCount = getQuizHistory(historyKey);
-                    const accuracy = calculateAccuracy(correctCount);
-                    accuracyDisplay = `${accuracy}%`;
-                }
-
-                // 創建左側內容
-                const wordLeft = document.createElement('div');
-                wordLeft.className = 'word-left';
-                wordLeft.innerHTML = `
-                    ${word.sheet || word.tag ? `<span class="word-tag"><div class="word-tag-sheet">${word.sheet || ''}</div><div class="word-tag-tag">${word.tag || ''}</div></span>` : ''}
-                    <span class="word-accuracy">${accuracyDisplay}</span>
-                    <span class="word-word">${renderWordSyllableHTML(word, 'word-word-main', 'word-syllable')}</span>
-                    <span class="word-phonetic"></span>
-                    <span class="word-pos">${word.詞性}</span>
-                    <span class="word-chinese">${word.中文}</span>
-                `;
-
-                // 點單字播放整個字，音標各自播放。
-                const wordWordSpan = wordLeft.querySelector('.word-word');
-                renderKKPronunciation(wordLeft.querySelector('.word-phonetic'), word.音標, word.單字, '--');
-
-                const handlePronunciation = (e) => {
-                    e.stopPropagation();
-                    playPronunciation(word.單字);
-                };
-
-                if (wordWordSpan) {
-                    wordWordSpan.style.cursor = 'pointer';
-                    wordWordSpan.onclick = handlePronunciation;
-                }
-
-                // 創建例句按鈕
-                const sentenceBtn = document.createElement('button');
-                sentenceBtn.className = 'sentence-btn';
-                sentenceBtn.textContent = 'ⓘ';
-                sentenceBtn.onclick = (e) => {
-                    e.stopPropagation();
-                    // 在 filteredWords 中查找當前單字的索引
-                    const wordIndex = filteredWords.findIndex(w =>
-                        w.sheet === word.sheet && w.tag === word.tag && w.單字 === word.單字
-                    );
-                    openWordModal(wordIndex, filteredWords);
-                };
-
-                // 創建右側內容
-                const wordRight = document.createElement('div');
-                wordRight.className = 'word-right';
-                wordRight.innerHTML = `
-                    <div class="content-half">
-                        <div class="content-text">${word.例句}</div>
-                    </div>
-                    <div class="content-half">
-                        <div class="content-text">${word.翻譯}</div>
-                    </div>
-                `;
-
-                // 創建序號
-                const indexDiv = document.createElement('div');
-                indexDiv.className = 'word-index';
-                indexDiv.textContent = index + 1;
-
-                // 添加 data 屬性用於識別單字
-                row.dataset.wordKey = wordKey;
-                row.dataset.filteredIndex = index;
-
-                row.appendChild(indexDiv);
-                row.appendChild(starBtn);
-                row.appendChild(wordLeft);
-                row.appendChild(createWordTranslateLink(word.單字));
-                row.appendChild(sentenceBtn);
-                row.appendChild(wordRight);
-                container.appendChild(row);
+                container.appendChild(createWordRow(index, filteredWords));
             });
+        }
+
+        function createWordRow(index, filteredWords) {
+            const word = filteredWords[index];
+            const row = document.createElement('div');
+            row.className = 'word-row';
+
+            // 創建星號按鈕
+            const starBtn = document.createElement('div');
+            starBtn.className = 'word-star';
+            const wordKey = `${word.sheet}/${word.tag}/${word.單字}`;
+            setupFavoriteMarker(starBtn, wordKey);
+
+            // 計算正確率
+            const historyKey = `${word.sheet}/${word.tag}/${word.單字}`;
+            const hasHistory = getQuizHistoryFromStorage(historyKey) !== null;
+            let accuracyDisplay = '--';
+            if (hasHistory) {
+                const correctCount = getQuizHistory(historyKey);
+                const accuracy = calculateAccuracy(correctCount);
+                accuracyDisplay = `${accuracy}%`;
+            }
+
+            // 創建左側內容
+            const wordLeft = document.createElement('div');
+            wordLeft.className = 'word-left';
+            wordLeft.innerHTML = `
+                ${word.sheet || word.tag ? `<span class="word-tag"><div class="word-tag-sheet">${word.sheet || ''}</div><div class="word-tag-tag">${word.tag || ''}</div></span>` : ''}
+                <span class="word-accuracy">${accuracyDisplay}</span>
+                <span class="word-word">${renderWordSyllableHTML(word, 'word-word-main', 'word-syllable')}</span>
+                <span class="word-phonetic"></span>
+                <span class="word-pos">${word.詞性}</span>
+                <span class="word-chinese">${word.中文}</span>
+            `;
+
+            // 點單字播放整個字，音標各自播放。
+            const wordWordSpan = wordLeft.querySelector('.word-word');
+            renderKKPronunciation(wordLeft.querySelector('.word-phonetic'), word.音標, word.單字, '--');
+
+            const handlePronunciation = (e) => {
+                e.stopPropagation();
+                playPronunciation(word.單字);
+            };
+
+            if (wordWordSpan) {
+                wordWordSpan.style.cursor = 'pointer';
+                wordWordSpan.onclick = handlePronunciation;
+            }
+
+            // 創建例句按鈕
+            const sentenceBtn = document.createElement('button');
+            sentenceBtn.className = 'sentence-btn';
+            sentenceBtn.textContent = 'ⓘ';
+            sentenceBtn.onclick = (e) => {
+                e.stopPropagation();
+                openWordModal(index, filteredWords);
+            };
+
+            // 創建右側內容
+            const wordRight = document.createElement('div');
+            wordRight.className = 'word-right';
+            wordRight.innerHTML = `
+                <div class="content-half">
+                    <div class="content-text">${word.例句}</div>
+                </div>
+                <div class="content-half">
+                    <div class="content-text">${word.翻譯}</div>
+                </div>
+            `;
+
+            // 創建序號
+            const indexDiv = document.createElement('div');
+            indexDiv.className = 'word-index';
+            indexDiv.textContent = index + 1;
+
+            // 添加 data 屬性用於識別單字
+            row.dataset.wordKey = wordKey;
+            row.dataset.filteredIndex = index;
+
+            row.appendChild(indexDiv);
+            row.appendChild(starBtn);
+            row.appendChild(wordLeft);
+            row.appendChild(createWordTranslateLink(word.單字));
+            row.appendChild(sentenceBtn);
+            row.appendChild(wordRight);
+            return row;
+        }
+
+        function renderAnalysis() {
+            const tableBody = document.getElementById('analysisTableBody');
+            const summaryText = document.getElementById('analysisSummaryText');
+            tableBody.replaceChildren();
+            summaryText.textContent = '';
+            analysisGroups = [];
+            analysisFrequency = null;
+
+            if (vocabularyLoadState !== 'ready') {
+                renderAnalysisResults();
+                return;
+            }
+
+            const groups = new Map();
+            Object.entries(sheetData).forEach(([sheetName, words]) => {
+                if (sheetName === '自訂' || !Array.isArray(words)) return;
+
+                words.forEach(word => {
+                    const spelling = String(word.單字 ?? '').trim();
+                    if (!spelling) return;
+                    const key = spelling.toLowerCase();
+
+                    if (!groups.has(key)) {
+                        groups.set(key, { key, spelling, records: [] });
+                    }
+                    groups.get(key).records.push(word);
+                });
+            });
+
+            analysisGroups = [...groups.values()].sort((a, b) =>
+                b.records.length - a.records.length || a.key.localeCompare(b.key, 'en')
+            );
+            analysisFrequency = analysisGroups[0]?.records.length ?? null;
+
+            const frequencyCounts = new Map();
+            let totalRecords = 0;
+            let repeatedWords = 0;
+            analysisGroups.forEach(group => {
+                const frequency = group.records.length;
+                frequencyCounts.set(frequency, (frequencyCounts.get(frequency) || 0) + 1);
+                totalRecords += frequency;
+                if (frequency > 1) repeatedWords++;
+            });
+
+            const rows = [...frequencyCounts.entries()]
+                .sort(([a], [b]) => b - a)
+                .map(([frequency, words]) => ({
+                    frequency,
+                    words,
+                    records: frequency * words
+                }));
+            rows.push({ frequency: null, words: analysisGroups.length, records: totalRecords });
+
+            rows.forEach(({ frequency, words, records }) => {
+                const row = document.createElement('tr');
+                row.dataset.frequency = frequency === null ? '' : String(frequency);
+
+                const labelCell = document.createElement('td');
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.textContent = frequency === null ? '全部（合計）' : `${frequency} 次`;
+                labelCell.appendChild(button);
+                row.appendChild(labelCell);
+
+                [words, records, records - words].forEach(value => {
+                    const cell = document.createElement('td');
+                    cell.textContent = value.toLocaleString('zh-TW');
+                    row.appendChild(cell);
+                });
+
+                row.addEventListener('click', () => {
+                    analysisFrequency = frequency;
+                    setAnalysisDropdownOpen(false);
+                    document.getElementById('analysisDropdownBtn').focus();
+                    renderAnalysisResults();
+                });
+                tableBody.appendChild(row);
+            });
+
+            summaryText.textContent = `重複出現的單字共 ${repeatedWords.toLocaleString('zh-TW')} 個。`;
+            renderAnalysisResults();
+        }
+
+        function renderAnalysisResults() {
+            const list = document.getElementById('analysisList');
+            const count = document.getElementById('stats');
+            const label = document.getElementById('analysisDropdownLabel');
+            list.replaceChildren();
+            document.getElementById('analysisContainer').scrollTop = 0;
+            label.textContent = analysisFrequency === null ? '全部' : `出現 ${analysisFrequency} 次`;
+
+            document.querySelectorAll('#analysisTableBody tr').forEach(row => {
+                const active = row.dataset.frequency === (analysisFrequency === null ? '' : String(analysisFrequency));
+                row.classList.toggle('active', active);
+                row.querySelector('button').setAttribute('aria-pressed', String(active));
+            });
+
+            if (vocabularyLoadState !== 'ready') {
+                count.textContent = '';
+                count.style.display = 'none';
+                const message = document.createElement('p');
+                message.className = 'analysis-empty';
+                message.textContent = vocabularyLoadState === 'error' ? '無法讀取單字庫' : '載入單字庫中…';
+                list.appendChild(message);
+                return;
+            }
+
+            const results = analysisGroups.filter(group =>
+                (analysisFrequency === null || group.records.length === analysisFrequency) &&
+                group.key.startsWith(searchKeyword)
+            );
+            count.style.display = 'block';
+            count.textContent = `共 ${results.length.toLocaleString('zh-TW')} 個單字`;
+
+            if (results.length === 0) {
+                const message = document.createElement('p');
+                message.className = 'analysis-empty';
+                message.textContent = '沒有符合條件的單字';
+                list.appendChild(message);
+                return;
+            }
+
+            const filteredWords = results.flatMap(group => group.records);
+            const fragment = document.createDocumentFragment();
+            let recordIndex = 0;
+            results.forEach((group, groupIndex) => {
+                let target = fragment;
+                if (group.records.length > 1) {
+                    const details = document.createElement('details');
+                    details.className = 'analysis-word';
+                    const summary = document.createElement('summary');
+
+                    const index = document.createElement('span');
+                    index.className = 'word-index analysis-word-index';
+                    index.textContent = groupIndex + 1;
+                    const name = document.createElement('span');
+                    name.className = 'analysis-word-name';
+                    name.textContent = group.spelling;
+                    const frequency = document.createElement('span');
+                    frequency.className = 'analysis-word-count';
+                    frequency.textContent = `${group.records.length} 次`;
+
+                    summary.append(index, name, frequency);
+                    details.appendChild(summary);
+                    fragment.appendChild(details);
+                    target = details;
+                }
+
+                group.records.forEach(() => {
+                    target.appendChild(createWordRow(recordIndex, filteredWords));
+                    recordIndex++;
+                });
+            });
+            list.appendChild(fragment);
         }
 
         function renderStatistics() {
@@ -7123,18 +7494,7 @@
             document.getElementById('wordModal').style.display = 'flex';
 
             // Focus 到單字列中對應的單字
-            if (wordIndex >= 0 && wordIndex < filteredWords.length) {
-                const word = filteredWords[wordIndex];
-                const wordKey = `${word.sheet}/${word.tag}/${word.單字}`;
-                const wordRow = document.querySelector(`[data-word-key="${wordKey}"][data-filtered-index="${wordIndex}"]`);
-                if (wordRow) {
-                    wordRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    wordRow.style.backgroundColor = '#5a5a72';
-                    setTimeout(() => {
-                        wordRow.style.backgroundColor = '';
-                    }, 1000);
-                }
-            }
+            focusWordInList(wordIndex, filteredWords);
         }
 
         function closeWordModal() {
@@ -7254,8 +7614,12 @@
             if (wordIndex >= 0 && wordIndex < filteredWords.length) {
                 const word = filteredWords[wordIndex];
                 const wordKey = `${word.sheet}/${word.tag}/${word.單字}`;
-                const wordRow = document.querySelector(`[data-word-key="${wordKey}"][data-filtered-index="${wordIndex}"]`);
+                const wordRow = currentMode === 'analysis'
+                    ? document.querySelector(`#analysisList .word-row[data-filtered-index="${wordIndex}"]`)
+                    : document.querySelector(`[data-word-key="${wordKey}"][data-filtered-index="${wordIndex}"]`);
                 if (wordRow) {
+                    const group = wordRow.closest('details.analysis-word');
+                    if (group) group.open = true;
                     wordRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
                     wordRow.style.backgroundColor = '#5a5a72';
                     setTimeout(() => {
