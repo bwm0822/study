@@ -62,7 +62,8 @@
             white-space: nowrap;
         }
 
-        .mode-selector select {
+        .mode-selector select,
+        .quiz-method-selector select {
             background: gray;
             color: #333;
             border: none;
@@ -72,7 +73,8 @@
             cursor: pointer;
         }
 
-        .mode-selector select:hover {
+        .mode-selector select:hover,
+        .quiz-method-selector select:hover {
             background: lightgray; 
         }
 
@@ -664,6 +666,30 @@
             gap: 15px;
         }
 
+        .meaning-question {
+            flex-wrap: wrap;
+        }
+
+        .meaning-word-btn {
+            border: none;
+            background: transparent;
+            color: inherit;
+            font: inherit;
+            padding: 0;
+            cursor: pointer;
+        }
+
+        .meaning-replay-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 12px 18px;
+            font-size: 0.8em;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
         .cloze-blank {
             display: inline-block;
             min-width: 4em;
@@ -728,15 +754,20 @@
             background: #3a3a62;
         }
 
-        .cloze-option-zh {
+        .cloze-option-detail {
             display: none;
-            font-size: 0.75em;
+            font-size: 1em;
             font-weight: normal;
             margin-top: 4px;
             opacity: 0.85;
         }
 
-        .cloze-option.answered .cloze-option-zh {
+        .cloze-option .cloze-option-english {
+            color: white;
+            opacity: 1;
+        }
+
+        .cloze-option.answered .cloze-option-detail {
             display: block;
         }
 
@@ -764,6 +795,16 @@
 
         .quiz-type-label.spelling {
             background: #2196F3;
+            color: white;
+        }
+
+        .quiz-type-label.meaning {
+            background: #4CAF50;
+            color: black;
+        }
+
+        .quiz-type-label.listening {
+            background: #9575cd;
             color: white;
         }
 
@@ -936,45 +977,6 @@
             font-size: 1.1em;
             font-weight: 600;
             white-space: nowrap;
-        }
-
-        .quiz-method-options {
-            display: inline-flex;
-            gap: 2px;
-            padding: 2px;
-            background: gray;
-            border-radius: 4px;
-        }
-
-        .quiz-method-options label {
-            position: relative;
-            display: flex;
-            font-size: 1em;
-            cursor: pointer;
-        }
-
-        .quiz-method-options input {
-            position: absolute;
-            opacity: 0;
-            width: 1px;
-            height: 1px;
-        }
-
-        .quiz-method-options span {
-            color: #444;
-            font-weight: 400;
-            padding: 5px 10px;
-            border-radius: 3px;
-        }
-
-        .quiz-method-options input:checked + span {
-            background: #667eea;
-            color: white;
-            font-weight: 600;
-        }
-
-        .quiz-method-options input:focus-visible + span {
-            outline: 2px solid white;
         }
 
         .tag-filter-dropdown {
@@ -1222,6 +1224,8 @@
         .search-translate-link,
         .search-paste-btn,
         .word-translate-link,
+        .word-syllable-btn,
+        .word-spelling-btn,
         .modal-translate-action {
             background: #667eea;
             color: white;
@@ -1239,6 +1243,9 @@
         .search-translate-link:hover,
         .search-paste-btn:not(:disabled):hover,
         .word-translate-link:hover,
+        .word-syllable-btn:hover,
+        .word-spelling-btn:hover,
+        .word-spelling-btn.is-playing,
         .modal-translate-action:hover {
             background: #5568d3;
         }
@@ -1908,11 +1915,18 @@
             line-height: 1.2;
         }
 
-        .word-syllable {
-            font-weight: normal;
-            color: #888;
-            font-size: 1.2em;
-            line-height: 1.2;
+        .word-syllables {
+            color: #b8b8b8;
+        }
+
+        .word-syllable-white {
+            color: white;
+        }
+
+        .word-syllable-segment.is-speaking {
+            background-color: #ffeb3b;
+            color: #24243e;
+            border-radius: 3px;
         }
 
         .word-phonetic {
@@ -2016,7 +2030,9 @@
             display: flex;
         }
 
-        .word-translate-link {
+        .word-translate-link,
+        .word-syllable-btn,
+        .word-spelling-btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -2254,13 +2270,6 @@
             font-size: 3em;
             font-weight: bold;
             color: white;
-            line-height: 1.2;
-        }
-
-        .modal-word-syllable {
-            font-size: 1.2em;
-            font-weight: normal;
-            color: #888;
             line-height: 1.2;
         }
 
@@ -2592,6 +2601,29 @@
                 gap: 8px;
             }
         }
+
+        @media (max-width: 480px) {
+            .word-row {
+                flex-wrap: wrap;
+            }
+
+            .word-row .word-left {
+                flex-basis: calc(100% - 64px);
+            }
+
+            .word-row .word-spelling-btn {
+                margin-left: auto;
+            }
+
+            .word-row .sentence-btn {
+                margin-left: 0;
+                min-height: 44px;
+            }
+
+            .word-row .word-right {
+                flex-basis: 100%;
+            }
+        }
     </style>
 </head>
 <body>
@@ -2644,11 +2676,13 @@
                     </div>
                 </div>
                 <div class="quiz-method-selector">
-                    <span>測驗方式：</span>
-                    <div class="quiz-method-options" role="radiogroup" aria-label="測驗方式">
-                        <label><input type="radio" name="quizMethod" id="quizMethodSpelling" value="spelling" autocomplete="off"><span>單字</span></label>
-                        <label><input type="radio" name="quizMethod" id="quizMethodCloze" value="cloze" autocomplete="off" checked><span>填空</span></label>
-                    </div>
+                    <label for="quizMethodSelect">測驗方式：</label>
+                    <select id="quizMethodSelect" autocomplete="off">
+                        <option value="spelling">單字</option>
+                        <option value="cloze" selected>填空</option>
+                        <option value="meaning">英中</option>
+                        <option value="listening">聽力</option>
+                    </select>
                 </div>
                 <span id="quizStatsText" style="color: #b8b8b8; margin-left: 15px; font-size: 1.1em;"></span>
                 <div style="position: relative;">
@@ -3034,6 +3068,7 @@
         const kkSounds = new Map();
         let kkSoundPattern;
         let stopKKAudio = null;
+        let stopSegmentedAudio = null;
         let pronunciationRulesData = null; // 發音規則快取
         let grammarData = null; // 文法資料快取
         let grammarUnitElements = {}; // {tag: 該單元標題的 DOM 元素}，供下拉選單跳轉
@@ -3055,7 +3090,9 @@
         let quizWords = [];
         let quizIndex = 0;
         let quizResults = [];
-        let quizType = 'cloze'; // 'spelling' 拼字 | 'cloze' 填空
+        const QUIZ_METHOD_LABELS = { spelling: '單字', cloze: '填空', meaning: '英中', listening: '聽力' };
+        let quizType = 'cloze';
+        let shouldSaveQuizSession = true;
         let quizReturnTo = 'quiz'; // 結果頁 [返回] 要回到哪個模式
 
         // 填空測驗相關變數
@@ -3064,6 +3101,7 @@
         let clozePool = []; // 干擾選項來源
         let clozeAnswer = ''; // 目前題目的正解選項文字
         let clozeProperNouns = null; // 專有名詞集合（第一次出題時建立）
+        let meaningDistractors = new Map();
 
         // 單字視窗相關變數
         let currentFilteredWords = [];
@@ -3237,6 +3275,32 @@
             link.setAttribute('aria-label', `Google 翻譯 ${word}`);
             link.addEventListener('click', (e) => e.stopPropagation());
             return link;
+        }
+
+        function createWordSyllableButton(word) {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'word-syllable-btn';
+            button.textContent = '音節';
+            button.setAttribute('aria-label', `逐音節朗讀 ${word.單字}`);
+            button.addEventListener('click', event => {
+                event.stopPropagation();
+                playSyllablePronunciation(word, button);
+            });
+            return button;
+        }
+
+        function createWordSpellingButton(word) {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'word-spelling-btn';
+            button.textContent = '拼音';
+            button.setAttribute('aria-label', `逐音節拼音 ${word.單字}`);
+            button.addEventListener('click', event => {
+                event.stopPropagation();
+                playSpellingPronunciation(word, button);
+            });
+            return button;
         }
 
         const searchPasteBtn = document.getElementById('searchPasteBtn');
@@ -4570,6 +4634,119 @@
         });
 
         function playPronunciation(word) {
+            playPronunciationSequence([word]);
+        }
+
+        function getAnnotatedSyllables(word) {
+            const syllables = word.音節;
+            return typeof syllables === 'string' &&
+                syllables.replace(/-/g, '').toLowerCase() === String(word.單字 ?? '').toLowerCase()
+                ? syllables : null;
+        }
+
+        function getWordSyllableSegments(word) {
+            const spelling = String(word.單字 ?? '');
+            const annotated = getAnnotatedSyllables(word);
+            const parts = (annotated ?? spelling).match(/[-\s/()]+|[^-\s/()]+/g) ?? [];
+            const segments = [];
+            let offset = 0;
+            let syllableInWord = 0;
+            let previousSyllable = null;
+
+            for (const part of parts) {
+                const length = annotated === null ? part.length : part.replace(/-/g, '').length;
+                const text = spelling.slice(offset, offset + length);
+                offset += length;
+                const letters = part.normalize('NFD').toUpperCase().match(/[A-Z]/g);
+                if (letters) {
+                    const segment = { text, letters, alternate: syllableInWord % 2 === 1, pauseAfter: 200 };
+                    segments.push(segment);
+                    previousSyllable = segment;
+                    syllableInWord++;
+                } else {
+                    if (/[\s/()]/.test(part)) {
+                        if (previousSyllable) previousSyllable.pauseAfter = 400;
+                        syllableInWord = 0;
+                    }
+                    if (text) segments.push({ text });
+                }
+            }
+            if (previousSyllable) previousSyllable.pauseAfter = 400;
+            return segments;
+        }
+
+        function createSyllableHighlighter(button) {
+            const spans = button.closest('.word-row')?.querySelectorAll('.word-syllable-segment') ?? [];
+            let active = null;
+            return index => {
+                active?.classList.remove('is-speaking');
+                active = spans[index];
+                active?.classList.add('is-speaking');
+            };
+        }
+
+        function playSyllablePronunciation(word, button) {
+            const parts = getWordSyllableSegments(word).filter(segment => segment.letters).map(segment => segment.text);
+            if (!parts.length) {
+                playPronunciation(word.單字);
+                return;
+            }
+            const words = parts.length > 1 ? [...parts, word.單字] : parts;
+            playPronunciationSequence(words, createSyllableHighlighter(button));
+        }
+
+        function playSpellingPronunciation(word, button) {
+            const groups = getWordSyllableSegments(word).filter(segment => segment.letters);
+            const SpeechSynthesisUtterance = window.SpeechSynthesisUtterance || window.webkitSpeechSynthesisUtterance;
+            const speechSynthesis = window.speechSynthesis || window.webkitSpeechSynthesis;
+            if (!SpeechSynthesisUtterance || !speechSynthesis || !groups.length) return;
+
+            stopSegmentedAudio?.();
+            stopKKAudio?.();
+            speechSynthesis.cancel();
+
+            const highlight = createSyllableHighlighter(button);
+            let timer = null;
+            const finish = () => {
+                if (stopSegmentedAudio !== stop) return;
+                stopSegmentedAudio = null;
+                clearTimeout(timer);
+                highlight(-1);
+                button.classList.remove('is-playing');
+            };
+            const stop = () => {
+                if (stopSegmentedAudio !== stop) return;
+                finish();
+                speechSynthesis.cancel();
+            };
+            const speakGroup = index => {
+                if (stopSegmentedAudio !== stop) return;
+                const { letters, pauseAfter } = groups[index];
+                const utterance = new SpeechSynthesisUtterance(letters.join(' '));
+                utterance.lang = pronunciationLang;
+                utterance.rate = pronunciationRate;
+                utterance.onerror = stop;
+                utterance.onstart = () => {
+                    if (stopSegmentedAudio === stop) highlight(index);
+                };
+                utterance.onend = () => {
+                    if (stopSegmentedAudio !== stop) return;
+                    if (index === groups.length - 1) {
+                        finish();
+                    } else {
+                        timer = setTimeout(() => speakGroup(index + 1), pauseAfter);
+                    }
+                };
+                speechSynthesis.speak(utterance);
+            };
+
+            stopSegmentedAudio = stop;
+            button.classList.add('is-playing');
+            speakGroup(0);
+        }
+
+        function playPronunciationSequence(words, highlight) {
+            stopSegmentedAudio?.();
             stopKKAudio?.();
             const SpeechSynthesisUtterance = window.SpeechSynthesisUtterance || window.webkitSpeechSynthesisUtterance;
             const speechSynthesis = window.speechSynthesis || window.webkitSpeechSynthesis;
@@ -4579,14 +4756,35 @@
                 return;
             }
 
-            const utterance = new SpeechSynthesisUtterance(word);
-            utterance.lang = pronunciationLang;
-            utterance.rate = pronunciationRate;
             speechSynthesis.cancel();
-            speechSynthesis.speak(utterance);
+            const finish = () => {
+                if (stopSegmentedAudio !== stop) return;
+                stopSegmentedAudio = null;
+                highlight(-1);
+            };
+            const stop = () => {
+                if (stopSegmentedAudio !== stop) return;
+                finish();
+                speechSynthesis.cancel();
+            };
+            if (highlight) stopSegmentedAudio = stop;
+            words.forEach((word, index) => {
+                const utterance = new SpeechSynthesisUtterance(word);
+                utterance.lang = pronunciationLang;
+                utterance.rate = pronunciationRate;
+                if (highlight) {
+                    utterance.onstart = () => {
+                        if (stopSegmentedAudio === stop) highlight(index);
+                    };
+                    utterance.onerror = stop;
+                    if (index === words.length - 1) utterance.onend = finish;
+                }
+                speechSynthesis.speak(utterance);
+            });
         }
 
         function playPronunciationZh(text) {
+            stopSegmentedAudio?.();
             const SpeechSynthesisUtterance = window.SpeechSynthesisUtterance || window.webkitSpeechSynthesisUtterance;
             const speechSynthesis = window.speechSynthesis || window.webkitSpeechSynthesis;
 
@@ -4603,6 +4801,7 @@
         }
 
         function playKKAudio(sound, fallbackWord, button) {
+            stopSegmentedAudio?.();
             stopKKAudio?.();
             (window.speechSynthesis || window.webkitSpeechSynthesis)?.cancel();
 
@@ -5295,6 +5494,7 @@
         }
 
         function stopGrammarReading() {
+            stopSegmentedAudio?.();
             speechSynthesis.cancel();
             if (grammarReadingUnit) {
                 clearGrammarReadHighlights(grammarReadingUnit);
@@ -5303,6 +5503,7 @@
         }
 
         function playGrammarUnitFrom(tag, startIndex) {
+            stopSegmentedAudio?.();
             speechSynthesis.cancel();
             if (grammarReadingUnit) clearGrammarReadHighlights(grammarReadingUnit);
             expandGrammarUnitBody(tag);
@@ -5670,7 +5871,7 @@
             wordLeft.innerHTML = `
                 ${word.sheet || word.tag ? `<span class="word-tag"><div class="word-tag-sheet">${word.sheet || ''}</div><div class="word-tag-tag">${word.tag || ''}</div></span>` : ''}
                 <span class="word-accuracy">${accuracyDisplay}</span>
-                <span class="word-word">${renderWordSyllableHTML(word, 'word-word-main', 'word-syllable')}</span>
+                <span class="word-word"><span class="word-word-main">${renderWordRowSyllableHTML(word)}</span></span>
                 <span class="word-phonetic"></span>
                 <span class="word-pos">${word.詞性}</span>
                 <span class="word-chinese">${word.中文}</span>
@@ -5723,6 +5924,8 @@
             row.appendChild(indexDiv);
             row.appendChild(starBtn);
             row.appendChild(wordLeft);
+            row.appendChild(createWordSpellingButton(word));
+            row.appendChild(createWordSyllableButton(word));
             row.appendChild(createWordTranslateLink(word.單字));
             row.appendChild(sentenceBtn);
             row.appendChild(wordRight);
@@ -6057,53 +6260,26 @@
                         viewBtn.style.background = '#666';
                     };
 
-                    const quizBtn = document.createElement('button');
-                    quizBtn.textContent = '測驗';
-                    quizBtn.style.padding = '6px 14px';
-                    quizBtn.style.background = '#2196F3';
-                    quizBtn.style.color = 'white';
-                    quizBtn.style.border = 'none';
-                    quizBtn.style.borderRadius = '3px';
-                    quizBtn.style.cursor = 'pointer';
-                    quizBtn.style.fontSize = '0.95em';
-                    quizBtn.style.fontWeight = '600';
-                    quizBtn.style.whiteSpace = 'nowrap';
-                    quizBtn.onclick = (e) => {
-                        e.stopPropagation();
-                        startQuizFromStats(sheetName, tag);
-                    };
-                    quizBtn.onmouseover = () => {
-                        quizBtn.style.background = '#0b7dda';
-                    };
-                    quizBtn.onmouseout = () => {
-                        quizBtn.style.background = '#2196F3';
-                    };
-
-                    const clozeBtn = document.createElement('button');
-                    clozeBtn.textContent = '填空';
-                    clozeBtn.style.padding = '6px 14px';
-                    clozeBtn.style.background = '#FF9800';
-                    clozeBtn.style.color = 'white';
-                    clozeBtn.style.border = 'none';
-                    clozeBtn.style.borderRadius = '3px';
-                    clozeBtn.style.cursor = 'pointer';
-                    clozeBtn.style.fontSize = '0.95em';
-                    clozeBtn.style.fontWeight = '600';
-                    clozeBtn.style.whiteSpace = 'nowrap';
-                    clozeBtn.onclick = (e) => {
-                        e.stopPropagation();
-                        startClozeFromStats(sheetName, tag);
-                    };
-                    clozeBtn.onmouseover = () => {
-                        clozeBtn.style.background = '#F57C00';
-                    };
-                    clozeBtn.onmouseout = () => {
-                        clozeBtn.style.background = '#FF9800';
-                    };
+                    const quizSelect = document.createElement('select');
+                    quizSelect.setAttribute('aria-label', `${sheetName} / ${tag} 測驗方式`);
+                    quizSelect.style.cssText = 'padding: 6px 10px; background: #2196F3; color: white; border: none; border-radius: 3px; cursor: pointer; font-size: 0.95em; font-weight: 600;';
+                    const placeholder = new Option('測驗', '', true, true);
+                    placeholder.hidden = true;
+                    placeholder.disabled = true;
+                    quizSelect.appendChild(placeholder);
+                    Object.entries(QUIZ_METHOD_LABELS).forEach(([method, label]) => {
+                        quizSelect.appendChild(new Option(label, method));
+                    });
+                    quizSelect.addEventListener('click', event => event.stopPropagation());
+                    quizSelect.addEventListener('change', event => {
+                        event.stopPropagation();
+                        const method = quizSelect.value;
+                        quizSelect.value = '';
+                        if (method) startQuizFromStats(sheetName, tag, method);
+                    });
 
                     buttonGroup.appendChild(viewBtn);
-                    buttonGroup.appendChild(quizBtn);
-                    buttonGroup.appendChild(clozeBtn);
+                    buttonGroup.appendChild(quizSelect);
 
                     tagCard.appendChild(tagName);
                     tagCard.appendChild(tagInfo);
@@ -6619,60 +6795,33 @@
             }
         }
 
-        function startQuizFromStats(sheetName, tag) {
-            // 顯示確認對話框
-            if (!confirm(`要開始測驗「${sheetName} / ${tag}」嗎？`)) {
+        function normalizeQuizType(type) {
+            return Object.prototype.hasOwnProperty.call(QUIZ_METHOD_LABELS, type) ? type : 'spelling';
+        }
+
+        function isMeaningQuiz(type) {
+            return type === 'meaning' || type === 'listening';
+        }
+
+        function startQuizFromStats(sheetName, tag, method = 'spelling') {
+            const type = normalizeQuizType(method);
+            if (!confirm(`要開始${QUIZ_METHOD_LABELS[type]}測驗「${sheetName} / ${tag}」嗎？`)) return;
+
+            const words = allWords.filter(word => word.sheet === sheetName && word.tag === tag);
+            if (!words.length) {
+                alert('選定的單元中沒有單詞');
                 return;
             }
 
-            // 切換到測驗模式
             document.getElementById('modeSelect').value = 'quiz';
             changeMode('quiz');
-
-            // 等待 DOM 更新後，自動勾選該 sheet 和 tag
-            setTimeout(() => {
-                // 清除所有 sheet checkbox
-                document.querySelectorAll('input.quiz-sheet-checkbox').forEach(checkbox => {
-                    checkbox.checked = false;
-                });
-
-                // 清除所有 tag checkbox
-                document.querySelectorAll('input.quiz-tag-checkbox').forEach(checkbox => {
-                    checkbox.checked = false;
-                });
-
-                // 勾選該 sheet 和 tag
-                document.querySelectorAll('input.quiz-sheet-checkbox').forEach(checkbox => {
-                    if (checkbox.dataset.sheetName === sheetName) {
-                        checkbox.checked = true;
-                    }
-                });
-
-                document.querySelectorAll('input.quiz-tag-checkbox').forEach(checkbox => {
-                    if (checkbox.dataset.sheet === sheetName && checkbox.value === tag) {
-                        checkbox.checked = true;
-                    }
-                });
-
-                // 清除標記篩選，預設勾選正確率-全部
-                const starCheckbox = document.getElementById('quiz-star-filter');
-                const pentagonCheckbox = document.getElementById('quiz-pentagon-filter');
-                const accuracyCheckbox = document.getElementById('quiz-accuracy-filter-checkbox');
-                const accuracySelect = document.getElementById('quiz-accuracy-filter-select');
-                if (starCheckbox) starCheckbox.checked = false;
-                if (pentagonCheckbox) pentagonCheckbox.checked = false;
-                if (accuracyCheckbox) accuracyCheckbox.checked = true;
-                if (accuracySelect) accuracySelect.value = '全部';
-
-                // 更新下拉按鈕顯示
-                updateQuizDropdownButton();
-
-                // 自動開始測驗
-                startQuiz('spelling');
-            }, 100);
+            if (!startQuizWithWords(words, type, 'statistics')) {
+                document.getElementById('modeSelect').value = 'statistics';
+                changeMode('statistics');
+            }
         }
 
-        function startQuiz(method = document.querySelector('input[name="quizMethod"]:checked')?.value || 'cloze') {
+        function startQuiz(method = document.getElementById('quizMethodSelect').value || 'cloze') {
             // 檢查標記篩選
             const favoriteFilter = getFavoriteFilter('quiz');
             const filterByMarker = favoriteFilter.active;
@@ -6806,21 +6955,20 @@
                 return;
             }
 
-            // 填空與單字測驗共用已篩選的單詞。
-            if (method === 'cloze') {
-                startCloze(quizWords, 'quiz');
-                return;
-            }
+            startQuizWithWords(quizWords, method, 'quiz');
+        }
+
+        function startQuizWithWords(words, method, returnTo) {
+            const type = normalizeQuizType(method);
+            if (type !== 'spelling') return startChoiceQuiz(words, type, returnTo);
 
             shouldSaveQuizSession = true;
-            quizType = 'spelling';
-            quizReturnTo = 'quiz';
-            document.getElementById('quizMethodSpelling').checked = true;
+            quizType = type;
+            quizReturnTo = returnTo;
+            document.getElementById('quizMethodSelect').value = type;
 
             // 根據設定進行隨機或順序排列
-            if (randomQuiz) {
-                quizWords.sort(() => Math.random() - 0.5);
-            }
+            quizWords = randomQuiz ? clozeShuffle(words) : [...words];
 
             // 初始化結果
             quizResults = quizWords.map(word => ({
@@ -6836,6 +6984,7 @@
             document.getElementById('quizResult').style.display = 'none';
             document.getElementById('quizSession').style.display = 'flex';
             showQuizQuestion();
+            return true;
         }
 
         function showQuizQuestion() {
@@ -6916,6 +7065,9 @@
         }
 
         function showQuizResult() {
+            if (isMeaningQuiz(quizType)) {
+                (window.speechSynthesis || window.webkitSpeechSynthesis)?.cancel();
+            }
             document.getElementById('quizSession').style.display = 'none';
             document.getElementById('clozeSession').style.display = 'none';
             document.getElementById('quizResult').style.display = 'block';
@@ -7167,11 +7319,9 @@
             return a;
         }
 
-        // 抽 3 個干擾選項：同 tag 同詞性 → 同 tag → 同 sheet 同詞性 → 同 sheet → 同詞性 → 全部
-        function pickClozeDistractors(word, n = 3) {
-            const keyOf = w => String(w.單字).trim().toLowerCase();
-            const answerKey = keyOf(word);
-            const tiers = [
+        // 干擾選項優先從同一單元及詞性選取。
+        function getQuizDistractorTiers(word) {
+            return [
                 w => w.sheet === word.sheet && w.tag === word.tag && w.詞性 === word.詞性,
                 w => w.sheet === word.sheet && w.tag === word.tag,
                 w => w.sheet === word.sheet && w.詞性 === word.詞性,
@@ -7179,8 +7329,13 @@
                 w => w.詞性 === word.詞性,
                 () => true
             ];
+        }
+
+        function pickClozeDistractors(word, n = 3) {
+            const keyOf = w => String(w.單字).trim().toLowerCase();
+            const answerKey = keyOf(word);
             const picked = new Map();
-            for (const tier of tiers) {
+            for (const tier of getQuizDistractorTiers(word)) {
                 if (picked.size >= n) break;
                 for (const w of clozeShuffle(clozePool.filter(tier))) {
                     if (picked.size >= n) break;
@@ -7192,28 +7347,66 @@
             return [...picked.values()];
         }
 
-        function startClozeFromStats(sheetName, tag) {
-            if (!confirm(`要開始填空「${sheetName} / ${tag}」嗎？`)) {
-                return;
-            }
-
-            const words = allWords.filter(w => w.sheet === sheetName && w.tag === tag);
-            if (words.length === 0) {
-                alert('選定的單元中沒有單詞');
-                return;
-            }
-
-            document.getElementById('modeSelect').value = 'quiz';
-            changeMode('quiz');
-            startCloze(words, 'statistics');
+        function getMeaningText(word) {
+            return String(word.中文 ?? '').trim();
         }
 
-        function startCloze(words, returnTo) {
-            shouldSaveQuizSession = true;
-            quizType = 'cloze';
-            quizReturnTo = returnTo;
-            document.getElementById('quizMethodCloze').checked = true;
+        function getMeaningKeys(word) {
+            return getMeaningText(word).normalize('NFKC').split(/[、,;\/]+/)
+                .map(part => part.replace(/\s+/g, '').replace(/[。.!?]+$/, ''))
+                .filter(Boolean);
+        }
+
+        function getListeningKey(word) {
+            return String(word.音標 ?? '').normalize('NFKC').toLowerCase()
+                .replace(/[\[\]\/\sˈˌˋˏ'.,-]+/g, '');
+        }
+
+        function pickMeaningDistractors(word, type, n = 3) {
+            const wordKey = w => String(w.單字 ?? '').trim().toLowerCase();
+            const usedWords = new Set([wordKey(word)]);
+            const usedMeanings = new Set(getMeaningKeys(word));
+            const listeningKey = type === 'listening' ? getListeningKey(word) : '';
+            const picked = [];
+            for (const tier of getQuizDistractorTiers(word)) {
+                for (const candidate of clozeShuffle(clozePool.filter(tier))) {
+                    const key = wordKey(candidate);
+                    const meanings = getMeaningKeys(candidate);
+                    if (!key || usedWords.has(key) || !meanings.length || meanings.some(meaning => usedMeanings.has(meaning))) continue;
+                    if (listeningKey && getListeningKey(candidate) === listeningKey) continue;
+                    usedWords.add(key);
+                    meanings.forEach(meaning => usedMeanings.add(meaning));
+                    picked.push(candidate);
+                    if (picked.length === n) return picked;
+                }
+            }
+            return picked;
+        }
+
+        function startChoiceQuiz(words, type, returnTo) {
             clozePool = allWords;
+            meaningDistractors = new Map();
+            if (isMeaningQuiz(type)) {
+                for (const word of words) {
+                    if (!String(word.單字 ?? '').trim() || !getMeaningKeys(word).length) continue;
+                    const distractors = pickMeaningDistractors(word, type);
+                    if (distractors.length === 3) meaningDistractors.set(word, distractors);
+                }
+                const validWords = words.filter(word => meaningDistractors.has(word));
+                if (!validWords.length) {
+                    alert('選定的單字沒有足夠不同的中文選項，無法進行四選一測驗。');
+                    return false;
+                }
+                if (validWords.length < words.length) {
+                    alert(`${words.length - validWords.length} 筆單字缺少有效中文釋義或足夠不同的選項，已略過。`);
+                }
+                words = validWords;
+            }
+
+            shouldSaveQuizSession = true;
+            quizType = type;
+            quizReturnTo = returnTo;
+            document.getElementById('quizMethodSelect').value = type;
 
             clozeWords = randomQuiz ? clozeShuffle(words) : [...words];
             quizResults = clozeWords.map(word => ({
@@ -7229,9 +7422,14 @@
             document.getElementById('quizResult').style.display = 'none';
             document.getElementById('clozeSession').style.display = 'flex';
             showClozeQuestion();
+            return true;
         }
 
         function showClozeQuestion() {
+            if (isMeaningQuiz(quizType)) {
+                showMeaningQuestion();
+                return;
+            }
             const word = clozeWords[clozeIndex];
             const sentence = word.例句 || '';
             const spans = findClozeSpans(word.單字, sentence);
@@ -7282,31 +7480,100 @@
             answerText = normOpt(answerText);
             clozeAnswer = answerText;
             const distractors = pickClozeDistractors(word)
-                .map(d => ({ text: normOpt(d.單字), zh: d.中文 || '' }))
+                .map(d => ({ text: normOpt(d.單字), detail: d.中文 || '' }))
                 .filter((d, i, arr) => d.text && d.text !== answerText && arr.findIndex(x => x.text === d.text) === i);
-            const options = clozeShuffle([{ text: answerText, zh: word.中文 || '' }, ...distractors]);
+            const options = clozeShuffle([{ text: answerText, detail: word.中文 || '' }, ...distractors]);
+            renderChoiceOptions(options, handleClozeAnswer);
+            resetChoiceFeedback();
+        }
+
+        function renderMeaningPrompt(word, reveal = false) {
+            const sentenceEl = document.getElementById('clozeSentence');
+            sentenceEl.className = 'cloze-sentence cloze-fallback meaning-question';
+            sentenceEl.onclick = null;
+            sentenceEl.replaceChildren();
+
+            if (quizType === 'listening') {
+                const replay = document.createElement('button');
+                replay.type = 'button';
+                replay.className = 'meaning-replay-btn';
+                replay.textContent = '🔊 播放';
+                replay.setAttribute('aria-label', '重播題目發音');
+                replay.onclick = () => playPronunciation(word.單字);
+                sentenceEl.appendChild(replay);
+            }
+
+            if (quizType === 'meaning' || reveal) {
+                const english = document.createElement('button');
+                english.type = 'button';
+                english.className = 'meaning-word-btn';
+                english.textContent = word.單字;
+                english.setAttribute('aria-label', `播放 ${word.單字}`);
+                english.onclick = () => playPronunciation(word.單字);
+                sentenceEl.appendChild(english);
+                if (word.詞性) {
+                    const pos = document.createElement('span');
+                    pos.className = 'quiz-pos';
+                    pos.textContent = word.詞性;
+                    sentenceEl.appendChild(pos);
+                }
+            }
+        }
+
+        function showMeaningQuestion() {
+            const word = clozeWords[clozeIndex];
+            (window.speechSynthesis || window.webkitSpeechSynthesis)?.cancel();
+            document.getElementById('clozeProgress').textContent = `${clozeIndex + 1}/${clozeWords.length}`;
+            renderMeaningPrompt(word);
+
+            const hintBtn = document.getElementById('clozeHintBtn');
+            hintBtn.style.display = 'none';
+            hintBtn.classList.remove('active');
+            const hint = document.getElementById('clozeHint');
+            hint.textContent = '';
+            hint.style.display = 'none';
+
+            clozeAnswer = getMeaningText(word);
+            const options = clozeShuffle([word, ...meaningDistractors.get(word)].map(item => ({
+                text: getMeaningText(item), detail: item.單字, pronunciation: item.單字
+            })));
+            renderChoiceOptions(options, handleMeaningAnswer);
+            resetChoiceFeedback();
+            if (quizType === 'listening') playPronunciation(word.單字);
+        }
+
+        function renderChoiceOptions(options, onAnswer) {
             const optionsEl = document.getElementById('clozeOptions');
             optionsEl.innerHTML = '';
             options.forEach((opt, i) => {
                 const btn = document.createElement('button');
+                btn.type = 'button';
                 btn.className = 'cloze-option';
                 btn.dataset.value = opt.text;
                 const label = document.createElement('div');
-                label.textContent = `(${String.fromCharCode(65 + i)}) ${opt.text}`;
-                // 中文：作答後才顯示
-                const zh = document.createElement('div');
-                zh.className = 'cloze-option-zh';
-                zh.textContent = opt.zh;
+                label.textContent = `(${String.fromCharCode(65 + i)}) `;
+                const optionText = document.createElement('span');
+                optionText.className = 'cloze-option-text';
+                if (!isMeaningQuiz(quizType)) optionText.classList.add('cloze-option-english');
+                optionText.textContent = opt.text;
+                label.appendChild(optionText);
+                // 對應翻譯於作答後顯示。
+                const detail = document.createElement('div');
+                detail.className = 'cloze-option-detail';
+                if (isMeaningQuiz(quizType)) detail.classList.add('cloze-option-english');
+                detail.textContent = opt.detail;
                 btn.appendChild(label);
-                btn.appendChild(zh);
+                btn.appendChild(detail);
                 // 作答前：選答案；作答後：只念選項英文
                 btn.onclick = () => {
-                    if (quizResults[clozeIndex].isCorrect === null) handleClozeAnswer(opt.text);
-                    else playPronunciation(opt.text);
+                    if (quizResults[clozeIndex].isCorrect === null) onAnswer(opt.text);
+                    else playPronunciation(opt.pronunciation ?? opt.text);
                 };
                 optionsEl.appendChild(btn);
             });
+        }
 
+        function resetChoiceFeedback() {
             document.getElementById('clozeFeedback').innerHTML = '';
             document.getElementById('clozeNextBtn').style.display = 'none';
             document.getElementById('clozeRetestBtn').style.display = 'none';
@@ -7319,8 +7586,8 @@
             document.getElementById('clozeHintBtn').classList.toggle('active', show);
         }
 
-        function handleClozeAnswer(choice) {
-            if (quizResults[clozeIndex].isCorrect !== null) return;
+        function recordChoiceAnswer(choice) {
+            if (quizResults[clozeIndex].isCorrect !== null) return null;
             const isCorrect = choice === clozeAnswer;
             quizResults[clozeIndex].isCorrect = isCorrect;
             quizResults[clozeIndex].userAnswer = choice;
@@ -7328,9 +7595,24 @@
             // 標示選項對錯
             document.querySelectorAll('#clozeOptions .cloze-option').forEach(btn => {
                 btn.classList.add('answered');
-                if (btn.dataset.value === clozeAnswer) btn.classList.add('correct');
+                if (btn.dataset.value === clozeAnswer) {
+                    btn.classList.add('correct');
+                }
                 else if (btn.dataset.value === choice) btn.classList.add('wrong');
             });
+            return isCorrect;
+        }
+
+        function handleMeaningAnswer(choice) {
+            const isCorrect = recordChoiceAnswer(choice);
+            if (isCorrect === null) return;
+            renderMeaningPrompt(clozeWords[clozeIndex], true);
+            showChoiceFeedback(isCorrect);
+        }
+
+        function handleClozeAnswer(choice) {
+            const isCorrect = recordChoiceAnswer(choice);
+            if (isCorrect === null) return;
 
             document.getElementById('clozeSentence').classList.add('answered');
 
@@ -7339,7 +7621,10 @@
                 el.textContent = el.dataset.text;
                 el.classList.add('revealed', isCorrect ? 'correct' : 'wrong');
             });
+            showChoiceFeedback(isCorrect);
+        }
 
+        function showChoiceFeedback(isCorrect) {
             const feedbackDiv = document.getElementById('clozeFeedback');
             feedbackDiv.innerHTML = '';
             const div = document.createElement('div');
@@ -7363,6 +7648,11 @@
         function retestCloze() {
             quizResults[clozeIndex].isCorrect = null;
             quizResults[clozeIndex].userAnswer = '';
+            if (isMeaningQuiz(quizType)) {
+                const word = clozeWords[clozeIndex];
+                const distractors = pickMeaningDistractors(word, quizType);
+                if (distractors.length === 3) meaningDistractors.set(word, distractors);
+            }
             showClozeQuestion();
         }
 
@@ -7381,13 +7671,35 @@
         let randomQuiz = settings.randomQuiz !== false; // 預設為 true
         let showSyllable = settings.showSyllable !== false; // 預設為 true
 
-        // 單字上方主字、下方音節（僅在已手動標註、與單字不同時顯示）
-        function renderWordSyllableHTML(word, mainClass, syllableClass) {
-            const hasSyllable = showSyllable && word.音節 && word.音節 !== word.單字;
-            if (hasSyllable) {
-                return `<span class="${mainClass}">${word.單字}</span><span class="${syllableClass}">${word.音節}</span>`;
+        function renderWordRowSyllableHTML(word) {
+            const showColors = showSyllable && getAnnotatedSyllables(word)?.includes('-');
+            const content = getWordSyllableSegments(word).map(segment => {
+                const text = clozeEscapeHtml(segment.text);
+                if (!segment.letters) return text;
+                const colorClass = showColors && segment.alternate ? ' word-syllable-white' : '';
+                return `<span class="word-syllable-segment${colorClass}">${text}</span>`;
+            }).join('');
+            return `<span class="word-syllables">${content}</span>`;
+        }
+
+        // 依標註的音節分色，片語中的每個單字重新從原色開始。
+        function renderWordSyllableHTML(word, spelling = word.單字) {
+            const text = String(spelling ?? '');
+            const syllables = word.音節;
+            if (!showSyllable || typeof syllables !== 'string' || !syllables.includes('-') ||
+                syllables.replace(/-/g, '').toLowerCase() !== text.toLowerCase()) {
+                return clozeEscapeHtml(text);
             }
-            return `<span class="${mainClass}">${word.單字}</span>`;
+
+            let offset = 0;
+            const content = syllables.split(/(\s+)/).map(part =>
+                part.split('-').map((syllable, index) => {
+                    const segment = clozeEscapeHtml(text.slice(offset, offset + syllable.length));
+                    offset += syllable.length;
+                    return index % 2 === 0 ? segment : `<span class="word-syllable-white">${segment}</span>`;
+                }).join('')
+            ).join('');
+            return `<span class="word-syllables">${content}</span>`;
         }
 
         // 獲取歷史記錄，支援舊格式（boolean陣列）和新格式（數值）
@@ -7571,7 +7883,7 @@
 
             // 更新內容
             const modalWordEl = document.getElementById('modalWord');
-            modalWordEl.innerHTML = renderWordSyllableHTML(word, 'modal-word-main', 'modal-word-syllable');
+            modalWordEl.innerHTML = `<span class="modal-word-main">${renderWordSyllableHTML(word)}</span>`;
             modalWordEl.style.cursor = 'pointer';
             modalWordEl.onclick = () => playPronunciation(word.單字);
 
@@ -7723,7 +8035,7 @@
                 wordLeft.innerHTML = `
                     ${word.sheet || word.tag ? `<span class="word-tag"><div class="word-tag-sheet">${word.sheet || ''}</div><div class="word-tag-tag">${word.tag || ''}</div></span>` : ''}
                     <span class="word-accuracy">${accuracyDisplay}</span>
-                    <span class="word-word">${renderWordSyllableHTML(word, 'word-word-main', 'word-syllable')}</span>
+                    <span class="word-word"><span class="word-word-main">${renderWordRowSyllableHTML(word)}</span></span>
                     <span class="word-phonetic"></span>
                     <span class="word-pos">${word.詞性}</span>
                     <span class="word-chinese">${word.中文}</span>
@@ -7774,6 +8086,8 @@
                 row.appendChild(starBtn);
                 row.appendChild(wordLeft);
                 row.appendChild(wordRight);
+                row.appendChild(createWordSpellingButton(word));
+                row.appendChild(createWordSyllableButton(word));
                 row.appendChild(createWordTranslateLink(word.單字));
                 row.appendChild(sentenceBtn);
 
@@ -8654,7 +8968,7 @@
                 wordLeft.innerHTML = `
                     <span class="word-tag"><div class="word-tag-sheet">自訂</div><div class="word-tag-tag">${word.tag || ''}</div></span>
                     <span class="word-accuracy">${accuracyDisplay}</span>
-                    <span class="word-word">${renderWordSyllableHTML(word, 'word-word-main', 'word-syllable')}</span>
+                    <span class="word-word"><span class="word-word-main">${renderWordRowSyllableHTML(word)}</span></span>
                     <span class="word-phonetic"></span>
                     <span class="word-pos">${word.詞性 || '--'}</span>
                     <span class="word-chinese">${word.中文 || '--'}</span>
@@ -8689,6 +9003,8 @@
                 row.appendChild(indexDiv);
                 row.appendChild(starBtn);
                 row.appendChild(wordLeft);
+                row.appendChild(createWordSpellingButton(word));
+                row.appendChild(createWordSyllableButton(word));
                 row.appendChild(createWordTranslateLink(word.單字));
                 row.appendChild(sentenceBtn);
 
@@ -9050,6 +9366,7 @@
         }
 
         function stopStoryPlayback() {
+            stopSegmentedAudio?.();
             speechSynthesis.cancel();
             currentStoryPlaying = -1;
             isStoryPaused = false;
@@ -9064,6 +9381,7 @@
             const story = chineseData['成語故事'][index];
 
             // 停止之前的播放
+            stopSegmentedAudio?.();
             speechSynthesis.cancel();
 
             // 使窗口获得焦点
@@ -9168,6 +9486,7 @@
         }
 
         function pronounceChineseText(text) {
+            stopSegmentedAudio?.();
             // 停止當前的故事播放
             if (currentStoryPlaying >= 0) {
                 speechSynthesis.cancel();
@@ -9289,9 +9608,8 @@
 
         // 測驗紀錄管理函數
         function renderQuizTypeLabel(type) {
-            return type === 'cloze'
-                ? '<span class="quiz-type-label">填空</span>'
-                : '<span class="quiz-type-label spelling">單字</span>';
+            const method = normalizeQuizType(type);
+            return `<span class="quiz-type-label ${method}">${QUIZ_METHOD_LABELS[method]}</span>`;
         }
 
         function saveQuizSession(testedResults, accuracy, correctCount, type = 'spelling') {
@@ -9306,7 +9624,7 @@
                 }
 
                 const session = {
-                    type: type === 'cloze' ? 'cloze' : 'spelling',
+                    type: normalizeQuizType(type),
                     timestamp: new Date().toLocaleString('zh-TW'),
                     accuracy: accuracy,
                     correctCount: correctCount,
@@ -9384,7 +9702,7 @@
 
                         // 不保存紀錄（只是查看已保存的紀錄）
                         shouldSaveQuizSession = false;
-                        quizType = session.type === 'cloze' ? 'cloze' : 'spelling';
+                        quizType = normalizeQuizType(session.type);
                         quizReturnTo = 'quiz';
 
                         // 呼叫 showQuizResult() 顯示結果
