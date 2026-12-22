@@ -4849,9 +4849,9 @@
                     ...clip,
                     variantIndex,
                     clipIndex: i,
-                    pauseAfter: variant.syllables[i + 1]?.index === clip.index ? 200 : groups[clip.index].pauseAfter
+                    pauseAfter: 200
                 })),
-                { file: variant.whole, index: -1, pauseAfter: 400 }
+                { file: variant.whole, index: -1, pauseAfter: 200 }
             ]);
             playRecordedPronunciation(items, button);
         }
