@@ -34,4 +34,6 @@ temp/
 ~*.xlsm
 .inbox/
 
-mp3/
+mp3/*
+!mp3/syllables/
+mp3/syllables/*.tmp.mp3

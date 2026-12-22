@@ -1923,10 +1923,25 @@
             color: white;
         }
 
-        .word-syllable-segment.is-speaking {
+        .word-syllable-segment.is-speaking,
+        .kk-syllable.is-speaking {
             background-color: #ffeb3b;
             color: #24243e;
             border-radius: 3px;
+        }
+
+        .word-syllable-segment[role="button"] {
+            cursor: pointer;
+        }
+
+        .word-whole-audio-btn {
+            background: transparent;
+            border: none;
+            color: inherit;
+            font-size: 0.75em;
+            padding: 2px 4px;
+            cursor: pointer;
+            vertical-align: middle;
         }
 
         .word-phonetic {
@@ -1980,6 +1995,10 @@
         .kk-vowel {
             color: inherit;
             font-weight: 700;
+        }
+
+        .kk-syllable.is-speaking .kk-sound {
+            color: #24243e;
         }
 
         .kk-sound:focus-visible {
@@ -3069,6 +3088,7 @@
         let kkSoundPattern;
         let stopKKAudio = null;
         let stopSegmentedAudio = null;
+        let syllableAudioEntries = {};
         let pronunciationRulesData = null; // 發音規則快取
         let grammarData = null; // 文法資料快取
         let grammarUnitElements = {}; // {tag: 該單元標題的 DOM 元素}，供下拉選單跳轉
@@ -3303,6 +3323,43 @@
             return button;
         }
 
+        function bindWordRowPronunciation(wordLeft, word) {
+            const wordElement = wordLeft.querySelector('.word-word');
+            const spelling = wordElement.querySelector('.word-word-main');
+            wordElement.style.cursor = 'pointer';
+            wordElement.onclick = event => {
+                event.stopPropagation();
+                playWordPronunciation(word, wordElement);
+            };
+
+            if (!getSyllableAudioEntry(word)) return;
+            spelling.querySelectorAll('.word-syllable-segment').forEach((segment, index) => {
+                segment.setAttribute('role', 'button');
+                segment.tabIndex = 0;
+                segment.setAttribute('aria-label', `播放音節 ${segment.textContent}`);
+                segment.onclick = event => {
+                    event.stopPropagation();
+                    playIndividualSyllable(word, index, segment);
+                };
+                segment.onkeydown = event => {
+                    if (event.key !== 'Enter' && event.key !== ' ') return;
+                    event.preventDefault();
+                    segment.click();
+                };
+            });
+
+            const whole = document.createElement('button');
+            whole.type = 'button';
+            whole.className = 'word-whole-audio-btn';
+            whole.textContent = '🔊';
+            whole.setAttribute('aria-label', `播放完整單字 ${word.單字}`);
+            whole.onclick = event => {
+                event.stopPropagation();
+                playWordPronunciation(word, whole);
+            };
+            spelling.appendChild(whole);
+        }
+
         const searchPasteBtn = document.getElementById('searchPasteBtn');
         let clipboardReadPermission;
         let searchPasteCheck = 0;
@@ -3389,7 +3446,8 @@
 
         Promise.all([
             fetch('./json/english.json').then(r => r.json()),
-            loadKKPhonetics()
+            loadKKPhonetics(),
+            loadSyllableAudio()
         ])
             .then(([data]) => {
                 sheetData = data;
@@ -4634,13 +4692,22 @@
         });
 
         function playPronunciation(word) {
-            playPronunciationSequence([word]);
+            stopSegmentedAudio?.();
+            stopKKAudio?.();
+            const SpeechSynthesisUtterance = window.SpeechSynthesisUtterance || window.webkitSpeechSynthesisUtterance;
+            const speechSynthesis = window.speechSynthesis || window.webkitSpeechSynthesis;
+            if (!SpeechSynthesisUtterance || !speechSynthesis) return;
+            const utterance = new SpeechSynthesisUtterance(word);
+            utterance.lang = pronunciationLang;
+            utterance.rate = pronunciationRate;
+            speechSynthesis.cancel();
+            speechSynthesis.speak(utterance);
         }
 
         function getAnnotatedSyllables(word) {
             const syllables = word.音節;
             return typeof syllables === 'string' &&
-                syllables.replace(/-/g, '').toLowerCase() === String(word.單字 ?? '').toLowerCase()
+                syllables.replace(/-/g, '').toLowerCase() === String(word.單字 ?? '').replace(/-/g, '').toLowerCase()
                 ? syllables : null;
         }
 
@@ -4654,9 +4721,14 @@
             let previousSyllable = null;
 
             for (const part of parts) {
-                const length = annotated === null ? part.length : part.replace(/-/g, '').length;
-                const text = spelling.slice(offset, offset + length);
-                offset += length;
+                let text = '';
+                for (const character of part) {
+                    if (character === '-' && annotated !== null && spelling[offset] !== '-') continue;
+                    while (character !== '-' && annotated !== null && spelling[offset] === '-') {
+                        text += spelling[offset++];
+                    }
+                    text += spelling[offset++] ?? character;
+                }
                 const letters = part.normalize('NFD').toUpperCase().match(/[A-Z]/g);
                 if (letters) {
                     const segment = { text, letters, alternate: syllableInWord % 2 === 1, pauseAfter: 200 };
@@ -4671,28 +4743,132 @@
                     if (text) segments.push({ text });
                 }
             }
+            if (offset < spelling.length) segments.push({ text: spelling.slice(offset) });
             if (previousSyllable) previousSyllable.pauseAfter = 400;
             return segments;
         }
 
         function createSyllableHighlighter(button) {
-            const spans = button.closest('.word-row')?.querySelectorAll('.word-syllable-segment') ?? [];
+            const row = button?.closest('.word-row');
+            const spans = row?.querySelectorAll('.word-syllable-segment') ?? [];
             let active = null;
-            return index => {
+            let activePhonetic = null;
+            return (index, variantIndex, clipIndex) => {
                 active?.classList.remove('is-speaking');
+                activePhonetic?.classList.remove('is-speaking');
                 active = spans[index];
+                activePhonetic = row?.querySelector(`.kk-syllable[data-variant-index="${variantIndex}"][data-clip-index="${clipIndex}"]`);
                 active?.classList.add('is-speaking');
+                activePhonetic?.classList.add('is-speaking');
             };
         }
 
-        function playSyllablePronunciation(word, button) {
-            const parts = getWordSyllableSegments(word).filter(segment => segment.letters).map(segment => segment.text);
-            if (!parts.length) {
+        async function loadSyllableAudio() {
+            try {
+                const response = await fetch('./json/syllable-audio.json');
+                if (!response.ok) throw new Error('音節索引無法載入');
+                const data = await response.json();
+                syllableAudioEntries = data.entries || {};
+            } catch (error) {
+                console.warn('音節索引無法載入:', error);
+            }
+        }
+
+        function getSyllableAudioEntry(word) {
+            const key = JSON.stringify([word.單字, word.音節, word.音標]);
+            if (syllableAudioEntries[key]) return syllableAudioEntries[key];
+            // 舊測驗紀錄只有單字及詞性、中文，從原單元找回完整音標資料。
+            if (!word.音標 && word.sheet && word.tag) {
+                const original = allWords.find(item => item.sheet === word.sheet && item.tag === word.tag &&
+                    item.單字 === word.單字 && item.詞性 === word.詞性 && item.中文 === word.中文);
+                if (original) return syllableAudioEntries[JSON.stringify([original.單字, original.音節, original.音標])];
+            }
+        }
+
+        function playRecordedPronunciation(items, button) {
+            if (!items.length) return;
+            stopSegmentedAudio?.();
+            stopKKAudio?.();
+            (window.speechSynthesis || window.webkitSpeechSynthesis)?.cancel();
+            const audio = new Audio();
+            const highlight = createSyllableHighlighter(button);
+            let timer = null;
+            const stop = () => {
+                if (stopSegmentedAudio !== stop) return;
+                stopSegmentedAudio = null;
+                clearTimeout(timer);
+                audio.onplaying = null;
+                audio.onended = null;
+                audio.onerror = null;
+                audio.pause();
+                highlight(-1);
+                button?.classList.remove('is-playing');
+            };
+            const fail = () => {
+                if (stopSegmentedAudio !== stop) return;
+                stop();
+                alert('音節音檔無法播放，請確認已下載音檔或網路連線。');
+            };
+            const play = index => {
+                if (stopSegmentedAudio !== stop) return;
+                const item = items[index];
+                audio.onplaying = () => {
+                    if (stopSegmentedAudio === stop) highlight(item.index, item.variantIndex, item.clipIndex);
+                };
+                audio.onended = () => {
+                    if (stopSegmentedAudio !== stop) return;
+                    if (index === items.length - 1) stop();
+                    else timer = setTimeout(() => play(index + 1), item.pauseAfter);
+                };
+                audio.onerror = fail;
+                audio.src = `./mp3/syllables/${item.file}`;
+                audio.playbackRate = pronunciationRate;
+                audio.play().catch(fail);
+            };
+            stopSegmentedAudio = stop;
+            button?.classList.add('is-playing');
+            play(0);
+        }
+
+        function playWordPronunciation(word, button) {
+            const entry = getSyllableAudioEntry(word);
+            if (!entry) {
                 playPronunciation(word.單字);
                 return;
             }
-            const words = parts.length > 1 ? [...parts, word.單字] : parts;
-            playPronunciationSequence(words, createSyllableHighlighter(button));
+            playRecordedPronunciation(entry.map(variant => ({ file: variant.whole, index: -1, pauseAfter: 400 })), button);
+        }
+
+        function playIndividualSyllable(word, index, button) {
+            const entry = getSyllableAudioEntry(word);
+            if (!entry) return;
+            // Retain repeated syllables within one pronunciation (e.g. somebody),
+            // and avoid repeating an identical group across pronunciation variants.
+            const variants = entry.map((variant, variantIndex) => variant.syllables
+                .map((clip, clipIndex) => ({ ...clip, variantIndex, clipIndex }))
+                .filter(clip => clip.index === index));
+            const distinct = [...new Map(variants.map(group => [group.map(clip => clip.file).join('/'), group])).values()];
+            playRecordedPronunciation(distinct.flat().map(clip => ({ ...clip, pauseAfter: 200 })), button);
+        }
+
+        function playSyllablePronunciation(word, button) {
+            const groups = getWordSyllableSegments(word).filter(segment => segment.letters);
+            const entry = getSyllableAudioEntry(word);
+            if (!entry) {
+                if (groups.length < 2) playWordPronunciation(word, button);
+                else alert('這個單字尚未製作音標音節音檔。');
+                return;
+            }
+            const items = entry.flatMap((variant, variantIndex) => [
+                ...variant.syllables.map((clip, i) => ({
+                    ...clip,
+                    variantIndex,
+                    clipIndex: i,
+                    pauseAfter: variant.syllables[i + 1]?.index === clip.index ? 200 : groups[clip.index].pauseAfter
+                })),
+                { file: variant.whole, index: -1, pauseAfter: 400 }
+            ]);
+            playRecordedPronunciation(items, button);
         }
 
         function playSpellingPronunciation(word, button) {
@@ -4743,44 +4919,6 @@
             stopSegmentedAudio = stop;
             button.classList.add('is-playing');
             speakGroup(0);
-        }
-
-        function playPronunciationSequence(words, highlight) {
-            stopSegmentedAudio?.();
-            stopKKAudio?.();
-            const SpeechSynthesisUtterance = window.SpeechSynthesisUtterance || window.webkitSpeechSynthesisUtterance;
-            const speechSynthesis = window.speechSynthesis || window.webkitSpeechSynthesis;
-
-            if (!SpeechSynthesisUtterance || !speechSynthesis) {
-                console.log('Web Speech API not supported');
-                return;
-            }
-
-            speechSynthesis.cancel();
-            const finish = () => {
-                if (stopSegmentedAudio !== stop) return;
-                stopSegmentedAudio = null;
-                highlight(-1);
-            };
-            const stop = () => {
-                if (stopSegmentedAudio !== stop) return;
-                finish();
-                speechSynthesis.cancel();
-            };
-            if (highlight) stopSegmentedAudio = stop;
-            words.forEach((word, index) => {
-                const utterance = new SpeechSynthesisUtterance(word);
-                utterance.lang = pronunciationLang;
-                utterance.rate = pronunciationRate;
-                if (highlight) {
-                    utterance.onstart = () => {
-                        if (stopSegmentedAudio === stop) highlight(index);
-                    };
-                    utterance.onerror = stop;
-                    if (index === words.length - 1) utterance.onend = finish;
-                }
-                speechSynthesis.speak(utterance);
-            });
         }
 
         function playPronunciationZh(text) {
@@ -4890,20 +5028,42 @@
             return syllables;
         }
 
-        function createKKWord(phonetic) {
+        function getRecordedKKSyllables(phonetic, clips, startIndex) {
+            if (!clips || startIndex === null) return null;
+            const text = phonetic.replace(/[\s.·-]+/gu, '');
+            const groups = [];
+            let offset = 0;
+            let precedingSymbol;
+            for (let clipIndex = startIndex; offset < text.length; clipIndex++) {
+                const length = clips[clipIndex]?.phonetic?.length;
+                if (!length || offset + length > text.length) return null;
+                // 音檔索引提供分界，保留教材原本的音標及重音符號。
+                const symbols = text.slice(offset, offset + length).match(kkSoundPattern);
+                groups.push({ symbols, precedingSymbol, clipIndex });
+                precedingSymbol = symbols[symbols.length - 1];
+                offset += length;
+            }
+            return groups;
+        }
+
+        function createKKWord(phonetic, recordedGroups, variantIndex) {
             const word = document.createElement('span');
             word.className = 'kk-word';
             // 原有的分隔與重音記號優先於推估的音節邊界。
-            const syllables = phonetic.split(/[\s.·-]+|(?=[ˈˌˋˏ',])/u).filter(Boolean).flatMap(part => {
+            const syllables = recordedGroups ?? phonetic.split(/[\s.·-]+|(?=[ˈˌˋˏ',])/u).filter(Boolean).flatMap(part => {
                 const groups = splitKKSyllables(part);
                 return groups.map((symbols, index) => ({
                     symbols,
                     precedingSymbol: groups[index - 1]?.slice(-1)[0]
                 }));
             });
-            syllables.forEach(({ symbols, precedingSymbol }) => {
+            syllables.forEach(({ symbols, precedingSymbol, clipIndex }) => {
                 const syllable = document.createElement('span');
                 syllable.className = 'kk-syllable';
+                if (clipIndex !== undefined) {
+                    syllable.dataset.variantIndex = variantIndex;
+                    syllable.dataset.clipIndex = clipIndex;
+                }
                 const nucleus = symbols.findIndex(isKKSyllableNucleus);
                 symbols.forEach((symbol, index) => {
                     const sound = kkSounds.get(symbol);
@@ -4932,7 +5092,7 @@
             return word;
         }
 
-        function renderKKPronunciation(container, phonetic, spelling, placeholder = '') {
+        function renderKKPronunciation(container, phonetic, spelling, placeholder = '', audioEntry) {
             const value = phonetic?.trim();
             if (!value || !kkSoundPattern) {
                 container.textContent = value || placeholder;
@@ -4946,13 +5106,19 @@
             const parts = text.split(isPhrase ? /(\s*\/\s*|\s+)/u : /(\s*\/\s*)/u);
             const content = document.createElement('span');
             content.className = 'kk-pronunciation';
+            let variantIndex = 0;
+            let clipIndex = 0;
             if (wrapped) content.append(wrapped[1], ' ');
             for (const part of parts.filter(Boolean)) {
                 const word = part.trim();
                 if (word === '/') {
                     content.append(' / ');
+                    variantIndex++;
+                    clipIndex = 0;
                 } else if (word) {
-                    content.append(createKKWord(word));
+                    const groups = getRecordedKKSyllables(word, audioEntry?.[variantIndex]?.syllables, clipIndex);
+                    content.append(createKKWord(word, groups, variantIndex));
+                    clipIndex = groups ? clipIndex + groups.length : null;
                 } else {
                     const gap = document.createElement('span');
                     gap.className = 'kk-word-gap';
@@ -5877,19 +6043,9 @@
                 <span class="word-chinese">${word.中文}</span>
             `;
 
-            // 點單字播放整個字，音標各自播放。
-            const wordWordSpan = wordLeft.querySelector('.word-word');
-            renderKKPronunciation(wordLeft.querySelector('.word-phonetic'), word.音標, word.單字, '--');
-
-            const handlePronunciation = (e) => {
-                e.stopPropagation();
-                playPronunciation(word.單字);
-            };
-
-            if (wordWordSpan) {
-                wordWordSpan.style.cursor = 'pointer';
-                wordWordSpan.onclick = handlePronunciation;
-            }
+            // 點個別音節或整字播放。
+            renderKKPronunciation(wordLeft.querySelector('.word-phonetic'), word.音標, word.單字, '--', getSyllableAudioEntry(word));
+            bindWordRowPronunciation(wordLeft, word);
 
             // 創建例句按鈕
             const sentenceBtn = document.createElement('button');
@@ -6988,12 +7144,13 @@
         }
 
         function showQuizQuestion() {
+            stopSegmentedAudio?.();
             const word = quizWords[quizIndex];
             document.getElementById('quizProgress').textContent = `${quizIndex + 1}/${quizWords.length}`;
             const quizChineseEl = document.getElementById('quizChinese');
             quizChineseEl.textContent = word.中文;
             quizChineseEl.style.cursor = 'pointer';
-            quizChineseEl.onclick = () => playPronunciation(word.單字);
+            quizChineseEl.onclick = () => playWordPronunciation(word);
             document.getElementById('quizPos').textContent = word.詞性;
             document.getElementById('quizInput').value = '';
             document.getElementById('quizFeedback').innerHTML = '';
@@ -7065,6 +7222,7 @@
         }
 
         function showQuizResult() {
+            stopSegmentedAudio?.();
             if (isMeaningQuiz(quizType)) {
                 (window.speechSynthesis || window.webkitSpeechSynthesis)?.cancel();
             }
@@ -7147,7 +7305,7 @@
                 englishSpan.style.cursor = 'pointer';
                 englishSpan.onclick = (e) => {
                     e.stopPropagation();
-                    playPronunciation(word.單字);
+                    playWordPronunciation(word, englishSpan);
                 };
 
                 // 詞性
@@ -7499,7 +7657,7 @@
                 replay.className = 'meaning-replay-btn';
                 replay.textContent = '🔊 播放';
                 replay.setAttribute('aria-label', '重播題目發音');
-                replay.onclick = () => playPronunciation(word.單字);
+                replay.onclick = () => playWordPronunciation(word, replay);
                 sentenceEl.appendChild(replay);
             }
 
@@ -7509,7 +7667,7 @@
                 english.className = 'meaning-word-btn';
                 english.textContent = word.單字;
                 english.setAttribute('aria-label', `播放 ${word.單字}`);
-                english.onclick = () => playPronunciation(word.單字);
+                english.onclick = () => playWordPronunciation(word, english);
                 sentenceEl.appendChild(english);
                 if (word.詞性) {
                     const pos = document.createElement('span');
@@ -7522,6 +7680,7 @@
 
         function showMeaningQuestion() {
             const word = clozeWords[clozeIndex];
+            stopSegmentedAudio?.();
             (window.speechSynthesis || window.webkitSpeechSynthesis)?.cancel();
             document.getElementById('clozeProgress').textContent = `${clozeIndex + 1}/${clozeWords.length}`;
             renderMeaningPrompt(word);
@@ -7535,11 +7694,11 @@
 
             clozeAnswer = getMeaningText(word);
             const options = clozeShuffle([word, ...meaningDistractors.get(word)].map(item => ({
-                text: getMeaningText(item), detail: item.單字, pronunciation: item.單字
+                text: getMeaningText(item), detail: item.單字, pronunciationWord: item
             })));
             renderChoiceOptions(options, handleMeaningAnswer);
             resetChoiceFeedback();
-            if (quizType === 'listening') playPronunciation(word.單字);
+            if (quizType === 'listening') playWordPronunciation(word);
         }
 
         function renderChoiceOptions(options, onAnswer) {
@@ -7567,7 +7726,8 @@
                 // 作答前：選答案；作答後：只念選項英文
                 btn.onclick = () => {
                     if (quizResults[clozeIndex].isCorrect === null) onAnswer(opt.text);
-                    else playPronunciation(opt.pronunciation ?? opt.text);
+                    else if (opt.pronunciationWord) playWordPronunciation(opt.pronunciationWord, btn);
+                    else playPronunciation(opt.text);
                 };
                 optionsEl.appendChild(btn);
             });
@@ -7679,26 +7839,6 @@
                 const colorClass = showColors && segment.alternate ? ' word-syllable-white' : '';
                 return `<span class="word-syllable-segment${colorClass}">${text}</span>`;
             }).join('');
-            return `<span class="word-syllables">${content}</span>`;
-        }
-
-        // 依標註的音節分色，片語中的每個單字重新從原色開始。
-        function renderWordSyllableHTML(word, spelling = word.單字) {
-            const text = String(spelling ?? '');
-            const syllables = word.音節;
-            if (!showSyllable || typeof syllables !== 'string' || !syllables.includes('-') ||
-                syllables.replace(/-/g, '').toLowerCase() !== text.toLowerCase()) {
-                return clozeEscapeHtml(text);
-            }
-
-            let offset = 0;
-            const content = syllables.split(/(\s+)/).map(part =>
-                part.split('-').map((syllable, index) => {
-                    const segment = clozeEscapeHtml(text.slice(offset, offset + syllable.length));
-                    offset += syllable.length;
-                    return index % 2 === 0 ? segment : `<span class="word-syllable-white">${segment}</span>`;
-                }).join('')
-            ).join('');
             return `<span class="word-syllables">${content}</span>`;
         }
 
@@ -7883,12 +8023,12 @@
 
             // 更新內容
             const modalWordEl = document.getElementById('modalWord');
-            modalWordEl.innerHTML = `<span class="modal-word-main">${renderWordSyllableHTML(word)}</span>`;
+            modalWordEl.innerHTML = `<span class="modal-word-main">${renderWordRowSyllableHTML(word)}</span>`;
             modalWordEl.style.cursor = 'pointer';
-            modalWordEl.onclick = () => playPronunciation(word.單字);
+            modalWordEl.onclick = () => playWordPronunciation(word, modalWordEl);
 
             const modalPhoneticEl = document.getElementById('modalPhonetic');
-            renderKKPronunciation(modalPhoneticEl, word.音標, word.單字);
+            renderKKPronunciation(modalPhoneticEl, word.音標, word.單字, '', getSyllableAudioEntry(word));
 
             document.getElementById('modalPos').textContent = word.詞性;
             document.getElementById('modalChinese').textContent = word.中文;
@@ -8042,16 +8182,8 @@
                 `;
 
                 // 發音事件
-                const wordWordSpan = wordLeft.querySelector('.word-word');
-                renderKKPronunciation(wordLeft.querySelector('.word-phonetic'), word.音標, word.單字, '--');
-                const handlePronunciation = (e) => {
-                    e.stopPropagation();
-                    playPronunciation(word.單字);
-                };
-                if (wordWordSpan) {
-                    wordWordSpan.style.cursor = 'pointer';
-                    wordWordSpan.onclick = handlePronunciation;
-                }
+                renderKKPronunciation(wordLeft.querySelector('.word-phonetic'), word.音標, word.單字, '--', getSyllableAudioEntry(word));
+                bindWordRowPronunciation(wordLeft, word);
 
                 // 例句按鈕（最右邊）
                 const sentenceBtn = document.createElement('button');
@@ -8974,19 +9106,9 @@
                     <span class="word-chinese">${word.中文 || '--'}</span>
                 `;
 
-                // 點單字播放整個字，音標各自播放。
-                const wordWordSpan = wordLeft.querySelector('.word-word');
-                renderKKPronunciation(wordLeft.querySelector('.word-phonetic'), word.音標, word.單字, '--');
-
-                const handlePronunciation = (e) => {
-                    e.stopPropagation();
-                    playPronunciation(word.單字);
-                };
-
-                if (wordWordSpan) {
-                    wordWordSpan.style.cursor = 'pointer';
-                    wordWordSpan.onclick = handlePronunciation;
-                }
+                // 點個別音節或整字播放。
+                renderKKPronunciation(wordLeft.querySelector('.word-phonetic'), word.音標, word.單字, '--', getSyllableAudioEntry(word));
+                bindWordRowPronunciation(wordLeft, word);
 
                 // 創建詳細按鈕
                 const sentenceBtn = document.createElement('button');

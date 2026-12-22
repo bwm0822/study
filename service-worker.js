@@ -1,20 +1,24 @@
-const CACHE_VERSION = 'app-v1.0.90';
+const CACHE_VERSION = 'app-v1.0.91';
 const CACHE_STATIC = `${CACHE_VERSION}-static`;
+const SYLLABLE_AUDIO_CACHE = 'study-syllable-audio-v1';
+const appHome = new URL('./', self.registration.scope).pathname;
+const appIndex = new URL('index.html', self.registration.scope).pathname;
+const syllableAudioPath = new URL('mp3/syllables/', self.registration.scope).pathname;
 const mathDataUrls = [
   'json/math.json',
   'math/數學題庫分類索引.md'
 ].map(path => new URL(path, self.registration.scope).href);
 
 const staticAssets = [
-  '/',
-  '/index.html',
-  '/english.html',
-  '/chinese.html',
-  new URL('math.html', self.registration.scope).href,
-  '/json/english.json',
-  '/json/chinese.json',
-  ...mathDataUrls
-];
+  './',
+  'index.html',
+  'english.html',
+  'chinese.html',
+  'math.html',
+  'json/english.json',
+  'json/chinese.json',
+  'json/syllable-audio.json'
+].map(path => new URL(path, self.registration.scope).href).concat(mathDataUrls);
 
 // 安裝事件 - 快取靜態資源
 self.addEventListener('install', (event) => {
@@ -40,7 +44,7 @@ self.addEventListener('activate', (event) => {
       return Promise.all(
         cacheNames.map((cacheName) => {
           // 刪除不匹配當前版本的舊快取
-          if (cacheName !== CACHE_STATIC) {
+          if (cacheName !== CACHE_STATIC && cacheName !== SYLLABLE_AUDIO_CACHE) {
             console.log('刪除舊快取:', cacheName);
             return caches.delete(cacheName);
           }
@@ -57,6 +61,48 @@ self.addEventListener('activate', (event) => {
   });
 });
 
+async function getSyllableAudioResponse(request) {
+  // Always cache the complete MP3. Safari may request a byte range for playback.
+  const cache = await caches.open(SYLLABLE_AUDIO_CACHE);
+  let response = await cache.match(request.url);
+  if (!response) {
+    try {
+      response = await fetch(request.url);
+    } catch {
+      return Response.error();
+    }
+    if (response.status !== 200) return response;
+    try {
+      await cache.put(request.url, response.clone());
+    } catch (error) {
+      console.warn('無法快取音節音檔:', error);
+    }
+  }
+
+  const range = request.headers.get('Range');
+  if (!range) return response;
+
+  const data = await response.arrayBuffer();
+  const size = data.byteLength;
+  const match = /^bytes=(\d*)-(\d*)$/.exec(range.trim());
+  const invalid = () => new Response(null, {
+    status: 416, headers: { 'Content-Range': `bytes */${size}` }
+  });
+  if (!match || (!match[1] && !match[2])) return invalid();
+
+  const start = match[1] ? Number(match[1]) : Math.max(0, size - Number(match[2]));
+  const end = match[1] && match[2] ? Math.min(size - 1, Number(match[2])) : size - 1;
+  if (start >= size || end < start) return invalid();
+
+  const headers = new Headers(response.headers);
+  headers.delete('Content-Encoding');
+  headers.set('Content-Type', 'audio/mpeg');
+  headers.set('Accept-Ranges', 'bytes');
+  headers.set('Content-Range', `bytes ${start}-${end}/${size}`);
+  headers.set('Content-Length', String(end - start + 1));
+  return new Response(data.slice(start, end + 1), { status: 206, headers });
+}
+
 // Fetch 事件 - 實現快取策略
 self.addEventListener('fetch', (event) => {
   const { request } = event;
@@ -69,6 +115,11 @@ self.addEventListener('fetch', (event) => {
 
   // 跳過非 GET 請求
   if (request.method !== 'GET') {
+    return;
+  }
+
+  if (url.origin === self.location.origin && url.pathname.startsWith(syllableAudioPath) && url.pathname.endsWith('.mp3')) {
+    event.respondWith(getSyllableAudioResponse(request));
     return;
   }
 
@@ -138,8 +189,8 @@ self.addEventListener('fetch', (event) => {
           pathToMatch = '/';
         }
         // 如果是根路径，也嘗試匹配 /index.html
-        const urlsToTry = pathToMatch === '/'
-          ? ['/', '/index.html']
+        const urlsToTry = pathToMatch === appHome
+          ? [appHome, appIndex]
           : [pathToMatch];
 
         console.log('[SW] 導航請求:', pathToMatch, '嘗試快取鍵:', urlsToTry);
@@ -176,9 +227,9 @@ self.addEventListener('fetch', (event) => {
             console.log('[SW] 網路請求失敗，進入 Fallback:', pathToMatch, error.message);
 
             const fallbacks = [
-              '/index.html',
+              appIndex,
               url.pathname,
-              '/'
+              appHome
             ];
 
             // 異步處理 fallback（避免Promise直接作為真值檢查）

@@ -306,6 +306,7 @@
         <div class="settings-dropdown" id="settingsDropdown">
             <button class="settings-option" onclick="showAbout()">ℹ️ 資訊</button>
             <button class="settings-option" onclick="showPronunciationSettings()">🔊 發音</button>
+            <button class="settings-option" onclick="downloadAllSyllableAudio()">⬇️ 下載全部音節</button>
             <button class="settings-option" onclick="showSpecialPronunciation()">📝 特殊發音</button>
             <div class="settings-option" style="display: flex; align-items: center; justify-content: flex-start; padding: 12px 16px; background: none; border: none; cursor: pointer; gap: 10px;" onclick="document.getElementById('allowRetestCheckbox').click()">
                 <input type="checkbox" id="allowRetestCheckbox" style="width: 16px; height: 16px; cursor: pointer;" onclick="event.stopPropagation();">
@@ -432,6 +433,19 @@
             </div>
             <div style="display: flex; gap: 10px; margin-top: 20px;">
                 <button onclick="savePronunciationSettings()" style="flex: 1; padding: 10px; background: #667eea; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">保存設定</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 離線音節下載 -->
+    <div id="syllableDownloadModal" role="dialog" aria-modal="true" aria-labelledby="syllableDownloadTitle" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7); z-index: 1000; align-items: center; justify-content: center;">
+        <div style="background: #333; border-radius: 8px; padding: 20px; max-width: 500px; width: 90%; color: white;">
+            <div style="font-weight: bold; font-size: 1.2em; margin-bottom: 14px;" id="syllableDownloadTitle">離線音節音檔</div>
+            <div id="syllableDownloadStatus" role="status" style="line-height: 1.5; margin-bottom: 12px;">準備下載…</div>
+            <progress id="syllableDownloadProgress" value="0" max="1" style="width: 100%; height: 16px;"></progress>
+            <div style="display: flex; gap: 10px; margin-top: 16px;">
+                <button id="syllableDownloadRetry" onclick="downloadAllSyllableAudio()" style="display: none; flex: 1; padding: 10px; background: #667eea; color: white; border: none; border-radius: 4px; cursor: pointer;">重試下載</button>
+                <button onclick="closeSyllableDownloadModal()" style="flex: 1; padding: 10px; background: #666; color: white; border: none; border-radius: 4px; cursor: pointer;">關閉</button>
             </div>
         </div>
     </div>
@@ -973,7 +987,7 @@
         }
 
         function showAbout() {
-            alert('學習系統\n版本：2026.12.22\n\n功能：\n• 英文學習\n• 中文成語與改錯\n• 數學練習');
+            alert('學習系統\n版本：2026.12.22.a\n\n功能：\n• 英文學習\n• 中文成語與改錯\n• 數學練習');
         }
 
         function showPronunciationSettings() {
@@ -1214,6 +1228,75 @@
 
             alert('發音設定已保存');
             closePronunciationModal();
+        }
+
+        let syllableDownloadInProgress = false;
+
+        function closeSyllableDownloadModal() {
+            document.getElementById('syllableDownloadModal').style.display = 'none';
+        }
+
+        async function downloadAllSyllableAudio() {
+            document.getElementById('settingsDropdown').classList.remove('active');
+            document.getElementById('syllableDownloadModal').style.display = 'flex';
+            if (syllableDownloadInProgress) return;
+            syllableDownloadInProgress = true;
+            const status = document.getElementById('syllableDownloadStatus');
+            const progress = document.getElementById('syllableDownloadProgress');
+            const retry = document.getElementById('syllableDownloadRetry');
+            status.textContent = '準備下載音節音檔…';
+            progress.value = 0;
+            retry.style.display = 'none';
+
+            try {
+                const response = await fetch('./json/syllable-audio.json');
+                if (!response.ok) throw new Error('無法取得音節音檔索引');
+                const data = await response.json();
+                const files = Object.entries(data.files || {});
+                if (!files.length) throw new Error('沒有可下載的音節音檔');
+                const cache = await caches.open('study-syllable-audio-v1');
+                const totalBytes = files.reduce((sum, [, file]) => sum + file.bytes, 0);
+                const mb = bytes => (bytes / 1024 / 1024).toFixed(1);
+                progress.max = files.length;
+                let cursor = 0;
+                let completed = 0;
+                let completedBytes = 0;
+                let failed = 0;
+
+                const download = async () => {
+                    while (cursor < files.length) {
+                        const [filename, file] = files[cursor++];
+                        const url = new URL(`./mp3/syllables/${filename}`, location.href).href;
+                        try {
+                            if (!await cache.match(url)) {
+                                const audio = await fetch(url);
+                                if (audio.status !== 200) throw new Error('音檔下載失敗');
+                                await cache.put(url, audio);
+                            }
+                            completed++;
+                            completedBytes += file.bytes;
+                        } catch (error) {
+                            failed++;
+                            console.warn('音檔下載失敗:', filename, error);
+                        }
+                        progress.value = completed;
+                        status.textContent = `已下載 ${completed} / ${files.length} 個音檔（${mb(completedBytes)} / ${mb(totalBytes)} MB）`;
+                    }
+                };
+
+                await Promise.all(Array.from({ length: 4 }, download));
+                if (failed) {
+                    status.textContent += `，${failed} 個下載失敗，可重試未完成的音檔。`;
+                    retry.style.display = 'block';
+                } else {
+                    status.textContent = `已完成 ${completed} 個音檔（${mb(completedBytes)} MB），可以離線播放。`;
+                }
+            } catch (error) {
+                status.textContent = `下載失敗：${error.message}`;
+                retry.style.display = 'block';
+            } finally {
+                syllableDownloadInProgress = false;
+            }
         }
 
         let currentSelectedKey = null;
@@ -1985,6 +2068,7 @@
         window.addEventListener('click', function(event) {
             const storageModal = document.getElementById('storageModal');
             const pronunciationModal = document.getElementById('pronunciationModal');
+            const syllableDownloadModal = document.getElementById('syllableDownloadModal');
             const specialPronunciationModal = document.getElementById('specialPronunciationModal');
             const gistSettingModal = document.getElementById('gistSettingModal');
             const convertModal = document.getElementById('convertModal');
@@ -1993,6 +2077,9 @@
             }
             if (event.target === pronunciationModal) {
                 closePronunciationModal();
+            }
+            if (event.target === syllableDownloadModal) {
+                closeSyllableDownloadModal();
             }
             if (event.target === specialPronunciationModal) {
                 closeSpecialPronunciationModal();
