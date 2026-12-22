@@ -1934,16 +1934,6 @@
             cursor: pointer;
         }
 
-        .word-whole-audio-btn {
-            background: transparent;
-            border: none;
-            color: inherit;
-            font-size: 0.75em;
-            padding: 2px 4px;
-            cursor: pointer;
-            vertical-align: middle;
-        }
-
         .word-phonetic {
             color: #ffa500;
             font-size: 1.2em;
@@ -2904,7 +2894,7 @@
                         <strong style="color: white;">便捷功能：</strong>
                         <div style="margin-left: 10px; color: #b8b8b8;">
                             • 點擊 <span class="favorite-empty-star">☆</span> → <span class="favorite-filled-star">★</span> → <span class="favorite-purple-pentagon">⬟</span> 循環標記單字<br>
-                            • 🔊 點單字聽整個字，點一個音標聽該音<br>
+                            • 點單字列其他區域聽整個字，點個別音節或音標聽該音<br>
                             • 正確率追蹤（基於最近5次測驗）<br>
                             • 多語言發音支援<br>
                             • [自動] 按鈕：自動填充詞義、音標、詞性、例句（IPA→KK轉換）
@@ -3323,13 +3313,19 @@
             return button;
         }
 
-        function bindWordRowPronunciation(wordLeft, word) {
-            const wordElement = wordLeft.querySelector('.word-word');
-            const spelling = wordElement.querySelector('.word-word-main');
-            wordElement.style.cursor = 'pointer';
-            wordElement.onclick = event => {
+        function bindWordRowPronunciation(row, wordLeft, word) {
+            const spelling = wordLeft.querySelector('.word-word-main');
+            row.tabIndex = 0;
+            row.setAttribute('role', 'group');
+            row.setAttribute('aria-label', `播放完整單字 ${word.單字}`);
+            row.onclick = event => {
                 event.stopPropagation();
-                playWordPronunciation(word, wordElement);
+                playWordPronunciation(word, row);
+            };
+            row.onkeydown = event => {
+                if (event.target !== row || (event.key !== 'Enter' && event.key !== ' ')) return;
+                event.preventDefault();
+                row.click();
             };
 
             if (!getSyllableAudioEntry(word)) return;
@@ -3347,17 +3343,6 @@
                     segment.click();
                 };
             });
-
-            const whole = document.createElement('button');
-            whole.type = 'button';
-            whole.className = 'word-whole-audio-btn';
-            whole.textContent = '🔊';
-            whole.setAttribute('aria-label', `播放完整單字 ${word.單字}`);
-            whole.onclick = event => {
-                event.stopPropagation();
-                playWordPronunciation(word, whole);
-            };
-            spelling.appendChild(whole);
         }
 
         const searchPasteBtn = document.getElementById('searchPasteBtn');
@@ -6045,7 +6030,7 @@
 
             // 點個別音節或整字播放。
             renderKKPronunciation(wordLeft.querySelector('.word-phonetic'), word.音標, word.單字, '--', getSyllableAudioEntry(word));
-            bindWordRowPronunciation(wordLeft, word);
+            bindWordRowPronunciation(row, wordLeft, word);
 
             // 創建例句按鈕
             const sentenceBtn = document.createElement('button');
@@ -8183,7 +8168,7 @@
 
                 // 發音事件
                 renderKKPronunciation(wordLeft.querySelector('.word-phonetic'), word.音標, word.單字, '--', getSyllableAudioEntry(word));
-                bindWordRowPronunciation(wordLeft, word);
+                bindWordRowPronunciation(row, wordLeft, word);
 
                 // 例句按鈕（最右邊）
                 const sentenceBtn = document.createElement('button');
@@ -9108,7 +9093,7 @@
 
                 // 點個別音節或整字播放。
                 renderKKPronunciation(wordLeft.querySelector('.word-phonetic'), word.音標, word.單字, '--', getSyllableAudioEntry(word));
-                bindWordRowPronunciation(wordLeft, word);
+                bindWordRowPronunciation(row, wordLeft, word);
 
                 // 創建詳細按鈕
                 const sentenceBtn = document.createElement('button');
