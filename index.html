@@ -75,6 +75,25 @@
             background: lightgray;
         }
 
+        .timer-toggle-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .timer-toggle-btn[aria-pressed="false"] {
+            background: #4a4a62;
+            opacity: 0.7;
+        }
+
+        .timer-toggle-btn[aria-pressed="true"] {
+            background: #667eea;
+        }
+
+        .timer-toggle-btn:hover {
+            opacity: 1;
+        }
+
         .settings-dropdown {
             position: absolute;
             top: 100%;
@@ -299,6 +318,12 @@
         <div class="title">學習網</div>
         <div style="display: flex; align-items: center; gap: 10px;">
             <span id="updateLabel" style="background: #e74c3c; color: white; padding: 4px 8px; border-radius: 4px; font-size: 0.9em; font-weight: bold; display: none;">更新</span>
+            <button type="button" id="studyTimerToggle" class="settings-btn timer-toggle-btn" aria-label="計時器" aria-pressed="false" title="開啟計時器">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 7v5l3 2"/>
+                </svg>
+            </button>
             <button class="settings-btn" onclick="toggleSettingsMenu()">
               ⚙️
             </button>
@@ -2107,5 +2132,6 @@
             }
         });
     </script>
+    <script src="./lib/study-timer.js"></script>
 </body>
 </html>

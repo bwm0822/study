@@ -15,6 +15,7 @@ const staticAssets = [
   'english.html',
   'chinese.html',
   'math.html',
+  'lib/study-timer.js',
   'json/english.json',
   'json/chinese.json',
   'json/syllable-audio.json'
