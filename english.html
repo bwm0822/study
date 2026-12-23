@@ -2429,8 +2429,14 @@
             flex: 0 0 auto;
         }
 
-        #slideshowLoopBtn[aria-pressed="true"] {
-            background: #167b69;
+        #slideshowModal .modal-nav-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #slideshowLoopBtn[aria-pressed="false"] {
+            color: #999;
         }
 
         #slideshowStatus {
@@ -3043,10 +3049,26 @@
                 </div>
                 <div id="slideshowStatus" role="status" hidden></div>
                 <div class="word-modal-footer">
-                    <button id="slideshowPrevBtn" class="modal-nav-btn" onclick="moveSlideshow(-1)">上一張</button>
-                    <button id="slideshowPlayBtn" class="modal-nav-btn" onclick="toggleSlideshowPlayback()">暫停</button>
-                    <button id="slideshowLoopBtn" class="modal-nav-btn" onclick="toggleSlideshowLoop()" aria-pressed="true">循環：開</button>
-                    <button id="slideshowNextBtn" class="modal-nav-btn" onclick="moveSlideshow(1)">下一張</button>
+                    <button id="slideshowPrevBtn" class="modal-nav-btn" onclick="moveSlideshow(-1)" aria-label="上一張" title="上一張">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m15 5-7 7 7 7"/>
+                        </svg>
+                    </button>
+                    <button id="slideshowPlayBtn" class="modal-nav-btn" onclick="toggleSlideshowPlayback()" aria-label="暫停" title="暫停">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M6 4h4v16H6zM14 4h4v16h-4z"/>
+                        </svg>
+                    </button>
+                    <button id="slideshowLoopBtn" class="modal-nav-btn" onclick="toggleSlideshowLoop()" aria-label="循環播放" aria-pressed="true" title="循環：開">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/>
+                        </svg>
+                    </button>
+                    <button id="slideshowNextBtn" class="modal-nav-btn" onclick="moveSlideshow(1)" aria-label="下一張" title="下一張">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m9 5 7 7-7 7"/>
+                        </svg>
+                    </button>
                 </div>
             </div>
         </div>
@@ -8245,23 +8267,28 @@
         function updateSlideshowControls() {
             const { index, words, playing, loop, finished, audioError } = slideshow;
             document.getElementById('slideshowProgress').textContent = `${index + 1} / ${words.length}`;
-            document.getElementById('slideshowPrevBtn').disabled = words.length < 2 || (!loop && index === 0);
-            document.getElementById('slideshowNextBtn').disabled = words.length < 2 || (!loop && index === words.length - 1);
-            document.getElementById('slideshowPlayBtn').textContent = playing ? '暫停' : finished ? '重新播放' : '繼續';
+            document.getElementById('slideshowPrevBtn').disabled = words.length < 2;
+            document.getElementById('slideshowNextBtn').disabled = words.length < 2;
+            const playBtn = document.getElementById('slideshowPlayBtn');
+            const playLabel = playing ? '暫停' : finished ? '重新播放' : '繼續';
+            playBtn.setAttribute('aria-label', playLabel);
+            playBtn.title = playLabel;
+            playBtn.querySelector('path').setAttribute('d', playing ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M8 4v16l12-8z');
             const loopBtn = document.getElementById('slideshowLoopBtn');
-            loopBtn.textContent = loop ? '循環：開' : '循環：關';
+            loopBtn.title = loop ? '循環：開' : '循環：關';
             loopBtn.setAttribute('aria-pressed', String(loop));
             const status = document.getElementById('slideshowStatus');
             status.textContent = audioError ? '音訊無法播放，稍後切換下一張' : '';
             status.hidden = !audioError;
         }
 
-        function showSlideshowCard(index) {
+        function showSlideshowCard(index, playing = true) {
             const session = slideshow;
             clearTimeout(session.timer);
+            session.timer = null;
             stopSegmentedAudio?.();
             session.index = index;
-            session.playing = true;
+            session.playing = playing;
             session.finished = false;
             session.audioError = false;
             session.remainingDelay = null;
@@ -8289,7 +8316,7 @@
                 session.items.unshift({ text: word.中文, lang: 'zh-TW', index: -1, pauseAfter: 200 });
             }
             updateSlideshowControls();
-            playSlideshowItems();
+            if (session.playing) playSlideshowItems();
         }
 
         function playSlideshowItems() {
@@ -8362,10 +8389,10 @@
 
         function moveSlideshow(direction) {
             if (!slideshow) return;
-            const { index, words, loop } = slideshow;
+            const { index, words } = slideshow;
+            if (words.length < 2) return;
             const nextIndex = index + direction;
-            if (!loop && (nextIndex < 0 || nextIndex >= words.length)) return;
-            showSlideshowCard((nextIndex + words.length) % words.length);
+            showSlideshowCard((nextIndex + words.length) % words.length, false);
         }
 
         function toggleSlideshowLoop() {
