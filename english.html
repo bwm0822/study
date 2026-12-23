@@ -1225,7 +1225,7 @@
         .search-paste-btn,
         .word-translate-link,
         .word-syllable-btn,
-        .word-spelling-btn,
+        .word-memorization-btn,
         .modal-translate-action {
             background: #667eea;
             color: white;
@@ -1244,8 +1244,8 @@
         .search-paste-btn:not(:disabled):hover,
         .word-translate-link:hover,
         .word-syllable-btn:hover,
-        .word-spelling-btn:hover,
-        .word-spelling-btn.is-playing,
+        .word-memorization-btn:hover,
+        .word-memorization-btn.is-playing,
         .modal-translate-action:hover {
             background: #5568d3;
         }
@@ -1923,11 +1923,16 @@
             color: white;
         }
 
+        .word-syllables.is-speaking,
         .word-syllable-segment.is-speaking,
         .kk-syllable.is-speaking {
             background-color: #ffeb3b;
             color: #24243e;
             border-radius: 3px;
+        }
+
+        .word-syllables.is-speaking .word-syllable-segment {
+            color: inherit;
         }
 
         .word-syllable-segment[role="button"] {
@@ -2041,14 +2046,14 @@
 
         .word-translate-link,
         .word-syllable-btn,
-        .word-spelling-btn {
+        .word-memorization-btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             min-width: 44px;
             min-height: 44px;
             padding: 6px 7px;
-            margin-right: 6px;
+            margin-right: 12px;
             font-size: 0.9em;
         }
 
@@ -2364,6 +2369,76 @@
             background: #999;
         }
 
+        #slideshowModal .word-modal-body {
+            max-height: none;
+            text-align: center;
+            gap: clamp(16px, 4vh, 40px);
+            padding: 24px;
+        }
+
+        .slideshow-card {
+            margin: auto 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: inherit;
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        #slideshowWord {
+            font-size: clamp(3rem, 10vw, 7rem);
+        }
+
+        #slideshowPhonetic {
+            font-size: clamp(1.8rem, 5vw, 3.5rem);
+        }
+
+        #slideshowModal .modal-info {
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            font-size: clamp(1.8rem, 5vw, 3.5rem);
+        }
+
+        #slideshowModal .modal-chinese {
+            flex: 0 1 auto;
+        }
+
+        #slideshowModal .kk-sound {
+            cursor: default;
+        }
+
+        #slideshowModal .word-modal-footer {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            padding: 12px;
+        }
+
+        #slideshowModal .modal-nav-btn,
+        #startSlideshowBtn {
+            font-size: clamp(1rem, 3.5vw, 1.3rem);
+            width: 100%;
+            height: auto;
+            min-height: 44px;
+            padding: 8px;
+        }
+
+        #startSlideshowBtn {
+            width: auto;
+            flex: 0 0 auto;
+        }
+
+        #slideshowLoopBtn[aria-pressed="true"] {
+            background: #167b69;
+        }
+
+        #slideshowStatus {
+            font-size: 0.9rem;
+            text-align: center;
+            padding: 0 12px 8px;
+        }
+
         .dict-suggestion-item {
             padding: 8px 12px;
             cursor: pointer;
@@ -2620,7 +2695,7 @@
                 flex-basis: calc(100% - 64px);
             }
 
-            .word-row .word-spelling-btn {
+            .word-row .word-syllable-btn {
                 margin-left: auto;
             }
 
@@ -2919,6 +2994,7 @@
                         <span id="modalWordAccuracy" class="modal-accuracy"></span>
                     </div>
                     <div class="word-modal-actions">
+                        <button id="startSlideshowBtn" class="modal-nav-btn" onclick="openSlideshow()">幻燈片</button>
                         <button id="deleteWordBtn" onclick="deleteWord()" style="background: #f44336; color: white; border: none; border-radius: 4px; padding: 6px 16px; font-size: 0.9em; cursor: pointer; font-weight: 600; display: none;">刪除</button>
                         <button id="editWordBtn" onclick="editWord()" style="background: #FF9800; color: white; border: none; border-radius: 4px; padding: 6px 16px; font-size: 0.9em; cursor: pointer; font-weight: 600; display: none;">編輯</button>
                         <button class="modal-close-btn" onclick="closeWordModal()">離開</button>
@@ -2945,6 +3021,32 @@
                 <div class="word-modal-footer">
                     <button class="modal-nav-btn" onclick="previousWord()">上一個</button>
                     <button class="modal-nav-btn" onclick="nextWord()">下一個</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="word-modal" id="slideshowModal" role="dialog" aria-modal="true" aria-label="單字幻燈片" style="display: none;">
+            <div class="word-modal-content">
+                <div class="word-modal-header">
+                    <span id="slideshowProgress" class="modal-index"></span>
+                    <button class="modal-close-btn" onclick="closeSlideshow()">離開</button>
+                </div>
+                <div class="word-modal-body">
+                    <div class="slideshow-card">
+                        <div class="modal-word-main" id="slideshowWord"></div>
+                        <div class="modal-phonetic" id="slideshowPhonetic"></div>
+                        <div class="modal-info">
+                            <span class="modal-pos" id="slideshowPos"></span>
+                            <span class="modal-chinese" id="slideshowChinese"></span>
+                        </div>
+                    </div>
+                </div>
+                <div id="slideshowStatus" role="status" hidden></div>
+                <div class="word-modal-footer">
+                    <button id="slideshowPrevBtn" class="modal-nav-btn" onclick="moveSlideshow(-1)">上一張</button>
+                    <button id="slideshowPlayBtn" class="modal-nav-btn" onclick="toggleSlideshowPlayback()">暫停</button>
+                    <button id="slideshowLoopBtn" class="modal-nav-btn" onclick="toggleSlideshowLoop()" aria-pressed="true">循環：開</button>
+                    <button id="slideshowNextBtn" class="modal-nav-btn" onclick="moveSlideshow(1)">下一張</button>
                 </div>
             </div>
         </div>
@@ -3078,6 +3180,20 @@
         let kkSoundPattern;
         let stopKKAudio = null;
         let stopSegmentedAudio = null;
+        let recordedAudioReadyAt = 0;
+        const recordedAudioWarmupMs = 500;
+        const isAppleMobile = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+            (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        // Half a second of silent MP3 for switching from speech synthesis to media playback.
+        const recordedAudioWarmup = 'data:audio/mpeg;base64,' +
+            '//MUxAAAAANIAAAAAExBTUUzLjEwMSAo//MUxAsAAANIAAAAAGJldGEgMylVVVVV//MUxBYAAANIAAAAAFVVVVVVVVVVVVVV' +
+            '//MUxCEAAANIAAAAAFVVVVVVVVVVVVVV//MUxCwAAANIAAAAAFVVVVVVVVVVVVVV//MUxDcAAANIAAAAAFVVVVVVVVVVVVVV' +
+            '//MUxEIAAANIAAAAAFVVVVVVVVVVVVVV//MUxE0AAANIAAAAAFVVVVVVVVVVVVVV//MUxFgAAANIAAAAAFVVVVVVVVVVVVVV' +
+            '//MUxGMAAANIAAAAAFVVVVVVVVVVVVVV//MUxG4AAANIAAAAAFVVVVVVVVVVVVVV//MUxHkAAANIAAAAAFVVVVVVVVVVVVVV' +
+            '//MUxIQAAANIAAAAAFVVVVVVVVVVVVVV//MUxI8AAANIAAAAAFVVVVVVVVVVVVVV//MUxJoAAANIAAAAAFVVVVVVVVVVVVVV' +
+            '//MUxKUAAANIAAAAAFVVVVVVVVVVVVVV//MUxLAAAANIAAAAAFVVVVVVVVVVVVVV//MUxLsAAANIAAAAAFVVVVVVVVVVVVVV' +
+            '//MUxMYAAANIAAAAAFVVVVVVVVVVVVVV//MUxNEAAANIAAAAAFVVVVVVVVVVVVVV//MUxNwAAANIAAAAAFVVVVVVVVVVVVVV' +
+            '//MUxOcAAANIAAAAAFVVVVVVVVVVVVVV//MUxPIAAANIAAAAAFVVVVVVVVVVVVVV';
         let syllableAudioEntries = {};
         let pronunciationRulesData = null; // 發音規則快取
         let grammarData = null; // 文法資料快取
@@ -3117,6 +3233,7 @@
         let currentFilteredWords = [];
         let modalCurrentWordIndex = -1;
         let activeTagWordsModal = null;
+        let slideshow = null;
 
         // ============================================
         // localStorage 版本控制與遷移系統
@@ -3300,15 +3417,15 @@
             return button;
         }
 
-        function createWordSpellingButton(word) {
+        function createWordMemorizationButton(word) {
             const button = document.createElement('button');
             button.type = 'button';
-            button.className = 'word-spelling-btn';
-            button.textContent = '拼音';
-            button.setAttribute('aria-label', `逐音節拼音 ${word.單字}`);
+            button.className = 'word-memorization-btn';
+            button.textContent = '朗誦';
+            button.setAttribute('aria-label', `逐音節朗誦 ${word.單字}`);
             button.addEventListener('click', event => {
                 event.stopPropagation();
-                playSpellingPronunciation(word, button);
+                playMemorizationPronunciation(word, button);
             });
             return button;
         }
@@ -4716,35 +4833,38 @@
                 }
                 const letters = part.normalize('NFD').toUpperCase().match(/[A-Z]/g);
                 if (letters) {
-                    const segment = { text, letters, alternate: syllableInWord % 2 === 1, pauseAfter: 200 };
+                    const segment = { text, letters, alternate: syllableInWord % 2 === 1, endsWord: false };
                     segments.push(segment);
                     previousSyllable = segment;
                     syllableInWord++;
                 } else {
                     if (/[\s/()]/.test(part)) {
-                        if (previousSyllable) previousSyllable.pauseAfter = 400;
+                        if (previousSyllable) previousSyllable.endsWord = true;
                         syllableInWord = 0;
                     }
                     if (text) segments.push({ text });
                 }
             }
             if (offset < spelling.length) segments.push({ text: spelling.slice(offset) });
-            if (previousSyllable) previousSyllable.pauseAfter = 400;
+            if (previousSyllable) previousSyllable.endsWord = true;
             return segments;
         }
 
         function createSyllableHighlighter(button) {
-            const row = button?.closest('.word-row');
+            const row = button?.closest('.word-row, #slideshowModal');
             const spans = row?.querySelectorAll('.word-syllable-segment') ?? [];
             let active = null;
-            let activePhonetic = null;
-            return (index, variantIndex, clipIndex) => {
+            let activePhonetics = [];
+            return ({ index, variantIndex, clipIndex, highlightWholeWord = false } = {}) => {
                 active?.classList.remove('is-speaking');
-                activePhonetic?.classList.remove('is-speaking');
-                active = spans[index];
-                activePhonetic = row?.querySelector(`.kk-syllable[data-variant-index="${variantIndex}"][data-clip-index="${clipIndex}"]`);
+                activePhonetics.forEach(syllable => syllable.classList.remove('is-speaking'));
+                active = highlightWholeWord ? row?.querySelector('.word-syllables') : spans[index];
+                const phoneticSelector = `.kk-syllable[data-variant-index="${variantIndex}"]`;
+                activePhonetics = variantIndex === undefined ? [] : row?.querySelectorAll(highlightWholeWord
+                    ? phoneticSelector
+                    : `${phoneticSelector}[data-clip-index="${clipIndex}"]`) ?? [];
                 active?.classList.add('is-speaking');
-                activePhonetic?.classList.add('is-speaking');
+                activePhonetics.forEach(syllable => syllable.classList.add('is-speaking'));
             };
         }
 
@@ -4770,49 +4890,113 @@
             }
         }
 
-        function playRecordedPronunciation(items, button) {
-            if (!items.length) return;
+        function playPronunciationSequence(items, button, { startIndex = 0, audioElement, onItemStart, onComplete, onError } = {}) {
+            if (!items.length) {
+                onComplete?.();
+                return;
+            }
+            const SpeechSynthesisUtterance = window.SpeechSynthesisUtterance || window.webkitSpeechSynthesisUtterance;
+            const speech = window.speechSynthesis || window.webkitSpeechSynthesis;
+            if (items.some(item => item.text !== undefined) && (!SpeechSynthesisUtterance || !speech)) {
+                onError?.();
+                return;
+            }
+
             stopSegmentedAudio?.();
             stopKKAudio?.();
-            (window.speechSynthesis || window.webkitSpeechSynthesis)?.cancel();
-            const audio = new Audio();
+            if (speech && (speech.speaking || speech.pending || speech.paused)) speech.cancel();
+            const audio = items.some(item => item.file) ? (audioElement ?? new Audio()) : null;
             const highlight = createSyllableHighlighter(button);
             let timer = null;
+            let utterance = null;
             const stop = () => {
                 if (stopSegmentedAudio !== stop) return;
                 stopSegmentedAudio = null;
                 clearTimeout(timer);
-                audio.onplaying = null;
-                audio.onended = null;
-                audio.onerror = null;
-                audio.pause();
-                highlight(-1);
+                if (audio) {
+                    audio.onplaying = null;
+                    audio.onended = null;
+                    audio.onerror = null;
+                    audio.pause();
+                }
+                if (utterance) {
+                    utterance.onstart = null;
+                    utterance.onend = null;
+                    utterance.onerror = null;
+                    utterance = null;
+                    if (isAppleMobile) recordedAudioReadyAt = performance.now() + recordedAudioWarmupMs;
+                    speech.cancel();
+                }
+                highlight();
                 button?.classList.remove('is-playing');
             };
             const fail = () => {
                 if (stopSegmentedAudio !== stop) return;
                 stop();
-                alert('音節音檔無法播放，請確認已下載音檔或網路連線。');
+                if (onError) onError();
+                else alert('音節音檔無法播放，請確認已下載音檔或網路連線。');
+            };
+            const advance = index => {
+                if (stopSegmentedAudio !== stop) return;
+                if (index === items.length - 1) {
+                    stop();
+                    onComplete?.();
+                } else {
+                    timer = setTimeout(() => play(index + 1), items[index].pauseAfter);
+                }
             };
             const play = index => {
                 if (stopSegmentedAudio !== stop) return;
                 const item = items[index];
-                audio.onplaying = () => {
-                    if (stopSegmentedAudio === stop) highlight(item.index, item.variantIndex, item.clipIndex);
-                };
-                audio.onended = () => {
+                onItemStart?.(index);
+                if (!item.file) {
+                    utterance = new SpeechSynthesisUtterance(item.text);
+                    utterance.lang = item.lang ?? pronunciationLang;
+                    utterance.rate = pronunciationRate;
+                    utterance.onerror = onError ? fail : stop;
+                    utterance.onstart = () => {
+                        if (stopSegmentedAudio === stop) highlight(item);
+                    };
+                    utterance.onend = () => {
+                        if (stopSegmentedAudio !== stop) return;
+                        utterance = null;
+                        if (isAppleMobile) recordedAudioReadyAt = performance.now() + recordedAudioWarmupMs;
+                        advance(index);
+                    };
+                    speech.speak(utterance);
+                    return;
+                }
+
+                const playClip = () => {
                     if (stopSegmentedAudio !== stop) return;
-                    if (index === items.length - 1) stop();
-                    else timer = setTimeout(() => play(index + 1), item.pauseAfter);
+                    audio.onplaying = () => {
+                        if (stopSegmentedAudio === stop) highlight(item);
+                    };
+                    audio.onended = () => advance(index);
+                    audio.onerror = fail;
+                    audio.src = `./mp3/syllables/${item.file}`;
+                    audio.playbackRate = pronunciationRate;
+                    audio.play().catch(fail);
                 };
-                audio.onerror = fail;
-                audio.src = `./mp3/syllables/${item.file}`;
-                audio.playbackRate = pronunciationRate;
-                audio.play().catch(fail);
+                if (performance.now() < recordedAudioReadyAt) {
+                    // Keep the same audio element when switching from speech synthesis to media playback.
+                    audio.onplaying = null;
+                    audio.src = recordedAudioWarmup;
+                    audio.playbackRate = 1;
+                    audio.onerror = fail;
+                    audio.onended = () => {
+                        if (stopSegmentedAudio !== stop) return;
+                        recordedAudioReadyAt = 0;
+                        playClip();
+                    };
+                    audio.play().catch(fail);
+                } else {
+                    playClip();
+                }
             };
             stopSegmentedAudio = stop;
             button?.classList.add('is-playing');
-            play(0);
+            play(startIndex);
         }
 
         function playWordPronunciation(word, button) {
@@ -4821,7 +5005,7 @@
                 playPronunciation(word.單字);
                 return;
             }
-            playRecordedPronunciation(entry.map(variant => ({ file: variant.whole, index: -1, pauseAfter: 400 })), button);
+            playPronunciationSequence(entry.map(variant => ({ file: variant.whole, index: -1, pauseAfter: 400 })), button);
         }
 
         function playIndividualSyllable(word, index, button) {
@@ -4833,7 +5017,7 @@
                 .map((clip, clipIndex) => ({ ...clip, variantIndex, clipIndex }))
                 .filter(clip => clip.index === index));
             const distinct = [...new Map(variants.map(group => [group.map(clip => clip.file).join('/'), group])).values()];
-            playRecordedPronunciation(distinct.flat().map(clip => ({ ...clip, pauseAfter: 200 })), button);
+            playPronunciationSequence(distinct.flat().map(clip => ({ ...clip, pauseAfter: 200 })), button);
         }
 
         function playSyllablePronunciation(word, button) {
@@ -4853,57 +5037,67 @@
                 })),
                 { file: variant.whole, index: -1, pauseAfter: 200 }
             ]);
-            playRecordedPronunciation(items, button);
+            playPronunciationSequence(items, button);
         }
 
-        function playSpellingPronunciation(word, button) {
+        function getFallbackMemorizationItems(word) {
+            const pauseAfter = 200;
+            return [
+                { text: word.單字, index: -1, pauseAfter, highlightWholeWord: true },
+                ...getWordSyllableSegments(word).filter(segment => segment.letters).map(({ letters }, index) => ({
+                    text: letters.join(' '), index, pauseAfter
+                }))
+            ];
+        }
+
+        function getMemorizationItems(word, allowFallback = false) {
             const groups = getWordSyllableSegments(word).filter(segment => segment.letters);
-            const SpeechSynthesisUtterance = window.SpeechSynthesisUtterance || window.webkitSpeechSynthesisUtterance;
-            const speechSynthesis = window.speechSynthesis || window.webkitSpeechSynthesis;
-            if (!SpeechSynthesisUtterance || !speechSynthesis || !groups.length) return;
-
-            stopSegmentedAudio?.();
-            stopKKAudio?.();
-            speechSynthesis.cancel();
-
-            const highlight = createSyllableHighlighter(button);
-            let timer = null;
-            const finish = () => {
-                if (stopSegmentedAudio !== stop) return;
-                stopSegmentedAudio = null;
-                clearTimeout(timer);
-                highlight(-1);
-                button.classList.remove('is-playing');
-            };
-            const stop = () => {
-                if (stopSegmentedAudio !== stop) return;
-                finish();
-                speechSynthesis.cancel();
-            };
-            const speakGroup = index => {
-                if (stopSegmentedAudio !== stop) return;
-                const { letters, pauseAfter } = groups[index];
-                const utterance = new SpeechSynthesisUtterance(letters.join(' '));
-                utterance.lang = pronunciationLang;
-                utterance.rate = pronunciationRate;
-                utterance.onerror = stop;
-                utterance.onstart = () => {
-                    if (stopSegmentedAudio === stop) highlight(index);
-                };
-                utterance.onend = () => {
-                    if (stopSegmentedAudio !== stop) return;
-                    if (index === groups.length - 1) {
-                        finish();
-                    } else {
-                        timer = setTimeout(() => speakGroup(index + 1), pauseAfter);
+            if (!groups.length) return allowFallback ? getFallbackMemorizationItems(word) : [];
+            const variant = getSyllableAudioEntry(word)?.[0];
+            const pauseAfter = 200;
+            if (variant) {
+                const clips = variant.syllables.map((clip, clipIndex) => ({ ...clip, variantIndex: 0, clipIndex, pauseAfter }));
+                if (!groups.every((group, index) => clips.some(clip => clip.index === index))) {
+                    if (allowFallback) return getFallbackMemorizationItems(word);
+                    alert('這個單字尚未製作完整的音節音檔。');
+                    return [];
+                }
+                const items = groups.flatMap(({ letters }, index) => [
+                    ...clips.filter(clip => clip.index === index),
+                    { text: letters.join(' '), index, pauseAfter }
+                ]);
+                if (clips.length > 1) {
+                    items.push({ file: variant.whole, index: -1, variantIndex: 0, pauseAfter, highlightWholeWord: true });
+                    let wordLetters = [];
+                    for (const { letters, endsWord } of groups) {
+                        wordLetters.push(...letters);
+                        if (endsWord) {
+                            items.push({ text: wordLetters.join(' '), index: -1, pauseAfter, highlightWholeWord: true });
+                            wordLetters = [];
+                        }
                     }
-                };
-                speechSynthesis.speak(utterance);
-            };
+                }
+                return items;
+            }
 
-            stopSegmentedAudio = stop;
-            button.classList.add('is-playing');
-            speakGroup(0);
+            // 自訂單字沒有標註音節時，先由第一組音標確認是否為單音節。
+            const phonetic = String(word.音標 ?? '').trim().replace(/^[\[/]|[\]/]$/gu, '').split('/')[0]
+                .replace(/[͜͡]/gu, '').replace(/!/g, 'l̩');
+            const nuclei = kkSoundPattern ? phonetic.match(kkSoundPattern)?.filter(isKKSyllableNucleus).length : 0;
+            const singleSyllable = groups.length === 1 && (nuclei ? nuclei === 1 : getAnnotatedSyllables(word) !== null);
+            if (!singleSyllable) {
+                if (allowFallback) return getFallbackMemorizationItems(word);
+                alert('這個單字尚未製作音標音節音檔。');
+                return [];
+            }
+            return [
+                { text: word.單字, index: 0, pauseAfter },
+                { text: groups[0].letters.join(' '), index: 0, pauseAfter }
+            ];
+        }
+
+        function playMemorizationPronunciation(word, button) {
+            playPronunciationSequence(getMemorizationItems(word), button);
         }
 
         function playPronunciationZh(text) {
@@ -6065,8 +6259,8 @@
             row.appendChild(indexDiv);
             row.appendChild(starBtn);
             row.appendChild(wordLeft);
-            row.appendChild(createWordSpellingButton(word));
             row.appendChild(createWordSyllableButton(word));
+            row.appendChild(createWordMemorizationButton(word));
             row.appendChild(createWordTranslateLink(word.單字));
             row.appendChild(sentenceBtn);
             row.appendChild(wordRight);
@@ -7965,7 +8159,6 @@
 
             const word = filteredWords[wordIndex];
             const wordKey = `${word.sheet}/${word.tag}/${word.單字}`;
-
             updateModalTranslateLink(word.單字);
 
             // 更新導航按鈕顯示狀態
@@ -8029,6 +8222,169 @@
             const modalNote = document.getElementById('modalNote');
             modalNote.textContent = note ? `備註：${note}` : '';
             modalNote.hidden = !note;
+        }
+
+        function openSlideshow() {
+            if (!currentFilteredWords[modalCurrentWordIndex] || slideshow) return;
+            slideshow = {
+                words: currentFilteredWords.slice(),
+                index: modalCurrentWordIndex,
+                playing: true,
+                loop: true,
+                audio: new Audio(),
+                timer: null,
+                remainingDelay: null,
+                finished: false
+            };
+            document.getElementById('wordModal').style.display = 'none';
+            document.getElementById('slideshowModal').style.display = 'flex';
+            showSlideshowCard(slideshow.index);
+            document.getElementById('slideshowPlayBtn').focus();
+        }
+
+        function updateSlideshowControls() {
+            const { index, words, playing, loop, finished, audioError } = slideshow;
+            document.getElementById('slideshowProgress').textContent = `${index + 1} / ${words.length}`;
+            document.getElementById('slideshowPrevBtn').disabled = words.length < 2 || (!loop && index === 0);
+            document.getElementById('slideshowNextBtn').disabled = words.length < 2 || (!loop && index === words.length - 1);
+            document.getElementById('slideshowPlayBtn').textContent = playing ? '暫停' : finished ? '重新播放' : '繼續';
+            const loopBtn = document.getElementById('slideshowLoopBtn');
+            loopBtn.textContent = loop ? '循環：開' : '循環：關';
+            loopBtn.setAttribute('aria-pressed', String(loop));
+            const status = document.getElementById('slideshowStatus');
+            status.textContent = audioError ? '音訊無法播放，稍後切換下一張' : '';
+            status.hidden = !audioError;
+        }
+
+        function showSlideshowCard(index) {
+            const session = slideshow;
+            clearTimeout(session.timer);
+            stopSegmentedAudio?.();
+            session.index = index;
+            session.playing = true;
+            session.finished = false;
+            session.audioError = false;
+            session.remainingDelay = null;
+            session.itemIndex = 0;
+            const word = session.words[index];
+            document.getElementById('slideshowWord').innerHTML = renderWordRowSyllableHTML(word);
+            const phonetic = document.getElementById('slideshowPhonetic');
+            renderKKPronunciation(phonetic, word.音標, word.單字, '', getSyllableAudioEntry(word));
+            phonetic.hidden = !word.音標;
+            // 幻燈片的音標僅供觀看，避免點擊音標時中斷自動播放。
+            phonetic.querySelectorAll('button').forEach(button => {
+                const symbol = document.createElement('span');
+                symbol.className = button.className;
+                symbol.textContent = button.textContent;
+                button.replaceWith(symbol);
+            });
+            const pos = document.getElementById('slideshowPos');
+            pos.textContent = word.詞性;
+            pos.hidden = !word.詞性;
+            document.getElementById('slideshowChinese').textContent = word.中文;
+            document.querySelector('#slideshowModal .word-modal-body').scrollTop = 0;
+
+            session.items = getMemorizationItems(word, true);
+            if (word.中文?.trim()) {
+                session.items.unshift({ text: word.中文, lang: 'zh-TW', index: -1, pauseAfter: 200 });
+            }
+            updateSlideshowControls();
+            playSlideshowItems();
+        }
+
+        function playSlideshowItems() {
+            const session = slideshow;
+            playPronunciationSequence(session.items, document.getElementById('slideshowPlayBtn'), {
+                startIndex: session.itemIndex,
+                audioElement: session.audio,
+                onItemStart(index) {
+                    session.itemIndex = index;
+                },
+                onComplete() {
+                    if (slideshow === session && session.playing) scheduleSlideshowAdvance();
+                },
+                onError() {
+                    if (slideshow !== session || !session.playing) return;
+                    if (session.items.some(item => item.file)) {
+                        session.items = getFallbackMemorizationItems(session.words[session.index]);
+                        session.itemIndex = 0;
+                        playSlideshowItems();
+                    } else {
+                        session.audioError = true;
+                        updateSlideshowControls();
+                        scheduleSlideshowAdvance();
+                    }
+                }
+            });
+        }
+
+        function scheduleSlideshowAdvance(delay = 2000) {
+            const session = slideshow;
+            session.remainingDelay = delay;
+            session.delayEndsAt = Date.now() + delay;
+            session.timer = setTimeout(() => {
+                if (slideshow !== session || !session.playing) return;
+                session.timer = null;
+                session.remainingDelay = null;
+                const nextIndex = session.index + 1;
+                if (nextIndex < session.words.length || session.loop) {
+                    showSlideshowCard(nextIndex % session.words.length);
+                } else {
+                    session.playing = false;
+                    session.finished = true;
+                    updateSlideshowControls();
+                }
+            }, delay);
+        }
+
+        function toggleSlideshowPlayback() {
+            const session = slideshow;
+            if (!session) return;
+            if (session.playing) {
+                session.playing = false;
+                if (session.remainingDelay !== null) {
+                    clearTimeout(session.timer);
+                    session.timer = null;
+                    session.remainingDelay = Math.max(0, session.delayEndsAt - Date.now());
+                } else {
+                    stopSegmentedAudio?.();
+                }
+            } else if (session.finished) {
+                showSlideshowCard(0);
+                return;
+            } else {
+                session.playing = true;
+                if (session.remainingDelay !== null) scheduleSlideshowAdvance(session.remainingDelay);
+                else playSlideshowItems();
+            }
+            updateSlideshowControls();
+        }
+
+        function moveSlideshow(direction) {
+            if (!slideshow) return;
+            const { index, words, loop } = slideshow;
+            const nextIndex = index + direction;
+            if (!loop && (nextIndex < 0 || nextIndex >= words.length)) return;
+            showSlideshowCard((nextIndex + words.length) % words.length);
+        }
+
+        function toggleSlideshowLoop() {
+            if (!slideshow) return;
+            slideshow.loop = !slideshow.loop;
+            updateSlideshowControls();
+        }
+
+        function closeSlideshow() {
+            if (!slideshow) return;
+            clearTimeout(slideshow.timer);
+            modalCurrentWordIndex = slideshow.index;
+            slideshow = null;
+            stopSegmentedAudio?.();
+            document.getElementById('slideshowModal').style.display = 'none';
+            displayWordInModal(modalCurrentWordIndex, currentFilteredWords);
+            document.getElementById('wordModal').style.display = 'flex';
+            focusWordInList(modalCurrentWordIndex, currentFilteredWords);
+            document.getElementById('startSlideshowBtn').focus();
         }
 
         function previousWord() {
@@ -8203,8 +8559,8 @@
                 row.appendChild(starBtn);
                 row.appendChild(wordLeft);
                 row.appendChild(wordRight);
-                row.appendChild(createWordSpellingButton(word));
                 row.appendChild(createWordSyllableButton(word));
+                row.appendChild(createWordMemorizationButton(word));
                 row.appendChild(createWordTranslateLink(word.單字));
                 row.appendChild(sentenceBtn);
 
@@ -9110,8 +9466,8 @@
                 row.appendChild(indexDiv);
                 row.appendChild(starBtn);
                 row.appendChild(wordLeft);
-                row.appendChild(createWordSpellingButton(word));
                 row.appendChild(createWordSyllableButton(word));
+                row.appendChild(createWordMemorizationButton(word));
                 row.appendChild(createWordTranslateLink(word.單字));
                 row.appendChild(sentenceBtn);
 
