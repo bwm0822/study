@@ -4853,7 +4853,7 @@
                     }
                     text += spelling[offset++] ?? character;
                 }
-                const letters = part.normalize('NFD').toUpperCase().match(/[A-Z]/g);
+                const letters = part.normalize('NFD').toLowerCase().match(/[a-z]/g);
                 if (letters) {
                     const segment = { text, letters, alternate: syllableInWord % 2 === 1, endsWord: false };
                     segments.push(segment);
@@ -5027,7 +5027,7 @@
                 playPronunciation(word.單字);
                 return;
             }
-            playPronunciationSequence(entry.map(variant => ({ file: variant.whole, index: -1, pauseAfter: 400 })), button);
+            playPronunciationSequence(entry.map(variant => ({ file: variant.whole, index: -1, pauseAfter: pronunciationIntervalMs })), button);
         }
 
         function playIndividualSyllable(word, index, button) {
@@ -5039,7 +5039,7 @@
                 .map((clip, clipIndex) => ({ ...clip, variantIndex, clipIndex }))
                 .filter(clip => clip.index === index));
             const distinct = [...new Map(variants.map(group => [group.map(clip => clip.file).join('/'), group])).values()];
-            playPronunciationSequence(distinct.flat().map(clip => ({ ...clip, pauseAfter: 200 })), button);
+            playPronunciationSequence(distinct.flat().map(clip => ({ ...clip, pauseAfter: pronunciationIntervalMs })), button);
         }
 
         function playSyllablePronunciation(word, button) {
@@ -5055,15 +5055,15 @@
                     ...clip,
                     variantIndex,
                     clipIndex: i,
-                    pauseAfter: 200
+                    pauseAfter: pronunciationIntervalMs
                 })),
-                { file: variant.whole, index: -1, pauseAfter: 200 }
+                { file: variant.whole, index: -1, pauseAfter: pronunciationIntervalMs }
             ]);
             playPronunciationSequence(items, button);
         }
 
         function getFallbackMemorizationItems(word) {
-            const pauseAfter = 200;
+            const pauseAfter = pronunciationIntervalMs;
             return [
                 { text: word.單字, index: -1, pauseAfter, highlightWholeWord: true },
                 ...getWordSyllableSegments(word).filter(segment => segment.letters).map(({ letters }, index) => ({
@@ -5076,7 +5076,7 @@
             const groups = getWordSyllableSegments(word).filter(segment => segment.letters);
             if (!groups.length) return allowFallback ? getFallbackMemorizationItems(word) : [];
             const variant = getSyllableAudioEntry(word)?.[0];
-            const pauseAfter = 200;
+            const pauseAfter = pronunciationIntervalMs;
             if (variant) {
                 const clips = variant.syllables.map((clip, clipIndex) => ({ ...clip, variantIndex: 0, clipIndex, pauseAfter }));
                 if (!groups.every((group, index) => clips.some(clip => clip.index === index))) {
@@ -8028,6 +8028,8 @@
         const settings = JSON.parse(localStorage.getItem('setting') || '{}');
         let pronunciationLang = settings.pronunciationLang || 'en-US';
         let pronunciationRate = settings.pronunciationRate || 1.0;
+        const pronunciationIntervalMs = Math.round((settings.pronunciationIntervalSeconds ?? 0.2) * 1000);
+        const slideshowIntervalMs = Math.round((settings.slideshowIntervalSeconds ?? 1) * 1000);
         let allowRetest = settings.allowRetest || false;
         let randomQuiz = settings.randomQuiz !== false; // 預設為 true
         let showSyllable = settings.showSyllable !== false; // 預設為 true
@@ -8313,7 +8315,7 @@
 
             session.items = getMemorizationItems(word, true);
             if (word.中文?.trim()) {
-                session.items.unshift({ text: word.中文, lang: 'zh-TW', index: -1, pauseAfter: 200 });
+                session.items.unshift({ text: word.中文, lang: 'zh-TW', index: -1, pauseAfter: pronunciationIntervalMs });
             }
             updateSlideshowControls();
             if (session.playing) playSlideshowItems();
@@ -8345,7 +8347,7 @@
             });
         }
 
-        function scheduleSlideshowAdvance(delay = 2000) {
+        function scheduleSlideshowAdvance(delay = slideshowIntervalMs) {
             const session = slideshow;
             session.remainingDelay = delay;
             session.delayEndsAt = Date.now() + delay;
