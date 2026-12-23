@@ -1,15 +1,19 @@
-"""Generate shared Kokoro MP3 clips from the English workbook's converted data.
+"""Generate Kokoro MP3 syllables and Microsoft Zira PCM WAV letter names for English study.
 
 Run script/convert_en.js first. The ONNX model and voices are stored locally;
-the browser receives only the resulting MP3 files and JSON index.
+the browser receives only the resulting audio files and JSON index.
 """
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
+import os
 import re
+import string
 import subprocess
 import sys
+import tempfile
+import wave
 from pathlib import Path
 
 
@@ -18,6 +22,7 @@ PREVIEW = ROOT / 'tmp/kokoro-preview'
 VOICE = 'af_heart'
 SAMPLE_RATE = 24000
 FORMAT = 'kokoro-v1.0-fp32-af-heart-48kbps-v1'
+LETTER_AUDIO_VOICE = 'zira-v1'
 STRESS = {'ˈ', 'ˌ'}
 VOWELS = {'i', 'ɪ', 'e', 'ɛ', 'æ', 'ɑ', 'ɔ', 'o', 'ʊ', 'u', 'ʌ', 'ɚ', 'ɝ', 'ə',
           'aɪ', 'aʊ', 'ɔɪ', 'eɪ', 'oʊ', 'l̩', 'm̩', 'n̩'}
@@ -167,6 +172,54 @@ def build_plan(data):
     return {'voice': VOICE, 'format': FORMAT, 'entries': entries, 'files': files}, sorted(set(errors))
 
 
+def generate_letter_audio(letter_dir, np, regenerate=False):
+    letter_dir.mkdir(parents=True, exist_ok=True)
+    filenames = {letter: f'{letter}-{LETTER_AUDIO_VOICE}.wav' for letter in string.ascii_lowercase}
+    if regenerate or any(not (letter_dir / name).is_file() for name in filenames.values()):
+        # Use the English TTS engine's character spelling mode. Isolated Kokoro
+        # phoneme tokens often have unnatural intonation for letter names.
+        with tempfile.TemporaryDirectory(prefix='study-letter-voice-') as source_dir:
+            powershell = r'''
+$ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName System.Speech
+$speaker = New-Object System.Speech.Synthesis.SpeechSynthesizer
+try {
+    $speaker.SelectVoice('Microsoft Zira Desktop')
+    $format = New-Object System.Speech.AudioFormat.SpeechAudioFormatInfo(24000, [System.Speech.AudioFormat.AudioBitsPerSample]::Sixteen, [System.Speech.AudioFormat.AudioChannel]::Mono)
+    foreach ($letter in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.ToCharArray()) {
+        $path = Join-Path $env:STUDY_LETTER_OUTPUT ($letter.ToString().ToLowerInvariant() + '.wav')
+        $speaker.SetOutputToWaveFile($path, $format)
+        $speaker.SpeakSsml('<speak version="1.0" xml:lang="en-US" xmlns="http://www.w3.org/2001/10/synthesis"><say-as interpret-as="characters">' + $letter + '</say-as></speak>')
+        $speaker.SetOutputToNull()
+    }
+} finally {
+    $speaker.Dispose()
+}
+'''
+            subprocess.run(['powershell.exe', '-NoProfile', '-NonInteractive', '-Command', powershell],
+                           env={**os.environ, 'STUDY_LETTER_OUTPUT': source_dir}, check=True)
+            for letter, filename in filenames.items():
+                with wave.open(str(Path(source_dir) / f'{letter}.wav'), 'rb') as source:
+                    if (source.getnchannels(), source.getsampwidth(), source.getframerate()) != (1, 2, SAMPLE_RATE):
+                        raise ValueError(f'Unexpected letter audio format: {letter}')
+                    samples = np.frombuffer(source.readframes(source.getnframes()), dtype='<i2').astype(np.float32)
+                peak = np.max(np.abs(samples))
+                audible = np.flatnonzero(np.abs(samples) > max(8, peak * 0.002))
+                if not len(audible) or peak < 100:
+                    raise ValueError(f'Silent letter audio: {letter}')
+                # Preserve quiet consonants while trimming the voice's long trailing silence.
+                samples = samples[max(0, audible[0] - 1440):min(len(samples), audible[-1] + 1441)]
+                samples *= 11000 / peak
+                destination = letter_dir / filename
+                temporary = destination.with_suffix('.tmp.wav')
+                with wave.open(str(temporary), 'wb') as output:
+                    output.setparams((1, 2, SAMPLE_RATE, 0, 'NONE', 'not compressed'))
+                    output.writeframes(samples.astype('<i2').tobytes())
+                temporary.replace(destination)
+    return {letter: {'file': filename, 'bytes': (letter_dir / filename).stat().st_size}
+            for letter, filename in filenames.items()}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--data', type=Path, default=ROOT / 'json/english.json')
@@ -174,6 +227,7 @@ def main():
     parser.add_argument('--voices', type=Path, default=PREVIEW / 'voices.bin')
     parser.add_argument('--packages', type=Path, default=PREVIEW / 'packages')
     parser.add_argument('--plan-only', action='store_true')
+    parser.add_argument('--regenerate-letters', action='store_true')
     args = parser.parse_args()
 
     plan, errors = build_plan(json.loads(args.data.read_text(encoding='utf-8')))
@@ -219,23 +273,28 @@ def main():
     audio_dir.mkdir(parents=True, exist_ok=True)
     total = len(plan['files'])
 
+    def synthesize(phones):
+        tokens = [vocab[phone] for phone in phones]
+        audio = np.asarray(session.run(None, {
+            token_input: np.array([[0, *tokens, 0]], dtype=np.int64),
+            'style': voice[min(len(tokens), len(voice)) - 1].reshape(1, 256),
+            'speed': np.array([1.0], dtype=np.float32),
+        })[0], dtype=np.float32).ravel()
+        if not len(audio) or not np.isfinite(audio).all() or np.max(np.abs(audio)) < 0.001:
+            raise ValueError(f'Silent or invalid audio: {phones!r}')
+        # Keep a short margin around quiet consonants and remove long blank lead-in and tail.
+        audible = np.flatnonzero(np.abs(audio) > max(0.0001, np.max(np.abs(audio)) * 0.002))
+        if len(audible):
+            audio = audio[max(0, audible[0] - 1440):min(len(audio), audible[-1] + 1441)]
+        return audio
+
+    plan['letters'] = generate_letter_audio(ROOT / 'audio/letters', np, args.regenerate_letters)
+
     def generate(item):
         filename, phones = item
         destination = audio_dir / filename
         if not destination.exists() or not destination.stat().st_size:
-            tokens = [vocab[phone] for phone in phones]
-            audio = np.asarray(session.run(None, {
-                token_input: np.array([[0, *tokens, 0]], dtype=np.int64),
-                'style': voice[min(len(tokens), len(voice)) - 1].reshape(1, 256),
-                'speed': np.array([1.0], dtype=np.float32),
-            })[0], dtype=np.float32).ravel()
-            if not len(audio) or not np.isfinite(audio).all() or np.max(np.abs(audio)) < 0.001:
-                raise ValueError(f'Silent or invalid audio: {phones!r}')
-            # Keep a short margin around even quiet consonants while removing
-            # the model's long blank lead-in and tail from isolated syllables.
-            audible = np.flatnonzero(np.abs(audio) > max(0.0001, np.max(np.abs(audio)) * 0.002))
-            if len(audible):
-                audio = audio[max(0, audible[0] - 1440):min(len(audio), audible[-1] + 1441)]
+            audio = synthesize(phones)
             temporary = destination.with_suffix('.tmp.mp3')
             if lameenc is not None:
                 encoder = lameenc.Encoder()

@@ -3202,6 +3202,8 @@
         let kkSoundPattern;
         let stopKKAudio = null;
         let stopSegmentedAudio = null;
+        const letterAudio = new Map();
+        let letterAudioFiles = {};
         let recordedAudioReadyAt = 0;
         const recordedAudioWarmupMs = 500;
         const isAppleMobile = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
@@ -4896,9 +4898,59 @@
                 if (!response.ok) throw new Error('音節索引無法載入');
                 const data = await response.json();
                 syllableAudioEntries = data.entries || {};
+                letterAudioFiles = data.letters || {};
             } catch (error) {
                 console.warn('音節索引無法載入:', error);
             }
+            // Preload the alphabet independently so spelling can also work offline after the first visit.
+            void Promise.allSettled([...'abcdefghijklmnopqrstuvwxyz'].map(getLetterAudio));
+        }
+
+        function getLetterAudio(letter) {
+            if (!letterAudio.has(letter)) {
+                const filename = letterAudioFiles[letter]?.file ?? `${letter}-zira-v1.wav`;
+                const request = fetch(`./audio/letters/${filename}`).then(async response => {
+                    if (response.status !== 200) throw new Error(`字母 ${letter} 音檔無法載入`);
+                    const data = await response.arrayBuffer();
+                    const view = new DataView(data);
+                    // The generator writes mono, 24 kHz, 16-bit PCM with a standard 44-byte WAV header.
+                    if (data.byteLength <= 44 || view.getUint32(0) !== 0x52494646 ||
+                        view.getUint32(8) !== 0x57415645 || view.getUint32(12) !== 0x666d7420 ||
+                        view.getUint32(16, true) !== 16 || view.getUint16(20, true) !== 1 ||
+                        view.getUint16(22, true) !== 1 || view.getUint32(24, true) !== 24000 ||
+                        view.getUint16(34, true) !== 16 || view.getUint32(36) !== 0x64617461 ||
+                        view.getUint32(40, true) !== data.byteLength - 44) {
+                        throw new Error(`字母 ${letter} 音檔格式錯誤`);
+                    }
+                    return data;
+                }).catch(error => {
+                    letterAudio.delete(letter);
+                    throw error;
+                });
+                letterAudio.set(letter, request);
+            }
+            return letterAudio.get(letter);
+        }
+
+        async function createSpellingAudio(letters) {
+            const clips = await Promise.all(letters.map(getLetterAudio));
+            const header = clips[0].slice(0, 44);
+            const gap = new Uint8Array(Math.round(24000 * spellingLetterIntervalSeconds) * 2);
+            const parts = [];
+            let size = 0;
+            clips.forEach((clip, index) => {
+                if (index) {
+                    parts.push(gap);
+                    size += gap.byteLength;
+                }
+                const samples = new Uint8Array(clip, 44);
+                parts.push(samples);
+                size += samples.byteLength;
+            });
+            const view = new DataView(header);
+            view.setUint32(4, 36 + size, true);
+            view.setUint32(40, size, true);
+            return new Blob([header, ...parts], { type: 'audio/wav' });
         }
 
         function getSyllableAudioEntry(word) {
@@ -4927,10 +4979,15 @@
             stopSegmentedAudio?.();
             stopKKAudio?.();
             if (speech && (speech.speaking || speech.pending || speech.paused)) speech.cancel();
-            const audio = items.some(item => item.file) ? (audioElement ?? new Audio()) : null;
+            const audio = items.some(item => item.file || item.letters) ? (audioElement ?? new Audio()) : null;
             const highlight = createSyllableHighlighter(button);
             let timer = null;
             let utterance = null;
+            let spellingUrl = null;
+            const releaseSpellingAudio = () => {
+                if (spellingUrl) URL.revokeObjectURL(spellingUrl);
+                spellingUrl = null;
+            };
             const stop = () => {
                 if (stopSegmentedAudio !== stop) return;
                 stopSegmentedAudio = null;
@@ -4941,6 +4998,7 @@
                     audio.onerror = null;
                     audio.pause();
                 }
+                releaseSpellingAudio();
                 if (utterance) {
                     utterance.onstart = null;
                     utterance.onend = null;
@@ -4971,8 +5029,12 @@
                 if (stopSegmentedAudio !== stop) return;
                 const item = items[index];
                 onItemStart?.(index);
-                if (!item.file) {
-                    utterance = new SpeechSynthesisUtterance(item.text);
+                const playSpeech = text => {
+                    if (!SpeechSynthesisUtterance || !speech) {
+                        fail();
+                        return;
+                    }
+                    utterance = new SpeechSynthesisUtterance(text);
                     utterance.lang = item.lang ?? pronunciationLang;
                     utterance.rate = pronunciationRate;
                     utterance.onerror = onError ? fail : stop;
@@ -4986,21 +5048,27 @@
                         advance(index);
                     };
                     speech.speak(utterance);
-                    return;
-                }
+                };
 
-                const playClip = () => {
+                const playClip = source => {
                     if (stopSegmentedAudio !== stop) return;
                     audio.onplaying = () => {
                         if (stopSegmentedAudio === stop) highlight(item);
                     };
-                    audio.onended = () => advance(index);
+                    audio.onended = () => {
+                        releaseSpellingAudio();
+                        advance(index);
+                    };
                     audio.onerror = fail;
-                    audio.src = `./mp3/syllables/${item.file}`;
+                    audio.src = source;
                     audio.playbackRate = pronunciationRate;
                     audio.play().catch(fail);
                 };
-                if (performance.now() < recordedAudioReadyAt) {
+                const playRecorded = source => {
+                    if (performance.now() >= recordedAudioReadyAt) {
+                        playClip(source);
+                        return;
+                    }
                     // Keep the same audio element when switching from speech synthesis to media playback.
                     audio.onplaying = null;
                     audio.src = recordedAudioWarmup;
@@ -5009,11 +5077,25 @@
                     audio.onended = () => {
                         if (stopSegmentedAudio !== stop) return;
                         recordedAudioReadyAt = 0;
-                        playClip();
+                        playClip(source);
                     };
                     audio.play().catch(fail);
+                };
+                if (item.file) {
+                    playRecorded(`./mp3/syllables/${item.file}`);
+                } else if (item.letters) {
+                    createSpellingAudio(item.letters).then(blob => {
+                        if (stopSegmentedAudio !== stop) return;
+                        spellingUrl = URL.createObjectURL(blob);
+                        playRecorded(spellingUrl);
+                    }).catch(error => {
+                        if (stopSegmentedAudio !== stop) return;
+                        console.warn('拼字音檔無法載入，改用語音合成:', error);
+                        releaseSpellingAudio();
+                        playSpeech(item.letters.join(' '));
+                    });
                 } else {
-                    playClip();
+                    playSpeech(item.text);
                 }
             };
             stopSegmentedAudio = stop;
@@ -5067,7 +5149,7 @@
             return [
                 { text: word.單字, index: -1, pauseAfter, highlightWholeWord: true },
                 ...getWordSyllableSegments(word).filter(segment => segment.letters).map(({ letters }, index) => ({
-                    text: letters.join(' '), index, pauseAfter
+                    letters, index, pauseAfter
                 }))
             ];
         }
@@ -5086,7 +5168,7 @@
                 }
                 const items = groups.flatMap(({ letters }, index) => [
                     ...clips.filter(clip => clip.index === index),
-                    { text: letters.join(' '), index, pauseAfter }
+                    { letters, index, pauseAfter }
                 ]);
                 if (clips.length > 1) {
                     items.push({ file: variant.whole, index: -1, variantIndex: 0, pauseAfter, highlightWholeWord: true });
@@ -5094,7 +5176,7 @@
                     for (const { letters, endsWord } of groups) {
                         wordLetters.push(...letters);
                         if (endsWord) {
-                            items.push({ text: wordLetters.join(' '), index: -1, pauseAfter, highlightWholeWord: true });
+                            items.push({ letters: wordLetters, index: -1, pauseAfter, highlightWholeWord: true });
                             wordLetters = [];
                         }
                     }
@@ -5114,7 +5196,7 @@
             }
             return [
                 { text: word.單字, index: 0, pauseAfter },
-                { text: groups[0].letters.join(' '), index: 0, pauseAfter }
+                { letters: groups[0].letters, index: 0, pauseAfter }
             ];
         }
 
@@ -8028,7 +8110,8 @@
         const settings = JSON.parse(localStorage.getItem('setting') || '{}');
         let pronunciationLang = settings.pronunciationLang || 'en-US';
         let pronunciationRate = settings.pronunciationRate || 1.0;
-        const pronunciationIntervalMs = Math.round((settings.pronunciationIntervalSeconds ?? 0.2) * 1000);
+        const pronunciationIntervalMs = Math.round((settings.pronunciationIntervalSeconds ?? 0.1) * 1000);
+        const spellingLetterIntervalSeconds = settings.spellingLetterIntervalSeconds ?? 0;
         const slideshowIntervalMs = Math.round((settings.slideshowIntervalSeconds ?? 1) * 1000);
         let allowRetest = settings.allowRetest || false;
         let randomQuiz = settings.randomQuiz !== false; // 預設為 true
