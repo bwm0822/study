@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'app-v1.0.97';
+const CACHE_VERSION = 'app-v1.0.98';
 const CACHE_STATIC = `${CACHE_VERSION}-static`;
 const SYLLABLE_AUDIO_CACHE = 'study-syllable-audio-v1';
 const appHome = new URL('./', self.registration.scope).pathname;
