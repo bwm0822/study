@@ -11,6 +11,7 @@ yarn-error.log
 # IDE
 .vscode/
 .idea/
+.claude/settings.json
 .claude/settings.local.json
 *.swp
 *.swo
@@ -29,6 +30,7 @@ logs/
 # Temporary files
 tmp/
 temp/
+math/tmp.txt
 
 ~*.xlsx
 ~*.xlsm
