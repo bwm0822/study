@@ -35,9 +35,13 @@ node script/encrypt-token-simple.js  # interactive encrypt/decrypt for the GitHu
 There is no test suite and no linter configured. `npm run convert` in `package.json` is stale (points
 at a nonexistent `convert.js` at the repo root) — use `node script/run.js` instead.
 
-## 全民英檢單字圖片匯入
+## 英文單字與片語圖片匯入
 
-收到全民英檢英文單字表的照片、截圖或掃描圖時，讀取 [import-gept-vocab-photos](.agents/skills/import-gept-vocab-photos/SKILL.md)，先詢問是否執行。標題被裁掉但仍能辨識為全民英檢單字表時也要詢問。使用者同意後先預覽整批，確認表格後才追加到「全民英檢-補充1」工作表並更新網頁資料。匯入與驗證成功後，自動發布本批單字和版號變更。
+收到英文單字表或片語表的照片、截圖或掃描圖時，依照 [import-gept-vocab-photos](.agents/skills/import-gept-vocab-photos/SKILL.md) 處理。
+
+- 使用者指定「私測單」時，或未指定匯入位置且照片可辨識為同一系列的雙語核心單字與必背片語表時，直接整理到預覽。單字用 `Test N`，片語用 `Test N 片語`，兩者使用同一回次。優先採用指定回次，新一回未指定編號時查看工作表後接號。續頁沿用同一回次，回次或用途不明時先釐清。
+- 全民英檢單字表未指定匯入位置時，先詢問是否匯入「全民英檢-補充1」，標題被裁掉但仍可辨識時也要詢問。使用者已指定匯入位置時，依指定位置整理預覽。
+- 預覽列出本批所有欄位、標籤和筆數。收到表格確認後才追加到 `docs/english.xlsx` 的指定工作表，轉換網頁資料並在英文頁面驗證。驗證成功後依發布流程升版、分開提交匯入與版號變更，並推送至上游。
 
 ## 數學題庫匯入
 
