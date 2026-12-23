@@ -2411,7 +2411,7 @@
 
         #slideshowModal .word-modal-footer {
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-template-columns: repeat(5, minmax(0, 1fr));
             padding: 12px;
         }
 
@@ -2435,7 +2435,8 @@
             justify-content: center;
         }
 
-        #slideshowLoopBtn[aria-pressed="false"] {
+        #slideshowLoopBtn[aria-pressed="false"],
+        #slideshowShuffleBtn[aria-pressed="false"] {
             color: #999;
         }
 
@@ -3062,6 +3063,11 @@
                     <button id="slideshowLoopBtn" class="modal-nav-btn" onclick="toggleSlideshowLoop()" aria-label="循環播放" aria-pressed="true" title="循環：開">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/>
+                        </svg>
+                    </button>
+                    <button id="slideshowShuffleBtn" class="modal-nav-btn" onclick="toggleSlideshowShuffle()" aria-label="隨機播放" aria-pressed="false" title="隨機：關">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M3 6h3c4 0 8 12 12 12h3m-4-4 4 4-4 4M3 18h3c1.7 0 3.4-2.2 5-5m2-2c1.7-2.8 3.3-5 5-5h3m-4-4 4 4-4 4"/>
                         </svg>
                     </button>
                     <button id="slideshowNextBtn" class="modal-nav-btn" onclick="moveSlideshow(1)" aria-label="下一張" title="下一張">
@@ -8338,19 +8344,29 @@
                 index: modalCurrentWordIndex,
                 playing: true,
                 loop: true,
+                shuffle: JSON.parse(localStorage.getItem('setting') || '{}').slideshowShuffle === true,
                 audio: new Audio(),
                 timer: null,
                 remainingDelay: null,
                 finished: false
             };
+            setSlideshowOrder(slideshow, modalCurrentWordIndex);
             document.getElementById('wordModal').style.display = 'none';
             document.getElementById('slideshowModal').style.display = 'flex';
             showSlideshowCard(slideshow.index);
             document.getElementById('slideshowPlayBtn').focus();
         }
 
+        function setSlideshowOrder(session, wordIndex) {
+            const order = session.words.map((_, index) => index);
+            session.order = session.shuffle
+                ? [wordIndex, ...shuffleArray(order.filter(index => index !== wordIndex))]
+                : order;
+            session.index = session.shuffle ? 0 : wordIndex;
+        }
+
         function updateSlideshowControls() {
-            const { index, words, playing, loop, finished, audioError } = slideshow;
+            const { index, words, playing, loop, shuffle, finished, audioError } = slideshow;
             document.getElementById('slideshowProgress').textContent = `${index + 1} / ${words.length}`;
             document.getElementById('slideshowPrevBtn').disabled = words.length < 2;
             document.getElementById('slideshowNextBtn').disabled = words.length < 2;
@@ -8362,6 +8378,9 @@
             const loopBtn = document.getElementById('slideshowLoopBtn');
             loopBtn.title = loop ? '循環：開' : '循環：關';
             loopBtn.setAttribute('aria-pressed', String(loop));
+            const shuffleBtn = document.getElementById('slideshowShuffleBtn');
+            shuffleBtn.title = shuffle ? '隨機：開' : '隨機：關';
+            shuffleBtn.setAttribute('aria-pressed', String(shuffle));
             const status = document.getElementById('slideshowStatus');
             status.textContent = audioError ? '音訊無法播放，稍後切換下一張' : '';
             status.hidden = !audioError;
@@ -8378,7 +8397,7 @@
             session.audioError = false;
             session.remainingDelay = null;
             session.itemIndex = 0;
-            const word = session.words[index];
+            const word = session.words[session.order[index]];
             document.getElementById('slideshowWord').innerHTML = renderWordRowSyllableHTML(word);
             const phonetic = document.getElementById('slideshowPhonetic');
             renderKKPronunciation(phonetic, word.音標, word.單字, '', getSyllableAudioEntry(word));
@@ -8418,7 +8437,7 @@
                 onError() {
                     if (slideshow !== session || !session.playing) return;
                     if (session.items.some(item => item.file)) {
-                        session.items = getFallbackMemorizationItems(session.words[session.index]);
+                        session.items = getFallbackMemorizationItems(session.words[session.order[session.index]]);
                         session.itemIndex = 0;
                         playSlideshowItems();
                     } else {
@@ -8439,14 +8458,29 @@
                 session.timer = null;
                 session.remainingDelay = null;
                 const nextIndex = session.index + 1;
-                if (nextIndex < session.words.length || session.loop) {
-                    showSlideshowCard(nextIndex % session.words.length);
+                if (nextIndex < session.words.length) {
+                    showSlideshowCard(nextIndex);
+                } else if (session.loop) {
+                    restartSlideshowRound();
                 } else {
                     session.playing = false;
                     session.finished = true;
                     updateSlideshowControls();
                 }
             }, delay);
+        }
+
+        function restartSlideshowRound() {
+            const session = slideshow;
+            if (session.shuffle) {
+                const lastWordIndex = session.order[session.index];
+                shuffleArray(session.order);
+                if (session.order.length > 1 && session.order[0] === lastWordIndex) {
+                    const swapIndex = 1 + Math.floor(Math.random() * (session.order.length - 1));
+                    [session.order[0], session.order[swapIndex]] = [session.order[swapIndex], session.order[0]];
+                }
+            }
+            showSlideshowCard(0);
         }
 
         function toggleSlideshowPlayback() {
@@ -8462,7 +8496,7 @@
                     stopSegmentedAudio?.();
                 }
             } else if (session.finished) {
-                showSlideshowCard(0);
+                restartSlideshowRound();
                 return;
             } else {
                 session.playing = true;
@@ -8486,10 +8520,26 @@
             updateSlideshowControls();
         }
 
+        function toggleSlideshowShuffle() {
+            const session = slideshow;
+            if (!session) return;
+            const wordIndex = session.order[session.index];
+            session.shuffle = !session.shuffle;
+            setSlideshowOrder(session, wordIndex);
+            if (session.finished) {
+                session.finished = false;
+                session.itemIndex = 0;
+            }
+            const savedSettings = JSON.parse(localStorage.getItem('setting') || '{}');
+            savedSettings.slideshowShuffle = session.shuffle;
+            localStorage.setItem('setting', JSON.stringify(savedSettings));
+            updateSlideshowControls();
+        }
+
         function closeSlideshow() {
             if (!slideshow) return;
             clearTimeout(slideshow.timer);
-            modalCurrentWordIndex = slideshow.index;
+            modalCurrentWordIndex = slideshow.order[slideshow.index];
             slideshow = null;
             stopSegmentedAudio?.();
             document.getElementById('slideshowModal').style.display = 'none';
