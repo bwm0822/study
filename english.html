@@ -1244,6 +1244,7 @@
         .search-paste-btn:not(:disabled):hover,
         .word-translate-link:hover,
         .word-syllable-btn:hover,
+        .word-syllable-btn.is-playing,
         .word-memorization-btn:hover,
         .word-memorization-btn.is-playing,
         .modal-translate-action:hover {
@@ -2173,12 +2174,23 @@
             margin-left: auto;
         }
 
+        .modal-word-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-left: auto;
+        }
+
+        .modal-word-actions button {
+            margin-right: 0;
+            font-size: 1.1em;
+        }
+
         .modal-translate-action {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             min-height: 44px;
-            margin-left: auto;
             -webkit-user-select: none;
             user-select: none;
         }
@@ -2271,12 +2283,13 @@
 
         .modal-word-row {
             display: flex;
+            flex-wrap: wrap;
             align-items: flex-start;
             gap: 12px;
         }
 
         .modal-word-row .modal-word {
-            flex: 1;
+            flex: 1 1 9rem;
             min-width: 0;
             overflow-wrap: anywhere;
         }
@@ -3013,7 +3026,9 @@
                 <div class="word-modal-body">
                     <div class="modal-word-row">
                         <div class="modal-word" id="modalWord"></div>
-                        <a id="modalTranslateDirectLink" class="modal-translate-action" href="https://translate.google.com/?sl=en&amp;tl=zh-TW&amp;text=&amp;op=translate" target="_blank" rel="noopener noreferrer">翻譯</a>
+                        <div class="modal-word-actions">
+                            <a id="modalTranslateDirectLink" class="modal-translate-action" href="https://translate.google.com/?sl=en&amp;tl=zh-TW&amp;text=&amp;op=translate" target="_blank" rel="noopener noreferrer">翻譯</a>
+                        </div>
                     </div>
                     <div class="modal-phonetic" id="modalPhonetic"></div>
                     <div class="modal-info">
@@ -4882,7 +4897,7 @@
         }
 
         function createSyllableHighlighter(button) {
-            const row = button?.closest('.word-row, #slideshowModal');
+            const row = button?.closest('.word-row, #wordModal, #slideshowModal');
             const spans = row?.querySelectorAll('.word-syllable-segment') ?? [];
             const syllableLetters = Array.from(spans, span => [...span.querySelectorAll('.word-syllable-letter')]);
             const wordLetters = syllableLetters.flat();
@@ -8293,6 +8308,7 @@
         }
 
         function closeWordModal() {
+            stopSegmentedAudio?.();
             const wordToFocus = (modalCurrentWordIndex >= 0 && modalCurrentWordIndex < currentFilteredWords.length)
                 ? currentFilteredWords[modalCurrentWordIndex]
                 : null;
@@ -8321,9 +8337,16 @@
         function displayWordInModal(wordIndex, filteredWords) {
             if (wordIndex < 0 || wordIndex >= filteredWords.length) return;
 
+            stopSegmentedAudio?.();
             const word = filteredWords[wordIndex];
             const wordKey = `${word.sheet}/${word.tag}/${word.單字}`;
             updateModalTranslateLink(word.單字);
+            const translateLink = document.getElementById('modalTranslateDirectLink');
+            translateLink.parentElement.replaceChildren(
+                createWordSyllableButton(word),
+                createWordMemorizationButton(word),
+                translateLink
+            );
 
             // 更新導航按鈕顯示狀態
             const wordModal = document.getElementById('wordModal');
@@ -8397,8 +8420,12 @@
                 playing: true,
                 loop: true,
                 shuffle: savedSettings.slideshowShuffle === true,
-                audioOptions: savedSettings.slideshowAudio || {},
-                audioIntervalMs: Math.round((savedSettings.slideshowAudioIntervalSeconds ?? 1) * 1000),
+                audioOptions: {
+                    chinesePronunciationFirst: true,
+                    chinesePronunciation: false,
+                    ...savedSettings.slideshowAudio
+                },
+                audioIntervalMs: Math.round((savedSettings.slideshowAudioIntervalSeconds ?? 0) * 1000),
                 intervalMs: Math.round((savedSettings.slideshowIntervalSeconds ?? 1) * 1000),
                 audio: new Audio(),
                 timer: null,

@@ -494,11 +494,11 @@
             </div>
             <div style="display: flex; flex-direction: column; gap: 16px;">
                 <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
-                    <input id="slideshowChineseFirstInput" type="checkbox" data-slideshow-audio="chinesePronunciationFirst" aria-label="中文發音（最先播放）" onchange="updateSlideshowAudioInterval()" style="width: 18px; height: 18px;">中文發音
+                    <input id="slideshowChineseFirstInput" type="checkbox" data-slideshow-audio="chinesePronunciationFirst" aria-label="中文發音（最先播放）" checked onchange="updateSlideshowAudioInterval()" style="width: 18px; height: 18px;">中文發音
                 </label>
                 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
                     <label for="slideshowAudioIntervalInput" style="font-weight: bold;">間隔（秒）</label>
-                    <input id="slideshowAudioIntervalInput" type="number" inputmode="decimal" min="0" step="0.1" value="1" required disabled style="width: 90px; padding: 8px; font-size: 1em; border-radius: 4px; border: none;">
+                    <input id="slideshowAudioIntervalInput" type="number" inputmode="decimal" min="0" step="0.1" value="0" required style="width: 90px; padding: 8px; font-size: 1em; border-radius: 4px; border: none;">
                 </div>
                 <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
                     <input type="checkbox" data-slideshow-audio="syllablePronunciation" checked style="width: 18px; height: 18px;">音節發音
@@ -513,7 +513,7 @@
                     <input type="checkbox" data-slideshow-audio="wordSpelling" checked style="width: 18px; height: 18px;">整字拼音
                 </label>
                 <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
-                    <input type="checkbox" data-slideshow-audio="chinesePronunciation" aria-label="中文發音（最後播放）" checked style="width: 18px; height: 18px;">中文發音
+                    <input type="checkbox" data-slideshow-audio="chinesePronunciation" aria-label="中文發音（最後播放）" style="width: 18px; height: 18px;">中文發音
                 </label>
                 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
                     <label for="slideshowIntervalInput" style="font-weight: bold;">換字間隔（秒）</label>
@@ -1099,7 +1099,8 @@
                 const saved = settings.slideshowAudio?.[input.dataset.slideshowAudio];
                 input.checked = typeof saved === 'boolean' ? saved : input.defaultChecked;
             });
-            document.getElementById('slideshowAudioIntervalInput').value = settings.slideshowAudioIntervalSeconds ?? 1;
+            const audioIntervalInput = document.getElementById('slideshowAudioIntervalInput');
+            audioIntervalInput.value = settings.slideshowAudioIntervalSeconds ?? audioIntervalInput.defaultValue;
             document.getElementById('slideshowIntervalInput').value = settings.slideshowIntervalSeconds ?? 1;
             updateSlideshowAudioInterval();
             modal.style.display = 'flex';
