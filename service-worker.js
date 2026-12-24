@@ -4,6 +4,7 @@ const SYLLABLE_AUDIO_CACHE = 'study-syllable-audio-v1';
 const appHome = new URL('./', self.registration.scope).pathname;
 const appIndex = new URL('index.html', self.registration.scope).pathname;
 const syllableAudioPath = new URL('mp3/syllables/', self.registration.scope).pathname;
+const timerClickPath = new URL('audio/study-timer-click.mp3', self.registration.scope).pathname;
 const mathDataUrls = [
   'json/math.json',
   'math/數學題庫分類索引.md'
@@ -16,6 +17,7 @@ const staticAssets = [
   'chinese.html',
   'math.html',
   'lib/study-timer.js',
+  'audio/study-timer-click.mp3',
   'json/english.json',
   'json/chinese.json',
   'json/syllable-audio.json'
@@ -62,9 +64,9 @@ self.addEventListener('activate', (event) => {
   });
 });
 
-async function getSyllableAudioResponse(request) {
+async function getMp3Response(request, cacheName) {
   // Always cache the complete MP3. Safari may request a byte range for playback.
-  const cache = await caches.open(SYLLABLE_AUDIO_CACHE);
+  const cache = await caches.open(cacheName);
   let response = await cache.match(request.url);
   if (!response) {
     try {
@@ -76,7 +78,7 @@ async function getSyllableAudioResponse(request) {
     try {
       await cache.put(request.url, response.clone());
     } catch (error) {
-      console.warn('無法快取音節音檔:', error);
+      console.warn('無法快取音檔:', error);
     }
   }
 
@@ -120,7 +122,12 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (url.origin === self.location.origin && url.pathname.startsWith(syllableAudioPath) && url.pathname.endsWith('.mp3')) {
-    event.respondWith(getSyllableAudioResponse(request));
+    event.respondWith(getMp3Response(request, SYLLABLE_AUDIO_CACHE));
+    return;
+  }
+
+  if (url.origin === self.location.origin && url.pathname === timerClickPath) {
+    event.respondWith(getMp3Response(request, CACHE_STATIC));
     return;
   }
 
