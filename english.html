@@ -1590,6 +1590,11 @@
             font-size: 0.65em;
             font-weight: normal;
             white-space: nowrap;
+            border: 1px solid currentColor;
+            border-radius: 3px;
+            padding: 1px 4px;
+            margin: 0 4px;
+            vertical-align: middle;
         }
 
         .grammar-source {
@@ -5692,14 +5697,14 @@
             return grammarData;
         }
 
-        // 設定文字，並將 p.p. 後面的「(過去分詞)」顯示為小字
+        // 設定文字，並將 p.p. 後面的「(過去分詞)」顯示為加框小字
         function setGrammarText(el, text) {
             el.textContent = '';
             text.split(/(\(過去分詞\))/).forEach(part => {
                 if (part === '(過去分詞)') {
                     const small = document.createElement('span');
                     small.className = 'grammar-small';
-                    small.textContent = part;
+                    small.textContent = part.slice(1, -1);
                     el.appendChild(small);
                 } else if (part) {
                     el.appendChild(document.createTextNode(part));
