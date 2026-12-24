@@ -4974,11 +4974,7 @@
             }
         }
 
-        function playPronunciationSequence(items, button, { startIndex = 0, audioElement, onItemStart, onComplete, onError } = {}) {
-            if (!items.length) {
-                onComplete?.();
-                return;
-            }
+        function playPronunciationSequence(items, button, { startIndex = 0, audioElement, initializeSpeech = false, onItemStart, onComplete, onError } = {}) {
             const SpeechSynthesisUtterance = window.SpeechSynthesisUtterance || window.webkitSpeechSynthesisUtterance;
             const speech = window.speechSynthesis || window.webkitSpeechSynthesis;
             if (items.some(item => item.text !== undefined) && (!SpeechSynthesisUtterance || !speech)) {
@@ -4986,9 +4982,22 @@
                 return;
             }
 
-            stopSegmentedAudio?.();
-            stopKKAudio?.();
-            if (speech && (speech.speaking || speech.pending || speech.paused)) speech.cancel();
+            if (items.length) {
+                stopSegmentedAudio?.();
+                stopKKAudio?.();
+                if (speech && (speech.speaking || speech.pending || speech.paused)) speech.cancel();
+            }
+            if (initializeSpeech && speech && SpeechSynthesisUtterance && items[startIndex]?.text === undefined) {
+                // iPad 要在點擊時先啟動語音合成，才能在音檔播完後接著朗讀。
+                const silentUtterance = new SpeechSynthesisUtterance('');
+                silentUtterance.volume = 0;
+                speech.speak(silentUtterance);
+            }
+            if (!items.length) {
+                onComplete?.();
+                return;
+            }
+
             const audio = items.some(item => item.file || item.letters) ? (audioElement ?? new Audio()) : null;
             const highlight = createSyllableHighlighter(button);
             let timer = null;
@@ -5041,7 +5050,6 @@
                 if (stopSegmentedAudio !== stop) return;
                 const item = items[index];
                 onItemStart?.(index);
-                if (item.letters) highlight();
                 const playSpeech = (text, letterIndex) => {
                     if (!SpeechSynthesisUtterance || !speech) {
                         fail();
@@ -8390,6 +8398,7 @@
                 loop: true,
                 shuffle: savedSettings.slideshowShuffle === true,
                 audioOptions: savedSettings.slideshowAudio || {},
+                audioIntervalMs: Math.round((savedSettings.slideshowAudioIntervalSeconds ?? 1) * 1000),
                 intervalMs: Math.round((savedSettings.slideshowIntervalSeconds ?? 1) * 1000),
                 audio: new Audio(),
                 timer: null,
@@ -8399,7 +8408,10 @@
             setSlideshowOrder(slideshow, modalCurrentWordIndex);
             document.getElementById('wordModal').style.display = 'none';
             document.getElementById('slideshowModal').style.display = 'flex';
-            showSlideshowCard(slideshow.index);
+            showSlideshowCard(slideshow.index, {
+                initializeSpeech: isAppleMobile && (slideshow.audioOptions.chinesePronunciationFirst === true ||
+                    slideshow.audioOptions.chinesePronunciation !== false)
+            });
             document.getElementById('slideshowPlayBtn').focus();
         }
 
@@ -8432,7 +8444,7 @@
             status.hidden = !audioError;
         }
 
-        function showSlideshowCard(index, playing = true) {
+        function showSlideshowCard(index, { playing = true, initializeSpeech = false } = {}) {
             const session = slideshow;
             clearTimeout(session.timer);
             session.timer = null;
@@ -8463,7 +8475,7 @@
 
             session.items = getSlideshowItems(word, session.audioOptions);
             updateSlideshowControls();
-            if (session.playing) playSlideshowItems();
+            if (session.playing) playSlideshowItems({ initializeSpeech });
         }
 
         function getSlideshowItems(word, options, fallback = false) {
@@ -8491,46 +8503,65 @@
                 return options.syllablePronunciation !== false ||
                     (singleGroup && !hasWholePronunciation && options.wordPronunciation !== false);
             });
-            if (options.chinesePronunciation !== false && word.中文?.trim()) {
-                items.push({ text: word.中文, lang: 'zh-TW', index: -1 });
+            if (word.中文?.trim()) {
+                const chineseItem = { text: word.中文, lang: 'zh-TW', index: -1 };
+                if (options.chinesePronunciationFirst === true) items.unshift(chineseItem);
+                if (options.chinesePronunciation !== false) items.push(chineseItem);
             }
             return items;
         }
 
-        function playSlideshowItems() {
+        function playSlideshowItems({ initializeSpeech = false } = {}) {
             const session = slideshow;
-            playPronunciationSequence(session.items, document.getElementById('slideshowPlayBtn'), {
+            const chineseIndex = session.items.findIndex((item, index) =>
+                index >= session.itemIndex && item.lang === 'zh-TW');
+            const items = chineseIndex === -1 ? session.items : session.items.slice(0, chineseIndex + 1);
+            playPronunciationSequence(items, document.getElementById('slideshowPlayBtn'), {
                 startIndex: session.itemIndex,
                 audioElement: session.audio,
+                initializeSpeech,
                 onItemStart(index) {
                     session.itemIndex = index;
                 },
                 onComplete() {
-                    if (slideshow === session && session.playing) scheduleSlideshowAdvance();
+                    if (slideshow !== session || !session.playing) return;
+                    session.itemIndex = items.length;
+                    scheduleSlideshowContinuation();
                 },
                 onError() {
                     if (slideshow !== session || !session.playing) return;
                     if (session.items.some(item => item.file)) {
-                        session.items = getSlideshowItems(session.words[session.order[session.index]], session.audioOptions, true);
+                        const firstChinesePlayed = session.itemIndex > 0 && session.items[0].lang === 'zh-TW';
+                        const fallbackOptions = firstChinesePlayed
+                            ? { ...session.audioOptions, chinesePronunciationFirst: false }
+                            : session.audioOptions;
+                        session.items = getSlideshowItems(session.words[session.order[session.index]], fallbackOptions, true);
                         session.itemIndex = 0;
                         playSlideshowItems();
                     } else {
                         session.audioError = true;
+                        session.itemIndex = session.items.length;
                         updateSlideshowControls();
-                        scheduleSlideshowAdvance();
+                        scheduleSlideshowContinuation();
                     }
                 }
             });
         }
 
-        function scheduleSlideshowAdvance(delay = slideshow.intervalMs) {
+        function scheduleSlideshowContinuation(delay) {
             const session = slideshow;
+            const hasMoreAudio = session.itemIndex < session.items.length;
+            delay ??= hasMoreAudio ? session.audioIntervalMs : session.intervalMs;
             session.remainingDelay = delay;
             session.delayEndsAt = Date.now() + delay;
             session.timer = setTimeout(() => {
                 if (slideshow !== session || !session.playing) return;
                 session.timer = null;
                 session.remainingDelay = null;
+                if (hasMoreAudio) {
+                    playSlideshowItems();
+                    return;
+                }
                 const nextIndex = session.index + 1;
                 if (nextIndex < session.words.length) {
                     showSlideshowCard(nextIndex);
@@ -8574,7 +8605,7 @@
                 return;
             } else {
                 session.playing = true;
-                if (session.remainingDelay !== null) scheduleSlideshowAdvance(session.remainingDelay);
+                if (session.remainingDelay !== null) scheduleSlideshowContinuation(session.remainingDelay);
                 else playSlideshowItems();
             }
             updateSlideshowControls();
@@ -8585,7 +8616,7 @@
             const { index, words } = slideshow;
             if (words.length < 2) return;
             const nextIndex = index + direction;
-            showSlideshowCard((nextIndex + words.length) % words.length, false);
+            showSlideshowCard((nextIndex + words.length) % words.length, { playing: false });
         }
 
         function toggleSlideshowLoop() {
