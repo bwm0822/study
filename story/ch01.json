@@ -1,0 +1,1298 @@
+{
+  "id": "ch01",
+  "number": 1,
+  "title": "考試不及格的我，在異世界拿到了系統",
+  "englishTitle": "The Boy Who Failed the Test Got a System",
+  "initialStatus": {
+    "level": 1,
+    "hp": 50,
+    "mp": 20,
+    "power": 3,
+    "equipment": "None"
+  },
+  "vocabulary": [
+    {
+      "id": 1,
+      "word": "school",
+      "phonetic": "[skul]",
+      "partOfSpeech": "n.",
+      "meaning": "學校",
+      "sheet": "補充-1",
+      "tag": "建築物"
+    },
+    {
+      "id": 2,
+      "word": "Taiwan",
+      "phonetic": "[ˈtaɪˈwɑn]",
+      "partOfSpeech": "n.",
+      "meaning": "台灣",
+      "sheet": "家-進階文法",
+      "tag": "U15-1"
+    },
+    {
+      "id": 3,
+      "word": "fail the test",
+      "phonetic": "[fel ðə tɛst]",
+      "partOfSpeech": "ph.",
+      "meaning": "考試不及格",
+      "sheet": "全民英檢-補充1",
+      "tag": "U9"
+    },
+    {
+      "id": 4,
+      "word": "science",
+      "phonetic": "[ˈsaɪəns]",
+      "partOfSpeech": "n.",
+      "meaning": "科學",
+      "sheet": "家-進階文法",
+      "tag": "U17"
+    },
+    {
+      "id": 5,
+      "word": "teacher",
+      "phonetic": "[ˈtitʃɚ]",
+      "partOfSpeech": "n.",
+      "meaning": "老師",
+      "sheet": "補充-1",
+      "tag": "職業"
+    },
+    {
+      "id": 6,
+      "word": "look at",
+      "phonetic": "[lʊk æt]",
+      "partOfSpeech": "v. phr.",
+      "meaning": "看著",
+      "sheet": "家-進階文法",
+      "tag": "U12"
+    },
+    {
+      "id": 7,
+      "word": "said",
+      "phonetic": "[sɛd]",
+      "partOfSpeech": "v.",
+      "meaning": "說(過去式)",
+      "sheet": "補充-1",
+      "tag": "動詞-2"
+    },
+    {
+      "id": 8,
+      "word": "hard",
+      "variant": "harder",
+      "phonetic": "[hɑrd]",
+      "partOfSpeech": "adv.",
+      "meaning": "努力地；用力地",
+      "sheet": "家-進階文法",
+      "tag": "U19"
+    },
+    {
+      "id": 9,
+      "word": "alone",
+      "phonetic": "[əˈlon]",
+      "partOfSpeech": "adv.",
+      "meaning": "獨自地",
+      "sheet": "家-GEPT",
+      "tag": "U3"
+    },
+    {
+      "id": 10,
+      "word": "felt",
+      "phonetic": "[fɛlt]",
+      "partOfSpeech": "v.",
+      "meaning": "感覺(過去式)",
+      "sheet": "補充-1",
+      "tag": "動詞-2"
+    },
+    {
+      "id": 11,
+      "word": "tired",
+      "phonetic": "[taɪrd]",
+      "partOfSpeech": "adj.",
+      "meaning": "疲累的",
+      "sheet": "補充-2",
+      "tag": "情緒"
+    },
+    {
+      "id": 12,
+      "word": "unhappy",
+      "phonetic": "[ʌn'hæpɪ]",
+      "partOfSpeech": "a.",
+      "meaning": "不快樂的",
+      "sheet": "長春藤U7-U10",
+      "tag": "U9"
+    },
+    {
+      "id": 13,
+      "word": "suddenly",
+      "phonetic": "[ˈsʌdənlɪ]",
+      "partOfSpeech": "adv.",
+      "meaning": "突然地",
+      "sheet": "英-全民英檢(上)",
+      "tag": "U5"
+    },
+    {
+      "id": 14,
+      "word": "storm",
+      "phonetic": "[stɔrm]",
+      "partOfSpeech": "n.",
+      "meaning": "暴風雨",
+      "sheet": "長春藤U7-U10",
+      "tag": "U10"
+    },
+    {
+      "id": 15,
+      "word": "came",
+      "phonetic": "[kem]",
+      "partOfSpeech": "v.",
+      "meaning": "來(過去式)",
+      "sheet": "補充-1",
+      "tag": "動詞-2"
+    },
+    {
+      "id": 16,
+      "word": "thunder",
+      "phonetic": "[ˈθʌndɚ]",
+      "partOfSpeech": "n.",
+      "meaning": "雷聲",
+      "sheet": "家-進階文法",
+      "tag": "U17"
+    },
+    {
+      "id": 17,
+      "word": "shake",
+      "variant": "shook",
+      "phonetic": "[ʃek]",
+      "partOfSpeech": "v.",
+      "meaning": "搖晃",
+      "sheet": "英-全民英檢(上)",
+      "tag": "U7"
+    },
+    {
+      "id": 18,
+      "word": "lightning",
+      "phonetic": "[ˈlaɪtnɪŋ]",
+      "partOfSpeech": "n.",
+      "meaning": "閃電",
+      "sheet": "家-進階文法",
+      "tag": "U17"
+    },
+    {
+      "id": 19,
+      "word": "hit",
+      "phonetic": "[hɪt]",
+      "partOfSpeech": "v.",
+      "meaning": "打；擊中",
+      "sheet": "家-進階文法",
+      "tag": "U19"
+    },
+    {
+      "id": 20,
+      "word": "went",
+      "phonetic": "[wɛnt]",
+      "partOfSpeech": "v.",
+      "meaning": "去(過去式)",
+      "sheet": "補充-1",
+      "tag": "動詞-2"
+    },
+    {
+      "id": 21,
+      "word": "dark",
+      "phonetic": "[dɑrk]",
+      "partOfSpeech": "adj",
+      "meaning": "黑暗的；深色的",
+      "sheet": "家-進階文法",
+      "tag": "U18"
+    },
+    {
+      "id": 22,
+      "word": "eye",
+      "variant": "eyes",
+      "phonetic": "[aɪ]",
+      "partOfSpeech": "n.",
+      "meaning": "眼睛",
+      "sheet": "補充-1",
+      "tag": "身體部位"
+    },
+    {
+      "id": 23,
+      "word": "soft",
+      "phonetic": "[sɔft]",
+      "partOfSpeech": "adj.",
+      "meaning": "柔軟的",
+      "sheet": "英-全民英檢(上)",
+      "tag": "U7"
+    },
+    {
+      "id": 24,
+      "word": "grass",
+      "phonetic": "[græs]",
+      "partOfSpeech": "n.",
+      "meaning": "草",
+      "sheet": "英-全民英檢(上)",
+      "tag": "U9"
+    },
+    {
+      "id": 25,
+      "word": "strange",
+      "phonetic": "[strendʒ]",
+      "partOfSpeech": "adj.",
+      "meaning": "奇怪的",
+      "sheet": "英-文法進階篇",
+      "tag": "U4"
+    },
+    {
+      "id": 26,
+      "word": "forest",
+      "phonetic": "[ˈfɔrɪst]",
+      "partOfSpeech": "n.",
+      "meaning": "森林",
+      "sheet": "英-全民英檢(上)",
+      "tag": "U8"
+    },
+    {
+      "id": 27,
+      "word": "huge",
+      "phonetic": "[hjudʒ]",
+      "partOfSpeech": "adj.",
+      "meaning": "雄偉的；巨大的",
+      "sheet": "家-GEPT",
+      "tag": "U5"
+    },
+    {
+      "id": 28,
+      "word": "purple",
+      "phonetic": "[ˈpɝpəl]",
+      "partOfSpeech": "adj.",
+      "meaning": "紫色的",
+      "sheet": "補充-1",
+      "tag": "顏色"
+    },
+    {
+      "id": 29,
+      "word": "ask",
+      "variant": "asked",
+      "phonetic": "[æsk]",
+      "partOfSpeech": "v.",
+      "meaning": "詢問",
+      "sheet": "英-文法進階篇",
+      "tag": "U11"
+    },
+    {
+      "id": 30,
+      "word": "myself",
+      "phonetic": "[maɪˈsɛlf]",
+      "partOfSpeech": "pron.",
+      "meaning": "我自己（反身代名詞）",
+      "sheet": "家-GEPT",
+      "tag": "U2"
+    },
+    {
+      "id": 31,
+      "word": "nervously",
+      "phonetic": "[ˈnɝvəslɪ]",
+      "partOfSpeech": "adv.",
+      "meaning": "緊張地",
+      "sheet": "家-進階文法",
+      "tag": "U19"
+    },
+    {
+      "id": 32,
+      "word": "at once",
+      "phonetic": "[æt wʌns]",
+      "partOfSpeech": "ph.",
+      "meaning": "馬上",
+      "sheet": "英-全民英檢(上)",
+      "tag": "U10"
+    },
+    {
+      "id": 33,
+      "word": "blue",
+      "phonetic": "[blu]",
+      "partOfSpeech": "adj.",
+      "meaning": "藍色的",
+      "sheet": "補充-1",
+      "tag": "顏色"
+    },
+    {
+      "id": 34,
+      "word": "showed up",
+      "phonetic": "[ʃod ʌp]",
+      "partOfSpeech": "ph.",
+      "meaning": "出現",
+      "sheet": "長春藤U7-U10",
+      "tag": "U9"
+    },
+    {
+      "id": 35,
+      "word": "in front of",
+      "phonetic": "[ɪn frʌnt ʌv]",
+      "partOfSpeech": "prep.",
+      "meaning": "在…前面",
+      "sheet": "家-進階文法",
+      "tag": "U12"
+    },
+    {
+      "id": 36,
+      "word": "player",
+      "phonetic": "[ˈpleɚ]",
+      "partOfSpeech": "n.",
+      "meaning": "玩家；選手",
+      "sheet": "家-進階文法",
+      "tag": "U19"
+    },
+    {
+      "id": 37,
+      "word": "enter",
+      "phonetic": "['ɛntɚ]",
+      "partOfSpeech": "v.",
+      "meaning": "進入",
+      "sheet": "長春藤U7-U10",
+      "tag": "U10"
+    },
+    {
+      "id": 38,
+      "word": "system",
+      "phonetic": "['sɪstəm]",
+      "partOfSpeech": "n.",
+      "meaning": "系統",
+      "sheet": "全民英檢-補充1",
+      "tag": "U10"
+    },
+    {
+      "id": 39,
+      "word": "active",
+      "phonetic": "['æktɪv]",
+      "partOfSpeech": "a.",
+      "meaning": "活躍的",
+      "sheet": "長春藤U7-U10",
+      "tag": "U8"
+    },
+    {
+      "id": 40,
+      "word": "power",
+      "phonetic": "[ˈpaʊɚ]",
+      "partOfSpeech": "n.",
+      "meaning": "力量",
+      "sheet": "英-全民英檢(上)",
+      "tag": "U9"
+    },
+    {
+      "id": 41,
+      "word": "video",
+      "phonetic": "[ˈvɪdɪo]",
+      "partOfSpeech": "n.",
+      "meaning": "影片",
+      "sheet": "英-全民英檢(上)",
+      "tag": "U4"
+    },
+    {
+      "id": 42,
+      "word": "game",
+      "phonetic": "[gem]",
+      "partOfSpeech": "n.",
+      "meaning": "比賽",
+      "context": "本文義：遊戲",
+      "sheet": "英-文法進階篇",
+      "tag": "U11"
+    },
+    {
+      "id": 43,
+      "word": "believe",
+      "phonetic": "[bɪˋliv]",
+      "partOfSpeech": "v.",
+      "meaning": "相信",
+      "sheet": "英-文法進階篇",
+      "tag": "U11"
+    },
+    {
+      "id": 44,
+      "word": "message",
+      "phonetic": "[ˈmɛsɪdʒ]",
+      "partOfSpeech": "n.",
+      "meaning": "訊息",
+      "sheet": "家-GEPT",
+      "tag": "U1"
+    },
+    {
+      "id": 45,
+      "word": "survive",
+      "phonetic": "[sɚˈvaɪv]",
+      "partOfSpeech": "v.",
+      "meaning": "倖存",
+      "sheet": "英-全民英檢(上)",
+      "tag": "U3"
+    },
+    {
+      "id": 46,
+      "word": "first",
+      "phonetic": "[fɝst]",
+      "partOfSpeech": "adj.",
+      "meaning": "最早的；最先的",
+      "sheet": "家-GEPT",
+      "tag": "U3"
+    },
+    {
+      "id": 47,
+      "word": "attack",
+      "phonetic": "[ə'tæk]",
+      "partOfSpeech": "v.",
+      "meaning": "攻擊",
+      "sheet": "英-全民英檢(上)",
+      "tag": "U1"
+    },
+    {
+      "id": 48,
+      "word": "wild",
+      "phonetic": "[waɪld]",
+      "partOfSpeech": "adj.",
+      "meaning": "野生的",
+      "sheet": "家-GEPT",
+      "tag": "U5"
+    },
+    {
+      "id": 49,
+      "word": "wolf",
+      "variant": "wolves",
+      "phonetic": "[wʊlf]",
+      "partOfSpeech": "n.",
+      "meaning": "狼",
+      "sheet": "補充-1",
+      "tag": "動物-陸生動物"
+    },
+    {
+      "id": 50,
+      "word": "understand",
+      "phonetic": "[ˌʌndɚˈstænd]",
+      "partOfSpeech": "v.",
+      "meaning": "瞭解",
+      "sheet": "家-GEPT",
+      "tag": "U6"
+    },
+    {
+      "id": 51,
+      "word": "happen",
+      "phonetic": "[ˈhæpən]",
+      "partOfSpeech": "v.",
+      "meaning": "發生",
+      "sheet": "家-GEPT",
+      "tag": "U4"
+    },
+    {
+      "id": 52,
+      "word": "heard",
+      "phonetic": "[hɚd]",
+      "partOfSpeech": "v.",
+      "meaning": "聽見(過去式)",
+      "sheet": "補充-1",
+      "tag": "動詞-1"
+    },
+    {
+      "id": 53,
+      "word": "loud",
+      "phonetic": "[laʊd]",
+      "partOfSpeech": "adj.",
+      "meaning": "大聲的",
+      "sheet": "家-進階文法",
+      "tag": "U19"
+    },
+    {
+      "id": 54,
+      "word": "noise",
+      "phonetic": "[nɔɪz]",
+      "partOfSpeech": "n.",
+      "meaning": "噪音",
+      "sheet": "英-全民英檢(上)",
+      "tag": "U10"
+    },
+    {
+      "id": 55,
+      "word": "behind",
+      "phonetic": "[bɪˈhaɪnd]",
+      "partOfSpeech": "prep.",
+      "meaning": "在…後面",
+      "sheet": "家-進階文法",
+      "tag": "U12"
+    },
+    {
+      "id": 56,
+      "word": "gray",
+      "phonetic": "[gre]",
+      "partOfSpeech": "adj.",
+      "meaning": "灰色的",
+      "sheet": "補充-1",
+      "tag": "顏色"
+    },
+    {
+      "id": 57,
+      "word": "bush",
+      "phonetic": "[bʊʃ]",
+      "partOfSpeech": "n.",
+      "meaning": "矮灌木",
+      "sheet": "家-GEPT",
+      "tag": "U9"
+    },
+    {
+      "id": 58,
+      "word": "red",
+      "phonetic": "[rɛd]",
+      "partOfSpeech": "adj.",
+      "meaning": "紅色的",
+      "sheet": "補充-1",
+      "tag": "顏色"
+    },
+    {
+      "id": 59,
+      "word": "sharp",
+      "phonetic": "[ʃɑrp]",
+      "partOfSpeech": "adj",
+      "meaning": "鋒利的；敏銳的",
+      "sheet": "家-進階文法",
+      "tag": "U18"
+    },
+    {
+      "id": 60,
+      "word": "scared",
+      "phonetic": "[skɛrd]",
+      "partOfSpeech": "adj.",
+      "meaning": "害怕的",
+      "sheet": "補充-2",
+      "tag": "情緒"
+    },
+    {
+      "id": 61,
+      "word": "knew",
+      "phonetic": "[nu]",
+      "partOfSpeech": "v.",
+      "meaning": "知道(過去式)",
+      "sheet": "補充-1",
+      "tag": "動詞-1"
+    },
+    {
+      "id": 62,
+      "word": "run",
+      "phonetic": "[rʌn]",
+      "partOfSpeech": "v.",
+      "meaning": "跑步",
+      "sheet": "補充-1",
+      "tag": "動詞-2"
+    },
+    {
+      "id": 63,
+      "word": "pick up",
+      "variant": "picked up",
+      "phonetic": "[pɪk ʌp]",
+      "partOfSpeech": "ph.",
+      "meaning": "撿拾",
+      "sheet": "全民英檢-補充1",
+      "tag": "U1"
+    },
+    {
+      "id": 64,
+      "word": "heavy",
+      "phonetic": "[ˈhɛvɪ]",
+      "partOfSpeech": "adj.",
+      "meaning": "重的",
+      "sheet": "家-GEPT",
+      "tag": "U1"
+    },
+    {
+      "id": 65,
+      "word": "hand",
+      "phonetic": "[hænd]",
+      "partOfSpeech": "n.",
+      "meaning": "手",
+      "sheet": "補充-1",
+      "tag": "身體部位"
+    },
+    {
+      "id": 66,
+      "word": "rushed",
+      "phonetic": "[rʌʃt]",
+      "partOfSpeech": "v.",
+      "meaning": "衝",
+      "sheet": "長春藤U7-U10",
+      "tag": "U9"
+    },
+    {
+      "id": 67,
+      "word": "head",
+      "phonetic": "[hɛd]",
+      "partOfSpeech": "n.",
+      "meaning": "頭",
+      "sheet": "補充-1",
+      "tag": "身體部位"
+    },
+    {
+      "id": 68,
+      "word": "lost",
+      "phonetic": "[lɔst]",
+      "partOfSpeech": "v.",
+      "meaning": "失去",
+      "sheet": "長春藤U7-U10",
+      "tag": "U7"
+    },
+    {
+      "id": 69,
+      "word": "turn into",
+      "phonetic": "[tɝn 'ɪntu]",
+      "partOfSpeech": "ph.",
+      "meaning": "把 A 變成 B",
+      "sheet": "私測單",
+      "tag": "Test 2 片語"
+    },
+    {
+      "id": 70,
+      "word": "disappear",
+      "phonetic": "[,dɪsə'pɪr]",
+      "partOfSpeech": "v.",
+      "meaning": "消失",
+      "sheet": "長春藤U7-U10",
+      "tag": "U7"
+    },
+    {
+      "id": 71,
+      "word": "smile",
+      "phonetic": "[smaɪl]",
+      "partOfSpeech": "v.",
+      "meaning": "微笑",
+      "sheet": "英-全民英檢(上)",
+      "tag": "U10"
+    },
+    {
+      "id": 72,
+      "word": "afraid of",
+      "phonetic": "[əˈfred ʌv]",
+      "partOfSpeech": "ph.",
+      "meaning": "害怕",
+      "sheet": "英-全民英檢(上)",
+      "tag": "U2"
+    },
+    {
+      "id": 73,
+      "word": "avoided",
+      "phonetic": "[ə'vɔɪdɪd]",
+      "partOfSpeech": "v.",
+      "meaning": "避免",
+      "sheet": "長春藤U7-U10",
+      "tag": "U8"
+    },
+    {
+      "id": 74,
+      "word": "bite",
+      "variant": "bites",
+      "phonetic": "[baɪt]",
+      "partOfSpeech": "v.",
+      "meaning": "咬",
+      "context": "本文作名詞",
+      "sheet": "補充-1",
+      "tag": "動詞-2"
+    },
+    {
+      "id": 75,
+      "word": "at a time",
+      "phonetic": "[æt ə taɪm]",
+      "partOfSpeech": "prep. ph.",
+      "meaning": "一次",
+      "sheet": "家-GEPT",
+      "tag": "U4"
+    },
+    {
+      "id": 76,
+      "word": "time",
+      "phonetic": "[taɪm]",
+      "partOfSpeech": "n.",
+      "meaning": "次數（可數）",
+      "sheet": "英-文法進階篇",
+      "tag": "U5"
+    },
+    {
+      "id": 77,
+      "word": "finally",
+      "phonetic": "[ˈfaɪnəlɪ]",
+      "partOfSpeech": "adv.",
+      "meaning": "終於",
+      "sheet": "英-全民英檢(上)",
+      "tag": "U4"
+    },
+    {
+      "id": 78,
+      "word": "last",
+      "phonetic": "[læst]",
+      "partOfSpeech": "adj.",
+      "meaning": "最後的",
+      "sheet": "家-GEPT",
+      "tag": "U3"
+    },
+    {
+      "id": 79,
+      "word": "fell",
+      "phonetic": "[fɛl]",
+      "partOfSpeech": "v.",
+      "meaning": "掉落/跌倒(過去式)",
+      "sheet": "補充-1",
+      "tag": "動詞-1"
+    },
+    {
+      "id": 80,
+      "word": "complete",
+      "phonetic": "[kəmˈplit]",
+      "partOfSpeech": "v.",
+      "meaning": "完成",
+      "sheet": "家-進階文法",
+      "tag": "U13"
+    },
+    {
+      "id": 81,
+      "word": "cover",
+      "phonetic": "[ˋkʌvɚ]",
+      "partOfSpeech": "v.",
+      "meaning": "覆蓋",
+      "sheet": "英-文法進階篇",
+      "tag": "U2"
+    },
+    {
+      "id": 82,
+      "word": "energy",
+      "phonetic": "['ɛnɚdʒɪ]",
+      "partOfSpeech": "n.",
+      "meaning": "能源",
+      "context": "本文義：能量",
+      "sheet": "全民英檢-補充1",
+      "tag": "U6"
+    },
+    {
+      "id": 83,
+      "word": "arm",
+      "phonetic": "[ɑrm]",
+      "partOfSpeech": "n.",
+      "meaning": "手臂",
+      "sheet": "補充-1",
+      "tag": "身體部位"
+    },
+    {
+      "id": 84,
+      "word": "leg",
+      "phonetic": "[lɛg]",
+      "partOfSpeech": "n.",
+      "meaning": "腿",
+      "sheet": "補充-1",
+      "tag": "身體部位"
+    },
+    {
+      "id": 85,
+      "word": "always",
+      "phonetic": "[ˈɔlwez]",
+      "partOfSpeech": "adv.",
+      "meaning": "總是；一直",
+      "sheet": "家-進階文法",
+      "tag": "U13"
+    },
+    {
+      "id": 86,
+      "word": "opportunity",
+      "phonetic": "[ˏɑpɚˋtjunətɪ]",
+      "partOfSpeech": "n.",
+      "meaning": "機會",
+      "sheet": "英-文法進階篇",
+      "tag": "U2"
+    },
+    {
+      "id": 87,
+      "word": "become",
+      "phonetic": "[bɪˈkʌm]",
+      "partOfSpeech": "v.",
+      "meaning": "變成",
+      "sheet": "補充-1",
+      "tag": "動詞-1"
+    },
+    {
+      "id": 88,
+      "word": "raise",
+      "phonetic": "[rez]",
+      "partOfSpeech": "v.",
+      "meaning": "升起",
+      "sheet": "長春藤U7-U10",
+      "tag": "U10"
+    },
+    {
+      "id": 89,
+      "word": "toward",
+      "phonetic": "[tə'wɔrd]",
+      "partOfSpeech": "prep.",
+      "meaning": "朝向",
+      "sheet": "全民英檢-補充1",
+      "tag": "U6"
+    },
+    {
+      "id": 90,
+      "word": "promise",
+      "phonetic": "[ˈprɑmɪs]",
+      "partOfSpeech": "v.",
+      "meaning": "承諾",
+      "context": "本文作名詞",
+      "sheet": "英-全民英檢(上)",
+      "tag": "U7"
+    }
+  ],
+  "events": [
+    {
+      "type": "scene",
+      "id": "s1",
+      "title": "暴風雨中的放學路",
+      "background": "s1-school-road.png",
+      "hero": "tony-lin.png"
+    },
+    {
+      "type": "dialogue",
+      "en": "My name is Tony Lin, and I am a sixth-grade elementary **school** student in **Taiwan**.",
+      "zh": "我叫林庭宇，是**台灣**一所國民**小學**的六年級學生。",
+      "words": [
+        1,
+        2
+      ]
+    },
+    {
+      "type": "dialogue",
+      "en": "That afternoon, I **failed the test** in **science** again.",
+      "zh": "那天下午，我的**自然**又**考試不及格**了。",
+      "words": [
+        3,
+        4
+      ]
+    },
+    {
+      "type": "dialogue",
+      "en": "My **teacher** **looked at** me and **said**, \"You need to work **harder**.\"",
+      "zh": "**老師****看著**我**說**：「你要更**努力**才行。」",
+      "words": [
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "type": "dialogue",
+      "en": "I walked home **alone** in the rain. I **felt** **tired** and **unhappy**.",
+      "zh": "我**獨自**在雨中走路回家，**覺得**又**累**又**不開心**。",
+      "words": [
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "type": "dialogue",
+      "en": "**Suddenly**, a **storm** **came**, and **thunder** **shook** the sky.",
+      "zh": "**突然**，一場**暴風雨****來**了，**雷聲**震得天空**搖晃**。",
+      "words": [
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    {
+      "type": "effect",
+      "effect": "lightning"
+    },
+    {
+      "type": "dialogue",
+      "en": "A flash of **lightning** **hit** me, and everything **went** **dark**.",
+      "zh": "一道**閃電****擊中**了我，眼前一切變得**一片漆黑**。",
+      "words": [
+        18,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "type": "scene",
+      "id": "s2",
+      "title": "紫色天空的森林",
+      "background": "s2-purple-forest.png",
+      "hero": "tony-lin.png"
+    },
+    {
+      "type": "dialogue",
+      "en": "When I opened my **eyes**, I was lying on **soft** **grass** in a **strange** **forest**.",
+      "zh": "當我睜開**眼睛**，發現自己躺在一座**奇怪**的**森林**裡，身下是**柔軟**的**草地**。",
+      "words": [
+        22,
+        23,
+        24,
+        25,
+        26
+      ]
+    },
+    {
+      "type": "dialogue",
+      "en": "The trees were **huge**, and the sky was **purple**.",
+      "zh": "樹木**巨大**，天空是**紫色的**。",
+      "words": [
+        27,
+        28
+      ]
+    },
+    {
+      "type": "dialogue",
+      "en": "\"Where am I?\" I **asked** **myself** **nervously**.",
+      "zh": "「我在哪裡？」我**緊張地****問****自己**。",
+      "words": [
+        29,
+        30,
+        31
+      ]
+    },
+    {
+      "type": "dialogue",
+      "en": "**At once**, a **blue** window **showed up** **in front of** me.",
+      "zh": "**馬上**，一個**藍色**視窗**出現**在我**面前**。",
+      "words": [
+        32,
+        33,
+        34,
+        35
+      ]
+    },
+    {
+      "type": "system",
+      "title": "SYSTEM",
+      "en": "Welcome, **Player**! You have **entered** a new world.",
+      "zh": "歡迎你，**玩家**！你已**進入**一個新世界。",
+      "words": [
+        36,
+        37
+      ]
+    },
+    {
+      "type": "system",
+      "title": "SYSTEM",
+      "en": "The Level-Up **System** is now **active**.",
+      "zh": "升級**系統**現已**啟動**。",
+      "words": [
+        38,
+        39
+      ]
+    },
+    {
+      "type": "system",
+      "title": "STATUS",
+      "en": "Name: Tony Lin｜Level: 1｜HP: 50/50｜MP: 20/20｜**Power**: 3｜Skill: None",
+      "zh": "名字：林庭宇｜等級：1｜生命：50/50｜魔力：20/20｜**力量**：3｜技能：無",
+      "words": [
+        40
+      ]
+    },
+    {
+      "type": "dialogue",
+      "en": "\"This is just like a **video** **game**!\" I could not **believe** my **eyes**.",
+      "zh": "「這根本就是**電玩****遊戲**嘛！」我簡直不敢**相信**自己的**眼睛**。",
+      "words": [
+        41,
+        42,
+        43,
+        22
+      ]
+    },
+    {
+      "type": "dialogue",
+      "en": "Then a second **message** appeared.",
+      "zh": "接著，第二則**訊息**出現了。",
+      "words": [
+        44
+      ]
+    },
+    {
+      "type": "system",
+      "title": "NEW QUEST",
+      "en": "**Survive** the **first** night. **Attack** 3 **wild** **wolves**.",
+      "zh": "撐過**第一**個夜晚而**存活**下來。**攻擊** 3 隻**野**狼（**狼**）。",
+      "words": [
+        45,
+        46,
+        47,
+        48,
+        49
+      ]
+    },
+    {
+      "type": "system",
+      "title": "NEW QUEST",
+      "en": "Reward: Level Up, Iron Sword",
+      "zh": "獎勵：升級、鐵劍",
+      "words": []
+    },
+    {
+      "type": "scene",
+      "id": "s3",
+      "title": "夜晚森林・戰鬥場",
+      "background": "s3-battle-forest.png",
+      "hero": "tony-lin-battle.png",
+      "layout": "battle"
+    },
+    {
+      "type": "dialogue",
+      "en": "Before I could **understand** what was **happening**, I **heard** a **loud** **noise** **behind** me.",
+      "zh": "在我還沒**搞懂**發生了**什麼事**之前，就**聽見**身**後**傳來一陣**很大的****聲響**。",
+      "words": [
+        50,
+        51,
+        52,
+        53,
+        54,
+        55
+      ]
+    },
+    {
+      "type": "character",
+      "target": "enemy",
+      "visible": true,
+      "sprite": "gray-wolf.png",
+      "name": "灰狼"
+    },
+    {
+      "type": "dialogue",
+      "en": "A **gray** **wolf** jumped out of a **bush**.",
+      "zh": "一隻**灰色**的**狼**從**灌木叢**裡跳了出來。",
+      "words": [
+        56,
+        49,
+        57
+      ]
+    },
+    {
+      "type": "dialogue",
+      "en": "Its **eyes** were **red**, and its teeth were **sharp**.",
+      "zh": "牠的**眼睛**是**紅色的**，牙齒非常**鋒利**。",
+      "words": [
+        22,
+        58,
+        59
+      ]
+    },
+    {
+      "type": "dialogue",
+      "en": "I was **scared**, but I **knew** I could not **run** forever.",
+      "zh": "我很**害怕**，但我**知道**我不可能永遠一直**跑**。",
+      "words": [
+        60,
+        61,
+        62
+      ]
+    },
+    {
+      "type": "dialogue",
+      "en": "I **picked up** a **heavy** stick with both **hands**.",
+      "zh": "我用雙**手****撿起**一根**沉重**的木棍。",
+      "words": [
+        63,
+        64,
+        65
+      ]
+    },
+    {
+      "type": "dialogue",
+      "en": "The **wolf** **rushed** at me.",
+      "zh": "那隻**狼**朝我**衝**了過來。",
+      "words": [
+        49,
+        66
+      ]
+    },
+    {
+      "type": "battle",
+      "enemy": "Gray Wolf",
+      "enemyName": "灰狼",
+      "sprite": "gray-wolf.png",
+      "count": 1,
+      "hits": 2,
+      "hp": 15
+    },
+    {
+      "type": "dialogue",
+      "en": "I jumped to the side and swung the stick at its **head**.",
+      "zh": "我往旁邊一跳，揮棍打向牠的**頭**。",
+      "words": [
+        67
+      ]
+    },
+    {
+      "type": "system",
+      "title": "SYSTEM",
+      "en": "Critical hit! The wolf **lost** 15 HP.",
+      "zh": "爆擊！狼**失去**了 15 點生命值。",
+      "words": [
+        68
+      ]
+    },
+    {
+      "type": "dialogue",
+      "en": "The **wolf** **turned into** small lights and **disappeared**.",
+      "zh": "那隻**狼****變成**小小的光點，然後**消失**了。",
+      "words": [
+        49,
+        69,
+        70
+      ]
+    },
+    {
+      "type": "character",
+      "target": "enemy",
+      "visible": false
+    },
+    {
+      "type": "system",
+      "title": "SYSTEM",
+      "en": "Wolf defeated. EXP +10",
+      "zh": "擊敗狼。經驗值 +10",
+      "words": []
+    },
+    {
+      "type": "dialogue",
+      "en": "My heart was beating fast, but I **smiled**.",
+      "zh": "我的心跳得好快，但我**笑**了。",
+      "words": [
+        71
+      ]
+    },
+    {
+      "type": "dialogue",
+      "en": "Two more **wolves** **came** out of the **dark**. This **time**, I was not **afraid of** them.",
+      "zh": "又有兩隻**狼**從**黑暗**中**走**出來。這一**次**，我不再**怕**牠們了。",
+      "words": [
+        49,
+        15,
+        21,
+        76,
+        72
+      ]
+    },
+    {
+      "type": "battle",
+      "enemy": "Gray Wolf",
+      "enemyName": "灰狼",
+      "sprite": "gray-wolf.png",
+      "count": 2,
+      "hits": 2,
+      "hp": 15
+    },
+    {
+      "type": "dialogue",
+      "en": "I **avoided** their **bites** and **attacked** them one **at a time**.",
+      "zh": "我**避開**牠們的**撕咬**，**一次**一隻地**攻擊**牠們。",
+      "words": [
+        73,
+        74,
+        47,
+        75
+      ]
+    },
+    {
+      "type": "dialogue",
+      "en": "**Finally**, the **last** **wolf** **fell**.",
+      "zh": "**終於**，**最後**一隻**狼****倒**下了。",
+      "words": [
+        77,
+        78,
+        49,
+        79
+      ]
+    },
+    {
+      "type": "character",
+      "target": "enemy",
+      "visible": false
+    },
+    {
+      "type": "scene",
+      "id": "s4",
+      "title": "金光升級",
+      "background": "s4-level-up.png",
+      "hero": "tony-lin-sword.png",
+      "layout": "reward"
+    },
+    {
+      "type": "reward",
+      "level": 2,
+      "hp": 50,
+      "mp": 20,
+      "power": 5,
+      "equipment": "Iron Sword",
+      "effect": "level-up"
+    },
+    {
+      "type": "system",
+      "title": "SYSTEM",
+      "en": "Quest **complete**! Level Up! Level 1 → Level 2｜**Power** +2",
+      "zh": "任務**完成**！升級！等級 1 → 等級 2｜**力量** +2",
+      "words": [
+        80,
+        40
+      ]
+    },
+    {
+      "type": "dialogue",
+      "en": "A golden light **covered** my body, and I **felt** **energy** **run** through my **arms** and **legs**.",
+      "zh": "一道金光**覆蓋**住我的全身，我**感覺**到一股**能量**在我的**手臂**和**腿**裡**奔流**。",
+      "words": [
+        81,
+        10,
+        82,
+        62,
+        83,
+        84
+      ]
+    },
+    {
+      "type": "dialogue",
+      "en": "An iron sword appeared in my **hand**.",
+      "zh": "一把鐵劍出現在我的**手**中。",
+      "words": [
+        65
+      ]
+    },
+    {
+      "type": "dialogue",
+      "en": "In my old world, I was **always** the student at the bottom of the class.",
+      "zh": "在原本的世界裡，我**總是**班上吊車尾的學生。",
+      "words": [
+        85
+      ]
+    },
+    {
+      "type": "dialogue",
+      "en": "But here, I had an **opportunity** to **become** strong.",
+      "zh": "但在這裡，我有**機會****變**強。",
+      "words": [
+        86,
+        87
+      ]
+    },
+    {
+      "type": "dialogue",
+      "en": "I **raised** my new sword **toward** the **purple** sky and made a **promise**.",
+      "zh": "我把新的劍**舉**起，**朝向****紫色**的天空，立下了一個**承諾**。",
+      "words": [
+        88,
+        89,
+        28,
+        90
+      ]
+    },
+    {
+      "type": "dialogue",
+      "en": "\"I will **become** the strongest **player** in this world!\"",
+      "zh": "「我要**成為**這個世界上最強的**玩家**！」",
+      "words": [
+        87,
+        36
+      ]
+    },
+    {
+      "type": "end"
+    }
+  ]
+}

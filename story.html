@@ -1,0 +1,932 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#15152a">
+    <link rel="manifest" href="manifest.json">
+    <title>異世界單字連載 | Study</title>
+    <style>
+        :root { color-scheme: dark; --bg: #101020; --panel: #1a1b32; --line: #3c3f61; --gold: #fbd276; --text: #f6f2ff; --muted: #a8abc6; --cyan: #a2e8ff; }
+        * { box-sizing: border-box; }
+        [hidden] { display: none !important; }
+        body { margin: 0; background: radial-gradient(ellipse at 50% 0%, #302346, var(--bg) 60%); color: var(--text); font: 16px/1.5 system-ui, "Microsoft JhengHei", sans-serif; min-height: 100dvh; }
+        button, select, a { font: inherit; }
+        button, select, .button { border: 1px solid var(--line); border-radius: 7px; background: #272944; color: var(--text); padding: 9px 13px; cursor: pointer; text-decoration: none; }
+        button:hover, .button:hover, select:hover { border-color: var(--gold); background: #343653; }
+        button:focus-visible, a:focus-visible, select:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+        button:disabled { opacity: .45; cursor: default; }
+        .primary { background: var(--gold); color: #242030; font-weight: 800; border-color: #ffe9a5; }
+        .primary:hover { background: #ffe3a2; color: #242030; }
+        .wrap { max-width: 1200px; margin: auto; padding: 18px clamp(12px, 3vw, 30px) 28px; }
+        header { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 18px; }
+        .brand { display: flex; align-items: center; gap: 12px; }
+        .brand-icon { display: grid; place-items: center; width: 43px; height: 43px; font-size: 24px; border: 1px solid #896d54; background: #332d47; border-radius: 9px; }
+        .brand strong { display: block; color: var(--gold); font-size: 19px; letter-spacing: .06em; }
+        .brand small { color: var(--muted); letter-spacing: .08em; font-size: 11px; font-weight: 700; }
+        nav, .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+        nav .button, nav button { font-size: 14px; }
+        .layout { display: grid; grid-template-columns: minmax(0, 1fr) 278px; align-items: start; gap: 18px; }
+        .main { min-width: 0; }
+        .stage { position: relative; width: 100%; aspect-ratio: 3/2; isolation: isolate; overflow: hidden; background: #1d1938; border: 2px solid #696088; border-radius: 12px 12px 0 0; box-shadow: 0 10px 35px #08081080; }
+        .stage-bg { position: absolute; width: 100%; height: 100%; object-fit: cover; inset: 0; z-index: -2; }
+        .stage::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 45px #0d0c2b52; pointer-events: none; z-index: 2; }
+        .scene-label { position: absolute; left: 12px; top: 12px; font-size: clamp(11px, 1.5vw, 14px); background: #11132bd9; border: 1px solid #a0a1c573; border-radius: 5px; padding: 7px 10px; z-index: 4; }
+        .scene-label strong { color: var(--gold); margin-right: 8px; }
+        .sprite { position: absolute; object-fit: contain; image-rendering: pixelated; filter: drop-shadow(0 7px 6px #10102099); pointer-events: none; }
+        #hero { width: 30%; height: 59%; left: 35%; bottom: 9%; animation: idle 2.4s ease-in-out infinite; }
+        .battle-scene #hero { left: 9%; width: 32%; height: 64%; bottom: 8%; }
+        .reward-scene #hero { height: 69%; bottom: 11%; }
+        #enemy { width: 42%; height: 42%; right: 8%; bottom: 10%; animation: idle 1.7s ease-in-out infinite; }
+        .enemy-gauge { position: absolute; top: 17%; right: 7%; width: 35%; padding: 8px 10px; background: #121426df; border: 1px solid #a8a2bc85; border-radius: 6px; font-size: clamp(10px, 1.5vw, 14px); z-index: 3; }
+        .enemy-gauge > div:first-child { display: flex; justify-content: space-between; gap: 4px; }
+        .bar { height: 7px; background: #0c0e20; border: 1px solid #5d617e; overflow: hidden; margin-top: 6px; border-radius: 3px; }
+        .bar > i { display: block; height: 100%; background: linear-gradient(90deg, #62c79a, #b7ed85); transition: width .25s; }
+        .enemy-gauge .bar > i { background: linear-gradient(90deg, #f87680, #fbc18a); }
+        .flash { position: absolute; inset: 0; pointer-events: none; opacity: 0; z-index: 5; }
+        .flash.lightning { background: #f3eaff; animation: flash .7s ease-out; }
+        .flash.level-up { background: radial-gradient(ellipse at center, #fffdb3, #fbd27666, transparent 65%); animation: flash 1.4s ease-out; }
+        .damage { position: absolute; z-index: 6; font: 900 clamp(24px, 5vw, 52px)/1 monospace; color: #ffe6b3; text-shadow: 2px 3px #2a111e, -2px -1px #2a111e; top: 45%; right: 24%; pointer-events: none; animation: damage .8s both; }
+        .damage.hero-damage { right: auto; left: 22%; color: #ff99a1; }
+        #hero.attack { animation: attack .65s ease-in-out; }
+        #enemy.counter { animation: counter .65s ease-in-out; }
+        .sprite.hit { animation: hit .55s steps(4); }
+        #enemy.defeated { animation: fade-out .65s forwards; }
+        @keyframes idle { 50% { transform: translateY(-2.5%); } }
+        @keyframes flash { 0%, 30% { opacity: .9; } 60% { opacity: .25; } 100% { opacity: 0; } }
+        @keyframes attack { 45% { transform: translateX(80%) rotate(7deg); } }
+        @keyframes counter { 45% { transform: translateX(-70%); } }
+        @keyframes hit { 50% { filter: brightness(3); opacity: .45; } }
+        @keyframes damage { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-80%); } }
+        @keyframes fade-out { to { opacity: 0; transform: translateY(-15%) scale(.7); filter: brightness(2); } }
+        .dialogue { background: linear-gradient(145deg, #232640, #171a31); border: 2px solid #696088; border-top: 0; padding: 18px clamp(13px, 2.5vw, 24px); border-radius: 0 0 12px 12px; min-height: 142px; }
+        .dialogue.system { background: linear-gradient(145deg, #172f4b, #162039); box-shadow: inset 0 0 18px #70caff22; }
+        .dialogue-tag { color: var(--gold); font-size: 12px; font-weight: 800; letter-spacing: .14em; margin-bottom: 8px; text-transform: uppercase; }
+        .dialogue.system .dialogue-tag { color: var(--cyan); }
+        .en { color: #c5c5d5; font-size: clamp(19px, 2.5vw, 25px); line-height: 1.6; overflow-wrap: anywhere; }
+        .zh { color: #d2d3e6; font-size: clamp(15px, 1.7vw, 18px); margin-top: 8px; line-height: 1.65; overflow-wrap: anywhere; }
+        .zh strong { color: #fff; font-weight: 750; }
+        .word { display: inline; padding: 0; margin: 0; background: transparent; border: 0; border-radius: 3px; font: inherit; color: inherit; cursor: pointer; text-align: inherit; }
+        .word.known { color: #fff; font-weight: 750; }
+        .word:hover { background: #5c5172; }
+        .reading-word.is-speaking { background: #ffdf55; color: #191919; border-radius: 3px; }
+        .controls { justify-content: space-between; margin-top: 12px; }
+        .controls-group { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+        .controls button { min-width: 42px; }
+        .controls select { font-size: 13px; }
+        .display-option { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--muted); cursor: pointer; }
+        .display-option input { accent-color: var(--gold); }
+        .aside { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+        .panel { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 15px; }
+        .panel h2 { font-size: 16px; margin: 0 0 10px; color: var(--gold); }
+        .chapter-label { color: var(--gold); font: 800 12px/1.4 monospace; letter-spacing: .16em; }
+        h1 { font-size: 21px; margin: 8px 0; line-height: 1.4; }
+        .english-title { font-size: 13px; color: var(--muted); margin: 0 0 15px; }
+        .progress-label { display: flex; justify-content: space-between; color: var(--muted); font-size: 13px; }
+        .progress > i { background: var(--gold); }
+        .stats-title { display: flex; justify-content: space-between; align-items: center; font-weight: 700; gap: 8px; }
+        .level { color: var(--gold); border: 1px solid #65563c; background: #342d36; padding: 3px 7px; border-radius: 4px; font: 800 14px monospace; }
+        .stat { margin-top: 12px; font-size: 12px; color: var(--muted); }
+        .stat .values { display: flex; justify-content: space-between; }
+        .stat.mp .bar > i { background: #7caeff; }
+        .attributes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; font-size: 13px; }
+        .attributes span { color: var(--muted); display: block; font-size: 11px; }
+        .scene-list { display: grid; gap: 6px; }
+        .scene-list button { text-align: left; font-size: 13px; width: 100%; display: flex; align-items: center; gap: 8px; padding: 9px; }
+        .scene-list button.active { border-color: var(--gold); color: var(--gold); }
+        .scene-list button small { color: var(--muted); font: 11px monospace; }
+        .battle-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--gold); }
+        .question { margin: 8px 0 10px; font-size: clamp(20px, 2.8vw, 27px); font-weight: 750; }
+        .question small { color: var(--muted); font-size: 14px; font-weight: 400; }
+        .options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+        .option { display: flex; align-items: center; gap: 10px; text-align: left; font-size: 17px; padding: 11px 12px; min-width: 0; overflow-wrap: anywhere; }
+        .option .letter { display: grid; place-items: center; flex: 0 0 25px; height: 25px; background: #15172c; border: 1px solid #575b82; border-radius: 4px; color: #c4bfdc; font: 700 13px monospace; }
+        .option.correct { background: #245340; border-color: #83d9a0; opacity: 1; }
+        .option.wrong { background: #643846; border-color: #ff9a9e; opacity: 1; }
+        .feedback { margin-top: 10px; color: #dce6f7; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .summary h2 { color: var(--gold); margin: 0 0 8px; }
+        .summary p { color: var(--muted); }
+        .summary-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+        .status-note { color: var(--muted); margin: 10px 0 0; font-size: 12px; }
+        dialog { color: var(--text); border: 1px solid #77718e; border-radius: 12px; background: #20223a; padding: 0; width: min(600px, calc(100vw - 24px)); max-height: 85dvh; box-shadow: 0 18px 80px #000a; }
+        dialog::backdrop { background: #080913bc; }
+        .modal-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 18px; background: #272945; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 3; }
+        .modal-header h2 { margin: 0; color: var(--gold); font-size: 18px; }
+        .modal-header button { font-size: 20px; padding: 3px 10px; }
+        .modal-body { padding: 16px 18px; overflow-wrap: anywhere; }
+        .word-title { font-size: 28px; color: var(--gold); font-weight: 800; margin: 0; }
+        .word-detail { color: var(--muted); margin: 6px 0; }
+        .word-meaning { margin: 13px 0; font-size: 20px; }
+        .word-source { color: var(--muted); font-size: 13px; }
+        .history-item, .review-item { padding: 12px 0; border-bottom: 1px solid var(--line); }
+        .history-item .en { font-size: 17px; }
+        .history-item .zh { font-size: 14px; margin-top: 3px; }
+        .history-scene { color: var(--cyan); margin: 15px 0 0; font-size: 15px; }
+        .review-item { display: flex; gap: 10px; justify-content: space-between; align-items: center; }
+        .review-item .word { font-size: 18px; text-align: left; }
+        .review-item small { display: block; color: var(--muted); }
+        .review-filter { display: flex; gap: 8px; margin-bottom: 8px; position: sticky; top: 65px; background: #20223a; padding: 3px 0; z-index: 2; }
+        .chapter-card { display: grid; grid-template-columns: 112px 1fr; gap: 12px; padding: 10px; text-align: left; width: 100%; margin-bottom: 10px; }
+        .chapter-card img { width: 100%; aspect-ratio: 3/2; object-fit: cover; border-radius: 4px; }
+        .chapter-card strong, .chapter-card small { display: block; }
+        .chapter-card small { color: var(--muted); margin-top: 5px; }
+        .empty { text-align: center; padding: 20px 0; color: var(--muted); }
+        @media (min-width: 821px) { .stage { max-height: 52vh; } }
+        @media (max-width: 820px) {
+            .layout { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+            .aside { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+            .scenes { grid-column: 1 / -1; }
+            .scene-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 470px) {
+            .wrap { padding: 10px 9px 20px; }
+            header { gap: 8px; margin-bottom: 10px; }
+            .brand-icon { width: 36px; height: 36px; font-size: 19px; }
+            .brand strong { font-size: 16px; }
+            nav { gap: 5px; }
+            nav .button, nav button { padding: 7px 9px; font-size: 12px; }
+            .dialogue { min-height: 128px; padding: 12px; }
+            .controls { gap: 8px; }
+            .controls-group { gap: 5px; }
+            .controls button, .controls select { padding: 8px; }
+            .panel { padding: 11px; }
+            h1 { font-size: 17px; }
+            .option { font-size: 15px; padding: 9px; gap: 7px; }
+            .option .letter { flex-basis: 20px; height: 22px; }
+        }
+        @media (orientation: landscape) and (max-height: 600px) and (max-width: 1000px) {
+            .layout { grid-template-columns: minmax(0, 1fr) 220px; }
+            .aside { display: flex; }
+            .stage { max-height: 58vh; }
+        }
+        @media (prefers-reduced-motion: reduce) { .sprite, .flash, .damage { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <header>
+        <div class="brand"><span class="brand-icon" aria-hidden="true">⚔</span><div><strong>異世界單字連載</strong><small>STORY QUEST</small></div></div>
+        <nav aria-label="故事操作">
+            <a class="button" href="index.html">← 主頁</a>
+            <button id="chaptersButton">章節</button>
+            <button id="historyButton">劇情紀錄</button>
+            <button id="reviewButton">單字複習</button>
+        </nav>
+    </header>
+    <div class="layout" id="game" hidden>
+        <main class="main">
+            <div class="stage" id="stage">
+                <img class="stage-bg" id="background" alt="">
+                <div class="scene-label"><strong id="sceneNumber"></strong><span id="sceneTitle"></span></div>
+                <img class="sprite" id="hero" alt="林庭宇">
+                <img class="sprite" id="enemy" alt="" hidden>
+                <div class="enemy-gauge" id="enemyGauge" hidden>
+                    <div><strong id="enemyName"></strong><span id="enemyHp"></span></div><div class="bar"><i id="enemyBar"></i></div>
+                </div>
+                <div class="flash" id="flash"></div>
+            </div>
+            <section class="dialogue" id="dialoguePanel" aria-label="劇情字幕">
+                <div id="narration">
+                    <div class="dialogue-tag" id="speaker">Tony Lin · 林庭宇</div>
+                    <div class="en" id="english"></div>
+                    <div class="zh" id="chinese"></div>
+                </div>
+                <div id="battlePanel" hidden>
+                    <div class="battle-heading"><strong>⚔ BATTLE · 單字戰鬥</strong><span id="battleProgress"></span></div>
+                    <div class="question" id="question"></div>
+                    <div class="options" id="options"></div>
+                    <div class="feedback" id="feedback" aria-live="polite"></div>
+                </div>
+                <div class="summary" id="summary" hidden>
+                    <h2>QUEST COMPLETE!</h2>
+                    <p id="summaryText"></p>
+                    <div class="summary-actions"><button class="primary" id="summaryReview">複習本章單字</button><button id="summaryReplay">重播本章</button><button id="nextChapter">下一章</button></div>
+                </div>
+            </section>
+            <div class="controls" aria-label="播放控制">
+                <div class="controls-group"><button id="previousButton" aria-label="上一句">◀</button><button class="primary" id="playButton">▶ 開始播放</button><button id="nextButton" aria-label="下一句">▶</button><button id="speakButton" aria-label="重聽本句">🔊</button></div>
+                <div class="controls-group">
+                    <label for="language" class="status-note" style="margin:0">朗讀</label><select id="language"><option value="en">英文</option><option value="both">英文＋中文</option></select>
+                    <label for="readingRate" class="status-note" style="margin:0">讀速</label><select id="readingRate"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+                    <label class="display-option"><input type="checkbox" id="showChinese">顯示中文</label>
+                </div>
+            </div>
+            <p id="statusNote" class="status-note" aria-live="polite">點擊播放開始冒險。點擊英文可查閱單字。</p>
+        </main>
+        <aside class="aside">
+            <section class="panel">
+                <div class="chapter-label" id="chapterNumber"></div>
+                <h1 id="chapterTitle"></h1><p class="english-title" id="englishTitle"></p>
+                <div class="progress-label"><span>閱讀進度</span><span id="progressText">0%</span></div><div class="bar progress"><i id="progressBar" style="width:0"></i></div>
+            </section>
+            <section class="panel">
+                <div class="stats-title"><span>Tony Lin · 林庭宇</span><span class="level" id="level">LV.1</span></div>
+                <div class="stat"><div class="values"><span>HP · 生命</span><strong id="hp">50/50</strong></div><div class="bar"><i id="hpBar" style="width:100%"></i></div></div>
+                <div class="stat mp"><div class="values"><span>MP · 魔力</span><strong id="mp">20/20</strong></div><div class="bar"><i style="width:100%"></i></div></div>
+                <div class="attributes"><div><span>POWER</span><strong id="power">3</strong></div><div><span>裝備</span><strong id="equipment">無</strong></div><div><span>已答對</span><strong id="rightCount">0</strong></div><div><span>答錯</span><strong id="wrongCount">0</strong></div></div>
+            </section>
+            <section class="panel scenes"><h2>場景</h2><div class="scene-list" id="sceneList"></div></section>
+        </aside>
+    </div>
+    <p id="loading" class="empty" role="status">正在載入故事…</p>
+</div>
+<dialog id="chaptersDialog"><div class="modal-header"><h2>章節目錄</h2><button data-close aria-label="關閉">×</button></div><div class="modal-body" id="chaptersList"></div></dialog>
+<dialog id="historyDialog"><div class="modal-header"><h2>劇情紀錄</h2><button data-close aria-label="關閉">×</button></div><div class="modal-body" id="historyList"></div></dialog>
+<dialog id="reviewDialog"><div class="modal-header"><h2>本章單字複習</h2><button data-close aria-label="關閉">×</button></div><div class="modal-body"><div class="review-filter"><button id="allWords" class="primary">已讀單字</button><button id="wrongWords">錯題單字</button></div><div id="reviewList"></div></div></dialog>
+<dialog id="wordDialog"><div class="modal-header"><h2>單字</h2><button data-close aria-label="關閉">×</button></div><div class="modal-body"><p class="word-title" id="wordTitle"></p><p class="word-detail" id="wordDetail"></p><p class="word-meaning" id="wordMeaning"></p><p id="wordContext"></p><p class="word-source" id="wordSource"></p><button id="wordSpeak">🔊 發音</button></div></dialog>
+<script>
+    const $ = id => document.getElementById(id);
+    const STORAGE_KEY = 'story';
+    const asset = (folder, name) => `story/assets/${folder}/${name}`;
+    const clearMarkup = text => text.replace(/\*\*/g, '');
+    const wait = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
+    const getJSON = async url => {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error(`無法載入 ${url}`);
+        return response.json();
+    };
+    function readStorage(key) {
+        try { const value = JSON.parse(localStorage.getItem(key) || '{}'); return value && typeof value === 'object' && !Array.isArray(value) ? value : {}; }
+        catch { return {}; }
+    }
+    let storage = readStorage(STORAGE_KEY);
+    storage.chapters ||= {};
+    storage.language ||= 'en';
+    const readingRates = [.5, .75, 1, 1.25, 1.5, 2];
+    if (!readingRates.includes(storage.readingRate)) {
+        const defaultRate = Number(readStorage('setting').pronunciationRate) || 1;
+        storage.readingRate = readingRates.reduce((closest, rate) => Math.abs(rate - defaultRate) < Math.abs(closest - defaultRate) ? rate : closest, 1);
+    }
+    storage.showChinese = storage.showChinese !== false;
+    let catalogue = [], chapter, record, words, sceneIndices = [];
+    let playing = false, playbackToken = 0, answering = false, selectedWord = null;
+    let readingToken = null, finishSpeech = null;
+    const readingPaces = new Map();
+
+    function save() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(storage)); }
+        catch { $('statusNote').textContent = '目前無法儲存閱讀進度。'; }
+    }
+    function current() { return chapter.events[record.cursor]; }
+    function isLine(event) { return event.type === 'dialogue' || event.type === 'system'; }
+    function isStop(event) { return isLine(event) || event.type === 'battle' || event.type === 'end'; }
+    function getRecord(id) {
+        return storage.chapters[id] ||= { cursor: 0, maxCursor: 0, completed: false, passedBattles: [], battle: null, answers: {}, right: 0, wrong: 0 };
+    }
+    function unlocked(index) {
+        return catalogue.slice(0, index).every(item => storage.chapters[item.id]?.completed);
+    }
+    function stopSpeech() {
+        finishSpeech?.();
+        window.speechSynthesis?.cancel();
+    }
+    function pause() {
+        if (playing) $('statusNote').textContent = '已暫停，點擊播放繼續劇情。';
+        playing = false;
+        playbackToken++;
+        stopSpeech();
+        updateControls();
+    }
+    function updateControls() {
+        if (!chapter) return;
+        const event = current();
+        const locked = !isLine(event);
+        $('playButton').disabled = locked;
+        $('previousButton').disabled = locked || !chapter.events.slice(0, record.cursor).some(isLine);
+        $('nextButton').disabled = locked;
+        $('speakButton').disabled = locked;
+        $('playButton').textContent = playing ? 'Ⅱ 暫停' : '▶ 播放';
+    }
+    function estimatedWordWeight(text, words, index, lang) {
+        const word = words[index];
+        const length = Array.from(word.textContent).length;
+        const end = index + 1 < words.length ? Number(words[index + 1].dataset.start) : text.length;
+        const punctuation = text.slice(Number(word.dataset.end), end);
+        const pause = /[.!?。！？]/.test(punctuation) ? .8 : /[,;:，、；：]/.test(punctuation) ? .45 : 0;
+        return (lang.startsWith('zh') ? Math.max(1, length) : .7 + length * .15) + pause;
+    }
+    function speak(text, lang = 'en-US', container = null) {
+        const settings = readStorage('setting');
+        const rate = storage.readingRate;
+        const duration = lang.startsWith('zh') ? text.length * 210 : text.split(/\s+/).length * 390;
+        if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return wait(Math.max(1000, duration / rate));
+        return new Promise(resolve => {
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = lang.startsWith('en') && settings.pronunciationLang?.startsWith('en') ? settings.pronunciationLang : lang;
+            utterance.rate = rate;
+            const words = Array.from(container?.querySelectorAll('.reading-word') || []);
+            // Local voices can provide word boundaries while keeping the full sentence intact.
+            const localVoices = (speechSynthesis.getVoices?.() || []).filter(voice => voice.localService);
+            const matchingVoices = localVoices.filter(voice => voice.lang.toLowerCase() === utterance.lang.toLowerCase());
+            const englishVoices = words.length && utterance.lang.startsWith('en') ? localVoices.filter(voice => voice.lang.toLowerCase().startsWith('en')) : [];
+            const candidates = matchingVoices.length ? matchingVoices : englishVoices;
+            const voice = candidates.find(voice => voice.default) || candidates[0];
+            if (voice) {
+                utterance.voice = voice;
+                utterance.lang = voice.lang;
+            }
+            const paceKey = `${utterance.lang}:${voice?.voiceURI || 'default'}:${rate}`;
+            const pace = readingPaces.get(paceKey) ?? (lang.startsWith('zh') ? 155 : 185) / rate;
+            let totalWeight = 0;
+            const offsets = words.map((word, index) => {
+                const offset = totalWeight;
+                totalWeight += estimatedWordWeight(text, words, index, lang);
+                return offset;
+            });
+            let timer, estimateTimer, startedAt = null, activeIndex = -1, finished = false, hasWordBoundaries = false;
+            function highlight(index) {
+                words[activeIndex]?.classList.remove('is-speaking');
+                activeIndex = index;
+                words[index]?.classList.add('is-speaking');
+            }
+            function estimate() {
+                if (finished || hasWordBoundaries || startedAt === null || !words.length) return;
+                const elapsed = performance.now() - startedAt;
+                let index = 0;
+                while (index + 1 < offsets.length && offsets[index + 1] * pace <= elapsed) index++;
+                highlight(index);
+                if (index + 1 < offsets.length) estimateTimer = setTimeout(estimate, Math.max(1, offsets[index + 1] * pace - elapsed));
+            }
+            function finish(success = false) {
+                if (finished) return;
+                finished = true;
+                clearTimeout(timer);
+                clearTimeout(estimateTimer);
+                highlight(-1);
+                if (success && startedAt !== null && words.length >= 3) {
+                    const observedPace = (performance.now() - startedAt) / totalWeight;
+                    if (observedPace * rate >= 30 && observedPace * rate <= 2000) {
+                        const previous = readingPaces.get(paceKey);
+                        readingPaces.set(paceKey, previous === undefined ? observedPace : previous * .35 + observedPace * .65);
+                    }
+                }
+                if (finishSpeech === finish) finishSpeech = null;
+                resolve(success);
+            }
+            finishSpeech = finish;
+            timer = setTimeout(() => { finish(); speechSynthesis.cancel(); }, Math.max(6000, duration / rate * 2 + 1400, totalWeight * pace * 3 + 3000));
+            utterance.onstart = () => {
+                if (finished) return;
+                startedAt = performance.now();
+                estimate();
+            };
+            utterance.onboundary = event => {
+                if (finished || event.name === 'sentence') return;
+                const index = words.findIndex(word => Number(word.dataset.end) > event.charIndex);
+                if (index < 0) return;
+                if (index > 0) {
+                    hasWordBoundaries = true;
+                    clearTimeout(estimateTimer);
+                }
+                highlight(index);
+            };
+            utterance.onend = () => finish(true);
+            function speechFailed() {
+                clearTimeout(estimateTimer);
+                highlight(-1);
+                clearTimeout(timer);
+                timer = setTimeout(finish, Math.max(800, duration / rate));
+            }
+            utterance.onerror = event => {
+                if (finished) return;
+                if (event.error === 'canceled' || event.error === 'interrupted') finish();
+                else speechFailed();
+            };
+            try { speechSynthesis.speak(utterance); } catch { speechFailed(); }
+        });
+    }
+    async function readLine(event, token) {
+        readingToken = token;
+        try {
+            await speak(clearMarkup(event.en), 'en-US', $('english'));
+            if (token !== playbackToken) return;
+            if (storage.language === 'both') await speak(clearMarkup(event.zh), 'zh-TW', $('chinese'));
+        } finally {
+            if (readingToken === token) readingToken = null;
+        }
+    }
+    async function playCurrent() {
+        if (!playing || !isLine(current())) return;
+        const token = ++playbackToken;
+        await readLine(current(), token);
+        await wait(1000);
+        if (playing && token === playbackToken) advance();
+    }
+    function togglePlay() {
+        if (playing) pause();
+        else if (isLine(current())) {
+            stopSpeech();
+            playing = true;
+            $('statusNote').textContent = '自動朗讀中，點擊單字可暫停查閱。';
+            updateControls();
+            playCurrent();
+        }
+    }
+    function flash(effect) {
+        const element = $('flash');
+        element.className = 'flash';
+        void element.offsetWidth;
+        element.classList.add(effect);
+    }
+    function normalizeWord(text) { return text.trim().toLowerCase(); }
+    function copyWord(keyword) {
+        function fallback() {
+            const holder = document.createElement('textarea');
+            holder.value = keyword;
+            holder.style.position = 'fixed';
+            holder.style.opacity = '0';
+            (Array.from(document.querySelectorAll('dialog[open]')).at(-1) || document.body).append(holder);
+            holder.select();
+            try { document.execCommand('copy'); } catch { /* URL still carries the word. */ }
+            holder.remove();
+        }
+        if (navigator.clipboard?.writeText) navigator.clipboard.writeText(keyword).catch(fallback);
+        else fallback();
+    }
+    function translate(text) {
+        pause();
+        const keyword = text.trim();
+        copyWord(keyword);
+        const url = `https://translate.google.com/?sl=en&tl=zh-TW&text=${encodeURIComponent(keyword)}&op=translate`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+        $('statusNote').textContent = `已開啟 Google 翻譯：${keyword}`;
+    }
+    function openWord(id, surface) {
+        const word = words.get(id);
+        if (!word) return translate(surface);
+        pause();
+        selectedWord = surface || word.word;
+        $('wordTitle').textContent = selectedWord;
+        $('wordDetail').textContent = `${selectedWord.toLowerCase() === word.word.toLowerCase() ? '' : `${word.word} · `}${word.phonetic || ''} ${word.partOfSpeech || ''}`;
+        $('wordMeaning').textContent = word.meaning;
+        $('wordContext').textContent = word.context || '';
+        $('wordSource').textContent = `${word.sheet} · ${word.tag}`;
+        if (!$('wordDialog').open) $('wordDialog').showModal();
+        speak(selectedWord);
+    }
+    function wordButton(text, id) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = `word${id ? ' known' : ''}`;
+        button.textContent = text;
+        button.title = id ? '發音與詞義' : 'Google 翻譯';
+        button.addEventListener('click', () => id ? openWord(id, text) : translate(text));
+        return button;
+    }
+    const chineseSegmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter('zh-TW', { granularity: 'word' }) : null;
+    function appendReadingWords(container, text, offset, lang, clickable = false) {
+        const pattern = lang === 'zh' ? /[\p{L}\p{N}]|[^\p{L}\p{N}]+/gu : /[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*|[^\p{L}\p{N}]+/gu;
+        const segments = lang === 'zh' && chineseSegmenter ? chineseSegmenter.segment(text) : Array.from(text.matchAll(pattern), match => ({ segment: match[0], index: match.index, isWordLike: /^[\p{L}\p{N}]/u.test(match[0]) }));
+        for (const { segment, index, isWordLike } of segments) {
+            if (!isWordLike) {
+                container.append(document.createTextNode(segment));
+                continue;
+            }
+            const span = document.createElement('span');
+            span.className = 'reading-word';
+            span.textContent = segment;
+            span.dataset.start = offset + index;
+            span.dataset.end = offset + index + segment.length;
+            if (clickable && /^[A-Za-z]/.test(segment)) {
+                const button = wordButton(segment);
+                button.replaceChildren(span);
+                container.append(button);
+            } else container.append(span);
+        }
+    }
+    function renderEnglish(container, event) {
+        container.replaceChildren();
+        let wordIndex = 0, offset = 0;
+        for (const [index, segment] of event.en.split('**').entries()) {
+            if (index % 2) {
+                const button = wordButton(segment, event.words[wordIndex++]);
+                button.replaceChildren();
+                appendReadingWords(button, segment, offset, 'en');
+                container.append(button);
+            } else appendReadingWords(container, segment, offset, 'en', true);
+            offset += segment.length;
+        }
+    }
+    function renderChinese(container, text) {
+        container.replaceChildren();
+        let offset = 0;
+        text.split('**').forEach((part, index) => {
+            if (index % 2) {
+                const highlight = document.createElement('strong');
+                appendReadingWords(highlight, part, offset, 'zh');
+                container.append(highlight);
+            } else appendReadingWords(container, part, offset, 'zh');
+            offset += part.length;
+        });
+    }
+    function renderStage() {
+        let scene, enemyVisible = false, enemySprite = '', enemyName = '';
+        let status = { ...chapter.initialStatus };
+        for (let i = 0; i <= record.cursor; i++) {
+            const event = chapter.events[i];
+            if (event.type === 'scene') { scene = event; enemyVisible = false; }
+            if (event.type === 'character' && event.target === 'enemy') {
+                enemyVisible = event.visible;
+                if (event.sprite) { enemySprite = event.sprite; enemyName = event.name || ''; }
+            }
+            if (event.type === 'battle') {
+                enemyVisible = i === record.cursor && !record.passedBattles.includes(i);
+                enemySprite = event.sprite;
+                enemyName = event.enemyName;
+            }
+            if (event.type === 'reward') status = { ...status, ...event };
+        }
+        if (scene) {
+            $('stage').className = `stage scene-${scene.id}${scene.layout ? ` ${scene.layout}-scene` : ''}`;
+            $('sceneNumber').textContent = scene.id.toUpperCase();
+            $('sceneTitle').textContent = scene.title;
+            const backdrop = asset('backgrounds', scene.background);
+            const hero = asset('characters', scene.hero);
+            if ($('background').getAttribute('src') !== backdrop) $('background').src = backdrop;
+            if ($('hero').getAttribute('src') !== hero) $('hero').src = hero;
+            $('background').alt = scene.title;
+        }
+        $('enemy').hidden = !enemyVisible;
+        if (enemyVisible && enemySprite) { $('enemy').src = asset('characters', enemySprite); $('enemy').alt = enemyName; }
+        $('enemyGauge').hidden = current().type !== 'battle' || !enemyVisible;
+        $('level').textContent = `LV.${status.level}`;
+        $('hp').textContent = `${status.hp}/${chapter.initialStatus.hp}`;
+        $('hpBar').style.width = `${100 * status.hp / chapter.initialStatus.hp}%`;
+        $('mp').textContent = `${status.mp}/${chapter.initialStatus.mp}`;
+        $('power').textContent = status.power;
+        $('equipment').textContent = status.equipment === 'None' ? '無' : status.equipment;
+        $('rightCount').textContent = record.right;
+        $('wrongCount').textContent = record.wrong;
+        const progress = Math.round(100 * record.cursor / (chapter.events.length - 1));
+        $('progressText').textContent = `${progress}%`;
+        $('progressBar').style.width = `${progress}%`;
+        for (const button of $('sceneList').children) {
+            button.classList.toggle('active', button.dataset.scene === scene?.id);
+            button.disabled = !record.completed;
+        }
+    }
+    function seenIds(index) {
+        return [...new Set(chapter.events.slice(0, index + 1).flatMap(event => event.words || []))];
+    }
+    function shuffle(list) {
+        const shuffled = [...list];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        return shuffled;
+    }
+    function questionMeaning(word) {
+        return word.context?.startsWith('本文義：') ? word.context.slice('本文義：'.length) : word.meaning;
+    }
+    function newQuestion(battle) {
+        const pool = seenIds(record.cursor - 1);
+        if (pool.length < 4) throw new Error('戰鬥前至少需要閱讀四個單字');
+        const remaining = pool.filter(id => !battle.used.includes(id));
+        if (!remaining.length) battle.used = [];
+        const id = shuffle(remaining.length ? remaining : pool)[0];
+        const correct = words.get(id);
+        const alternatives = shuffle(pool.filter(other => other !== id && normalizeWord(words.get(other).word) !== normalizeWord(correct.word) && questionMeaning(words.get(other)) !== questionMeaning(correct)));
+        const options = [id];
+        const labels = new Set([normalizeWord(correct.word)]);
+        for (const option of alternatives) {
+            const label = normalizeWord(words.get(option).word);
+            if (!labels.has(label)) { options.push(option); labels.add(label); }
+            if (options.length === 4) break;
+        }
+        if (options.length !== 4) throw new Error('已閱讀單字不足以建立四個選項');
+        battle.used.push(id);
+        battle.question = { id, options: shuffle(options) };
+    }
+    function renderBattle() {
+        const event = current();
+        if (!record.battle || record.battle.index !== record.cursor) {
+            record.battle = { index: record.cursor, wave: 0, hits: 0, used: [], question: null };
+        }
+        const battle = record.battle;
+        if (!battle.question) newQuestion(battle);
+        const hp = Math.ceil(event.hp * (event.hits - battle.hits) / event.hits);
+        $('enemy').src = asset('characters', event.sprite);
+        $('enemy').hidden = false;
+        $('enemyGauge').hidden = false;
+        $('enemyName').textContent = `${event.enemyName} ${battle.wave + 1}/${event.count}`;
+        $('enemyHp').textContent = `${hp}/${event.hp}`;
+        $('enemyBar').style.width = `${100 * hp / event.hp}%`;
+        $('battleProgress').textContent = `怪物 ${battle.wave + 1}/${event.count} · ${battle.hits}/${event.hits} 次攻擊`;
+        const correct = words.get(battle.question.id);
+        $('question').textContent = questionMeaning(correct);
+        if (correct.partOfSpeech) {
+            const small = document.createElement('small');
+            small.textContent = ` (${correct.partOfSpeech})`;
+            $('question').append(small);
+        }
+        $('options').replaceChildren();
+        $('feedback').replaceChildren();
+        $('dialoguePanel').classList.remove('system');
+        battle.question.options.forEach((id, index) => {
+            const button = document.createElement('button');
+            button.className = 'option';
+            button.dataset.id = id;
+            const letter = document.createElement('span');
+            letter.className = 'letter';
+            letter.textContent = 'ABCD'[index];
+            button.append(letter, document.createTextNode(words.get(id).word));
+            button.onclick = () => answer(id);
+            $('options').append(button);
+        });
+        answering = false;
+        save();
+    }
+    function animate(element, className) {
+        element.classList.remove(className);
+        void element.offsetWidth;
+        element.classList.add(className);
+        setTimeout(() => element.classList.remove(className), 700);
+    }
+    function damage(text, onHero = false) {
+        const node = document.createElement('div');
+        node.className = `damage${onHero ? ' hero-damage' : ''}`;
+        node.textContent = text;
+        $('stage').append(node);
+        setTimeout(() => node.remove(), 850);
+    }
+    async function answer(id) {
+        if (answering || current().type !== 'battle') return;
+        answering = true;
+        const event = current(), battle = record.battle, question = battle.question;
+        const activeRecord = record;
+        const correct = id === question.id;
+        const stats = record.answers[question.id] ||= { right: 0, wrong: 0 };
+        stats[correct ? 'right' : 'wrong']++;
+        record[correct ? 'right' : 'wrong']++;
+        for (const button of $('options').children) {
+            button.disabled = true;
+            if (Number(button.dataset.id) === question.id) button.classList.add('correct');
+            if (!correct && Number(button.dataset.id) === id) button.classList.add('wrong');
+        }
+        const word = words.get(question.id);
+        const feedback = document.createElement('span');
+        $('feedback').append(feedback);
+        battle.question = null;
+        if (!correct) {
+            animate($('enemy'), 'counter');
+            animate($('hero'), 'hit');
+            damage('受擊', true);
+            feedback.textContent = `正確答案：${word.word} · ${questionMeaning(word)}`;
+            const next = document.createElement('button');
+            next.textContent = '下一題 →';
+            next.className = 'primary';
+            next.onclick = () => { stopSpeech(); renderBattle(); };
+            $('feedback').append(next);
+            $('wrongCount').textContent = record.wrong;
+            save();
+            stopSpeech();
+            speak(word.word);
+            return;
+        }
+        const oldHp = Math.ceil(event.hp * (event.hits - battle.hits) / event.hits);
+        battle.hits++;
+        const hp = Math.ceil(event.hp * (event.hits - battle.hits) / event.hits);
+        const defeated = battle.hits >= event.hits;
+        animate($('hero'), 'attack');
+        animate($('enemy'), 'hit');
+        damage(`-${oldHp - hp}`);
+        $('enemyHp').textContent = `${hp}/${event.hp}`;
+        $('enemyBar').style.width = `${100 * hp / event.hp}%`;
+        $('rightCount').textContent = record.right;
+        feedback.textContent = defeated ? `擊敗${event.enemyName}！ EXP +${event.exp ?? 10}` : `答對了！ ${word.word}，攻擊命中！`;
+        if (defeated) { battle.wave++; battle.hits = 0; }
+        const complete = battle.wave >= event.count;
+        if (complete) {
+            record.passedBattles.push(record.cursor);
+            record.battle = null;
+        }
+        save();
+        await wait(650);
+        if (record !== activeRecord || current() !== event) return;
+        if (defeated) { animate($('enemy'), 'defeated'); await wait(650); }
+        if (record !== activeRecord || current() !== event) return;
+        $('enemy').classList.remove('defeated');
+        if (complete) {
+            playing = !document.hidden;
+            advance();
+        } else renderBattle();
+    }
+    function renderSummary() {
+        record.completed = true;
+        const total = record.right + record.wrong;
+        $('summaryText').textContent = `等級提升至 ${$('level').textContent}，取得 ${$('equipment').textContent}。本章 ${chapter.vocabulary.length} 個單字，戰鬥答對率 ${total ? Math.round(100 * record.right / total) : 0}%。`;
+        const index = catalogue.findIndex(item => item.id === chapter.id);
+        $('nextChapter').disabled = !catalogue[index + 1];
+        $('nextChapter').textContent = catalogue[index + 1] ? '下一章 →' : '下一章（待更新）';
+        save();
+        renderStage();
+    }
+    function render() {
+        renderStage();
+        const event = current();
+        $('narration').hidden = !isLine(event);
+        $('battlePanel').hidden = event.type !== 'battle';
+        $('summary').hidden = event.type !== 'end';
+        $('dialoguePanel').classList.toggle('system', event.type === 'system');
+        if (isLine(event)) {
+            $('speaker').textContent = event.type === 'system' ? `▣ ${event.title}` : 'Tony Lin · 林庭宇';
+            renderEnglish($('english'), event);
+            renderChinese($('chinese'), event.zh);
+            $('statusNote').textContent = playing ? '自動朗讀中，點擊單字可暫停查閱。' : '點擊播放繼續冒險，點擊英文可查閱單字。';
+        } else if (event.type === 'battle') {
+            pause();
+            renderBattle();
+            $('statusNote').textContent = '選出正確英文進行攻擊。';
+        } else if (event.type === 'end') {
+            pause();
+            renderSummary();
+            $('statusNote').textContent = '本章已通關，可自由重播章節及場景。';
+        }
+        updateControls();
+    }
+    function enter(start, effects = true) {
+        let i = Math.max(0, Math.min(start, chapter.events.length - 1));
+        while (i < chapter.events.length - 1) {
+            const event = chapter.events[i];
+            if (isStop(event) && !(event.type === 'battle' && record.passedBattles.includes(i))) break;
+            if (effects && (event.type === 'effect' || event.type === 'reward')) flash(event.effect);
+            i++;
+        }
+        record.cursor = i;
+        record.maxCursor = Math.max(record.maxCursor, i);
+        save();
+        render();
+        if (playing) playCurrent();
+    }
+    function advance() {
+        playbackToken++;
+        stopSpeech();
+        enter(record.cursor + 1);
+    }
+    function previous() {
+        pause();
+        let index = record.cursor - 1;
+        while (index >= 0 && !isLine(chapter.events[index])) index--;
+        if (index >= 0) enter(index, false);
+    }
+    function restart(index = 0) {
+        pause();
+        record.battle = null;
+        record.passedBattles = [];
+        enter(index, false);
+    }
+    async function loadChapter(id) {
+        const index = catalogue.findIndex(item => item.id === id);
+        if (index < 0 || !unlocked(index)) return;
+        pause();
+        const loaded = await getJSON(`story/${catalogue[index].file}`);
+        if (!loaded.events?.length || !loaded.vocabulary?.length) throw new Error('故事資料不完整');
+        chapter = loaded;
+        record = getRecord(chapter.id);
+        words = new Map(chapter.vocabulary.map(word => [word.id, word]));
+        storage.currentChapter = id;
+        $('chapterNumber').textContent = `CHAPTER ${String(chapter.number).padStart(2, '0')}`;
+        $('chapterTitle').textContent = chapter.title;
+        $('englishTitle').textContent = chapter.englishTitle;
+        sceneIndices = chapter.events.map((event, i) => event.type === 'scene' ? i : -1).filter(i => i >= 0);
+        $('sceneList').replaceChildren();
+        for (const sceneIndex of sceneIndices) {
+            const scene = chapter.events[sceneIndex];
+            const button = document.createElement('button');
+            button.dataset.scene = scene.id;
+            const number = document.createElement('small');
+            number.textContent = scene.id.toUpperCase();
+            button.append(number, document.createTextNode(scene.title));
+            button.onclick = () => { if (record.completed) restart(sceneIndex); };
+            $('sceneList').append(button);
+        }
+        $('game').hidden = false;
+        $('loading').hidden = true;
+        enter(record.cursor, false);
+        for (const sceneIndex of sceneIndices) {
+            const scene = chapter.events[sceneIndex];
+            const bg = new Image(), sprite = new Image();
+            bg.src = asset('backgrounds', scene.background);
+            sprite.src = asset('characters', scene.hero);
+        }
+    }
+    function openChapters() {
+        pause();
+        $('chaptersList').replaceChildren();
+        catalogue.forEach((item, index) => {
+            const button = document.createElement('button');
+            button.className = 'chapter-card';
+            button.disabled = !unlocked(index);
+            const image = document.createElement('img');
+            image.src = `story/${item.cover}`;
+            image.alt = '';
+            const label = document.createElement('span');
+            const title = document.createElement('strong');
+            title.textContent = `第 ${item.number} 章　${item.title}`;
+            const info = document.createElement('small');
+            info.textContent = !unlocked(index) ? '尚未解鎖' : storage.chapters[item.id]?.completed ? '已通關 · 可重播' : '閱讀／繼續冒險';
+            label.append(title, info);
+            button.append(image, label);
+            button.onclick = async () => { $('chaptersDialog').close(); await loadChapter(item.id); };
+            $('chaptersList').append(button);
+        });
+        $('chaptersDialog').showModal();
+    }
+    function openHistory() {
+        pause();
+        const list = $('historyList');
+        list.replaceChildren();
+        for (const event of chapter.events.slice(0, record.maxCursor + 1)) {
+            if (event.type === 'scene') {
+                const heading = document.createElement('h3');
+                heading.className = 'history-scene';
+                heading.textContent = event.title;
+                list.append(heading);
+            } else if (isLine(event)) {
+                const item = document.createElement('div'), en = document.createElement('div'), zh = document.createElement('div');
+                item.className = 'history-item'; en.className = 'en'; zh.className = 'zh';
+                renderEnglish(en, event); renderChinese(zh, event.zh);
+                zh.hidden = !storage.showChinese;
+                item.append(en, zh); list.append(item);
+            }
+        }
+        $('historyDialog').showModal();
+    }
+    function renderReview(wrongOnly = false) {
+        $('allWords').classList.toggle('primary', !wrongOnly);
+        $('wrongWords').classList.toggle('primary', wrongOnly);
+        const ids = new Set(seenIds(record.maxCursor));
+        const list = $('reviewList');
+        list.replaceChildren();
+        for (const word of chapter.vocabulary.filter(item => ids.has(item.id) && (!wrongOnly || record.answers[item.id]?.wrong))) {
+            const row = document.createElement('div'), content = document.createElement('div'), details = document.createElement('small');
+            row.className = 'review-item';
+            details.textContent = `${word.phonetic || ''} ${word.partOfSpeech || ''} · ${word.meaning}`;
+            content.append(wordButton(word.word, word.id), details);
+            const count = document.createElement('small');
+            count.textContent = record.answers[word.id]?.wrong ? `答錯 ${record.answers[word.id].wrong} 次` : '';
+            row.append(content, count); list.append(row);
+        }
+        if (!list.children.length) {
+            const empty = document.createElement('p');
+            empty.className = 'empty';
+            empty.textContent = wrongOnly ? '目前沒有錯題。' : '尚未閱讀單字。';
+            list.append(empty);
+        }
+    }
+    function openReview() { pause(); renderReview(); $('reviewDialog').showModal(); }
+    $('playButton').onclick = togglePlay;
+    $('previousButton').onclick = previous;
+    $('nextButton').onclick = advance;
+    $('speakButton').onclick = () => { pause(); readLine(current(), playbackToken); };
+    $('language').value = storage.language;
+    $('language').onchange = () => { pause(); storage.language = $('language').value; save(); };
+    $('readingRate').value = String(storage.readingRate);
+    $('readingRate').onchange = () => {
+        storage.readingRate = Number($('readingRate').value);
+        save();
+        if (readingToken === playbackToken) {
+            playbackToken++;
+            stopSpeech();
+            if (playing) playCurrent();
+            else readLine(current(), playbackToken);
+        }
+    };
+    $('showChinese').checked = storage.showChinese;
+    $('chinese').hidden = !storage.showChinese;
+    $('showChinese').onchange = () => {
+        storage.showChinese = $('showChinese').checked;
+        $('chinese').hidden = !storage.showChinese;
+        $('historyList').querySelectorAll('.zh').forEach(item => { item.hidden = !storage.showChinese; });
+        save();
+    };
+    $('chaptersButton').onclick = openChapters;
+    $('historyButton').onclick = () => chapter && openHistory();
+    $('reviewButton').onclick = () => chapter && openReview();
+    $('summaryReview').onclick = openReview;
+    $('summaryReplay').onclick = () => restart();
+    $('nextChapter').onclick = () => { const index = catalogue.findIndex(item => item.id === chapter.id); if (catalogue[index + 1]) loadChapter(catalogue[index + 1].id); };
+    $('allWords').onclick = () => renderReview();
+    $('wrongWords').onclick = () => renderReview(true);
+    $('wordSpeak').onclick = () => { stopSpeech(); if (selectedWord) speak(selectedWord); };
+    document.querySelectorAll('[data-close]').forEach(button => button.onclick = () => button.closest('dialog').close());
+    $('wordDialog').addEventListener('close', stopSpeech);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+    window.addEventListener('pagehide', () => { pause(); save(); });
+    (async () => {
+        try {
+            catalogue = await getJSON('story/chapters.json');
+            if (!Array.isArray(catalogue) || !catalogue.length) throw new Error('沒有可閱讀的章節');
+            const savedIndex = catalogue.findIndex(item => item.id === storage.currentChapter);
+            const index = savedIndex >= 0 && unlocked(savedIndex) ? savedIndex : 0;
+            await loadChapter(catalogue[index].id);
+        } catch (error) {
+            $('loading').textContent = `故事載入失敗：${error.message}`;
+            $('loading').hidden = false;
+            console.error(error);
+        }
+    })();
+</script>
+</body>
+</html>

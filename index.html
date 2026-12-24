@@ -307,6 +307,32 @@
             box-shadow: 0 12px 30px rgba(67, 160, 71, 0.6);
         }
 
+        .story-btn {
+            background: linear-gradient(135deg, #9a5cab 0%, #d89a4c 100%);
+            box-shadow: 0 8px 20px rgba(154, 92, 171, 0.4);
+        }
+
+        .story-btn:hover {
+            background: linear-gradient(135deg, #d89a4c 0%, #9a5cab 100%);
+            box-shadow: 0 12px 30px rgba(154, 92, 171, 0.6);
+        }
+
+        @media (max-width: 960px) {
+            .buttons-wrapper {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: clamp(12px, 3vw, 30px);
+                width: min(100%, 550px);
+            }
+
+            .mode-btn {
+                min-width: 0;
+                min-height: clamp(85px, 24vh, 200px);
+                padding: 20px 12px;
+                font-size: clamp(1em, 4vw, 1.5em);
+            }
+        }
+
         #deleteCurrentBtn:disabled {
             background: #666 !important;
             color: #000 !important;
@@ -402,6 +428,9 @@
 
             <button class="mode-btn math-btn" onclick="goToMath()">
                 <div class="mode-btn-text">數學</div>
+            </button>
+            <button class="mode-btn story-btn" onclick="goToStory()">
+                <div class="mode-btn-text">Story</div>
             </button>
         </div>
     </div>
@@ -1058,6 +1087,10 @@
             window.location.href = './math.html';
         }
 
+        function goToStory() {
+            window.location.href = './story.html';
+        }
+
         function toggleSettingsMenu() {
             const dropdown = document.getElementById('settingsDropdown');
             dropdown.classList.toggle('active');
@@ -1076,7 +1109,7 @@
         }
 
         function showAbout() {
-            alert('學習系統\n版本：2026.12.24.d\n\n功能：\n• 英文學習\n• 中文成語與改錯\n• 數學練習');
+            alert('學習系統\n版本：2026.12.24.d\n\n功能：\n• 英文學習\n• 中文成語與改錯\n• 數學練習\n• Story 異世界單字連載');
         }
 
         function showPronunciationSettings() {
