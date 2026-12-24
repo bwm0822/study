@@ -1648,6 +1648,33 @@
             margin: 0 0 14px;
         }
 
+        /* 同一個項目的標題、例句、提醒共用一張底色卡片 */
+        .grammar-group {
+            padding: 10px 14px;
+            margin: 0 0 10px;
+            border-radius: 8px;
+            background: #2a2a52;
+        }
+
+        .grammar-group .grammar-subheading {
+            margin: 0 0 6px;
+        }
+
+        .grammar-group .grammar-example {
+            padding: 0;
+            margin: 0;
+            border-left: none;
+            background: none;
+        }
+
+        .grammar-group .grammar-example-zh {
+            color: #b0b0b0;
+        }
+
+        .grammar-group .grammar-note {
+            margin: 6px 0 0;
+        }
+
         .grammar-quote {
             background: #33335c;
             border-radius: 8px;
@@ -5662,6 +5689,13 @@
 
         function renderGrammarBlock(block, parent, queue) {
             switch (block.type) {
+                case 'group': {
+                    const el = document.createElement('div');
+                    el.className = 'grammar-group';
+                    (block.blocks || []).forEach(child => renderGrammarBlock(child, el, queue));
+                    parent.appendChild(el);
+                    break;
+                }
                 case 'text': {
                     const el = document.createElement('div');
                     el.className = 'grammar-text grammar-speakable-zh';
