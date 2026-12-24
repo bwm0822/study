@@ -5945,7 +5945,7 @@
 
             const units = await loadGrammar();
 
-            units.forEach(unit => {
+            units.forEach((unit, index) => {
                 const tag = getGrammarUnitTag(unit);
                 const unitTitle = document.createElement('div');
                 unitTitle.className = 'phonetics-group-title';
@@ -5954,7 +5954,7 @@
                 arrowSpan.className = 'phonetics-group-arrow';
                 arrowSpan.textContent = '▼';
                 unitTitle.appendChild(arrowSpan);
-                unitTitle.appendChild(document.createTextNode(' ' + unit.title));
+                unitTitle.appendChild(document.createTextNode(` ${index + 1}. ${unit.title}`));
 
                 container.appendChild(unitTitle);
                 grammarUnitElements[tag] = unitTitle;
