@@ -1586,6 +1586,12 @@
             font-size: 1.2em;
         }
 
+        .grammar-small {
+            font-size: 0.65em;
+            font-weight: normal;
+            white-space: nowrap;
+        }
+
         .grammar-source {
             font-size: 1em;
             color: #888;
@@ -5686,6 +5692,21 @@
             return grammarData;
         }
 
+        // 設定文字，並將 p.p. 後面的「(過去分詞)」顯示為小字
+        function setGrammarText(el, text) {
+            el.textContent = '';
+            text.split(/(\(過去分詞\))/).forEach(part => {
+                if (part === '(過去分詞)') {
+                    const small = document.createElement('span');
+                    small.className = 'grammar-small';
+                    small.textContent = part;
+                    el.appendChild(small);
+                } else if (part) {
+                    el.appendChild(document.createTextNode(part));
+                }
+            });
+        }
+
         function pushGrammarQueue(queue, element, text, lang) {
             if (!queue) return;
             element.dataset.grammarQueueIndex = String(queue.length);
@@ -5712,7 +5733,7 @@
                 case 'subheading': {
                     const el = document.createElement('div');
                     el.className = 'grammar-subheading grammar-speakable-zh';
-                    el.textContent = block.text;
+                    setGrammarText(el, block.text);
                     parent.appendChild(el);
                     pushGrammarQueue(queue, el, block.text, 'zh');
                     break;
@@ -5727,7 +5748,7 @@
                 case 'note': {
                     const el = document.createElement('div');
                     el.className = 'grammar-note grammar-speakable-zh';
-                    el.textContent = block.text;
+                    setGrammarText(el, block.text);
                     parent.appendChild(el);
                     pushGrammarQueue(queue, el, block.text, 'zh');
                     break;
@@ -6111,7 +6132,7 @@
 
                 const explanationEl = document.createElement('div');
                 explanationEl.className = 'grammar-quiz-explanation grammar-speakable-zh';
-                explanationEl.textContent = q.explanation || '';
+                setGrammarText(explanationEl, q.explanation || '');
                 if (q.explanation) {
                     explanationEl.onclick = (e) => {
                         e.stopPropagation();
