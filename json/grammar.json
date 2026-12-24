@@ -305,5 +305,1290 @@
       { "question": "He stopped ______ a cigarette on his way to the meeting.", "options": ["smoke", "smoking", "to smoke", "smoked"], "answer": 2, "explanation": "stop + to V：停下手邊動作，「去做」抽菸這件事。" },
       { "question": "She stopped ______ three years ago and has never touched a cigarette since.", "options": ["smoke", "smoking", "to smoke", "smoked"], "answer": 1, "explanation": "stop + V-ing：停止「抽菸」這個習慣，即戒菸。" }
     ]
+  },
+  {
+    "sheet": "grammar",
+    "tag": "比較級與最高級",
+    "title": "比較級與最高級（Comparatives & Superlatives）用法與範例",
+    "sections": [
+      {
+        "heading": "一、變化規則",
+        "blocks": [
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "1. 一般的字 + er／est" },
+            { "type": "example", "en": ["Tom is taller than his brother."], "zh": "湯姆比他的弟弟高。" },
+            { "type": "note", "text": "⚠️ tall → taller → tallest" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "2. 字尾是 e + r／st" },
+            { "type": "example", "en": ["This room is larger than that one."], "zh": "這個房間比那個大。" },
+            { "type": "note", "text": "⚠️ large → larger → largest" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "3. 子音 + y，去 y 加 ier／iest" },
+            { "type": "example", "en": ["Today is the happiest day of my life."], "zh": "今天是我一生中最快樂的一天。" },
+            { "type": "note", "text": "⚠️ happy → happier → happiest" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "4. 短母音 + 子音，重複字尾" },
+            { "type": "example", "en": ["This box is bigger than that one."], "zh": "這個箱子比那個大。" },
+            { "type": "note", "text": "⚠️ big → bigger → biggest" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "5. 比較長的字，前面加 more／most" },
+            { "type": "example", "en": ["This book is more interesting than that one."], "zh": "這本書比那本有趣。" },
+            { "type": "note", "text": "⚠️ 用了 more 就不能再加 er" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "6. good／well → better → best" },
+            { "type": "example", "en": ["My English is better than before."], "zh": "我的英文比以前好。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "7. bad → worse → worst" },
+            { "type": "example", "en": ["His grades are worse than mine."], "zh": "他的成績比我的差。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "8. many／much → more → most" },
+            { "type": "example", "en": ["I have more books than you."], "zh": "我的書比你多。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "9. little → less → least" },
+            { "type": "example", "en": ["She drinks less coffee than I do."], "zh": "她咖啡喝得比我少。" }
+          ] }
+        ]
+      },
+      {
+        "heading": "二、比較級句型",
+        "blocks": [
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "10. 比較級 + than（比…更…）" },
+            { "type": "example", "en": ["My bag is heavier than yours."], "zh": "我的包包比你的重。" },
+            { "type": "note", "text": "⚠️ 要比同類的東西，不能寫成 than you" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "11. much + 比較級（…得多）" },
+            { "type": "example", "en": ["She is much taller than her sister."], "zh": "她比她的妹妹高得多。" },
+            { "type": "note", "text": "⚠️ 比較級前面不能用 very" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "12. the + 比較級 + of the two（兩者中較…的）" },
+            { "type": "example", "en": ["Amy is the taller of the two girls."], "zh": "艾咪是這兩個女孩中較高的。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "13. 比較級 and 比較級（越來越…）" },
+            { "type": "example", "en": ["It is getting colder and colder."], "zh": "天氣越來越冷了。" },
+            { "type": "note", "text": "⚠️ 長的字用 more and more + 原級" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "14. The + 比較級, the + 比較級（越…就越…）" },
+            { "type": "example", "en": ["The more you read, the more you learn."], "zh": "你讀得越多，就學得越多。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "15. less + 原級 + than（比較不…）" },
+            { "type": "example", "en": ["This movie is less interesting than that one."], "zh": "這部電影沒有那部有趣。" }
+          ] }
+        ]
+      },
+      {
+        "heading": "三、最高級句型",
+        "blocks": [
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "16. the + 最高級 + in + 地方" },
+            { "type": "example", "en": ["He is the tallest boy in my class."], "zh": "他是我班上最高的男孩。" },
+            { "type": "note", "text": "⚠️ 最高級前面要加 the" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "17. the + 最高級 + of + 同類" },
+            { "type": "example", "en": ["She is the youngest of the three sisters."], "zh": "她是三姊妹中最小的。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "18. one of the + 最高級 + 複數名詞（最…的之一）" },
+            { "type": "example", "en": ["Taipei is one of the busiest cities in Taiwan."], "zh": "台北是台灣最繁忙的城市之一。" },
+            { "type": "note", "text": "⚠️ 名詞要用複數" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "19. 比較級 + than any other + 單數名詞" },
+            { "type": "example", "en": ["He is taller than any other boy in his class."], "zh": "他比班上其他任何男孩都高。" },
+            { "type": "note", "text": "⚠️ 意思等於最高級" }
+          ] }
+        ]
+      },
+      {
+        "heading": "四、原級句型",
+        "blocks": [
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "20. as + 原級 + as（和…一樣）" },
+            { "type": "example", "en": ["I am as tall as my father."], "zh": "我和我爸爸一樣高。" },
+            { "type": "note", "text": "⚠️ as 和 as 中間不能用比較級" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "21. not as + 原級 + as（不如…）" },
+            { "type": "example", "en": ["This bag is not as expensive as that one."], "zh": "這個包包沒有那個貴。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "22. twice as + 原級 + as（…的兩倍）" },
+            { "type": "example", "en": ["This room is twice as big as mine."], "zh": "這個房間是我的兩倍大。" }
+          ] }
+        ]
+      }
+    ],
+    "quiz": [
+      { "question": "Tom is ______ than his brother.", "options": ["tall", "tallest", "the tallest", "taller"], "answer": 3, "explanation": "看到 than，用比較級 taller。" },
+      { "question": "This box is ______ than that one.", "options": ["bigger", "more big", "biggest", "biger"], "answer": 0, "explanation": "big 是短母音 + 子音，重複字尾 g 再加 er。" },
+      { "question": "This question is ______ than the last one.", "options": ["easiest", "easyer", "easier", "more easy"], "answer": 2, "explanation": "easy 是子音 + y，去 y 加 ier。" },
+      { "question": "This book is ______ than that one.", "options": ["more interesting", "most interesting", "interestinger", "more interested"], "answer": 0, "explanation": "interesting 比較長，比較級用 more interesting。" },
+      { "question": "My English is ______ than before.", "options": ["best", "gooder", "better", "more good"], "answer": 2, "explanation": "good 的比較級是不規則變化 better。" },
+      { "question": "He got the ______ grade in the class, so he was very sad.", "options": ["badest", "worst", "badder", "worse"], "answer": 1, "explanation": "前面有 the，範圍是全班，用 bad 的最高級 worst。" },
+      { "question": "My bag is heavier than ______.", "options": ["you", "yours", "your", "yourself"], "answer": 1, "explanation": "包包要和包包比，yours 等於 your bag。" },
+      { "question": "She is ______ taller than her sister.", "options": ["very", "so", "much", "too"], "answer": 2, "explanation": "修飾比較級用 much，不能用 very、so 或 too。" },
+      { "question": "He is ______ boy in my class.", "options": ["tallest", "the tallest", "taller", "the most tall"], "answer": 1, "explanation": "最高級前面要加 the。" },
+      { "question": "She is the youngest ______ the three sisters.", "options": ["at", "in", "of", "than"], "answer": 2, "explanation": "在同類之中比較，用 of；in 後面接地方。" },
+      { "question": "Taipei is one of the busiest ______ in Taiwan.", "options": ["the city", "city", "citys", "cities"], "answer": 3, "explanation": "one of the + 最高級，後面用複數名詞。" },
+      { "question": "I am as ______ as my father.", "options": ["tall", "the tallest", "tallest", "taller"], "answer": 0, "explanation": "as 和 as 中間用原級。" },
+      { "question": "It is getting ______.", "options": ["more and more colder", "coldest and coldest", "cold and colder", "colder and colder"], "answer": 3, "explanation": "比較級 and 比較級，表示越來越…。" },
+      { "question": "The more you practice, ______ you will be.", "options": ["the better", "best", "better", "the best"], "answer": 0, "explanation": "The + 比較級, the + 比較級，表示越…就越…。" },
+      { "question": "Amy is ______ of the two girls.", "options": ["taller", "tallest", "the tallest", "the taller"], "answer": 3, "explanation": "兩者之中較…的，用 the + 比較級 + of the two。" },
+      { "question": "He is taller than any other ______ in his class.", "options": ["the boys", "boys", "boy", "the boy"], "answer": 2, "explanation": "than any other 後面接單數名詞。" },
+      { "question": "This bag is not as ______ as that one.", "options": ["expensive", "more expensive", "most expensive", "expensiver"], "answer": 0, "explanation": "not as + 原級 + as，表示不如…。" },
+      { "question": "This room is ______ mine.", "options": ["twice big as", "twice as big as", "two as big as", "as twice big as"], "answer": 1, "explanation": "倍數放在 as + 原級 + as 前面。" },
+      { "question": "I drink ______ milk than you, so you should share some with me.", "options": ["fewer", "less", "little", "least"], "answer": 1, "explanation": "milk 不可數，little 的比較級是 less。" },
+      { "question": "The movie is becoming ______ popular.", "options": ["most and most", "more and most", "much and much", "more and more"], "answer": 3, "explanation": "長的字用 more and more + 原級。" }
+    ]
+  },
+  {
+    "sheet": "grammar",
+    "tag": "分詞",
+    "title": "分詞（Participles）用法與範例",
+    "sections": [
+      {
+        "heading": "一、分詞當形容詞",
+        "blocks": [
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "1. V-ing + 名詞（正在…的）" },
+            { "type": "example", "en": ["The crying baby is hungry."], "zh": "那個正在哭的寶寶餓了。" },
+            { "type": "note", "text": "⚠️ V-ing 表示主動或正在進行" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "2. p.p. + 名詞（被…的）" },
+            { "type": "example", "en": ["He found his stolen bike."], "zh": "他找到了被偷的腳踏車。" },
+            { "type": "note", "text": "⚠️ p.p. 表示被動或已經完成" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "3. 名詞 + V-ing 片語" },
+            { "type": "example", "en": ["The girl singing on the stage is my sister."], "zh": "在舞台上唱歌的女孩是我的妹妹。" },
+            { "type": "note", "text": "⚠️ 分詞後面還有別的字時，要放在名詞後面" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "4. 名詞 + p.p. 片語" },
+            { "type": "example", "en": ["This is a story written by a student."], "zh": "這是一個由學生寫的故事。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "5. There is + 名詞 + V-ing" },
+            { "type": "example", "en": ["There is a dog sleeping under the table."], "zh": "有一隻狗在桌子底下睡覺。" },
+            { "type": "note", "text": "⚠️ 不能寫成 There is a dog sleeps" }
+          ] }
+        ]
+      },
+      {
+        "heading": "二、情緒動詞的分詞",
+        "blocks": [
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "6. interesting（有趣的）" },
+            { "type": "example", "en": ["The book is interesting."], "zh": "這本書很有趣。" },
+            { "type": "note", "text": "⚠️ V-ing 表示令人有這種感覺，常形容事物" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "7. interested in（感興趣的）" },
+            { "type": "example", "en": ["I am interested in science."], "zh": "我對科學感興趣。" },
+            { "type": "note", "text": "⚠️ p.p. 表示感到…，常形容人" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "8. exciting（令人興奮的）" },
+            { "type": "example", "en": ["It was an exciting game."], "zh": "那是一場刺激的比賽。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "9. excited about（感到興奮的）" },
+            { "type": "example", "en": ["We are excited about the trip."], "zh": "我們對這趟旅行感到很興奮。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "10. boring（無聊的）" },
+            { "type": "example", "en": ["The movie was boring."], "zh": "這部電影很無聊。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "11. bored with（感到無聊的）" },
+            { "type": "example", "en": ["She is bored with her job."], "zh": "她對她的工作感到厭倦。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "12. surprising（令人驚訝的）" },
+            { "type": "example", "en": ["The news was surprising."], "zh": "這個消息令人驚訝。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "13. surprised at（感到驚訝的）" },
+            { "type": "example", "en": ["He was surprised at the news."], "zh": "他對這個消息感到驚訝。" }
+          ] }
+        ]
+      },
+      {
+        "heading": "三、常見的 V-ing 句型",
+        "blocks": [
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "14. go + V-ing（去做某活動）" },
+            { "type": "example", "en": ["We went swimming yesterday."], "zh": "我們昨天去游泳。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "15. spend + 時間 + V-ing（花時間做）" },
+            { "type": "example", "en": ["She spent two hours doing her homework."], "zh": "她花了兩個小時寫功課。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "16. be busy + V-ing（忙著做）" },
+            { "type": "example", "en": ["Mom is busy cooking dinner."], "zh": "媽媽正忙著煮晚餐。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "17. have fun + V-ing（做…很開心）" },
+            { "type": "example", "en": ["We had fun playing basketball."], "zh": "我們打籃球打得很開心。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "18. keep + V-ing（持續做）" },
+            { "type": "example", "en": ["He kept talking in class."], "zh": "他上課一直講話。" }
+          ] }
+        ]
+      },
+      {
+        "heading": "四、分詞構句",
+        "blocks": [
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "19. V-ing..., 主詞 + 動詞" },
+            { "type": "example", "en": ["Walking in the park, he met an old friend."], "zh": "他在公園散步時，遇到了一位老朋友。" },
+            { "type": "note", "text": "⚠️ 前後的主詞必須是同一個人" }
+          ] }
+        ]
+      }
+    ],
+    "quiz": [
+      { "question": "The ______ baby is hungry.", "options": ["crying", "cried", "cries", "cry"], "answer": 0, "explanation": "寶寶正在哭，用現在分詞 crying。" },
+      { "question": "He found his ______ bike.", "options": ["stolen", "stole", "stealing", "steal"], "answer": 0, "explanation": "腳踏車是被偷的，用過去分詞 stolen。" },
+      { "question": "The girl ______ on the stage is my sister.", "options": ["is singing", "sang", "sings", "singing"], "answer": 3, "explanation": "句子已經有動詞 is，用現在分詞 singing 修飾 the girl。" },
+      { "question": "This is a story ______ by a student.", "options": ["wrote", "written", "writing", "writes"], "answer": 1, "explanation": "故事是被寫的，用過去分詞 written。" },
+      { "question": "There is a dog ______ under the table.", "options": ["sleeps", "sleep", "sleeping", "slept"], "answer": 2, "explanation": "There is + 名詞 + V-ing，表示有…正在做…。" },
+      { "question": "The book is very ______. I want to read it again.", "options": ["interesting", "interest", "interests", "interested"], "answer": 0, "explanation": "形容書令人感到有趣，用 interesting。" },
+      { "question": "I am ______ in science.", "options": ["interest", "interesting", "interested", "interests"], "answer": 2, "explanation": "人對事物感興趣，用 be interested in。" },
+      { "question": "We are ______ about the trip to Japan.", "options": ["excites", "exciting", "excite", "excited"], "answer": 3, "explanation": "人感到興奮，用 excited。" },
+      { "question": "The movie was so ______ that I fell asleep.", "options": ["bored", "boring", "bore", "bores"], "answer": 1, "explanation": "電影令人無聊，用 boring。" },
+      { "question": "He was ______ at the news.", "options": ["surprised", "surprises", "surprising", "surprise"], "answer": 0, "explanation": "人感到驚訝，用 be surprised at。" },
+      { "question": "We went ______ yesterday.", "options": ["swam", "swimming", "swim", "to swimming"], "answer": 1, "explanation": "go + V-ing，表示去做某項活動。" },
+      { "question": "She spent two hours ______ her homework.", "options": ["did", "does", "doing", "to do"], "answer": 2, "explanation": "spend + 時間 + V-ing。" },
+      { "question": "Mom is busy ______ dinner.", "options": ["cook", "to cook", "cooking", "cooked"], "answer": 2, "explanation": "be busy + V-ing，表示忙著做…。" },
+      { "question": "We had fun ______ basketball.", "options": ["played", "to playing", "play", "playing"], "answer": 3, "explanation": "have fun + V-ing。" },
+      { "question": "He kept ______ in class, so the teacher was angry.", "options": ["talked", "talk", "talking", "to talk"], "answer": 2, "explanation": "keep + V-ing，表示持續做…。" },
+      { "question": "Don't touch the ______ glass. You may get hurt.", "options": ["broken", "break", "broke", "breaking"], "answer": 0, "explanation": "玻璃已經破了，用過去分詞 broken。" },
+      { "question": "The man ______ over there is my uncle.", "options": ["stands", "is standing", "stood", "standing"], "answer": 3, "explanation": "句子已經有動詞 is，用 standing 修飾 the man。" },
+      { "question": "The language ______ in Brazil is Portuguese.", "options": ["speaking", "spoken", "speaks", "spoke"], "answer": 1, "explanation": "語言是被說的，用過去分詞 spoken。" },
+      { "question": "______ in the park, he met an old friend.", "options": ["Walks", "Walk", "Walked", "Walking"], "answer": 3, "explanation": "分詞構句，he 主動走路，用 Walking。" },
+      { "question": "It was an ______ game. Everyone was shouting.", "options": ["excites", "exciting", "excited", "excite"], "answer": 1, "explanation": "比賽令人興奮，用 exciting。" }
+    ]
+  },
+  {
+    "sheet": "grammar",
+    "tag": "現在完成式",
+    "title": "現在完成式（Present Perfect）用法與範例",
+    "sections": [
+      {
+        "heading": "一、基本句型",
+        "blocks": [
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "1. have／has + p.p.（肯定句）" },
+            { "type": "example", "en": ["I have finished my homework."], "zh": "我已經寫完功課了。" },
+            { "type": "note", "text": "⚠️ 主詞是 he、she、it 時用 has" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "2. have／has + not + p.p.（否定句）" },
+            { "type": "example", "en": ["She has not seen the movie."], "zh": "她還沒看過這部電影。" },
+            { "type": "note", "text": "⚠️ 縮寫是 haven't／hasn't" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "3. Have／Has + 主詞 + p.p.?（疑問句）" },
+            { "type": "example", "en": ["Have you eaten lunch?"], "zh": "你吃過午餐了嗎？" },
+            { "type": "note", "text": "⚠️ 回答 Yes, I have. 或 No, I haven't." }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "4. 不規則的 p.p." },
+            { "type": "example", "en": ["He has written three letters."], "zh": "他已經寫了三封信。" },
+            { "type": "note", "text": "⚠️ write → wrote → written，要個別記" }
+          ] }
+        ]
+      },
+      {
+        "heading": "二、表示完成",
+        "blocks": [
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "5. already（已經）" },
+            { "type": "example", "en": ["I have already cleaned my room."], "zh": "我已經打掃好房間了。" },
+            { "type": "note", "text": "⚠️ 常用在肯定句" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "6. yet（還沒）" },
+            { "type": "example", "en": ["He hasn't finished the work yet."], "zh": "他還沒完成工作。" },
+            { "type": "note", "text": "⚠️ 常用在否定句和疑問句，放在句尾" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "7. just（剛剛）" },
+            { "type": "example", "en": ["The bus has just left."], "zh": "公車剛剛開走。" }
+          ] }
+        ]
+      },
+      {
+        "heading": "三、表示經驗",
+        "blocks": [
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "8. ever（曾經）" },
+            { "type": "example", "en": ["Have you ever been to Japan?"], "zh": "你去過日本嗎？" },
+            { "type": "note", "text": "⚠️ 常用在疑問句" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "9. never（從未）" },
+            { "type": "example", "en": ["I have never eaten Indian food."], "zh": "我從來沒吃過印度菜。" },
+            { "type": "note", "text": "⚠️ never 已經有否定的意思，不能再加 not" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "10. once／twice／three times（一次／兩次／三次）" },
+            { "type": "example", "en": ["We have seen the movie twice."], "zh": "這部電影我們看過兩次。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "11. How many times（幾次）" },
+            { "type": "example", "en": ["How many times have you been there?"], "zh": "你去過那裡幾次？" }
+          ] }
+        ]
+      },
+      {
+        "heading": "四、表示持續",
+        "blocks": [
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "12. for + 一段時間" },
+            { "type": "example", "en": ["I have lived here for ten years."], "zh": "我住在這裡十年了。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "13. since + 過去的時間點" },
+            { "type": "example", "en": ["She has worked here since 2020."], "zh": "她從 2020 年起就在這裡工作。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "14. since + 過去式的句子" },
+            { "type": "example", "en": ["I have known him since I was a child."], "zh": "我從小就認識他。" },
+            { "type": "note", "text": "⚠️ since 後面的句子用過去式" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "15. How long（多久）" },
+            { "type": "example", "en": ["How long have you studied English?"], "zh": "你學英文多久了？" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "16. have／has been + V-ing（一直在做）" },
+            { "type": "example", "en": ["It has been raining for three hours."], "zh": "雨已經連續下了三個小時。" },
+            { "type": "note", "text": "⚠️ 強調到現在還在進行" }
+          ] }
+        ]
+      },
+      {
+        "heading": "五、容易搞混",
+        "blocks": [
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "17. have been to（去過）" },
+            { "type": "example", "en": ["He has been to Tokyo."], "zh": "他去過東京。" },
+            { "type": "note", "text": "⚠️ 人已經回來了" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "18. have gone to（去了）" },
+            { "type": "example", "en": ["He has gone to Tokyo."], "zh": "他去東京了。" },
+            { "type": "note", "text": "⚠️ 人還沒回來" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "19. 過去式 + 明確的過去時間" },
+            { "type": "example", "en": ["I saw him yesterday."], "zh": "我昨天看到他。" },
+            { "type": "note", "text": "⚠️ 有 yesterday、last week、ago 時，不用完成式" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "20. have had（擁有了一段時間）" },
+            { "type": "example", "en": ["I have had this bike for two years."], "zh": "這輛腳踏車我買了兩年了。" },
+            { "type": "note", "text": "⚠️ buy 是瞬間動作，不能和 for two years 一起用" }
+          ] }
+        ]
+      }
+    ],
+    "quiz": [
+      { "question": "I ______ my homework, so I can watch TV now.", "options": ["has finished", "have finish", "have finished", "finishing"], "answer": 2, "explanation": "主詞 I 用 have + p.p.。" },
+      { "question": "She ______ in Taipei since 2015.", "options": ["is living", "lives", "has lived", "have lived"], "answer": 2, "explanation": "since 2015 表示持續到現在，主詞 she 用 has + p.p.。" },
+      { "question": "______ you ever been to Japan?", "options": ["Have", "Are", "Has", "Did"], "answer": 0, "explanation": "ever + p.p. 問經驗，主詞 you 用 Have。" },
+      { "question": "He hasn't finished the work ______.", "options": ["yet", "already", "ever", "just"], "answer": 0, "explanation": "否定句的「還沒」用 yet，放在句尾。" },
+      { "question": "I have lived here ______ ten years.", "options": ["since", "in", "at", "for"], "answer": 3, "explanation": "ten years 是一段時間，用 for。" },
+      { "question": "She has worked here ______ last summer.", "options": ["on", "since", "in", "for"], "answer": 1, "explanation": "last summer 是過去的時間點，用 since。" },
+      { "question": "I have known him since I ______ a child.", "options": ["were", "have been", "am", "was"], "answer": 3, "explanation": "since 後面的句子用過去式，主詞 I 用 was。" },
+      { "question": "I ______ him yesterday.", "options": ["saw", "has seen", "have seen", "see"], "answer": 0, "explanation": "有 yesterday 時用過去式。" },
+      { "question": "He has ______ three letters.", "options": ["write", "wrote", "written", "writing"], "answer": 2, "explanation": "has 後面用過去分詞 written。" },
+      { "question": "Where is Ben? — He ______ to Tokyo. He will be back next week.", "options": ["have gone", "has been", "going", "has gone"], "answer": 3, "explanation": "人還沒回來，用 has gone to。" },
+      { "question": "I have ______ eaten Indian food. I want to try it.", "options": ["ago", "yet", "never", "not ever been"], "answer": 2, "explanation": "never 表示從來沒有。" },
+      { "question": "We have seen the movie ______.", "options": ["two time", "two", "twice", "second"], "answer": 2, "explanation": "表示兩次用 twice。" },
+      { "question": "______ have you studied English? — For six years.", "options": ["How often", "How many", "How far", "How long"], "answer": 3, "explanation": "回答 For six years，所以問 How long。" },
+      { "question": "______ have you been there? — Three times.", "options": ["How much", "How many times", "How long", "How many time"], "answer": 1, "explanation": "回答次數，所以問 How many times。" },
+      { "question": "The bus has just ______. We have to wait for the next one.", "options": ["leave", "left", "leaving", "leaves"], "answer": 1, "explanation": "has just 後面用過去分詞 left。" },
+      { "question": "Have you eaten lunch? — Yes, I ______.", "options": ["have", "am", "do", "did"], "answer": 0, "explanation": "用 Have 問，就用 have 回答。" },
+      { "question": "I ______ this bike for two years.", "options": ["have bought", "have had", "bought", "buy"], "answer": 1, "explanation": "buy 是瞬間動作，持續擁有要用 have had。" },
+      { "question": "It ______ for three hours, and it is still raining.", "options": ["has been raining", "rains", "was raining", "is raining"], "answer": 0, "explanation": "從過去持續到現在還在下，用 has been + V-ing。" },
+      { "question": "Amy ______ the movie, so she doesn't know the story.", "options": ["doesn't seen", "hasn't seen", "haven't seen", "hasn't saw"], "answer": 1, "explanation": "主詞 Amy 用 hasn't + p.p.，see 的 p.p. 是 seen。" },
+      { "question": "They ______ to Kenting two years ago.", "options": ["have gone", "have been", "go", "went"], "answer": 3, "explanation": "有 ago 時用過去式。" }
+    ]
+  },
+  {
+    "sheet": "grammar",
+    "tag": "被動態與助動詞",
+    "title": "被動態與助動詞（Passive Voice & Modals）用法與範例",
+    "sections": [
+      {
+        "heading": "一、被動態",
+        "blocks": [
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "1. am／is／are + p.p.（現在式）" },
+            { "type": "example", "en": ["English is spoken in many countries."], "zh": "許多國家都說英語。" },
+            { "type": "note", "text": "⚠️ be 動詞要跟著主詞變化" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "2. was／were + p.p.（過去式）" },
+            { "type": "example", "en": ["The window was broken by Tom."], "zh": "窗戶被湯姆打破了。" },
+            { "type": "note", "text": "⚠️ by 後面接做動作的人" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "3. will be + p.p.（未來式）" },
+            { "type": "example", "en": ["The work will be finished tomorrow."], "zh": "工作明天會完成。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "4. 助動詞 + be + p.p." },
+            { "type": "example", "en": ["The room must be cleaned today."], "zh": "房間今天必須打掃。" },
+            { "type": "note", "text": "⚠️ 助動詞後面的 be 用原形" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "5. is／are being + p.p.（進行式）" },
+            { "type": "example", "en": ["The road is being repaired."], "zh": "道路正在整修。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "6. have／has been + p.p.（完成式）" },
+            { "type": "example", "en": ["The letter has been sent."], "zh": "信已經寄出去了。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "7. be + not + p.p.（否定句）" },
+            { "type": "example", "en": ["The cake was not made by my mom."], "zh": "這個蛋糕不是我媽媽做的。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "8. Be + 主詞 + p.p.?（疑問句）" },
+            { "type": "example", "en": ["Was this picture taken in Taipei?"], "zh": "這張照片是在台北拍的嗎？" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "9. be made of（由…製成）" },
+            { "type": "example", "en": ["The table is made of wood."], "zh": "這張桌子是木頭做的。" },
+            { "type": "note", "text": "⚠️ 看不出原料時用 be made from" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "10. be covered with（被…覆蓋）" },
+            { "type": "example", "en": ["The mountain is covered with snow."], "zh": "山上覆蓋著雪。" },
+            { "type": "note", "text": "⚠️ 不是所有的被動都用 by" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "11. be known for（以…聞名）" },
+            { "type": "example", "en": ["The town is known for its food."], "zh": "這個小鎮以美食聞名。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "12. happen（發生）" },
+            { "type": "example", "en": ["The accident happened last night."], "zh": "意外發生在昨晚。" },
+            { "type": "note", "text": "⚠️ happen 沒有被動，不能寫 was happened" }
+          ] }
+        ]
+      },
+      {
+        "heading": "二、助動詞",
+        "blocks": [
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "13. can（能夠、可以）" },
+            { "type": "example", "en": ["She can speak three languages."], "zh": "她會說三種語言。" },
+            { "type": "note", "text": "⚠️ 助動詞後面都用原形動詞" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "14. could（以前能夠）" },
+            { "type": "example", "en": ["I could swim when I was five."], "zh": "我五歲時就會游泳。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "15. may（可能、可以）" },
+            { "type": "example", "en": ["It may rain this afternoon."], "zh": "今天下午可能會下雨。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "16. must（必須）" },
+            { "type": "example", "en": ["You must wear a seat belt."], "zh": "你必須繫安全帶。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "17. must（一定是）" },
+            { "type": "example", "en": ["He didn't sleep last night. He must be tired."], "zh": "他昨晚沒睡，一定很累。" },
+            { "type": "note", "text": "⚠️ 表示很有把握的推測" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "18. must not（禁止）" },
+            { "type": "example", "en": ["You must not smoke here."], "zh": "你不可以在這裡抽菸。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "19. have to（必須）" },
+            { "type": "example", "en": ["She has to get up early."], "zh": "她必須早起。" },
+            { "type": "note", "text": "⚠️ 過去式是 had to" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "20. don't have to（不必）" },
+            { "type": "example", "en": ["You don't have to come tomorrow."], "zh": "你明天不必來。" },
+            { "type": "note", "text": "⚠️ 是不必，不是禁止" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "21. should（應該）" },
+            { "type": "example", "en": ["You should see a doctor."], "zh": "你應該去看醫生。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "22. had better（最好）" },
+            { "type": "example", "en": ["You had better take an umbrella."], "zh": "你最好帶把傘。" },
+            { "type": "note", "text": "⚠️ 否定是 had better not" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "23. would like to（想要）" },
+            { "type": "example", "en": ["I would like to order a pizza."], "zh": "我想要點一份披薩。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "24. used to（以前常常）" },
+            { "type": "example", "en": ["He used to live in Tainan."], "zh": "他以前住在台南。" },
+            { "type": "note", "text": "⚠️ 後面接原形動詞，表示現在不是了" }
+          ] }
+        ]
+      }
+    ],
+    "quiz": [
+      { "question": "English ______ in many countries.", "options": ["is spoken", "spoken", "speaks", "is speaking"], "answer": 0, "explanation": "英語是被說的，用 is + p.p.。" },
+      { "question": "The window ______ by Tom yesterday.", "options": ["was broken", "broke", "is broken", "was broke"], "answer": 0, "explanation": "有 yesterday，用過去式被動 was + p.p.。" },
+      { "question": "These cars ______ in Japan last year.", "options": ["are made", "was made", "were made", "made"], "answer": 2, "explanation": "主詞 cars 是複數，時間是過去，用 were made。" },
+      { "question": "The work will ______ tomorrow.", "options": ["is finished", "be finish", "be finished", "finished"], "answer": 2, "explanation": "未來式被動是 will be + p.p.。" },
+      { "question": "The room must ______ today.", "options": ["is cleaned", "be cleaned", "clean", "cleaned"], "answer": 1, "explanation": "助動詞 + be + p.p.。" },
+      { "question": "The road is ______ now. We can't use it.", "options": ["been repaired", "repairing", "repair", "being repaired"], "answer": 3, "explanation": "進行式被動是 is being + p.p.。" },
+      { "question": "The letter has ______ already.", "options": ["been sent", "being sent", "be sent", "sent"], "answer": 0, "explanation": "完成式被動是 has been + p.p.。" },
+      { "question": "______ this picture taken in Taipei last year?", "options": ["Is", "Were", "Did", "Was"], "answer": 3, "explanation": "過去式被動疑問句，主詞是單數，用 Was。" },
+      { "question": "The table is made ______ wood.", "options": ["in", "with", "by", "of"], "answer": 3, "explanation": "看得出原料時用 be made of。" },
+      { "question": "The mountain is covered ______ snow.", "options": ["with", "to", "at", "for"], "answer": 0, "explanation": "be covered with 表示被…覆蓋。" },
+      { "question": "The accident ______ last night.", "options": ["is happened", "happens", "happened", "was happened"], "answer": 2, "explanation": "happen 沒有被動；有 last night，用過去式。" },
+      { "question": "She can ______ three languages.", "options": ["speaks", "to speak", "speak", "speaking"], "answer": 2, "explanation": "助動詞後面用原形動詞。" },
+      { "question": "You ______ smoke here. Look at the \"No Smoking\" sign.", "options": ["don't have to", "must not", "may", "had better"], "answer": 1, "explanation": "禁止做某事用 must not。" },
+      { "question": "Tomorrow is Sunday, so you ______ get up early.", "options": ["must not", "have to", "don't have to", "must"], "answer": 2, "explanation": "星期天不必早起，用 don't have to。" },
+      { "question": "She ______ get up early every day.", "options": ["has to", "had better to", "must to", "have to"], "answer": 0, "explanation": "主詞 she 用 has to；must 後面不加 to。" },
+      { "question": "You had better ______ an umbrella.", "options": ["taking", "to take", "took", "take"], "answer": 3, "explanation": "had better 後面用原形動詞。" },
+      { "question": "You had better ______ out. It's raining hard.", "options": ["not going", "not go", "don't go", "not to go"], "answer": 1, "explanation": "had better 的否定是 had better not + 原形動詞。" },
+      { "question": "He used to ______ in Tainan, but he lives in Taipei now.", "options": ["lived", "live", "living", "lives"], "answer": 1, "explanation": "used to 後面接原形動詞，表示以前。" },
+      { "question": "He didn't sleep last night. He ______ be tired.", "options": ["has", "must", "can't", "must not"], "answer": 1, "explanation": "很有把握的推測用 must be，表示一定是。" },
+      { "question": "I would like ______ a pizza.", "options": ["order", "ordered", "ordering", "to order"], "answer": 3, "explanation": "would like 後面接 to V。" }
+    ]
+  },
+  {
+    "sheet": "grammar",
+    "tag": "附加問句與附和句",
+    "title": "附加問句與附和句（Tag Questions & Agreement）用法與範例",
+    "sections": [
+      {
+        "heading": "一、附加問句的基本規則",
+        "blocks": [
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "1. 前面肯定，後面否定" },
+            { "type": "example", "en": ["You are a student, aren't you?"], "zh": "你是學生，對吧？" },
+            { "type": "note", "text": "⚠️ 後面的否定一定要用縮寫" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "2. 前面否定，後面肯定" },
+            { "type": "example", "en": ["She isn't busy, is she?"], "zh": "她不忙，對吧？" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "3. 一般動詞用 do／does" },
+            { "type": "example", "en": ["Tom likes music, doesn't he?"], "zh": "湯姆喜歡音樂，對吧？" },
+            { "type": "note", "text": "⚠️ 後面的主詞要用代名詞" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "4. 過去式用 did" },
+            { "type": "example", "en": ["They went home, didn't they?"], "zh": "他們回家了，對吧？" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "5. 助動詞照著用" },
+            { "type": "example", "en": ["You can swim, can't you?"], "zh": "你會游泳，對吧？" },
+            { "type": "note", "text": "⚠️ will 的否定縮寫是 won't" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "6. 完成式用 have／has" },
+            { "type": "example", "en": ["He has finished it, hasn't he?"], "zh": "他已經做完了，對吧？" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "7. have to 用 do／does" },
+            { "type": "example", "en": ["You have to go, don't you?"], "zh": "你必須走了，對吧？" },
+            { "type": "note", "text": "⚠️ 不能寫成 haven't you" }
+          ] }
+        ]
+      },
+      {
+        "heading": "二、特別的附加問句",
+        "blocks": [
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "8. This／That 開頭，用 it" },
+            { "type": "example", "en": ["This is your bag, isn't it?"], "zh": "這是你的包包，對吧？" },
+            { "type": "note", "text": "⚠️ These／Those 開頭用 they" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "9. There is 開頭，用 there" },
+            { "type": "example", "en": ["There is a park here, isn't there?"], "zh": "這裡有一座公園，對吧？" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "10. I am 開頭，用 aren't I" },
+            { "type": "example", "en": ["I am late, aren't I?"], "zh": "我遲到了，對吧？" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "11. never／seldom／hardly 算否定" },
+            { "type": "example", "en": ["He never eats meat, does he?"], "zh": "他從不吃肉，對吧？" },
+            { "type": "note", "text": "⚠️ 後面要用肯定" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "12. 命令句，用 will you" },
+            { "type": "example", "en": ["Open the door, will you?"], "zh": "把門打開，好嗎？" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "13. Let's 開頭，用 shall we" },
+            { "type": "example", "en": ["Let's go swimming, shall we?"], "zh": "我們去游泳吧，好嗎？" }
+          ] }
+        ]
+      },
+      {
+        "heading": "三、附和句：我也是",
+        "blocks": [
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "14. ..., too（也是）" },
+            { "type": "example", "en": ["I am tired, and she is, too."], "zh": "我累了，她也是。" },
+            { "type": "note", "text": "⚠️ 用在肯定句" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "15. so + 助動詞 + 主詞（也是）" },
+            { "type": "example", "en": ["I am tired, and so is she."], "zh": "我累了，她也是。" },
+            { "type": "note", "text": "⚠️ so 後面要倒裝，動詞在主詞前面" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "16. 一般動詞用 do／does／did" },
+            { "type": "example", "en": ["Amy likes dogs, and so do I."], "zh": "艾咪喜歡狗，我也是。" },
+            { "type": "note", "text": "⚠️ 助動詞跟著後面的主詞變化" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "17. So + 助動詞 + 主詞.（回應對方）" },
+            { "type": "example", "en": ["So can I."], "zh": "我也會。" },
+            { "type": "note", "text": "⚠️ 回應 I can swim. 這類肯定句" }
+          ] }
+        ]
+      },
+      {
+        "heading": "四、附和句：我也不",
+        "blocks": [
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "18. ..., either（也不）" },
+            { "type": "example", "en": ["I am not hungry, and he isn't, either."], "zh": "我不餓，他也不餓。" },
+            { "type": "note", "text": "⚠️ 用在否定句，不能用 too" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "19. neither + 助動詞 + 主詞（也不）" },
+            { "type": "example", "en": ["I am not hungry, and neither is he."], "zh": "我不餓，他也不餓。" },
+            { "type": "note", "text": "⚠️ neither 已經有否定的意思，不能再加 not" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "20. Neither + 助動詞 + 主詞.（回應對方）" },
+            { "type": "example", "en": ["Neither do I."], "zh": "我也不喜歡。" },
+            { "type": "note", "text": "⚠️ 回應 I don't like coffee. 這類否定句" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "21. but + 主詞 + 助動詞（前後相反）" },
+            { "type": "example", "en": ["I like tea, but my sister doesn't."], "zh": "我喜歡茶，但是我妹妹不喜歡。" }
+          ] }
+        ]
+      }
+    ],
+    "quiz": [
+      { "question": "You are a student, ______?", "options": ["aren't you", "are you", "don't you", "isn't you"], "answer": 0, "explanation": "前面肯定，後面用否定縮寫 aren't you。" },
+      { "question": "She isn't busy, ______?", "options": ["isn't she", "does she", "is she", "is he"], "answer": 2, "explanation": "前面否定，後面用肯定。" },
+      { "question": "Tom likes music, ______?", "options": ["does he", "isn't he", "doesn't Tom", "doesn't he"], "answer": 3, "explanation": "一般動詞用 doesn't，主詞 Tom 改成 he。" },
+      { "question": "They went home, ______?", "options": ["did they", "weren't they", "don't they", "didn't they"], "answer": 3, "explanation": "went 是過去式，用 didn't they。" },
+      { "question": "You can swim, ______?", "options": ["aren't you", "can't you", "don't you", "can you"], "answer": 1, "explanation": "助動詞 can 的否定是 can't。" },
+      { "question": "He has finished his work, ______?", "options": ["has he", "isn't he", "hasn't he", "doesn't he"], "answer": 2, "explanation": "現在完成式的 has，用 hasn't he。" },
+      { "question": "You have to go now, ______?", "options": ["don't you", "aren't you", "haven't you", "do you"], "answer": 0, "explanation": "have to 的附加問句用 do，不用 have。" },
+      { "question": "This is your bag, ______?", "options": ["isn't it", "doesn't it", "isn't this", "is it"], "answer": 0, "explanation": "This 在附加問句要改成 it。" },
+      { "question": "There is a park near here, ______?", "options": ["doesn't there", "isn't it", "is there", "isn't there"], "answer": 3, "explanation": "There is 開頭，附加問句用 isn't there。" },
+      { "question": "He never eats meat, ______?", "options": ["isn't he", "doesn't he", "does he", "is he"], "answer": 2, "explanation": "never 算否定，後面用肯定 does he。" },
+      { "question": "Let's go swimming, ______?", "options": ["will you", "shall we", "let us", "don't we"], "answer": 1, "explanation": "Let's 開頭用 shall we。" },
+      { "question": "Open the door, ______?", "options": ["shall we", "do you", "will you", "are you"], "answer": 2, "explanation": "命令句的附加問句用 will you。" },
+      { "question": "I am tired, and she is, ______.", "options": ["too", "either", "so", "neither"], "answer": 0, "explanation": "肯定句的「也」用 too。" },
+      { "question": "I am not hungry, and he isn't, ______.", "options": ["too", "either", "so", "neither"], "answer": 1, "explanation": "否定句的「也」用 either。" },
+      { "question": "Amy likes dogs, and so ______.", "options": ["does I", "am I", "I do", "do I"], "answer": 3, "explanation": "so + 助動詞 + 主詞，主詞 I 用 do。" },
+      { "question": "I am tired, and ______.", "options": ["so does she", "so is she", "so she is", "neither is she"], "answer": 1, "explanation": "am 是 be 動詞，附和句用 so is she。" },
+      { "question": "I didn't watch TV last night, and ______.", "options": ["neither he did", "neither did he", "neither didn't he", "so did he"], "answer": 1, "explanation": "否定的附和用 neither + 助動詞 + 主詞。" },
+      { "question": "A: I can swim. B: ______", "options": ["Neither can I.", "So am I.", "So do I.", "So can I."], "answer": 3, "explanation": "對方用 can，回應用 So can I.。" },
+      { "question": "A: I don't like coffee. B: ______", "options": ["Neither don't I.", "Neither am I.", "Neither do I.", "So do I."], "answer": 2, "explanation": "對方用 don't，回應用 Neither do I.。" },
+      { "question": "I like tea, but my sister ______.", "options": ["doesn't", "isn't", "don't", "does"], "answer": 0, "explanation": "but 表示前後相反，主詞 my sister 用 doesn't。" }
+    ]
+  },
+  {
+    "sheet": "grammar",
+    "tag": "關係代名詞",
+    "title": "關係代名詞（Relative Pronouns）用法與範例",
+    "sections": [
+      {
+        "heading": "一、基本用法",
+        "blocks": [
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "1. who（代替人，當主詞）" },
+            { "type": "example", "en": ["I know the girl who lives next door."], "zh": "我認識住在隔壁的女孩。" },
+            { "type": "note", "text": "⚠️ 動詞跟著前面的名詞變化" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "2. which（代替事物，當主詞）" },
+            { "type": "example", "en": ["This is the bus which goes to Taipei."], "zh": "這是開往台北的公車。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "3. whom（代替人，當受詞）" },
+            { "type": "example", "en": ["The man whom I met is a doctor."], "zh": "我遇到的那個人是醫生。" },
+            { "type": "note", "text": "⚠️ 口語常用 who 代替 whom" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "4. which（代替事物，當受詞）" },
+            { "type": "example", "en": ["The book which I bought is interesting."], "zh": "我買的那本書很有趣。" },
+            { "type": "note", "text": "⚠️ 後面不能再加 it" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "5. that（人和事物都可以）" },
+            { "type": "example", "en": ["She is the teacher that everyone likes."], "zh": "她是大家都喜歡的老師。" },
+            { "type": "note", "text": "⚠️ 可以代替 who、whom、which" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "6. whose（…的）" },
+            { "type": "example", "en": ["I have a friend whose father is a pilot."], "zh": "我有一個朋友，他的爸爸是飛行員。" },
+            { "type": "note", "text": "⚠️ whose 後面一定要接名詞" }
+          ] }
+        ]
+      },
+      {
+        "heading": "二、可以省略的時候",
+        "blocks": [
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "7. 當受詞時可以省略" },
+            { "type": "example", "en": ["The movie we saw was great."], "zh": "我們看的那部電影很棒。" },
+            { "type": "note", "text": "⚠️ 省略了 which 或 that" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "8. who is + V-ing，省略 who is" },
+            { "type": "example", "en": ["The boy playing basketball is my brother."], "zh": "在打籃球的男孩是我弟弟。" }
+          ] }
+        ]
+      },
+      {
+        "heading": "三、只能用 that",
+        "blocks": [
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "9. 前面有最高級" },
+            { "type": "example", "en": ["This is the best movie that I have ever seen."], "zh": "這是我看過最好看的電影。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "10. 前面有 the only／the first" },
+            { "type": "example", "en": ["He is the only student that passed the test."], "zh": "他是唯一通過考試的學生。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "11. 前面有 all／everything" },
+            { "type": "example", "en": ["Everything that he said is true."], "zh": "他說的每件事都是真的。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "12. 前面同時有人和動物或事物" },
+            { "type": "example", "en": ["Look at the boy and the dog that are running."], "zh": "看那個正在跑步的男孩和狗。" }
+          ] }
+        ]
+      },
+      {
+        "heading": "四、不能用 that",
+        "blocks": [
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "13. 逗號後面" },
+            { "type": "example", "en": ["My mom, who is a nurse, works at night."], "zh": "我媽媽是護理師，她在晚上工作。" },
+            { "type": "note", "text": "⚠️ 逗號表示補充說明" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "14. 介系詞後面" },
+            { "type": "example", "en": ["This is the house in which he lives."], "zh": "這是他住的房子。" },
+            { "type": "note", "text": "⚠️ 介系詞放句尾時，就可以用 that" }
+          ] }
+        ]
+      },
+      {
+        "heading": "五、關係副詞和 what",
+        "blocks": [
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "15. where（地方）" },
+            { "type": "example", "en": ["This is the park where we met."], "zh": "這是我們相遇的公園。" },
+            { "type": "note", "text": "⚠️ where 等於 in which 這類寫法" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "16. when（時間）" },
+            { "type": "example", "en": ["I remember the day when we met."], "zh": "我記得我們相遇的那一天。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "17. why（原因）" },
+            { "type": "example", "en": ["Tell me the reason why you are late."], "zh": "告訴我你遲到的原因。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "18. what（…的事物）" },
+            { "type": "example", "en": ["I don't understand what he said."], "zh": "我不懂他說的話。" },
+            { "type": "note", "text": "⚠️ what 前面不能再有名詞" }
+          ] }
+        ]
+      }
+    ],
+    "quiz": [
+      { "question": "I know the girl ______ lives next door.", "options": ["whom", "whose", "who", "which"], "answer": 2, "explanation": "代替人，又當主詞，用 who。" },
+      { "question": "This is the bus ______ goes to Taipei.", "options": ["whose", "who", "which", "where"], "answer": 2, "explanation": "代替事物，又當主詞，用 which。" },
+      { "question": "I have a friend ______ father is a pilot.", "options": ["that", "who", "which", "whose"], "answer": 3, "explanation": "表示「朋友的」爸爸，用 whose。" },
+      { "question": "The boys who ______ over there are my classmates.", "options": ["stands", "are standing", "standing", "is standing"], "answer": 1, "explanation": "動詞跟著 boys 走，用複數 are standing。" },
+      { "question": "The man ______ I met yesterday is a doctor.", "options": ["which", "whose", "what", "whom"], "answer": 3, "explanation": "代替人，又當 met 的受詞，用 whom。" },
+      { "question": "The book which I ______ is interesting.", "options": ["bought", "buying", "buying it", "bought it"], "answer": 0, "explanation": "which 已經代替書，後面不能再加 it。" },
+      { "question": "This is the best movie ______ I have ever seen.", "options": ["who", "whose", "that", "what"], "answer": 2, "explanation": "前面有最高級，用 that。" },
+      { "question": "He is the only student ______ passed the test.", "options": ["that", "whose", "which", "whom"], "answer": 0, "explanation": "前面有 the only，用 that。" },
+      { "question": "Everything ______ he said is true.", "options": ["that", "who", "whose", "what"], "answer": 0, "explanation": "前面有 everything，用 that。" },
+      { "question": "Look at the boy and the dog ______ are running.", "options": ["which", "who", "that", "whose"], "answer": 2, "explanation": "前面同時有人和動物，用 that。" },
+      { "question": "My mom, ______ is a nurse, works at night.", "options": ["that", "whose", "who", "which"], "answer": 2, "explanation": "逗號後面不能用 that；代替人用 who。" },
+      { "question": "This is the house in ______ he lives.", "options": ["who", "which", "where", "that"], "answer": 1, "explanation": "介系詞後面不能用 that，代替事物用 which。" },
+      { "question": "This is the park ______ we met.", "options": ["which", "where", "who", "what"], "answer": 1, "explanation": "表示地方，後面句子完整，用 where。" },
+      { "question": "I remember the day ______ we met.", "options": ["where", "when", "who", "which"], "answer": 1, "explanation": "表示時間，後面句子完整，用 when。" },
+      { "question": "Tell me the reason ______ you are late.", "options": ["which", "where", "what", "why"], "answer": 3, "explanation": "表示原因，用 why。" },
+      { "question": "I don't understand ______ he said.", "options": ["what", "that", "who", "which"], "answer": 0, "explanation": "前面沒有名詞，用 what 表示他說的話。" },
+      { "question": "The movie ______ was great.", "options": ["we saw it", "which saw", "that we saw it", "we saw"], "answer": 3, "explanation": "關係代名詞當受詞可以省略，後面不能再加 it。" },
+      { "question": "The boy ______ basketball is my brother.", "options": ["playing", "played", "is playing", "plays"], "answer": 0, "explanation": "who is playing 省略 who is，剩下 playing。" },
+      { "question": "She is a teacher who ______ music.", "options": ["teach", "teaches", "teaching", "to teach"], "answer": 1, "explanation": "動詞跟著 a teacher 走，用單數 teaches。" },
+      { "question": "The dog ______ tail is short is mine.", "options": ["which", "that", "who", "whose"], "answer": 3, "explanation": "表示「狗的」尾巴，用 whose。" }
+    ]
+  },
+  {
+    "sheet": "grammar",
+    "tag": "特殊的動詞",
+    "title": "特殊的動詞（Special Verbs）用法與範例",
+    "sections": [
+      {
+        "heading": "一、使役動詞",
+        "blocks": [
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "1. make + 人 + 原形動詞（使、強迫）" },
+            { "type": "example", "en": ["The movie made me cry."], "zh": "這部電影讓我哭了。" },
+            { "type": "note", "text": "⚠️ 後面不能加 to" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "2. let + 人 + 原形動詞（讓、允許）" },
+            { "type": "example", "en": ["My mom let me go to the party."], "zh": "我媽媽讓我去參加派對。" },
+            { "type": "note", "text": "⚠️ let 的過去式也是 let" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "3. have + 人 + 原形動詞（叫某人做）" },
+            { "type": "example", "en": ["The teacher had us clean the classroom."], "zh": "老師叫我們打掃教室。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "4. get + 人 + to V（說服某人做）" },
+            { "type": "example", "en": ["I got him to help me."], "zh": "我說服他來幫我。" },
+            { "type": "note", "text": "⚠️ 只有 get 要加 to" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "5. have／get + 物 + p.p.（讓東西被處理）" },
+            { "type": "example", "en": ["I had my hair cut yesterday."], "zh": "我昨天去剪頭髮。" },
+            { "type": "note", "text": "⚠️ 東西是被處理的，用 p.p." }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "6. help + 人 + (to) 原形動詞（幫忙）" },
+            { "type": "example", "en": ["She helped me carry the box."], "zh": "她幫我搬箱子。" },
+            { "type": "note", "text": "⚠️ to 可加可不加" }
+          ] }
+        ]
+      },
+      {
+        "heading": "二、感官動詞",
+        "blocks": [
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "7. see／watch + 受詞 + 原形動詞" },
+            { "type": "example", "en": ["I saw him cross the street."], "zh": "我看到他過了馬路。" },
+            { "type": "note", "text": "⚠️ 強調看到整個過程" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "8. see／watch + 受詞 + V-ing" },
+            { "type": "example", "en": ["I saw her dancing in the room."], "zh": "我看到她正在房間裡跳舞。" },
+            { "type": "note", "text": "⚠️ 強調當時正在做" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "9. hear + 受詞 + V-ing" },
+            { "type": "example", "en": ["I heard someone singing."], "zh": "我聽到有人在唱歌。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "10. feel + 受詞 + V-ing" },
+            { "type": "example", "en": ["I felt something moving on my leg."], "zh": "我感覺有東西在我腿上動。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "11. hear + 受詞 + p.p." },
+            { "type": "example", "en": ["I heard my name called."], "zh": "我聽到有人叫我的名字。" },
+            { "type": "note", "text": "⚠️ 名字是被叫的，用 p.p." }
+          ] }
+        ]
+      },
+      {
+        "heading": "三、連綴動詞",
+        "blocks": [
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "12. look + 形容詞（看起來）" },
+            { "type": "example", "en": ["You look tired today."], "zh": "你今天看起來很累。" },
+            { "type": "note", "text": "⚠️ 後面接形容詞，不接副詞" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "13. sound + 形容詞（聽起來）" },
+            { "type": "example", "en": ["That sounds great."], "zh": "那聽起來很棒。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "14. smell／taste + 形容詞（聞起來／嚐起來）" },
+            { "type": "example", "en": ["The soup tastes delicious."], "zh": "這碗湯嚐起來很美味。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "15. feel + 形容詞（感覺）" },
+            { "type": "example", "en": ["I feel sleepy."], "zh": "我覺得想睡。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "16. become／get／turn + 形容詞（變得）" },
+            { "type": "example", "en": ["The leaves turn red in fall."], "zh": "葉子在秋天變紅。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "17. look like + 名詞（看起來像）" },
+            { "type": "example", "en": ["She looks like her mother."], "zh": "她長得像她媽媽。" },
+            { "type": "note", "text": "⚠️ 接名詞時要加 like" }
+          ] }
+        ]
+      },
+      {
+        "heading": "四、授與動詞",
+        "blocks": [
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "18. give + 人 + 物" },
+            { "type": "example", "en": ["He gave me a present."], "zh": "他送我一份禮物。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "19. give + 物 + to + 人" },
+            { "type": "example", "en": ["He gave a present to me."], "zh": "他送一份禮物給我。" },
+            { "type": "note", "text": "⚠️ send、show、lend 也用 to" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "20. buy + 物 + for + 人" },
+            { "type": "example", "en": ["My dad bought a bike for me."], "zh": "我爸爸買了一輛腳踏車給我。" },
+            { "type": "note", "text": "⚠️ make、cook 也用 for" }
+          ] }
+        ]
+      },
+      {
+        "heading": "五、花費動詞",
+        "blocks": [
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "21. 人 + spend + 錢或時間 + V-ing" },
+            { "type": "example", "en": ["I spent two hours reading the book."], "zh": "我花了兩個小時讀這本書。" },
+            { "type": "note", "text": "⚠️ 接名詞時用 on" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "22. 事物 + cost + 人 + 錢" },
+            { "type": "example", "en": ["The shoes cost me 2,000 dollars."], "zh": "這雙鞋花了我兩千元。" },
+            { "type": "note", "text": "⚠️ cost 的過去式也是 cost" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "23. It + take + 人 + 時間 + to V" },
+            { "type": "example", "en": ["It took me an hour to get there."], "zh": "我花了一個小時才到那裡。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "24. 人 + pay + 錢 + for + 物" },
+            { "type": "example", "en": ["She paid 100 dollars for the book."], "zh": "她花了一百元買這本書。" }
+          ] }
+        ]
+      }
+    ],
+    "quiz": [
+      { "question": "The movie made me ______.", "options": ["crying", "cry", "cried", "to cry"], "answer": 1, "explanation": "make + 人 + 原形動詞。" },
+      { "question": "My mom let me ______ to the party.", "options": ["went", "to go", "going", "go"], "answer": 3, "explanation": "let + 人 + 原形動詞。" },
+      { "question": "The teacher had us ______ the classroom.", "options": ["cleans", "clean", "to clean", "cleaned"], "answer": 1, "explanation": "have + 人 + 原形動詞。" },
+      { "question": "I got him ______ me.", "options": ["helped", "helps", "help", "to help"], "answer": 3, "explanation": "get + 人 + to V，只有 get 要加 to。" },
+      { "question": "I had my hair ______ yesterday.", "options": ["cutting", "to cut", "cuts", "cut"], "answer": 3, "explanation": "頭髮是被剪的，用過去分詞 cut。" },
+      { "question": "I need to have my bike ______.", "options": ["repair", "repairing", "repaired", "to repair"], "answer": 2, "explanation": "腳踏車是被修理的，用過去分詞 repaired。" },
+      { "question": "I saw her ______ in the room when I walked by.", "options": ["to dance", "dancing", "danced", "dances"], "answer": 1, "explanation": "看到她正在跳舞，用 V-ing。" },
+      { "question": "I heard someone ______ in the bathroom.", "options": ["to sing", "sang", "sings", "singing"], "answer": 3, "explanation": "hear + 受詞 + V-ing，表示正在唱。" },
+      { "question": "I heard my name ______.", "options": ["calls", "called", "calling", "to call"], "answer": 1, "explanation": "名字是被叫的，用過去分詞。" },
+      { "question": "You look ______ today. Are you OK?", "options": ["sad", "to sad", "sadly", "sadness"], "answer": 0, "explanation": "look 後面接形容詞。" },
+      { "question": "The soup tastes ______.", "options": ["good", "goodly", "like good", "well"], "answer": 0, "explanation": "taste 後面接形容詞 good。" },
+      { "question": "She ______ her mother. They have the same eyes.", "options": ["look like", "looks at", "looks like", "looks"], "answer": 2, "explanation": "接名詞時用 look like；主詞 she 用 looks。" },
+      { "question": "He gave a present ______ me.", "options": ["for", "with", "to", "of"], "answer": 2, "explanation": "give + 物 + to + 人。" },
+      { "question": "My dad bought a bike ______ me.", "options": ["at", "for", "of", "to"], "answer": 1, "explanation": "buy + 物 + for + 人。" },
+      { "question": "I ______ two hours reading the book.", "options": ["paid", "took", "cost", "spent"], "answer": 3, "explanation": "人當主詞，後面接 V-ing，用 spend。" },
+      { "question": "The shoes ______ me 2,000 dollars.", "options": ["took", "paid", "cost", "spent"], "answer": 2, "explanation": "事物當主詞，花費金錢用 cost。" },
+      { "question": "It ______ me an hour to get there.", "options": ["took", "paid", "cost", "spent"], "answer": 0, "explanation": "It + take + 人 + 時間 + to V。" },
+      { "question": "She ______ 100 dollars for the book.", "options": ["paid", "spent", "cost", "took"], "answer": 0, "explanation": "看到 for，用 pay + 錢 + for + 物。" },
+      { "question": "The leaves ______ red in fall.", "options": ["turn", "turning", "turns", "look like"], "answer": 0, "explanation": "turn + 形容詞表示變得，主詞 leaves 是複數。" },
+      { "question": "She spent 500 dollars ______ the dress.", "options": ["in", "to", "on", "for"], "answer": 2, "explanation": "spend + 錢 + on + 名詞。" }
+    ]
+  },
+  {
+    "sheet": "grammar",
+    "tag": "假設語氣",
+    "title": "假設語氣（Conditionals & Subjunctive）用法與範例",
+    "sections": [
+      {
+        "heading": "一、可能發生的事",
+        "blocks": [
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "1. If + 現在式, 現在式（事實）" },
+            { "type": "example", "en": ["If you heat ice, it melts."], "zh": "如果把冰加熱，它就會融化。" },
+            { "type": "note", "text": "⚠️ 用在一定會發生的事" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "2. If + 現在式, will + 原形動詞（未來）" },
+            { "type": "example", "en": ["If I have time, I will help you."], "zh": "如果我有時間，我會幫你。" },
+            { "type": "note", "text": "⚠️ if 後面不能用 will" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "3. If + 現在式, 命令句" },
+            { "type": "example", "en": ["If you are tired, go to bed early."], "zh": "如果你累了，就早點睡。" }
+          ] }
+        ]
+      },
+      {
+        "heading": "二、和現在事實相反",
+        "blocks": [
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "4. If + 過去式, would + 原形動詞" },
+            { "type": "example", "en": ["If I had a car, I would drive to work."], "zh": "如果我有車，我就會開車上班。" },
+            { "type": "note", "text": "⚠️ 其實現在沒有車" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "5. If + 主詞 + were, would + 原形動詞" },
+            { "type": "example", "en": ["If I were you, I would tell the truth."], "zh": "如果我是你，我會說實話。" },
+            { "type": "note", "text": "⚠️ be 動詞一律用 were" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "6. could + 原形動詞（就能夠）" },
+            { "type": "example", "en": ["If I had wings, I could fly."], "zh": "如果我有翅膀，我就能飛。" }
+          ] }
+        ]
+      },
+      {
+        "heading": "三、和過去事實相反",
+        "blocks": [
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "7. If + had p.p., would have p.p." },
+            { "type": "example", "en": ["If I had studied hard, I would have passed the test."], "zh": "如果我當時用功，我就會通過考試了。" },
+            { "type": "note", "text": "⚠️ 其實當時沒用功，也沒通過" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "8. If + had not p.p., would have p.p." },
+            { "type": "example", "en": ["If it had not rained, we would have gone hiking."], "zh": "如果當時沒下雨，我們就會去健行了。" },
+            { "type": "note", "text": "⚠️ 其實當時下雨了" }
+          ] }
+        ]
+      },
+      {
+        "heading": "四、wish（但願）",
+        "blocks": [
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "9. wish + 過去式（和現在相反）" },
+            { "type": "example", "en": ["I wish I had more money."], "zh": "但願我有更多錢。" },
+            { "type": "note", "text": "⚠️ 其實現在沒有" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "10. wish + were（和現在相反）" },
+            { "type": "example", "en": ["I wish I were taller."], "zh": "但願我能高一點。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "11. wish + could + 原形動詞（做不到的事）" },
+            { "type": "example", "en": ["I wish I could speak French."], "zh": "但願我會說法文。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "12. wish + had p.p.（和過去相反）" },
+            { "type": "example", "en": ["I wish I had listened to you."], "zh": "但願我當時有聽你的話。" },
+            { "type": "note", "text": "⚠️ 其實當時沒聽" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "13. hope（希望）" },
+            { "type": "example", "en": ["I hope you will come."], "zh": "我希望你會來。" },
+            { "type": "note", "text": "⚠️ 有可能發生的事用 hope，不用 wish" }
+          ] }
+        ]
+      },
+      {
+        "heading": "五、其他句型",
+        "blocks": [
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "14. as if + 過去式（好像）" },
+            { "type": "example", "en": ["He talks as if he were my father."], "zh": "他說話的樣子好像他是我爸爸。" },
+            { "type": "note", "text": "⚠️ 其實不是" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "15. It is time + 主詞 + 過去式（該…了）" },
+            { "type": "example", "en": ["It is time you went to bed."], "zh": "你該去睡覺了。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "16. Without + 名詞（如果沒有）" },
+            { "type": "example", "en": ["Without your help, I would fail."], "zh": "如果沒有你的幫忙，我會失敗。" }
+          ] }
+        ]
+      }
+    ],
+    "quiz": [
+      { "question": "If you ______ ice, it melts.", "options": ["heated", "heat", "will heat", "had heated"], "answer": 1, "explanation": "一定會發生的事實，if 後面用現在式。" },
+      { "question": "If I have time, I ______ you.", "options": ["will help", "helped", "would have helped", "helping"], "answer": 0, "explanation": "可能發生的未來，主要子句用 will + 原形動詞。" },
+      { "question": "If it ______ tomorrow, we will stay home.", "options": ["will rain", "rained", "rains", "had rained"], "answer": 2, "explanation": "後面是 will，if 子句用現在式代替未來式。" },
+      { "question": "If I ______ a car, I would drive to work.", "options": ["will have", "have", "has", "had"], "answer": 3, "explanation": "和現在事實相反，if 後面用過去式。" },
+      { "question": "If I ______ you, I would tell the truth.", "options": ["were", "be", "am", "had been"], "answer": 0, "explanation": "和現在事實相反，be 動詞用 were。" },
+      { "question": "If I were rich, I ______ around the world.", "options": ["will travel", "traveled", "travel", "would travel"], "answer": 3, "explanation": "和現在事實相反，主要子句用 would + 原形動詞。" },
+      { "question": "If I had wings, I ______.", "options": ["flew", "could fly", "can fly", "fly"], "answer": 1, "explanation": "和現在事實相反，用 could + 原形動詞。" },
+      { "question": "If I ______ hard, I would have passed the test.", "options": ["study", "have studied", "had studied", "studied"], "answer": 2, "explanation": "和過去事實相反，if 後面用 had p.p.。" },
+      { "question": "If it had not rained, we ______ hiking.", "options": ["would have gone", "will go", "had gone", "went"], "answer": 0, "explanation": "和過去事實相反，主要子句用 would have p.p.。" },
+      { "question": "I wish I ______ more money now.", "options": ["had", "have", "having", "will have"], "answer": 0, "explanation": "wish + 過去式，和現在事實相反。" },
+      { "question": "I wish I ______ taller.", "options": ["am", "be", "will be", "were"], "answer": 3, "explanation": "wish 和現在事實相反，be 動詞用 were。" },
+      { "question": "I wish I ______ speak French.", "options": ["can", "will", "may", "could"], "answer": 3, "explanation": "wish 後面用過去式 could。" },
+      { "question": "I didn't listen to you. I wish I ______ to you.", "options": ["will listen", "listen", "have listened", "had listened"], "answer": 3, "explanation": "和過去事實相反，wish 後面用 had p.p.。" },
+      { "question": "I ______ you will come to my party.", "options": ["wished", "hope", "wish", "hoping"], "answer": 1, "explanation": "有可能發生的事用 hope。" },
+      { "question": "He isn't my father, but he talks as if he ______ my father.", "options": ["has been", "be", "were", "will be"], "answer": 2, "explanation": "和事實相反，as if 後面用 were。" },
+      { "question": "It is time you ______ to bed.", "options": ["going", "went", "will go", "go"], "answer": 1, "explanation": "It is time + 主詞 + 過去式。" },
+      { "question": "______ your help, I would fail.", "options": ["If", "Without", "Unless", "With no"], "answer": 1, "explanation": "Without + 名詞，表示如果沒有。" },
+      { "question": "If you are tired, ______ to bed early.", "options": ["went", "would go", "go", "going"], "answer": 2, "explanation": "If + 現在式，後面可以接命令句。" },
+      { "question": "If Tom ______ here now, he would know what to do.", "options": ["were", "has been", "will be", "is"], "answer": 0, "explanation": "湯姆現在不在這裡，和現在事實相反，用 were。" },
+      { "question": "She was sick yesterday. If she had not been sick, she ______ to school.", "options": ["came", "will come", "would have come", "comes"], "answer": 2, "explanation": "和過去事實相反，用 would have p.p.。" }
+    ]
+  },
+  {
+    "sheet": "grammar",
+    "tag": "間接問句與反身代名詞",
+    "title": "間接問句與反身代名詞（Indirect Questions & Reflexive Pronouns）用法與範例",
+    "sections": [
+      {
+        "heading": "一、間接問句",
+        "blocks": [
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "1. 疑問詞 + 主詞 + be 動詞" },
+            { "type": "example", "en": ["I don't know where he is."], "zh": "我不知道他在哪裡。" },
+            { "type": "note", "text": "⚠️ 主詞要放在動詞前面" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "2. 疑問詞 + 主詞 + 一般動詞" },
+            { "type": "example", "en": ["I know where she lives."], "zh": "我知道她住在哪裡。" },
+            { "type": "note", "text": "⚠️ do、does、did 要拿掉，動詞跟著變化" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "3. 疑問詞 + 主詞 + 助動詞" },
+            { "type": "example", "en": ["Tell me when you will come."], "zh": "告訴我你什麼時候會來。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "4. 疑問詞當主詞" },
+            { "type": "example", "en": ["I don't know who broke the window."], "zh": "我不知道是誰打破了窗戶。" },
+            { "type": "note", "text": "⚠️ 順序不用改變" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "5. if／whether（是否）" },
+            { "type": "example", "en": ["I don't know if he likes me."], "zh": "我不知道他是否喜歡我。" },
+            { "type": "note", "text": "⚠️ 沒有疑問詞的問句，用 if 或 whether" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "6. whether...or not（是否）" },
+            { "type": "example", "en": ["I wonder whether it will rain or not."], "zh": "我想知道會不會下雨。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "7. Do you know + 間接問句?" },
+            { "type": "example", "en": ["Do you know what time it is?"], "zh": "你知道現在幾點嗎？" },
+            { "type": "note", "text": "⚠️ 主要句子是問句，句尾用問號" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "8. Can you tell me + 間接問句?" },
+            { "type": "example", "en": ["Can you tell me how much it costs?"], "zh": "你可以告訴我這個多少錢嗎？" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "9. 前面是過去式，後面也用過去式" },
+            { "type": "example", "en": ["I didn't know where he lived."], "zh": "我不知道他住在哪裡。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "10. 疑問詞 + to V" },
+            { "type": "example", "en": ["I don't know what to do."], "zh": "我不知道該怎麼辦。" },
+            { "type": "note", "text": "⚠️ 等於 what I should do" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "11. 疑問詞 + do you think + 主詞 + 動詞?" },
+            { "type": "example", "en": ["What do you think he wants?"], "zh": "你認為他想要什麼？" },
+            { "type": "note", "text": "⚠️ 疑問詞要放在最前面" }
+          ] }
+        ]
+      },
+      {
+        "heading": "二、反身代名詞",
+        "blocks": [
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "12. 單數 + self" },
+            { "type": "example", "en": ["I made the cake for myself."], "zh": "我為自己做了這個蛋糕。" },
+            { "type": "note", "text": "⚠️ myself、yourself、himself、herself、itself" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "13. 複數 + selves" },
+            { "type": "example", "en": ["They are proud of themselves."], "zh": "他們為自己感到驕傲。" },
+            { "type": "note", "text": "⚠️ ourselves、yourselves、themselves" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "14. 主詞和受詞是同一人" },
+            { "type": "example", "en": ["He looked at himself in the mirror."], "zh": "他看著鏡子裡的自己。" },
+            { "type": "note", "text": "⚠️ 寫 him 就變成別人了" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "15. 加強語氣（親自）" },
+            { "type": "example", "en": ["She made the dress herself."], "zh": "這件洋裝是她親自做的。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "16. by oneself（獨自）" },
+            { "type": "example", "en": ["He lives by himself."], "zh": "他獨自居住。" },
+            { "type": "note", "text": "⚠️ 意思等於 alone" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "17. enjoy oneself（玩得開心）" },
+            { "type": "example", "en": ["We enjoyed ourselves at the party."], "zh": "我們在派對上玩得很開心。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "18. help oneself to（自行取用）" },
+            { "type": "example", "en": ["Please help yourself to the cookies."], "zh": "請自行取用餅乾。" },
+            { "type": "note", "text": "⚠️ 對很多人說時用 yourselves" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "19. hurt oneself（弄傷自己）" },
+            { "type": "example", "en": ["She hurt herself yesterday."], "zh": "她昨天弄傷了自己。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "20. teach oneself（自學）" },
+            { "type": "example", "en": ["I taught myself English."], "zh": "我自學英文。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "21. make oneself at home（別拘束）" },
+            { "type": "example", "en": ["Please make yourself at home."], "zh": "請把這裡當自己家。" }
+          ] }
+        ]
+      }
+    ],
+    "quiz": [
+      { "question": "I don't know where ______.", "options": ["is he", "does he", "he be", "he is"], "answer": 3, "explanation": "間接問句的主詞放在動詞前面。" },
+      { "question": "I know where she ______.", "options": ["does live", "live", "does she live", "lives"], "answer": 3, "explanation": "間接問句拿掉 does，動詞用 lives。" },
+      { "question": "Do you know what time ______?", "options": ["is it", "does it", "it be", "it is"], "answer": 3, "explanation": "間接問句用主詞 + 動詞的順序。" },
+      { "question": "Tell me when ______.", "options": ["will you come", "you will come", "do you come", "you come will"], "answer": 1, "explanation": "疑問詞 + 主詞 + 助動詞 + 動詞。" },
+      { "question": "I don't know ______ the window.", "options": ["who broke", "who he broke", "who did break", "whom broke"], "answer": 0, "explanation": "who 當主詞，後面直接接動詞。" },
+      { "question": "I don't know ______ he likes me. Maybe he does.", "options": ["if", "who", "which", "what"], "answer": 0, "explanation": "沒有疑問詞的問句，用 if 表示是否。" },
+      { "question": "I wonder ______ it will rain or not.", "options": ["which", "whether", "what", "that"], "answer": 1, "explanation": "whether...or not 表示是否。" },
+      { "question": "Can you tell me how much ______?", "options": ["it cost does", "it costs", "does it cost", "costs it"], "answer": 1, "explanation": "間接問句拿掉 does，動詞用 costs。" },
+      { "question": "I don't know what ______. Please help me.", "options": ["do", "doing", "did", "to do"], "answer": 3, "explanation": "疑問詞 + to V，等於 what I should do。" },
+      { "question": "What do you think ______?", "options": ["does he want", "wants he", "he wants", "he want"], "answer": 2, "explanation": "do you think 後面用主詞 + 動詞的順序。" },
+      { "question": "I didn't know where he ______ at that time.", "options": ["lived", "does live", "did he live", "lives"], "answer": 0, "explanation": "前面是過去式，後面也用過去式。" },
+      { "question": "He looked at ______ in the mirror and combed his hair.", "options": ["him", "himself", "his", "hisself"], "answer": 1, "explanation": "主詞和受詞是同一人，用 himself。" },
+      { "question": "They are proud of ______ because they won the game.", "options": ["theirselves", "they", "themself", "themselves"], "answer": 3, "explanation": "they 的反身代名詞是 themselves。" },
+      { "question": "We enjoyed ______ at the party.", "options": ["we", "us", "ourselves", "ourself"], "answer": 2, "explanation": "enjoy oneself 表示玩得開心，we 用 ourselves。" },
+      { "question": "He lives by ______. He has no family here.", "options": ["his", "he", "himself", "him"], "answer": 2, "explanation": "by oneself 表示獨自。" },
+      { "question": "Please help ______ to the cookies, Amy.", "options": ["yourselves", "you", "yourself", "your"], "answer": 2, "explanation": "只對 Amy 一個人說，用 yourself。" },
+      { "question": "Kids, please help ______ to the cake.", "options": ["yourself", "themselves", "yourselves", "you"], "answer": 2, "explanation": "對很多人說，用 yourselves。" },
+      { "question": "She hurt ______ when she fell down.", "options": ["she", "herself", "sheself", "hers"], "answer": 1, "explanation": "跌倒弄傷自己，she 用 herself。" },
+      { "question": "I taught ______ English. I didn't have a teacher.", "options": ["myself", "me", "my", "mine"], "answer": 0, "explanation": "teach oneself 表示自學，主詞 I 用 myself。" },
+      { "question": "Come in and make yourself ______.", "options": ["at home", "home at", "to home", "in home"], "answer": 0, "explanation": "make yourself at home 表示請別拘束。" }
+    ]
   }
 ]
