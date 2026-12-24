@@ -1,6 +1,152 @@
 [
   {
     "sheet": "grammar",
+    "tag": "連接詞",
+    "title": "連接詞（Conjunctions）用法與範例",
+    "sections": [
+      {
+        "heading": "一、對等連接詞",
+        "blocks": [
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "1. and（和）" },
+            { "type": "example", "en": ["I have a dog and two cats."], "zh": "我有一隻狗和兩隻貓。" },
+            { "type": "note", "text": "⚠️ 前後形式要一致：swimming and jogging" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "2. but（但是）" },
+            { "type": "example", "en": ["The bag is nice, but it is too expensive."], "zh": "這個包包很好看，但是太貴了。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "3. or（或者）" },
+            { "type": "example", "en": ["Would you like tea or coffee?"], "zh": "你想喝茶還是咖啡？" },
+            { "type": "note", "text": "⚠️ 接在命令句後面時，or 是「否則」，and 是「那麼」" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "4. so（所以）" },
+            { "type": "example", "en": ["It was late, so we went home."], "zh": "時間晚了，所以我們回家了。" }
+          ] }
+        ]
+      },
+      {
+        "heading": "二、相關連接詞",
+        "blocks": [
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "5. both A and B（兩者都）" },
+            { "type": "example", "en": ["Both Amy and Ben are my classmates."], "zh": "艾咪和班都是我的同學。" },
+            { "type": "note", "text": "⚠️ 用複數動詞" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "6. not only A but also B（不但…而且…）" },
+            { "type": "example", "en": ["Not only the students but also the teacher likes the movie."], "zh": "不但學生們，連老師也喜歡這部電影。" },
+            { "type": "note", "text": "⚠️ 動詞看 B" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "7. either A or B（不是…就是…）" },
+            { "type": "example", "en": ["Either you or Kevin has to clean the room."], "zh": "不是你就是凱文必須打掃房間。" },
+            { "type": "note", "text": "⚠️ 動詞看 B" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "8. neither A nor B（兩者都不）" },
+            { "type": "example", "en": ["Neither Tom nor his friends know the answer."], "zh": "湯姆和他的朋友們都不知道答案。" },
+            { "type": "note", "text": "⚠️ 動詞看 B，而且不能再加 not" }
+          ] }
+        ]
+      },
+      {
+        "heading": "三、從屬連接詞",
+        "blocks": [
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "9. when（當…時）" },
+            { "type": "example", "en": ["I will call you when I get home."], "zh": "我到家的時候會打電話給你。" },
+            { "type": "note", "text": "⚠️ 說未來的事，when 後面用現在式" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "10. while（當…的期間）" },
+            { "type": "example", "en": ["While I was taking a shower, the phone rang."], "zh": "我在洗澡的時候，電話響了。" },
+            { "type": "note", "text": "⚠️ 後面常接進行式" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "11. before（在…之前）" },
+            { "type": "example", "en": ["Wash your hands before you eat."], "zh": "吃東西前先洗手。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "12. after（在…之後）" },
+            { "type": "example", "en": ["He watched TV after he finished his homework."], "zh": "他寫完功課後看電視。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "13. until（直到）" },
+            { "type": "example", "en": ["Wait here until I come back."], "zh": "在這裡等到我回來。" },
+            { "type": "note", "text": "⚠️ not...until... 是「直到…才…」" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "14. as soon as（一…就…）" },
+            { "type": "example", "en": ["She called me as soon as she arrived."], "zh": "她一到就打電話給我。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "15. because（因為）" },
+            { "type": "example", "en": ["We stayed home because it rained."], "zh": "因為下雨，所以我們待在家。" },
+            { "type": "note", "text": "⚠️ 不能和 so 一起用" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "16. because of（因為）" },
+            { "type": "example", "en": ["We stayed home because of the rain."], "zh": "因為這場雨，我們待在家。" },
+            { "type": "note", "text": "⚠️ 後面接名詞，不接句子" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "17. although／though（雖然）" },
+            { "type": "example", "en": ["Although he was tired, he kept working."], "zh": "雖然他很累，但是他繼續工作。" },
+            { "type": "note", "text": "⚠️ 不能和 but 一起用" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "18. if（如果）" },
+            { "type": "example", "en": ["If it rains tomorrow, we will stay home."], "zh": "如果明天下雨，我們就會待在家。" },
+            { "type": "note", "text": "⚠️ 說未來的事，if 後面用現在式" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "19. unless（除非）" },
+            { "type": "example", "en": ["You won't pass the test unless you study harder."], "zh": "除非你更用功，否則你不會通過考試。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "20. so...that...（如此…以致於…）" },
+            { "type": "example", "en": ["The box is so heavy that I can't carry it."], "zh": "這個箱子重到我搬不動。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "21. too...to...（太…而不能…）" },
+            { "type": "example", "en": ["The tea is too hot to drink."], "zh": "這杯茶太燙了，不能喝。" }
+          ] },
+          { "type": "group", "blocks": [
+            { "type": "subheading", "text": "22. that（不用翻譯）" },
+            { "type": "example", "en": ["I think that he is honest."], "zh": "我認為他很誠實。" },
+            { "type": "note", "text": "⚠️ that 常常省略" }
+          ] }
+        ]
+      }
+    ],
+    "quiz": [
+      { "question": "I like math, ______ my brother doesn't.", "options": ["so", "but", "or", "because"], "answer": 1, "explanation": "前後語意相反，用 but（但是）。" },
+      { "question": "Hurry up, ______ you will miss the school bus.", "options": ["and", "but", "or", "so"], "answer": 2, "explanation": "命令句 + or：不做就會有壞結果，or 是「否則」的意思。" },
+      { "question": "Study hard, ______ you will pass the test.", "options": ["and", "or", "but", "because"], "answer": 0, "explanation": "命令句 + and：做了就會有好結果，and 是「那麼」的意思。" },
+      { "question": "Which do you like better, tea ______ coffee?", "options": ["and", "but", "so", "or"], "answer": 3, "explanation": "二選一的問句，用 or（還是）。" },
+      { "question": "Both Amy and her sister ______ good at singing.", "options": ["is", "are", "be", "being"], "answer": 1, "explanation": "both A and B 當主詞，一律用複數動詞。" },
+      { "question": "Not only my parents but also my brother ______ to visit Japan.", "options": ["want", "wants", "wanting", "to want"], "answer": 1, "explanation": "not only A but also B 的動詞看後面的主詞 my brother，用單數動詞。" },
+      { "question": "Either you or Kevin ______ to clean the classroom today.", "options": ["have", "having", "has", "to have"], "answer": 2, "explanation": "either A or B 的動詞看後面的主詞 Kevin，用 has。" },
+      { "question": "Neither Tom nor his friends ______ the answer.", "options": ["knows", "knowing", "know", "to know"], "answer": 2, "explanation": "neither A nor B 的動詞看後面的主詞 his friends，用複數動詞 know。" },
+      { "question": "______ he was sick, he still went to school.", "options": ["Although", "Because", "So", "But"], "answer": 0, "explanation": "生病卻還是去上學，用 although（雖然）。" },
+      { "question": "Although it was cold, ______.", "options": ["but he went swimming", "so he went swimming", "he went swimming", "and he went swimming"], "answer": 2, "explanation": "已經有 although，就不能再加 but、so 或 and。" },
+      { "question": "We stayed home ______ the heavy rain.", "options": ["because", "so", "although", "because of"], "answer": 3, "explanation": "the heavy rain 是名詞，前面用 because of；because 後面要接主詞和動詞。" },
+      { "question": "He was tired, ______ he went to bed early.", "options": ["because", "so", "although", "or"], "answer": 1, "explanation": "前面是原因，後面是結果，用 so（所以）。" },
+      { "question": "I will call you when I ______ home tomorrow.", "options": ["will get", "got", "getting", "get"], "answer": 3, "explanation": "when 帶出的時間子句，用現在式代替未來式。" },
+      { "question": "If it ______ tomorrow, we won't go hiking.", "options": ["rains", "will rain", "raining", "rain"], "answer": 0, "explanation": "if 帶出的條件子句，用現在式代替未來式；主詞 it 是單數，所以用 rains。" },
+      { "question": "You won't pass the test ______ you study harder.", "options": ["because", "unless", "so", "and"], "answer": 1, "explanation": "unless 是「除非」：除非你更用功，否則不會通過考試。" },
+      { "question": "______ I was taking a shower, the phone rang.", "options": ["While", "Until", "Unless", "So"], "answer": 0, "explanation": "while 表示「在…的期間」，後面常接進行式。" },
+      { "question": "He didn't go to bed ______ he finished his homework.", "options": ["and", "or", "so", "until"], "answer": 3, "explanation": "not...until... 是「直到…才…」的意思。" },
+      { "question": "The box is ______ heavy that I can't carry it.", "options": ["too", "very", "so", "such"], "answer": 2, "explanation": "so + 形容詞 + that...，表示「如此…以致於…」。" },
+      { "question": "The tea is ______ hot to drink.", "options": ["so", "too", "such", "that"], "answer": 1, "explanation": "too + 形容詞 + to V，表示「太…而不能…」。" },
+      { "question": "I think ______ he is honest.", "options": ["what", "so", "because", "that"], "answer": 3, "explanation": "that 帶出名詞子句，當 think 的受詞，也可以省略。" }
+    ]
+  },
+  {
+    "sheet": "grammar",
     "tag": "不定詞與動名詞",
     "title": "不定詞（to V）與動名詞（V-ing）用法與範例",
     "source": "整理自 data/不定詞與動名詞_用法總整理.md",
