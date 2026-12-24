@@ -5170,7 +5170,7 @@
             const entry = getSyllableAudioEntry(word);
             if (!entry) {
                 if (groups.length < 2) {
-                    playPronunciationSequence([{ text: word.單字, index: -1, highlightWholeWord: true }], button);
+                    playPronunciationSequence([{ text: word.單字, index: -1, variantIndex: 0, highlightWholeWord: true }], button);
                 } else alert('這個單字尚未製作音標音節音檔。');
                 return;
             }
@@ -5180,7 +5180,7 @@
                     variantIndex,
                     clipIndex: i
                 })),
-                { file: variant.whole, index: -1, highlightWholeWord: true }
+                { file: variant.whole, index: -1, variantIndex, highlightWholeWord: true }
             ]);
             playPronunciationSequence(items, button);
         }
@@ -5390,8 +5390,8 @@
             syllables.forEach(({ symbols, precedingSymbol, clipIndex }) => {
                 const syllable = document.createElement('span');
                 syllable.className = 'kk-syllable';
+                syllable.dataset.variantIndex = variantIndex;
                 if (clipIndex !== undefined) {
-                    syllable.dataset.variantIndex = variantIndex;
                     syllable.dataset.clipIndex = clipIndex;
                 }
                 const nucleus = symbols.findIndex(isKKSyllableNucleus);
