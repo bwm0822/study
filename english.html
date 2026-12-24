@@ -5878,7 +5878,7 @@
             if (!container) return;
             container.innerHTML = '';
 
-            units.forEach(unit => {
+            units.forEach((unit, index) => {
                 const tag = getGrammarUnitTag(unit);
                 const item = document.createElement('div');
                 item.className = 'tag-checkbox-item grammar-tag-item-row';
@@ -5886,7 +5886,7 @@
 
                 const nameSpan = document.createElement('span');
                 nameSpan.className = 'grammar-tag-item-name';
-                nameSpan.textContent = tag;
+                nameSpan.textContent = `${index + 1}. ${tag}`;
                 nameSpan.onclick = () => scrollToGrammarUnit(tag);
                 item.appendChild(nameSpan);
 
