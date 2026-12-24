@@ -1925,6 +1925,7 @@
 
         .word-syllables.is-speaking,
         .word-syllable-segment.is-speaking,
+        .word-syllable-letter.is-speaking,
         .kk-syllable.is-speaking {
             background-color: #ffeb3b;
             color: #24243e;
@@ -4861,7 +4862,7 @@
                     }
                     text += spelling[offset++] ?? character;
                 }
-                const letters = part.normalize('NFD').toLowerCase().match(/[a-z]/g);
+                const letters = text.normalize('NFD').toLowerCase().match(/[a-z]/g);
                 if (letters) {
                     const segment = { text, letters, alternate: syllableInWord % 2 === 1, endsWord: false };
                     segments.push(segment);
@@ -4883,12 +4884,19 @@
         function createSyllableHighlighter(button) {
             const row = button?.closest('.word-row, #slideshowModal');
             const spans = row?.querySelectorAll('.word-syllable-segment') ?? [];
+            const syllableLetters = Array.from(spans, span => [...span.querySelectorAll('.word-syllable-letter')]);
+            const wordLetters = syllableLetters.flat();
             let active = null;
             let activePhonetics = [];
-            return ({ index, variantIndex, clipIndex, highlightWholeWord = false } = {}) => {
+            return ({ index, variantIndex, clipIndex, highlightWholeWord = false, letterOffset = 0 } = {}, letterIndex) => {
                 active?.classList.remove('is-speaking');
                 activePhonetics.forEach(syllable => syllable.classList.remove('is-speaking'));
-                active = highlightWholeWord ? row?.querySelector('.word-syllables') : spans[index];
+                if (letterIndex !== undefined) {
+                    const letters = index === -1 ? wordLetters : syllableLetters[index];
+                    active = letterIndex < 0 ? null : letters?.[letterOffset + letterIndex];
+                } else {
+                    active = highlightWholeWord ? row?.querySelector('.word-syllables') : spans[index];
+                }
                 const phoneticSelector = `.kk-syllable[data-variant-index="${variantIndex}"]`;
                 activePhonetics = variantIndex === undefined ? [] : row?.querySelectorAll(highlightWholeWord
                     ? phoneticSelector
@@ -4941,22 +4949,18 @@
         async function createSpellingAudio(letters) {
             const clips = await Promise.all(letters.map(getLetterAudio));
             const header = clips[0].slice(0, 44);
-            const gap = new Uint8Array(Math.round(24000 * spellingLetterIntervalSeconds) * 2);
-            const parts = [];
             let size = 0;
-            clips.forEach((clip, index) => {
-                if (index) {
-                    parts.push(gap);
-                    size += gap.byteLength;
-                }
+            const letterEnds = [];
+            const parts = clips.map(clip => {
                 const samples = new Uint8Array(clip, 44);
-                parts.push(samples);
                 size += samples.byteLength;
+                letterEnds.push(size / (24000 * 2));
+                return samples;
             });
             const view = new DataView(header);
             view.setUint32(4, 36 + size, true);
             view.setUint32(40, size, true);
-            return new Blob([header, ...parts], { type: 'audio/wav' });
+            return { blob: new Blob([header, ...parts], { type: 'audio/wav' }), letterEnds };
         }
 
         function getSyllableAudioEntry(word) {
@@ -4988,6 +4992,7 @@
             const audio = items.some(item => item.file || item.letters) ? (audioElement ?? new Audio()) : null;
             const highlight = createSyllableHighlighter(button);
             let timer = null;
+            let letterFrame = null;
             let utterance = null;
             let spellingUrl = null;
             const releaseSpellingAudio = () => {
@@ -4998,6 +5003,7 @@
                 if (stopSegmentedAudio !== stop) return;
                 stopSegmentedAudio = null;
                 clearTimeout(timer);
+                cancelAnimationFrame(letterFrame);
                 if (audio) {
                     audio.onplaying = null;
                     audio.onended = null;
@@ -5028,14 +5034,15 @@
                     stop();
                     onComplete?.();
                 } else {
-                    timer = setTimeout(() => play(index + 1), items[index].pauseAfter);
+                    timer = setTimeout(() => play(index + 1), 0);
                 }
             };
             const play = index => {
                 if (stopSegmentedAudio !== stop) return;
                 const item = items[index];
                 onItemStart?.(index);
-                const playSpeech = text => {
+                if (item.letters) highlight();
+                const playSpeech = (text, letterIndex) => {
                     if (!SpeechSynthesisUtterance || !speech) {
                         fail();
                         return;
@@ -5045,23 +5052,51 @@
                     utterance.rate = pronunciationRate;
                     utterance.onerror = onError ? fail : stop;
                     utterance.onstart = () => {
-                        if (stopSegmentedAudio === stop) highlight(item);
+                        if (stopSegmentedAudio === stop) highlight(item, letterIndex);
                     };
                     utterance.onend = () => {
                         if (stopSegmentedAudio !== stop) return;
                         utterance = null;
                         if (isAppleMobile) recordedAudioReadyAt = performance.now() + recordedAudioWarmupMs;
+                        if (letterIndex !== undefined) {
+                            highlight();
+                            const nextLetter = item.letters[letterIndex + 1];
+                            if (nextLetter) {
+                                playSpeech(nextLetter, letterIndex + 1);
+                                return;
+                            }
+                        }
                         advance(index);
                     };
                     speech.speak(utterance);
                 };
 
-                const playClip = source => {
+                const playClip = (source, letterEnds) => {
                     if (stopSegmentedAudio !== stop) return;
+                    let activeLetter;
+                    const syncSpellingHighlight = () => {
+                        if (stopSegmentedAudio !== stop || audio.ended) return;
+                        const currentLetter = letterEnds.findIndex(end => audio.currentTime < end);
+                        if (currentLetter !== activeLetter) {
+                            highlight(item, currentLetter);
+                            activeLetter = currentLetter;
+                        }
+                        letterFrame = requestAnimationFrame(syncSpellingHighlight);
+                    };
                     audio.onplaying = () => {
-                        if (stopSegmentedAudio === stop) highlight(item);
+                        if (stopSegmentedAudio !== stop) return;
+                        if (letterEnds) {
+                            cancelAnimationFrame(letterFrame);
+                            syncSpellingHighlight();
+                        } else {
+                            highlight(item);
+                        }
                     };
                     audio.onended = () => {
+                        if (letterEnds) {
+                            cancelAnimationFrame(letterFrame);
+                            highlight();
+                        }
                         releaseSpellingAudio();
                         advance(index);
                     };
@@ -5070,9 +5105,9 @@
                     audio.playbackRate = pronunciationRate;
                     audio.play().catch(fail);
                 };
-                const playRecorded = source => {
+                const playRecorded = (source, letterEnds) => {
                     if (performance.now() >= recordedAudioReadyAt) {
-                        playClip(source);
+                        playClip(source, letterEnds);
                         return;
                     }
                     // Keep the same audio element when switching from speech synthesis to media playback.
@@ -5083,22 +5118,22 @@
                     audio.onended = () => {
                         if (stopSegmentedAudio !== stop) return;
                         recordedAudioReadyAt = 0;
-                        playClip(source);
+                        playClip(source, letterEnds);
                     };
                     audio.play().catch(fail);
                 };
                 if (item.file) {
                     playRecorded(`./mp3/syllables/${item.file}`);
                 } else if (item.letters) {
-                    createSpellingAudio(item.letters).then(blob => {
+                    createSpellingAudio(item.letters).then(({ blob, letterEnds }) => {
                         if (stopSegmentedAudio !== stop) return;
                         spellingUrl = URL.createObjectURL(blob);
-                        playRecorded(spellingUrl);
+                        playRecorded(spellingUrl, letterEnds);
                     }).catch(error => {
                         if (stopSegmentedAudio !== stop) return;
                         console.warn('拼字音檔無法載入，改用語音合成:', error);
                         releaseSpellingAudio();
-                        playSpeech(item.letters.join(' '));
+                        playSpeech(item.letters[0], 0);
                     });
                 } else {
                     playSpeech(item.text);
@@ -5115,7 +5150,7 @@
                 playPronunciation(word.單字);
                 return;
             }
-            playPronunciationSequence(entry.map(variant => ({ file: variant.whole, index: -1, pauseAfter: pronunciationIntervalMs })), button);
+            playPronunciationSequence(entry.map(variant => ({ file: variant.whole, index: -1 })), button);
         }
 
         function playIndividualSyllable(word, index, button) {
@@ -5127,46 +5162,59 @@
                 .map((clip, clipIndex) => ({ ...clip, variantIndex, clipIndex }))
                 .filter(clip => clip.index === index));
             const distinct = [...new Map(variants.map(group => [group.map(clip => clip.file).join('/'), group])).values()];
-            playPronunciationSequence(distinct.flat().map(clip => ({ ...clip, pauseAfter: pronunciationIntervalMs })), button);
+            playPronunciationSequence(distinct.flat(), button);
         }
 
         function playSyllablePronunciation(word, button) {
             const groups = getWordSyllableSegments(word).filter(segment => segment.letters);
             const entry = getSyllableAudioEntry(word);
             if (!entry) {
-                if (groups.length < 2) playWordPronunciation(word, button);
-                else alert('這個單字尚未製作音標音節音檔。');
+                if (groups.length < 2) {
+                    playPronunciationSequence([{ text: word.單字, index: -1, highlightWholeWord: true }], button);
+                } else alert('這個單字尚未製作音標音節音檔。');
                 return;
             }
             const items = entry.flatMap((variant, variantIndex) => [
                 ...variant.syllables.map((clip, i) => ({
                     ...clip,
                     variantIndex,
-                    clipIndex: i,
-                    pauseAfter: pronunciationIntervalMs
+                    clipIndex: i
                 })),
-                { file: variant.whole, index: -1, pauseAfter: pronunciationIntervalMs }
+                { file: variant.whole, index: -1, highlightWholeWord: true }
             ]);
             playPronunciationSequence(items, button);
         }
 
         function getFallbackMemorizationItems(word) {
-            const pauseAfter = pronunciationIntervalMs;
             return [
-                { text: word.單字, index: -1, pauseAfter, highlightWholeWord: true },
+                { text: word.單字, index: -1, highlightWholeWord: true },
                 ...getWordSyllableSegments(word).filter(segment => segment.letters).map(({ letters }, index) => ({
-                    letters, index, pauseAfter
+                    letters, index
                 }))
             ];
+        }
+
+        function getWholeWordSpellingItems(groups) {
+            const items = [];
+            let wordLetters = [];
+            let letterOffset = 0;
+            for (const { letters, endsWord } of groups) {
+                wordLetters.push(...letters);
+                if (endsWord) {
+                    items.push({ letters: wordLetters, index: -1, letterOffset });
+                    letterOffset += wordLetters.length;
+                    wordLetters = [];
+                }
+            }
+            return items;
         }
 
         function getMemorizationItems(word, allowFallback = false) {
             const groups = getWordSyllableSegments(word).filter(segment => segment.letters);
             if (!groups.length) return allowFallback ? getFallbackMemorizationItems(word) : [];
             const variant = getSyllableAudioEntry(word)?.[0];
-            const pauseAfter = pronunciationIntervalMs;
             if (variant) {
-                const clips = variant.syllables.map((clip, clipIndex) => ({ ...clip, variantIndex: 0, clipIndex, pauseAfter }));
+                const clips = variant.syllables.map((clip, clipIndex) => ({ ...clip, variantIndex: 0, clipIndex }));
                 if (!groups.every((group, index) => clips.some(clip => clip.index === index))) {
                     if (allowFallback) return getFallbackMemorizationItems(word);
                     alert('這個單字尚未製作完整的音節音檔。');
@@ -5174,18 +5222,11 @@
                 }
                 const items = groups.flatMap(({ letters }, index) => [
                     ...clips.filter(clip => clip.index === index),
-                    { letters, index, pauseAfter }
+                    { letters, index }
                 ]);
                 if (clips.length > 1) {
-                    items.push({ file: variant.whole, index: -1, variantIndex: 0, pauseAfter, highlightWholeWord: true });
-                    let wordLetters = [];
-                    for (const { letters, endsWord } of groups) {
-                        wordLetters.push(...letters);
-                        if (endsWord) {
-                            items.push({ letters: wordLetters, index: -1, pauseAfter, highlightWholeWord: true });
-                            wordLetters = [];
-                        }
-                    }
+                    items.push({ file: variant.whole, index: -1, variantIndex: 0, highlightWholeWord: true });
+                    items.push(...getWholeWordSpellingItems(groups));
                 }
                 return items;
             }
@@ -5201,8 +5242,8 @@
                 return [];
             }
             return [
-                { text: word.單字, index: 0, pauseAfter },
-                { letters: groups[0].letters, index: 0, pauseAfter }
+                { text: word.單字, index: 0 },
+                { letters: groups[0].letters, index: 0 }
             ];
         }
 
@@ -8116,9 +8157,6 @@
         const settings = JSON.parse(localStorage.getItem('setting') || '{}');
         let pronunciationLang = settings.pronunciationLang || 'en-US';
         let pronunciationRate = settings.pronunciationRate || 1.0;
-        const pronunciationIntervalMs = Math.round((settings.pronunciationIntervalSeconds ?? 0.1) * 1000);
-        const spellingLetterIntervalSeconds = settings.spellingLetterIntervalSeconds ?? 0;
-        const slideshowIntervalMs = Math.round((settings.slideshowIntervalSeconds ?? 1) * 1000);
         let allowRetest = settings.allowRetest || false;
         let randomQuiz = settings.randomQuiz !== false; // 預設為 true
         let showSyllable = settings.showSyllable !== false; // 預設為 true
@@ -8126,10 +8164,15 @@
         function renderWordRowSyllableHTML(word) {
             const showColors = showSyllable && getAnnotatedSyllables(word)?.includes('-');
             const content = getWordSyllableSegments(word).map(segment => {
-                const text = clozeEscapeHtml(segment.text);
-                if (!segment.letters) return text;
+                if (!segment.letters) return clozeEscapeHtml(segment.text);
+                const characters = segment.text.match(/\P{M}\p{M}*|\p{M}+/gu) ?? [];
+                const content = characters.map(character => {
+                    const text = clozeEscapeHtml(character);
+                    return /[a-z]/i.test(character.normalize('NFD'))
+                        ? `<span class="word-syllable-letter">${text}</span>` : text;
+                }).join('');
                 const colorClass = showColors && segment.alternate ? ' word-syllable-white' : '';
-                return `<span class="word-syllable-segment${colorClass}">${text}</span>`;
+                return `<span class="word-syllable-segment${colorClass}">${content}</span>`;
             }).join('');
             return `<span class="word-syllables">${content}</span>`;
         }
@@ -8339,12 +8382,15 @@
 
         function openSlideshow() {
             if (!currentFilteredWords[modalCurrentWordIndex] || slideshow) return;
+            const savedSettings = JSON.parse(localStorage.getItem('setting') || '{}');
             slideshow = {
                 words: currentFilteredWords.slice(),
                 index: modalCurrentWordIndex,
                 playing: true,
                 loop: true,
-                shuffle: JSON.parse(localStorage.getItem('setting') || '{}').slideshowShuffle === true,
+                shuffle: savedSettings.slideshowShuffle === true,
+                audioOptions: savedSettings.slideshowAudio || {},
+                intervalMs: Math.round((savedSettings.slideshowIntervalSeconds ?? 1) * 1000),
                 audio: new Audio(),
                 timer: null,
                 remainingDelay: null,
@@ -8415,12 +8461,40 @@
             document.getElementById('slideshowChinese').textContent = word.中文;
             document.querySelector('#slideshowModal .word-modal-body').scrollTop = 0;
 
-            session.items = getMemorizationItems(word, true);
-            if (word.中文?.trim()) {
-                session.items.unshift({ text: word.中文, lang: 'zh-TW', index: -1, pauseAfter: pronunciationIntervalMs });
-            }
+            session.items = getSlideshowItems(word, session.audioOptions);
             updateSlideshowControls();
             if (session.playing) playSlideshowItems();
+        }
+
+        function getSlideshowItems(word, options, fallback = false) {
+            const sourceItems = fallback ? getFallbackMemorizationItems(word) : getMemorizationItems(word, true);
+            const groups = getWordSyllableSegments(word).filter(segment => segment.letters);
+            if (groups.length > 1 && !sourceItems.some(item => item.index === -1 && item.letters)) {
+                sourceItems.push(...getWholeWordSpellingItems(groups));
+            }
+
+            const singleGroup = groups.length === 1;
+            const hasWholeSpelling = sourceItems.some(item => item.index === -1 && item.letters);
+            const hasWholePronunciation = sourceItems.some(item => item.index === -1 && !item.letters);
+            const hasSyllablePronunciation = sourceItems.some(item => item.index >= 0 && !item.letters);
+            const items = sourceItems.filter(item => {
+                // 單一音節的拼字或發音可同時對應整字，避免重複播放同一份音訊。
+                if (item.letters) {
+                    if (item.index === -1) return options.wordSpelling !== false;
+                    return options.syllableSpelling !== false ||
+                        (singleGroup && !hasWholeSpelling && options.wordSpelling !== false);
+                }
+                if (item.index === -1) {
+                    return options.wordPronunciation !== false ||
+                        (singleGroup && !hasSyllablePronunciation && options.syllablePronunciation !== false);
+                }
+                return options.syllablePronunciation !== false ||
+                    (singleGroup && !hasWholePronunciation && options.wordPronunciation !== false);
+            });
+            if (options.chinesePronunciation !== false && word.中文?.trim()) {
+                items.push({ text: word.中文, lang: 'zh-TW', index: -1 });
+            }
+            return items;
         }
 
         function playSlideshowItems() {
@@ -8437,7 +8511,7 @@
                 onError() {
                     if (slideshow !== session || !session.playing) return;
                     if (session.items.some(item => item.file)) {
-                        session.items = getFallbackMemorizationItems(session.words[session.order[session.index]]);
+                        session.items = getSlideshowItems(session.words[session.order[session.index]], session.audioOptions, true);
                         session.itemIndex = 0;
                         playSlideshowItems();
                     } else {
@@ -8449,7 +8523,7 @@
             });
         }
 
-        function scheduleSlideshowAdvance(delay = slideshowIntervalMs) {
+        function scheduleSlideshowAdvance(delay = slideshow.intervalMs) {
             const session = slideshow;
             session.remainingDelay = delay;
             session.delayEndsAt = Date.now() + delay;

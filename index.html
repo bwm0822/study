@@ -136,6 +136,21 @@
             background: #5a5a72;
         }
 
+        .audio-dialog-action {
+            flex: 1;
+            padding: 10px;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .audio-dialog-action:disabled {
+            background: #555 !important;
+            color: #aaa;
+            cursor: default;
+        }
+
         .storage-list {
             width: 100%;
             list-style: none;
@@ -331,7 +346,11 @@
         <div class="settings-dropdown" id="settingsDropdown">
             <button class="settings-option" onclick="showAbout()">ℹ️ 資訊</button>
             <button class="settings-option" onclick="showPronunciationSettings()">🔊 發音</button>
-            <button class="settings-option" onclick="downloadAllSyllableAudio()">⬇️ 下載全部音節與拼字</button>
+            <button class="settings-option" onclick="showSlideshowSettings()">▶️ 幻燈片</button>
+            <button class="settings-option" onclick="showSyllableDownloadModal()" style="position: relative;">
+                ⬇️ 下載音檔
+                <span id="syllableAudioNotification" style="position: absolute; top: 6px; right: 8px; width: 8px; height: 8px; background: #e74c3c; border-radius: 50%; display: none;"></span>
+            </button>
             <button class="settings-option" onclick="showSpecialPronunciation()">📝 特殊發音</button>
             <div class="settings-option" style="display: flex; align-items: center; justify-content: flex-start; padding: 12px 16px; background: none; border: none; cursor: pointer; gap: 10px;" onclick="document.getElementById('allowRetestCheckbox').click()">
                 <input type="checkbox" id="allowRetestCheckbox" style="width: 16px; height: 16px; cursor: pointer;" onclick="event.stopPropagation();">
@@ -459,18 +478,6 @@
                         <option value="1.5">🚀 很快 (1.5x)</option>
                     </select>
                 </div>
-                <div style="text-align: left;">
-                    <label for="pronunciationIntervalInput" style="color: white; font-weight: bold; display: block; margin-bottom: 8px;">發音間隔（秒）</label>
-                    <input id="pronunciationIntervalInput" type="number" inputmode="decimal" min="0" step="0.1" value="0.1" required style="width: 100%; padding: 8px; font-size: 1em; border-radius: 4px; border: none;">
-                </div>
-                <div style="text-align: left;">
-                    <label for="spellingLetterIntervalInput" style="color: white; font-weight: bold; display: block; margin-bottom: 8px;">拼字字母間隔（秒）</label>
-                    <input id="spellingLetterIntervalInput" type="number" inputmode="decimal" min="0" step="0.1" value="0" required style="width: 100%; padding: 8px; font-size: 1em; border-radius: 4px; border: none;">
-                </div>
-                <div style="text-align: left;">
-                    <label for="slideshowIntervalInput" style="color: white; font-weight: bold; display: block; margin-bottom: 8px;">幻燈片換字間隔（秒）</label>
-                    <input id="slideshowIntervalInput" type="number" inputmode="decimal" min="0" step="0.1" value="1" required style="width: 100%; padding: 8px; font-size: 1em; border-radius: 4px; border: none;">
-                </div>
             </div>
             <div style="display: flex; gap: 10px; margin-top: 20px;">
                 <button onclick="savePronunciationSettings()" style="flex: 1; padding: 10px; background: #667eea; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">保存設定</button>
@@ -478,15 +485,53 @@
         </div>
     </div>
 
-    <!-- 離線音節下載 -->
+    <!-- 幻燈片設定視窗 -->
+    <div id="slideshowSettingsModal" role="dialog" aria-modal="true" aria-labelledby="slideshowSettingsTitle" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7); z-index: 1000; align-items: center; justify-content: center;">
+        <div style="background: #333; border-radius: 8px; padding: 20px; max-width: 500px; width: 90%; max-height: 90vh; overflow-y: auto; color: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <span id="slideshowSettingsTitle" style="font-weight: bold; font-size: 1.2em;">幻燈片</span>
+                <button type="button" onclick="closeSlideshowSettings()" aria-label="關閉" style="background: none; border: none; color: white; font-size: 1.5em; cursor: pointer;">×</button>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+                <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input type="checkbox" data-slideshow-audio="syllablePronunciation" checked style="width: 18px; height: 18px;">音節發音
+                </label>
+                <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input type="checkbox" data-slideshow-audio="syllableSpelling" checked style="width: 18px; height: 18px;">音節拼音
+                </label>
+                <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input type="checkbox" data-slideshow-audio="wordPronunciation" checked style="width: 18px; height: 18px;">整字發音
+                </label>
+                <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input type="checkbox" data-slideshow-audio="wordSpelling" checked style="width: 18px; height: 18px;">整字拼音
+                </label>
+                <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input type="checkbox" data-slideshow-audio="chinesePronunciation" checked style="width: 18px; height: 18px;">中文發音
+                </label>
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+                    <label for="slideshowIntervalInput" style="font-weight: bold;">換字間隔（秒）</label>
+                    <input id="slideshowIntervalInput" type="number" inputmode="decimal" min="0" step="0.1" value="1" required style="width: 90px; padding: 8px; font-size: 1em; border-radius: 4px; border: none;">
+                </div>
+            </div>
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button onclick="saveSlideshowSettings()" style="flex: 1; padding: 10px; background: #667eea; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">保存設定</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 離線音檔 -->
     <div id="syllableDownloadModal" role="dialog" aria-modal="true" aria-labelledby="syllableDownloadTitle" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7); z-index: 1000; align-items: center; justify-content: center;">
         <div style="background: #333; border-radius: 8px; padding: 20px; max-width: 500px; width: 90%; color: white;">
-            <div style="font-weight: bold; font-size: 1.2em; margin-bottom: 14px;" id="syllableDownloadTitle">離線音節與拼字音檔</div>
-            <div id="syllableDownloadStatus" role="status" style="line-height: 1.5; margin-bottom: 12px;">準備下載…</div>
-            <progress id="syllableDownloadProgress" value="0" max="1" style="width: 100%; height: 16px;"></progress>
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+                <div style="font-weight: bold; font-size: 1.2em;" id="syllableDownloadTitle">離線音檔</div>
+                <button type="button" onclick="closeSyllableDownloadModal()" aria-label="關閉" style="background: none; color: white; border: none; font-size: 1.5em; cursor: pointer; padding: 0 6px;">×</button>
+            </div>
+            <p style="color: #ccc; line-height: 1.5; margin: 0 0 12px;">下載音節與拼字音檔，即可離線播放。</p>
+            <div id="syllableDownloadStatus" role="status" style="line-height: 1.5; margin-bottom: 12px;">檢查音檔中…</div>
+            <progress id="syllableDownloadProgress" aria-label="離線音檔完成度" value="0" max="1" style="width: 100%; height: 16px;"></progress>
             <div style="display: flex; gap: 10px; margin-top: 16px;">
-                <button id="syllableDownloadRetry" onclick="downloadAllSyllableAudio()" style="display: none; flex: 1; padding: 10px; background: #667eea; color: white; border: none; border-radius: 4px; cursor: pointer;">重試下載</button>
-                <button onclick="closeSyllableDownloadModal()" style="flex: 1; padding: 10px; background: #666; color: white; border: none; border-radius: 4px; cursor: pointer;">關閉</button>
+                <button id="syllableDownloadBtn" class="audio-dialog-action" onclick="downloadAllSyllableAudio()" style="background: #667eea;" disabled>下載</button>
+                <button id="syllableDeleteBtn" class="audio-dialog-action" onclick="deleteSyllableAudio()" style="background: #e74c3c;" disabled>刪除</button>
             </div>
         </div>
     </div>
@@ -676,6 +721,7 @@
 
         let swRegistration = null;
         let swUpdateAvailable = false;
+        let syllableAudioUpdateAvailable = false;
 
         // 切換離線瀏覽
         async function toggleOfflineBrowsing() {
@@ -722,6 +768,7 @@
             }
 
             console.log('[🌐] 離線瀏覽已禁用，快取已清除');
+            checkSyllableAudio();
             alert('✅ 離線瀏覽已禁用\n所有快取已清除，應用將需要網路連接');
           }
         }
@@ -762,7 +809,7 @@
             const savedUpdateState = localStorage.getItem('swUpdateAvailable') === 'true';
             if (savedUpdateState) {
               swUpdateAvailable = true;
-              showUpdateNotification();
+              renderUpdateNotification();
             }
 
             navigator.serviceWorker.register('./service-worker.js')
@@ -777,7 +824,7 @@
                     if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
                       swUpdateAvailable = true;
                       localStorage.setItem('swUpdateAvailable', 'true');
-                      showUpdateNotification();
+                      renderUpdateNotification();
                     }
                   });
                 });
@@ -795,8 +842,9 @@
             navigator.serviceWorker.addEventListener('controllerchange', () => {
               swUpdateAvailable = false;
               localStorage.removeItem('swUpdateAvailable');
-              hideUpdateNotification();
+              renderUpdateNotification();
               updateSWStatus();
+              checkSyllableAudio();
             });
 
             // 監聽 Service Worker 訊息
@@ -910,24 +958,16 @@
           }
         }
 
-        // 顯示更新通知
-        function showUpdateNotification() {
+        // 軟體與音檔分別顯示更新通知
+        function renderUpdateNotification() {
           const updateLabel = document.getElementById('updateLabel');
           const softwareUpdateNotification = document.getElementById('softwareUpdateNotification');
           const softwareMenuNotification = document.getElementById('softwareMenuNotification');
-          if (updateLabel) updateLabel.style.display = 'block';
-          if (softwareUpdateNotification) softwareUpdateNotification.style.display = 'block';
-          if (softwareMenuNotification) softwareMenuNotification.style.display = 'block';
-        }
-
-        // 隱藏更新通知
-        function hideUpdateNotification() {
-          const updateLabel = document.getElementById('updateLabel');
-          const softwareUpdateNotification = document.getElementById('softwareUpdateNotification');
-          const softwareMenuNotification = document.getElementById('softwareMenuNotification');
-          if (updateLabel) updateLabel.style.display = 'none';
-          if (softwareUpdateNotification) softwareUpdateNotification.style.display = 'none';
-          if (softwareMenuNotification) softwareMenuNotification.style.display = 'none';
+          const syllableAudioNotification = document.getElementById('syllableAudioNotification');
+          updateLabel.style.display = swUpdateAvailable || syllableAudioUpdateAvailable ? 'block' : 'none';
+          softwareUpdateNotification.style.display = swUpdateAvailable ? 'block' : 'none';
+          softwareMenuNotification.style.display = swUpdateAvailable ? 'block' : 'none';
+          syllableAudioNotification.style.display = syllableAudioUpdateAvailable ? 'block' : 'none';
         }
 
         // 停用 Service Worker
@@ -958,6 +998,7 @@
             }
 
             updateSWStatus();
+            checkSyllableAudio();
             alert('已刪除 Service Worker 和所有快取');
           }
         }
@@ -1039,11 +1080,35 @@
 
             document.getElementById('pronunciationLangSelect').value = pronunciationLang;
             document.getElementById('pronunciationRateSelect').value = pronunciationRate.toFixed(1);
-            document.getElementById('pronunciationIntervalInput').value = settings.pronunciationIntervalSeconds ?? 0.1;
-            document.getElementById('spellingLetterIntervalInput').value = settings.spellingLetterIntervalSeconds ?? 0;
-            document.getElementById('slideshowIntervalInput').value = settings.slideshowIntervalSeconds ?? 1;
 
             modal.style.display = 'flex';
+        }
+
+        function showSlideshowSettings() {
+            document.getElementById('settingsDropdown').classList.remove('active');
+            const modal = document.getElementById('slideshowSettingsModal');
+            const settings = JSON.parse(localStorage.getItem('setting') || '{}');
+            modal.querySelectorAll('[data-slideshow-audio]').forEach(input => {
+                input.checked = settings.slideshowAudio?.[input.dataset.slideshowAudio] !== false;
+            });
+            document.getElementById('slideshowIntervalInput').value = settings.slideshowIntervalSeconds ?? 1;
+            modal.style.display = 'flex';
+        }
+
+        function closeSlideshowSettings() {
+            document.getElementById('slideshowSettingsModal').style.display = 'none';
+        }
+
+        function saveSlideshowSettings() {
+            const intervalInput = document.getElementById('slideshowIntervalInput');
+            if (!intervalInput.reportValidity()) return;
+
+            const settings = JSON.parse(localStorage.getItem('setting') || '{}');
+            const inputs = document.querySelectorAll('#slideshowSettingsModal [data-slideshow-audio]');
+            settings.slideshowAudio = Object.fromEntries([...inputs].map(input => [input.dataset.slideshowAudio, input.checked]));
+            settings.slideshowIntervalSeconds = intervalInput.valueAsNumber;
+            localStorage.setItem('setting', JSON.stringify(settings));
+            closeSlideshowSettings();
         }
 
         function showSpecialPronunciation() {
@@ -1259,17 +1324,10 @@
         function savePronunciationSettings() {
             const langSelect = document.getElementById('pronunciationLangSelect');
             const rateSelect = document.getElementById('pronunciationRateSelect');
-            const pronunciationIntervalInput = document.getElementById('pronunciationIntervalInput');
-            const spellingLetterIntervalInput = document.getElementById('spellingLetterIntervalInput');
-            const slideshowIntervalInput = document.getElementById('slideshowIntervalInput');
-            if (!pronunciationIntervalInput.reportValidity() || !spellingLetterIntervalInput.reportValidity() || !slideshowIntervalInput.reportValidity()) return;
 
             const settings = JSON.parse(localStorage.getItem('setting') || '{}');
             settings.pronunciationLang = langSelect.value;
             settings.pronunciationRate = parseFloat(rateSelect.value);
-            settings.pronunciationIntervalSeconds = pronunciationIntervalInput.valueAsNumber;
-            settings.spellingLetterIntervalSeconds = spellingLetterIntervalInput.valueAsNumber;
-            settings.slideshowIntervalSeconds = slideshowIntervalInput.valueAsNumber;
 
             localStorage.setItem('setting', JSON.stringify(settings));
 
@@ -1281,75 +1339,191 @@
             closePronunciationModal();
         }
 
+        const SYLLABLE_AUDIO_CACHE = 'study-syllable-audio-v1';
+        let syllableAudioFiles = null;
+        let cachedSyllableAudioUrls = new Set();
+        let syllableAudioStatusMessage = '';
+        let syllableAudioChecking = false;
         let syllableDownloadInProgress = false;
+        let syllableDeleteInProgress = false;
+
+        async function getSyllableAudioCacheEntries() {
+            const syllablePath = new URL('./mp3/syllables/', location.href).href;
+            const letterPath = new URL('./audio/letters/', location.href).href;
+            const cacheNames = await caches.keys();
+            return Promise.all(cacheNames.map(async name => {
+                const cache = await caches.open(name);
+                const requests = (await cache.keys()).filter(request => {
+                    const pathname = new URL(request.url).pathname;
+                    return (request.url.startsWith(syllablePath) && pathname.endsWith('.mp3')) ||
+                        (request.url.startsWith(letterPath) && pathname.endsWith('.wav'));
+                });
+                return { name, cache, requests };
+            }));
+        }
+
+        async function refreshCachedSyllableAudio() {
+            const entries = await getSyllableAudioCacheEntries();
+            cachedSyllableAudioUrls = new Set(entries.flatMap(({ requests }) =>
+                requests.map(request => request.url)
+            ));
+        }
+
+        async function loadSyllableAudioFiles() {
+            const indexUrl = new URL('./json/syllable-audio.json', location.href).href;
+            let response;
+            try {
+                response = await fetch(indexUrl);
+            } catch {
+                response = await caches.match(indexUrl);
+            }
+            if (!response?.ok) throw new Error('無法取得音檔索引');
+            const data = await response.json();
+            const files = [
+                ...Object.entries(data.files || {}).map(([filename, file]) => ({
+                    url: new URL(`./mp3/syllables/${filename}`, location.href).href, bytes: file.bytes
+                })),
+                ...Object.entries(data.letters || {}).map(([letter, file]) => ({
+                    url: new URL(`./audio/letters/${file.file ?? letter + '-zira-v1.wav'}`, location.href).href, bytes: file.bytes
+                }))
+            ];
+            if (!files.length) throw new Error('無法取得音檔索引');
+            return files;
+        }
+
+        function renderSyllableAudioStatus() {
+            const status = document.getElementById('syllableDownloadStatus');
+            const progress = document.getElementById('syllableDownloadProgress');
+            const files = syllableAudioFiles || [];
+            const downloaded = files.filter(file => cachedSyllableAudioUrls.has(file.url));
+            const total = files.length;
+            const count = downloaded.length;
+            const busy = syllableAudioChecking || syllableDownloadInProgress || syllableDeleteInProgress;
+            const mb = bytes => (bytes / 1024 / 1024).toFixed(1);
+            const totalBytes = files.reduce((sum, file) => sum + file.bytes, 0);
+            const downloadedBytes = downloaded.reduce((sum, file) => sum + file.bytes, 0);
+
+            if (syllableAudioFiles) {
+                syllableAudioUpdateAvailable = count < total;
+                status.textContent = `已下載 ${count} / ${total} 個音檔（${mb(downloadedBytes)} / ${mb(totalBytes)} MB，${Math.floor(count / total * 100)}%）`;
+            } else {
+                status.textContent = `已快取 ${cachedSyllableAudioUrls.size} 個音檔`;
+            }
+            if (syllableAudioChecking) {
+                status.textContent += '，檢查音檔中…';
+            } else if (syllableDownloadInProgress) {
+                status.textContent += '，下載中…';
+            } else if (syllableDeleteInProgress) {
+                status.textContent += '，刪除中…';
+            } else if (syllableAudioStatusMessage) {
+                status.textContent += '。' + syllableAudioStatusMessage;
+            } else if (total && count === total) {
+                status.textContent += '，可以離線播放。';
+            }
+            if (!navigator.onLine) status.textContent += '（目前離線）';
+
+            progress.max = total || 1;
+            progress.value = count;
+            document.getElementById('syllableDownloadBtn').disabled = busy || !navigator.onLine || !total || count === total;
+            document.getElementById('syllableDeleteBtn').disabled = busy || cachedSyllableAudioUrls.size === 0;
+            renderUpdateNotification();
+        }
+
+        async function checkSyllableAudio() {
+            if (syllableAudioChecking || syllableDownloadInProgress || syllableDeleteInProgress) return;
+            syllableAudioChecking = true;
+            syllableAudioStatusMessage = '';
+            renderSyllableAudioStatus();
+            try {
+                if (!('caches' in window)) throw new Error('此瀏覽器無法使用離線快取');
+                await refreshCachedSyllableAudio();
+                syllableAudioFiles = await loadSyllableAudioFiles();
+            } catch (error) {
+                syllableAudioStatusMessage = `檢查失敗：${error.message}`;
+            } finally {
+                syllableAudioChecking = false;
+                renderSyllableAudioStatus();
+            }
+        }
+
+        function showSyllableDownloadModal() {
+            document.getElementById('settingsDropdown').classList.remove('active');
+            document.getElementById('syllableDownloadModal').style.display = 'flex';
+            checkSyllableAudio();
+        }
 
         function closeSyllableDownloadModal() {
             document.getElementById('syllableDownloadModal').style.display = 'none';
         }
 
         async function downloadAllSyllableAudio() {
-            document.getElementById('settingsDropdown').classList.remove('active');
-            document.getElementById('syllableDownloadModal').style.display = 'flex';
-            if (syllableDownloadInProgress) return;
+            if (document.getElementById('syllableDownloadBtn').disabled) return;
             syllableDownloadInProgress = true;
-            const status = document.getElementById('syllableDownloadStatus');
-            const progress = document.getElementById('syllableDownloadProgress');
-            const retry = document.getElementById('syllableDownloadRetry');
-            status.textContent = '準備下載音節與拼字音檔…';
-            progress.value = 0;
-            retry.style.display = 'none';
+            syllableAudioStatusMessage = '';
+            renderSyllableAudioStatus();
 
             try {
-                const response = await fetch('./json/syllable-audio.json');
-                if (!response.ok) throw new Error('無法取得音節音檔索引');
-                const data = await response.json();
-                const files = [
-                    ...Object.entries(data.files || {}).map(([filename, file]) => [`./mp3/syllables/${filename}`, file]),
-                    ...Object.entries(data.letters || {}).map(([letter, file]) => [`./audio/letters/${file.file ?? `${letter}-zira-v1.wav`}`, file])
-                ];
-                if (!files.length) throw new Error('沒有可下載的音節音檔');
-                const cache = await caches.open('study-syllable-audio-v1');
-                const totalBytes = files.reduce((sum, [, file]) => sum + file.bytes, 0);
-                const mb = bytes => (bytes / 1024 / 1024).toFixed(1);
-                progress.max = files.length;
+                await refreshCachedSyllableAudio();
+                const files = syllableAudioFiles.filter(file => !cachedSyllableAudioUrls.has(file.url));
+                const cache = await caches.open(SYLLABLE_AUDIO_CACHE);
                 let cursor = 0;
-                let completed = 0;
-                let completedBytes = 0;
                 let failed = 0;
 
                 const download = async () => {
                     while (cursor < files.length) {
-                        const [filename, file] = files[cursor++];
-                        const url = new URL(filename, location.href).href;
+                        const { url } = files[cursor++];
                         try {
-                            if (!await cache.match(url)) {
-                                const audio = await fetch(url);
-                                if (audio.status !== 200) throw new Error('音檔下載失敗');
-                                await cache.put(url, audio);
-                            }
-                            completed++;
-                            completedBytes += file.bytes;
+                            const audio = await fetch(url);
+                            if (audio.status !== 200) throw new Error('音檔下載失敗');
+                            await cache.put(url, audio);
+                            cachedSyllableAudioUrls.add(url);
                         } catch (error) {
                             failed++;
-                            console.warn('音檔下載失敗:', filename, error);
+                            console.warn('音檔下載失敗:', url, error);
                         }
-                        progress.value = completed;
-                        status.textContent = `已下載 ${completed} / ${files.length} 個音檔（${mb(completedBytes)} / ${mb(totalBytes)} MB）`;
+                        renderSyllableAudioStatus();
                     }
                 };
 
                 await Promise.all(Array.from({ length: 4 }, download));
+                await refreshCachedSyllableAudio();
                 if (failed) {
-                    status.textContent += `，${failed} 個下載失敗，可重試未完成的音檔。`;
-                    retry.style.display = 'block';
-                } else {
-                    status.textContent = `已完成 ${completed} 個音檔（${mb(completedBytes)} MB），可以離線播放。`;
+                    syllableAudioStatusMessage = `${failed} 個下載失敗，可重試未完成的音檔。`;
                 }
             } catch (error) {
-                status.textContent = `下載失敗：${error.message}`;
-                retry.style.display = 'block';
+                syllableAudioStatusMessage = `下載失敗：${error.message}`;
             } finally {
                 syllableDownloadInProgress = false;
+                renderSyllableAudioStatus();
+            }
+        }
+
+        async function deleteSyllableAudio() {
+            if (document.getElementById('syllableDeleteBtn').disabled) return;
+            if (!confirm('確定刪除所有離線音檔？')) return;
+            syllableDeleteInProgress = true;
+            syllableAudioStatusMessage = '';
+            renderSyllableAudioStatus();
+            try {
+                const entries = await getSyllableAudioCacheEntries();
+                for (const { name, cache, requests } of entries) {
+                    if (name === SYLLABLE_AUDIO_CACHE) {
+                        await caches.delete(name);
+                    } else {
+                        await Promise.all(requests.map(request => cache.delete(request)));
+                    }
+                }
+                syllableAudioStatusMessage = '已刪除離線音檔。';
+            } catch (error) {
+                syllableAudioStatusMessage = `刪除失敗：${error.message}`;
+            } finally {
+                try {
+                    await refreshCachedSyllableAudio();
+                } catch (error) {
+                    syllableAudioStatusMessage = `無法確認音檔狀態：${error.message}`;
+                }
+                syllableDeleteInProgress = false;
+                renderSyllableAudioStatus();
             }
         }
 
@@ -1929,12 +2103,12 @@
                     if (reg.waiting) {
                         swUpdateAvailable = true;
                         localStorage.setItem('swUpdateAvailable', 'true');
-                        showUpdateNotification();
+                        renderUpdateNotification();
                         alert('✅ 偵測到新版本\n\n請點擊[更新]按鈕來應用更新');
                     } else if (reg.active) {
                         swUpdateAvailable = false;
                         localStorage.removeItem('swUpdateAvailable');
-                        hideUpdateNotification();
+                        renderUpdateNotification();
                         alert('✅ 當前已是最新版本');
                     }
                 });
@@ -2034,11 +2208,13 @@
           window.addEventListener('online', () => {
             console.log('[App] 網路已連接');
             document.body.style.opacity = '1';
+            renderSyllableAudioStatus();
+            checkSyllableAudio();
           });
 
           window.addEventListener('offline', () => {
             console.log('[App] 已進入離線模式');
-            // 可選：顯示離線提示
+            renderSyllableAudioStatus();
           });
 
           // 初始狀態
@@ -2052,6 +2228,12 @@
             setupOfflineDetection();
             initServiceWorker();
             initOfflineBrowsingCheckbox();
+        });
+
+        // 每次進入首頁（包括瀏覽器返回及從背景切回）重新檢查音檔。
+        window.addEventListener('pageshow', checkSyllableAudio);
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') checkSyllableAudio();
         });
 
         // 初始化發音設定全局變量（與chinese.html一致）
@@ -2122,6 +2304,7 @@
         window.addEventListener('click', function(event) {
             const storageModal = document.getElementById('storageModal');
             const pronunciationModal = document.getElementById('pronunciationModal');
+            const slideshowSettingsModal = document.getElementById('slideshowSettingsModal');
             const syllableDownloadModal = document.getElementById('syllableDownloadModal');
             const specialPronunciationModal = document.getElementById('specialPronunciationModal');
             const gistSettingModal = document.getElementById('gistSettingModal');
@@ -2131,6 +2314,9 @@
             }
             if (event.target === pronunciationModal) {
                 closePronunciationModal();
+            }
+            if (event.target === slideshowSettingsModal) {
+                closeSlideshowSettings();
             }
             if (event.target === syllableDownloadModal) {
                 closeSyllableDownloadModal();
