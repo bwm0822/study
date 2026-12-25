@@ -1940,6 +1940,7 @@
         .grammar-quiz-title-row {
             display: flex;
             align-items: center;
+            cursor: pointer;
         }
 
         .grammar-quiz-order-btn {
@@ -3416,6 +3417,7 @@
         let grammarReadingQueues = {}; // {tag: [{element, text, lang}]}，供「朗讀」依序播放
         let grammarReadingUnit = null; // 目前正在朗讀的單元 tag
         const grammarCollapsedUnits = new Set(); // 已收合的單元 tag，重新篩選後沿用
+        const grammarExpandedQuizzes = new Set(); // 已展開小測驗的單元 tag（預設摺疊），重新篩選後沿用
         let grammarItems = {}; // {文法 id: {block, title, unitTitle}}，供考題出處與詳細視窗查詢
         const grammarFilter = { star: false, pentagon: false, hiddenUnits: new Set() }; // 文法篩選條件（不儲存）
         let normalModeSheetNames = new Set(); // 記錄一般/複習模式的 sheet 名稱
@@ -6200,6 +6202,15 @@
             if (arrow) arrow.textContent = '▼';
         }
 
+        function setGrammarQuizExpanded(tag, expanded) {
+            if (expanded) grammarExpandedQuizzes.add(tag);
+            else grammarExpandedQuizzes.delete(tag);
+            const quizTitle = grammarQuizElements[tag];
+            if (!quizTitle) return;
+            quizTitle.querySelector('.phonetics-group-arrow').textContent = expanded ? '▼' : '▶';
+            quizTitle.nextElementSibling.style.display = expanded ? 'block' : 'none';
+        }
+
         async function scrollToGrammarUnit(tag) {
             const menu = document.getElementById('grammarTagDropdownMenu');
             if (menu) menu.classList.remove('active');
@@ -6213,6 +6224,7 @@
             if (menu) menu.classList.remove('active');
             await revealGrammarTarget(() => grammarQuizElements, tag);
             expandGrammarUnitBody(tag);
+            setGrammarQuizExpanded(tag, true);
             const el = grammarQuizElements[tag];
             if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
@@ -6297,7 +6309,15 @@
                     quizTitle.className = 'grammar-subheading grammar-quiz-title-row';
                     quizTitle.style.fontSize = '1.3em';
                     quizTitle.style.color = '#ffa500';
-                    quizTitle.onclick = (e) => e.stopPropagation();
+                    quizTitle.onclick = (e) => {
+                        e.stopPropagation();
+                        setGrammarQuizExpanded(tag, !grammarExpandedQuizzes.has(tag));
+                    };
+
+                    const quizArrow = document.createElement('span');
+                    quizArrow.className = 'phonetics-group-arrow';
+                    quizArrow.style.marginRight = '6px';
+                    quizTitle.appendChild(quizArrow);
 
                     const quizTitleText = document.createElement('span');
                     quizTitleText.textContent = '小測驗';
@@ -6312,6 +6332,7 @@
                     seqBtn.onclick = (e) => {
                         e.stopPropagation();
                         renderGrammarQuiz(visibleQuiz, quizContainer);
+                        setGrammarQuizExpanded(tag, true);
                     };
                     quizOrderBtns.appendChild(seqBtn);
 
@@ -6321,6 +6342,7 @@
                     randBtn.onclick = (e) => {
                         e.stopPropagation();
                         renderGrammarQuiz(shuffleArray(visibleQuiz.slice()), quizContainer);
+                        setGrammarQuizExpanded(tag, true);
                     };
                     quizOrderBtns.appendChild(randBtn);
 
@@ -6332,6 +6354,7 @@
                     quizContainer.onclick = (e) => e.stopPropagation();
                     unitBody.appendChild(quizContainer);
                     renderGrammarQuiz(visibleQuiz, quizContainer);
+                    setGrammarQuizExpanded(tag, grammarExpandedQuizzes.has(tag));
                 }
 
                 if (grammarCollapsedUnits.has(tag)) {
