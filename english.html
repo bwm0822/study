@@ -1597,12 +1597,6 @@
             vertical-align: middle;
         }
 
-        .grammar-source {
-            font-size: 1em;
-            color: #888;
-            margin: -8px 0 16px;
-        }
-
         .grammar-text {
             font-size: 1.2em;
             line-height: 1.9;
@@ -6285,13 +6279,6 @@
                     unitBody.style.display = collapsed ? 'block' : 'none';
                     arrowSpan.textContent = collapsed ? '▼' : '▶';
                 };
-
-                if (unit.source) {
-                    const sourceEl = document.createElement('div');
-                    sourceEl.className = 'grammar-source';
-                    sourceEl.textContent = unit.source;
-                    unitBody.appendChild(sourceEl);
-                }
 
                 visibleSections.forEach(section => {
                     const sectionTitle = document.createElement('div');
