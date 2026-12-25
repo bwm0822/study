@@ -1830,6 +1830,117 @@
             display: block;
         }
 
+        .grammar-example-en strong {
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .grammar-marker {
+            display: inline-block;
+            min-width: 1.2em;
+            margin-right: 6px;
+            font-size: 1.2em;
+            line-height: 1;
+            text-align: center;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .grammar-quiz-refs {
+            display: none;
+            margin-top: 8px;
+            padding: 8px 12px;
+            background: #33335c;
+            border-radius: 6px;
+            color: #b8b8b8;
+        }
+
+        .grammar-quiz-refs.show {
+            display: block;
+        }
+
+        .grammar-quiz-ref {
+            display: flex;
+            align-items: center;
+            min-height: 40px;
+        }
+
+        .grammar-quiz-ref-label {
+            flex-shrink: 0;
+            margin-right: 6px;
+        }
+
+        .grammar-quiz-ref-title {
+            min-width: 0;
+            color: #ffcc66;
+            font-weight: bold;
+        }
+
+        .grammar-detail-btn {
+            flex-shrink: 0;
+            min-width: 40px;
+            min-height: 36px;
+            margin-left: 10px;
+            border: none;
+            border-radius: 4px;
+            background: #667eea;
+            color: #fff;
+            font-size: 1.2em;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .grammar-detail-btn:hover {
+            background: #5568d3;
+        }
+
+        /* 手機版控制列會折成三行，選單起點較低 */
+        #grammarFilterDropdownMenu {
+            max-height: calc(100vh - 180px);
+        }
+
+        .grammar-filter-all {
+            padding-left: 12px;
+            border-top: 1px solid #5a5a72;
+        }
+
+        .grammar-empty {
+            padding: 40px;
+            text-align: center;
+            color: #999;
+        }
+
+        /* 文法詳細：置中的小視窗，不佔滿整頁 */
+        #grammarModal {
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        #grammarModal .word-modal-content {
+            max-width: 640px;
+            height: auto;
+            max-height: 100%;
+            border-radius: 8px;
+        }
+
+        #grammarModal .word-modal-header {
+            gap: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+
+        #grammarModal .modal-close-btn {
+            flex-shrink: 0;
+            font-size: 1.1em;
+        }
+
+        #grammarModalBody {
+            display: block;
+            font-size: 1.2em;
+        }
+
         .grammar-quiz-title-row {
             display: flex;
             align-items: center;
@@ -2849,6 +2960,12 @@
                     </div>
                 </div>
             </div>
+            <div class="tag-filter" id="grammarFilterContainer" style="display: none;">
+                <div class="tag-filter-dropdown">
+                    <button class="tag-dropdown-btn" onclick="toggleGrammarFilterDropdown()">篩選 <span>▼</span></button>
+                    <div class="tag-dropdown-menu" id="grammarFilterDropdownMenu"></div>
+                </div>
+            </div>
             <div class="tag-filter" id="analysisFilterContainer" style="display: none;">
                 <label>分析：</label>
                 <div class="tag-filter-dropdown">
@@ -2980,6 +3097,17 @@
 
         <!-- 文法模式 -->
         <div class="phonetics-container" id="grammarContainer" style="display: none;"></div>
+
+        <!-- 文法詳細視窗 -->
+        <div class="word-modal" id="grammarModal" role="dialog" aria-modal="true" aria-label="文法詳細" style="display: none;" onclick="if (event.target === this) closeGrammarModal()">
+            <div class="word-modal-content">
+                <div class="word-modal-header">
+                    <span id="grammarModalTitle"></span>
+                    <button class="modal-close-btn" onclick="closeGrammarModal()">關閉</button>
+                </div>
+                <div class="word-modal-body" id="grammarModalBody"></div>
+            </div>
+        </div>
 
         <!-- 資訊視窗 -->
         <div class="word-modal" id="aboutModal" style="display: none;">
@@ -3291,6 +3419,9 @@
         let grammarUnitBodies = {}; // {tag: 該單元內容區 DOM 元素}，跳轉前需確保未收合
         let grammarReadingQueues = {}; // {tag: [{element, text, lang}]}，供「朗讀」依序播放
         let grammarReadingUnit = null; // 目前正在朗讀的單元 tag
+        const grammarCollapsedUnits = new Set(); // 已收合的單元 tag，重新篩選後沿用
+        let grammarItems = {}; // {文法 id: {block, title, unitTitle}}，供考題出處與詳細視窗查詢
+        const grammarFilter = { star: false, pentagon: false, hiddenUnits: new Set() }; // 文法篩選條件（不儲存）
         let normalModeSheetNames = new Set(); // 記錄一般/複習模式的 sheet 名稱
         let normalModeCheckStates = {}; // 保存 normal 模式 sheet 的狀態 {sheetName: checked}
         let normalModeTagStates = {}; // 保存 normal 模式 tag 的狀態 {sheetName: {tagName: checked}}
@@ -4071,6 +4202,7 @@
             setAnalysisDropdownOpen(false);
             // 除文法模式外，其餘模式一律隱藏文法單元篩選
             grammarTagFilterContainer.style.display = mode === 'grammar' ? 'flex' : 'none';
+            document.getElementById('grammarFilterContainer').style.display = mode === 'grammar' ? 'flex' : 'none';
             // 除自訂模式外，其餘模式一律隱藏字典按鈕
             document.getElementById('dictionaryBtn').style.display = mode === 'add' ? 'block' : 'none';
 
@@ -4870,6 +5002,9 @@
             if (grammarFilter && !grammarFilter.contains(e.target)) {
                 const grammarMenu = document.getElementById('grammarTagDropdownMenu');
                 if (grammarMenu) grammarMenu.classList.remove('active');
+            }
+            if (!document.getElementById('grammarFilterContainer').contains(e.target)) {
+                document.getElementById('grammarFilterDropdownMenu').classList.remove('active');
             }
             const analysisFilter = document.getElementById('analysisFilterContainer');
             if (!analysisFilter.contains(e.target)) setAnalysisDropdownOpen(false);
@@ -5694,7 +5829,80 @@
             if (grammarData) return grammarData;
             const response = await fetch('./json/grammar.json');
             grammarData = await response.json();
+            grammarData.forEach((unit, index) => {
+                (unit.sections || []).forEach(section => (section.blocks || []).forEach(block => {
+                    if (!block.id) return;
+                    const heading = (block.blocks || []).find(child => child.type === 'subheading');
+                    grammarItems[block.id] = {
+                        block,
+                        title: heading ? heading.text : block.id,
+                        unitTitle: `${index + 1}. ${getGrammarUnitTag(unit)}`
+                    };
+                }));
+            });
             return grammarData;
+        }
+
+        function getGrammarFavoriteKey(id) {
+            return `文法/${id}`;
+        }
+
+        function createGrammarMarker(id) {
+            const marker = document.createElement('span');
+            marker.className = 'grammar-marker';
+            setupFavoriteMarker(marker, getGrammarFavoriteKey(id));
+            return marker;
+        }
+
+        // 例句以 **…** 標示用到的文法，顯示時轉為粗體
+        function setGrammarExample(el, line) {
+            el.textContent = '';
+            line.split('**').forEach((part, idx) => {
+                if (!part) return;
+                if (idx % 2 === 1) {
+                    const strong = document.createElement('strong');
+                    strong.textContent = part;
+                    el.appendChild(strong);
+                } else {
+                    el.appendChild(document.createTextNode(part));
+                }
+            });
+        }
+
+        function isGrammarMarkFilterActive() {
+            return grammarFilter.star || grammarFilter.pentagon;
+        }
+
+        function matchesGrammarMarkFilter(id) {
+            if (!isGrammarMarkFilterActive()) return true;
+            if (!id) return false;
+            const value = getFavoriteFromStorage(getGrammarFavoriteKey(id));
+            return (grammarFilter.star && value === true) || (grammarFilter.pentagon && value === 'pentagon');
+        }
+
+        function openGrammarModal(id) {
+            const grammarItem = grammarItems[id];
+            if (!grammarItem) return;
+            stopGrammarReading();
+            document.getElementById('grammarModalTitle').textContent = grammarItem.unitTitle;
+            const body = document.getElementById('grammarModalBody');
+            body.innerHTML = '';
+            const queue = [];
+            renderGrammarBlock(grammarItem.block, body, queue);
+            // 視窗內點哪一句就只唸哪一句
+            body.onclick = (e) => {
+                const target = e.target.closest('[data-grammar-queue-index]');
+                if (!target) return;
+                const { text, lang } = queue[Number(target.dataset.grammarQueueIndex)];
+                if (lang === 'en') playPronunciation(text);
+                else playPronunciationZh(text);
+            };
+            document.getElementById('grammarModal').style.display = 'flex';
+        }
+
+        function closeGrammarModal() {
+            speechSynthesis.cancel();
+            document.getElementById('grammarModal').style.display = 'none';
         }
 
         // 設定文字，並將 p.p. 後面的「(過去分詞)」顯示為加框小字
@@ -5724,6 +5932,7 @@
                     const el = document.createElement('div');
                     el.className = 'grammar-group';
                     (block.blocks || []).forEach(child => renderGrammarBlock(child, el, queue));
+                    if (block.id) (el.querySelector('.grammar-subheading') || el).prepend(createGrammarMarker(block.id));
                     parent.appendChild(el);
                     break;
                 }
@@ -5778,8 +5987,8 @@
                     (block.en || []).forEach((line, idx) => {
                         const lineEl = document.createElement('div');
                         lineEl.className = idx === 0 ? 'grammar-example-en' : 'grammar-example-en grammar-example-alt';
-                        lineEl.textContent = line;
-                        const cleanLine = line.replace(/^=\s*/, '');
+                        setGrammarExample(lineEl, line);
+                        const cleanLine = line.replace(/\*\*/g, '').replace(/^=\s*/, '');
                         el.appendChild(lineEl);
                         pushGrammarQueue(queue, lineEl, cleanLine, 'en');
                     });
@@ -5870,7 +6079,83 @@
         async function initGrammarPanel() {
             const units = await loadGrammar();
             renderGrammarTagFilter(units);
+            renderGrammarFilter(units);
             renderGrammar();
+        }
+
+        function renderGrammarFilter(units) {
+            const menu = document.getElementById('grammarFilterDropdownMenu');
+            menu.innerHTML = '';
+
+            const addItem = (labelNode, checked, onChange) => {
+                const item = document.createElement('label');
+                item.className = 'tag-checkbox-item';
+                const checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.checked = checked;
+                checkbox.addEventListener('change', () => {
+                    onChange(checkbox.checked);
+                    renderGrammar();
+                });
+                item.append(checkbox, labelNode);
+                menu.appendChild(item);
+                return { item, checkbox };
+            };
+            const createLabel = (text, symbol, symbolClass) => {
+                const label = document.createElement('span');
+                if (symbol) {
+                    const symbolEl = document.createElement('span');
+                    symbolEl.className = symbolClass;
+                    symbolEl.textContent = symbol;
+                    label.append(symbolEl, ' ');
+                }
+                label.append(text);
+                return label;
+            };
+
+            addItem(createLabel('有星號', '★', 'favorite-filled-star'), grammarFilter.star,
+                checked => { grammarFilter.star = checked; }).item.style.paddingLeft = '12px';
+            addItem(createLabel('紫五角形', '⬟', 'favorite-purple-pentagon'), grammarFilter.pentagon,
+                checked => { grammarFilter.pentagon = checked; }).item.style.paddingLeft = '12px';
+
+            const unitCheckboxes = [];
+            const all = addItem(createLabel('全部單元'), true, checked => {
+                units.forEach(unit => {
+                    if (checked) grammarFilter.hiddenUnits.delete(getGrammarUnitTag(unit));
+                    else grammarFilter.hiddenUnits.add(getGrammarUnitTag(unit));
+                });
+                unitCheckboxes.forEach(checkbox => { checkbox.checked = checked; });
+            });
+            all.item.classList.add('grammar-filter-all');
+            const syncAll = () => {
+                all.checkbox.checked = grammarFilter.hiddenUnits.size === 0;
+                all.checkbox.indeterminate = grammarFilter.hiddenUnits.size > 0 && grammarFilter.hiddenUnits.size < units.length;
+            };
+
+            units.forEach((unit, index) => {
+                const tag = getGrammarUnitTag(unit);
+                const { checkbox } = addItem(createLabel(`${index + 1}. ${tag}`), !grammarFilter.hiddenUnits.has(tag), checked => {
+                    if (checked) grammarFilter.hiddenUnits.delete(tag);
+                    else grammarFilter.hiddenUnits.add(tag);
+                    syncAll();
+                });
+                unitCheckboxes.push(checkbox);
+            });
+            syncAll();
+        }
+
+        function toggleGrammarFilterDropdown() {
+            document.getElementById('grammarFilterDropdownMenu').classList.toggle('active');
+        }
+
+        // 跳轉目標被篩掉時，勾回該單元並清除標記篩選
+        async function revealGrammarTarget(elements, tag) {
+            if (elements()[tag]) return;
+            grammarFilter.hiddenUnits.delete(tag);
+            grammarFilter.star = false;
+            grammarFilter.pentagon = false;
+            renderGrammarFilter(await loadGrammar());
+            await renderGrammar();
         }
 
         function renderGrammarTagFilter(units) {
@@ -5919,16 +6204,18 @@
             if (arrow) arrow.textContent = '▼';
         }
 
-        function scrollToGrammarUnit(tag) {
+        async function scrollToGrammarUnit(tag) {
             const menu = document.getElementById('grammarTagDropdownMenu');
             if (menu) menu.classList.remove('active');
+            await revealGrammarTarget(() => grammarUnitElements, tag);
             const el = grammarUnitElements[tag];
             if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
-        function scrollToGrammarQuiz(tag) {
+        async function scrollToGrammarQuiz(tag) {
             const menu = document.getElementById('grammarTagDropdownMenu');
             if (menu) menu.classList.remove('active');
+            await revealGrammarTarget(() => grammarQuizElements, tag);
             expandGrammarUnitBody(tag);
             const el = grammarQuizElements[tag];
             if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -5936,17 +6223,31 @@
 
         async function renderGrammar() {
             stopGrammarReading();
+            const units = await loadGrammar();
             const container = document.getElementById('grammarContainer');
+            // 記下目前的收合狀態；被篩掉的單元沿用先前的記錄
+            Object.entries(grammarUnitBodies).forEach(([tag, body]) => {
+                if (body.style.display === 'none') grammarCollapsedUnits.add(tag);
+                else grammarCollapsedUnits.delete(tag);
+            });
             container.innerHTML = '';
             grammarUnitElements = {};
             grammarQuizElements = {};
             grammarUnitBodies = {};
             grammarReadingQueues = {};
 
-            const units = await loadGrammar();
-
             units.forEach((unit, index) => {
                 const tag = getGrammarUnitTag(unit);
+                if (grammarFilter.hiddenUnits.has(tag)) return;
+
+                const visibleSections = (unit.sections || [])
+                    .map(section => ({ ...section, blocks: (section.blocks || []).filter(block => matchesGrammarMarkFilter(block.id)) }))
+                    .filter(section => section.blocks.length > 0 || !isGrammarMarkFilterActive());
+                if (visibleSections.length === 0 && isGrammarMarkFilterActive()) return;
+                const visibleQuiz = isGrammarMarkFilterActive()
+                    ? (unit.quiz || []).filter(q => (q.refs || []).some(matchesGrammarMarkFilter))
+                    : (unit.quiz || []);
+
                 const unitTitle = document.createElement('div');
                 unitTitle.className = 'phonetics-group-title';
 
@@ -5990,7 +6291,7 @@
                     unitBody.appendChild(sourceEl);
                 }
 
-                (unit.sections || []).forEach(section => {
+                visibleSections.forEach(section => {
                     const sectionTitle = document.createElement('div');
                     sectionTitle.className = 'grammar-subheading grammar-speakable-zh';
                     sectionTitle.style.fontSize = '1.3em';
@@ -6002,7 +6303,7 @@
                     (section.blocks || []).forEach(block => renderGrammarBlock(block, unitBody, queue));
                 });
 
-                if (unit.quiz && unit.quiz.length > 0) {
+                if (visibleQuiz.length > 0) {
                     const quizTitle = document.createElement('div');
                     quizTitle.className = 'grammar-subheading grammar-quiz-title-row';
                     quizTitle.style.fontSize = '1.3em';
@@ -6021,7 +6322,7 @@
                     seqBtn.textContent = '依序';
                     seqBtn.onclick = (e) => {
                         e.stopPropagation();
-                        renderGrammarQuiz(unit.quiz, quizContainer);
+                        renderGrammarQuiz(visibleQuiz, quizContainer);
                     };
                     quizOrderBtns.appendChild(seqBtn);
 
@@ -6030,7 +6331,7 @@
                     randBtn.textContent = '隨機';
                     randBtn.onclick = (e) => {
                         e.stopPropagation();
-                        renderGrammarQuiz(shuffleArray(unit.quiz.slice()), quizContainer);
+                        renderGrammarQuiz(shuffleArray(visibleQuiz.slice()), quizContainer);
                     };
                     quizOrderBtns.appendChild(randBtn);
 
@@ -6041,11 +6342,22 @@
                     const quizContainer = document.createElement('div');
                     quizContainer.onclick = (e) => e.stopPropagation();
                     unitBody.appendChild(quizContainer);
-                    renderGrammarQuiz(unit.quiz, quizContainer);
+                    renderGrammarQuiz(visibleQuiz, quizContainer);
                 }
 
+                if (grammarCollapsedUnits.has(tag)) {
+                    unitBody.style.display = 'none';
+                    arrowSpan.textContent = '▶';
+                }
                 container.appendChild(unitBody);
             });
+
+            if (!container.hasChildNodes()) {
+                const emptyEl = document.createElement('div');
+                emptyEl.className = 'grammar-empty';
+                emptyEl.textContent = '沒有符合篩選條件的文法';
+                container.appendChild(emptyEl);
+            }
         }
 
         let grammarToastTimer = null;
@@ -6116,6 +6428,33 @@
             speechSynthesis.speak(utterance);
         }
 
+        // 考題解答的文法出處：註記鈕、標題、詳細鈕
+        function createGrammarQuizRef(id) {
+            const row = document.createElement('div');
+            row.className = 'grammar-quiz-ref';
+
+            const label = document.createElement('span');
+            label.className = 'grammar-quiz-ref-label';
+            label.textContent = '出處：';
+
+            const title = document.createElement('span');
+            title.className = 'grammar-quiz-ref-title';
+            setGrammarText(title, grammarItems[id].title);
+
+            const detailBtn = document.createElement('button');
+            detailBtn.type = 'button';
+            detailBtn.className = 'grammar-detail-btn';
+            detailBtn.textContent = 'ⓘ';
+            detailBtn.setAttribute('aria-label', '文法詳細');
+            detailBtn.onclick = (e) => {
+                e.stopPropagation();
+                openGrammarModal(id);
+            };
+
+            row.append(label, createGrammarMarker(id), title, detailBtn);
+            return row;
+        }
+
         function renderGrammarQuiz(questions, container) {
             container.innerHTML = '';
 
@@ -6145,6 +6484,11 @@
                     };
                 }
 
+                const refsEl = document.createElement('div');
+                refsEl.className = 'grammar-quiz-refs';
+                const refIds = (q.refs || []).filter(id => grammarItems[id]);
+                refIds.forEach(id => refsEl.appendChild(createGrammarQuizRef(id)));
+
                 let answered = false;
 
                 q.options.forEach((optionText, optIndex) => {
@@ -6167,12 +6511,14 @@
                         }
 
                         explanationEl.classList.add('show');
+                        if (refIds.length > 0) refsEl.classList.add('show');
                     };
                     optionsEl.appendChild(optionBtn);
                 });
 
                 item.appendChild(optionsEl);
                 item.appendChild(explanationEl);
+                item.appendChild(refsEl);
                 container.appendChild(item);
             });
         }
