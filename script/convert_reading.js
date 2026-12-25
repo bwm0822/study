@@ -3,7 +3,7 @@ const path = require('path');
 
 const root = path.resolve(__dirname, '..');
 const chapter = 'ch01';
-const source = fs.readFileSync(path.join(root, 'story', `${chapter}.md`), 'utf8');
+const source = fs.readFileSync(path.join(root, 'reading', `${chapter}.md`), 'utf8');
 const dictionary = JSON.parse(fs.readFileSync(path.join(root, 'json/english.json'), 'utf8'));
 const lines = source.split(/\r?\n/);
 const vocabulary = lines.filter(line => /^\| \d+ \|/.test(line)).map(line => {
@@ -104,5 +104,5 @@ const data = {
     initialStatus: { level: 1, hp: 50, mp: 20, power: 3, equipment: 'None' },
     vocabulary, events
 };
-fs.writeFileSync(path.join(root, 'story', `${chapter}.json`), JSON.stringify(data, null, 2) + '\n');
+fs.writeFileSync(path.join(root, 'reading', `${chapter}.json`), JSON.stringify(data, null, 2) + '\n');
 console.log(`${chapter}：${events.length} 個事件、${used.size} 個單字`);

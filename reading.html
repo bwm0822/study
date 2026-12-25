@@ -236,8 +236,8 @@
 <dialog id="wordDialog"><div class="modal-header"><h2>單字</h2><button data-close aria-label="關閉">×</button></div><div class="modal-body"><p class="word-title" id="wordTitle"></p><p class="word-detail" id="wordDetail"></p><p class="word-meaning" id="wordMeaning"></p><p id="wordContext"></p><p class="word-source" id="wordSource"></p><button id="wordSpeak">🔊 發音</button></div></dialog>
 <script>
     const $ = id => document.getElementById(id);
-    const STORAGE_KEY = 'story';
-    const asset = (folder, name) => `story/assets/${folder}/${name}`;
+    const STORAGE_KEY = 'reading';
+    const asset = (folder, name) => `reading/assets/${folder}/${name}`;
     const clearMarkup = text => text.replace(/\*\*/g, '');
     const wait = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
     const getJSON = async url => {
@@ -780,7 +780,7 @@
         const index = catalogue.findIndex(item => item.id === id);
         if (index < 0 || !unlocked(index)) return;
         pause();
-        const loaded = await getJSON(`story/${catalogue[index].file}`);
+        const loaded = await getJSON(`reading/${catalogue[index].file}`);
         if (!loaded.events?.length || !loaded.vocabulary?.length) throw new Error('故事資料不完整');
         chapter = loaded;
         record = getRecord(chapter.id);
@@ -819,7 +819,7 @@
             button.className = 'chapter-card';
             button.disabled = !unlocked(index);
             const image = document.createElement('img');
-            image.src = `story/${item.cover}`;
+            image.src = `reading/${item.cover}`;
             image.alt = '';
             const label = document.createElement('span');
             const title = document.createElement('strong');
@@ -916,7 +916,7 @@
     window.addEventListener('pagehide', () => { pause(); save(); });
     (async () => {
         try {
-            catalogue = await getJSON('story/chapters.json');
+            catalogue = await getJSON('reading/chapters.json');
             if (!Array.isArray(catalogue) || !catalogue.length) throw new Error('沒有可閱讀的章節');
             const savedIndex = catalogue.findIndex(item => item.id === storage.currentChapter);
             const index = savedIndex >= 0 && unlocked(savedIndex) ? savedIndex : 0;

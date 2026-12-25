@@ -27,7 +27,7 @@
 
 | 項目 | 決定 |
 |---|---|
-| 生圖工具 | ChatGPT，依角色卡與場景提示詞直接生成，存入 `story/assets/` |
+| 生圖工具 | ChatGPT，依角色卡與場景提示詞直接生成，存入 `reading/assets/` |
 | 畫風 | 16-bit 像素風，SNES 時代 JRPG |
 | 角色卡 | 主角、配角、敵人**第一次登場**時給固定外觀描述；之後每張圖原封不動沿用，確保長相一致。姿勢變化只換姿勢那一句 |
 | 角色圖 | 直式 2:3 全身立繪（敵人可橫式）、透明 PNG，方便疊圖；原始洋紅底提示詞可改為透明背景 |
@@ -36,10 +36,10 @@
 
 ## 製作流程
 
-1. 在對話裡貼出新章（故事 + 角色卡 + 場景提示詞 + 單字表），同時存成 `story/chNN.md`。
-2. 依提示詞生成場景圖與獨立角色立繪，分別存入 `story/assets/backgrounds/`、`story/assets/characters/`。
-3. 整理成 `story/chNN.json`，設定場景、對話、角色、動畫、戰鬥和獎勵事件，並加入 `story/chapters.json`。
-4. 共用 `story.html` 播放器呈現劇情。第一章可執行 `node script/convert_story.js` 由原稿重新生成 JSON。
+1. 在對話裡貼出新章（故事 + 角色卡 + 場景提示詞 + 單字表），同時存成 `reading/chNN.md`。
+2. 依提示詞生成場景圖與獨立角色立繪，分別存入 `reading/assets/backgrounds/`、`reading/assets/characters/`。
+3. 整理成 `reading/chNN.json`，設定場景、對話、角色、動畫、戰鬥和獎勵事件，並加入 `reading/chapters.json`。
+4. 共用 `reading.html` 播放器呈現劇情。第一章可執行 `node script/convert_reading.js` 由原稿重新生成 JSON。
 
 ## 玩家介面與玩法
 
@@ -48,7 +48,7 @@
 - 高亮單字點擊後顯示中文、音標、詞性並朗讀。其餘英文可點擊複製並開啟 Google 翻譯。
 - 戰鬥使用本章已讀單字的中文選英文四選一；怪物強度決定答對次數。答錯時演出反擊、顯示答案，再出下一題。
 - 首次依序解鎖章節，通關後可重播各章、各場景。提供劇情紀錄、獨立答題統計及錯題單字複習。
-- 支援直向與橫向版面，閱讀進度及學習紀錄儲存在 `localStorage.story`。
+- 支援直向與橫向版面，閱讀進度及學習紀錄儲存在 `localStorage.reading`。
 
 ## 基礎字處理（第 17 題，已決定）
 
