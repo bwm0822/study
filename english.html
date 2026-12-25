@@ -1658,6 +1658,26 @@
             margin: 0 0 14px;
         }
 
+        /* 小分類標題下的註解：說明用灰白色，⚠️ 規則沿用橘色 */
+        .grammar-section-notes {
+            margin: 0 0 14px;
+            /* 跳過標題的「一、」對齊後面的文字：標題字級 1.3em × 2 個字 */
+            padding-left: 2.6em;
+        }
+
+        .grammar-note-warning {
+            display: flex;
+            gap: 0.3em;
+        }
+
+        .grammar-section-notes .grammar-note {
+            margin: 0 0 4px;
+        }
+
+        .grammar-section-notes .grammar-note:first-child {
+            color: #d0d0d0;
+        }
+
         /* 同一個項目的標題、例句、提醒共用一張底色卡片 */
         .grammar-group {
             padding: 10px 14px;
@@ -6300,6 +6320,26 @@
                     sectionTitle.textContent = section.heading;
                     unitBody.appendChild(sectionTitle);
                     pushGrammarQueue(queue, sectionTitle, section.heading, 'zh');
+
+                    // 小分類註解（可省略）：第一行說明，第二行 ⚠️ 共通規則
+                    if (section.notes) {
+                        const notesEl = document.createElement('div');
+                        notesEl.className = 'grammar-section-notes';
+                        section.notes.forEach(text => {
+                            renderGrammarBlock({ type: 'note', text }, notesEl, queue);
+                            // ⚠️ 獨立一欄，換行時對齊後面的文字
+                            const warning = text.match(/^⚠️\s*/);
+                            if (!warning) return;
+                            const noteEl = notesEl.lastElementChild;
+                            const iconEl = document.createElement('span');
+                            iconEl.textContent = '⚠️';
+                            const textEl = document.createElement('div');
+                            setGrammarText(textEl, text.slice(warning[0].length));
+                            noteEl.classList.add('grammar-note-warning');
+                            noteEl.replaceChildren(iconEl, textEl);
+                        });
+                        unitBody.appendChild(notesEl);
+                    }
 
                     (section.blocks || []).forEach(block => renderGrammarBlock(block, unitBody, queue));
                 });

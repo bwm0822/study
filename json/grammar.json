@@ -6,6 +6,7 @@
     "sections": [
       {
         "heading": "一、對等連接詞",
+        "notes": ["連接兩個地位相同的單字、片語或句子。", "⚠️ 前後的形式要一致；so 只能連接句子。"],
         "blocks": [
           { "type": "group", "id": "g01-and", "blocks": [
             { "type": "subheading", "text": "1. and（和）" },
@@ -29,6 +30,7 @@
       },
       {
         "heading": "二、相關連接詞",
+        "notes": ["兩個一組、要一起使用的連接詞。", "⚠️ A 和 B 的形式要一致。當主詞時，both 用複數動詞，其他三個看 B。"],
         "blocks": [
           { "type": "group", "id": "g01-both-and", "blocks": [
             { "type": "subheading", "text": "5. both A and B（兩者都）" },
@@ -54,6 +56,7 @@
       },
       {
         "heading": "三、從屬連接詞",
+        "notes": ["帶出一個不能單獨存在的句子，要和主要句子一起用。", "⚠️ 後面接完整的句子（主詞＋動詞），但 because of 接名詞，too...to... 接原形動詞。"],
         "blocks": [
           { "type": "group", "id": "g01-when", "blocks": [
             { "type": "subheading", "text": "9. when（當…時）" },
@@ -423,6 +426,7 @@
       },
       {
         "heading": "四、原級句型",
+        "notes": ["用形容詞或副詞原本的樣子，比較兩者一不一樣。"],
         "blocks": [
           { "type": "group", "id": "g03-as-as", "blocks": [
             { "type": "subheading", "text": "20. as + 原級 + as（和…一樣）" },
@@ -474,6 +478,7 @@
     "sections": [
       {
         "heading": "一、分詞當形容詞",
+        "notes": ["動詞變成 V-ing 或 p.p.(過去分詞)，用來修飾名詞。", "⚠️ 只有一個分詞時放名詞前面，後面還有別的字時放名詞後面。"],
         "blocks": [
           { "type": "group", "id": "g04-ving-noun", "blocks": [
             { "type": "subheading", "text": "1. V-ing + 名詞（正在…的）" },
@@ -503,6 +508,7 @@
       },
       {
         "heading": "二、情緒動詞的分詞",
+        "notes": ["把表示情緒的動詞變成形容詞。", "⚠️ V-ing 是「令人…的」，p.p.(過去分詞) 是「感到…的」。"],
         "blocks": [
           { "type": "group", "id": "g04-interesting", "blocks": [
             { "type": "subheading", "text": "6. interesting（有趣的）" },
@@ -567,6 +573,7 @@
       },
       {
         "heading": "四、分詞構句",
+        "notes": ["前後主詞相同時，省略連接詞和其中一個主詞，把動詞改成 V-ing。"],
         "blocks": [
           { "type": "group", "id": "g04-participle-clause", "blocks": [
             { "type": "subheading", "text": "19. V-ing..., 主詞 + 動詞" },
@@ -608,6 +615,7 @@
     "sections": [
       {
         "heading": "一、基本句型",
+        "notes": ["現在完成式表示過去發生、和現在有關的事。", "⚠️ 固定用 have／has + p.p.(過去分詞)。"],
         "blocks": [
           { "type": "group", "id": "g05-have-pp", "blocks": [
             { "type": "subheading", "text": "1. have／has + p.p.(過去分詞)（肯定句）" },
@@ -758,6 +766,7 @@
     "sections": [
       {
         "heading": "一、被動態",
+        "notes": ["主詞是接受動作的一方，表示「被…」。", "⚠️ 句型都是 be 動詞 + p.p.(過去分詞)，時態變化在 be 動詞上。"],
         "blocks": [
           { "type": "group", "id": "g06-passive-present", "blocks": [
             { "type": "subheading", "text": "1. am／is／are + p.p.(過去分詞)（現在式）" },
@@ -817,6 +826,7 @@
       },
       {
         "heading": "二、助動詞",
+        "notes": ["放在動詞前面，表達能力、可能、義務等意思。", "⚠️ 後面用原形動詞。大多不隨主詞變化，但 have to 要變成 has to。"],
         "blocks": [
           { "type": "group", "id": "g06-can", "blocks": [
             { "type": "subheading", "text": "13. can（能夠、可以）" },
@@ -911,6 +921,7 @@
     "sections": [
       {
         "heading": "一、附加問句的基本規則",
+        "notes": ["在句尾加上簡短的問句，用來向對方確認。", "⚠️ 前面肯定，後面就否定；前面否定，後面就肯定。"],
         "blocks": [
           { "type": "group", "id": "g07-tag-negative", "blocks": [
             { "type": "subheading", "text": "1. 前面肯定，後面否定" },
@@ -1058,6 +1069,7 @@
     "sections": [
       {
         "heading": "一、基本用法",
+        "notes": ["關係代名詞代替前面的名詞，並帶出一個句子來修飾它。", "⚠️ 後面的句子不能再重複那個名詞或它的代名詞。"],
         "blocks": [
           { "type": "group", "id": "g08-who-subject", "blocks": [
             { "type": "subheading", "text": "1. who（代替人，當主詞）" },
@@ -1092,6 +1104,7 @@
       },
       {
         "heading": "二、可以省略的時候",
+        "notes": ["有時可以拿掉關係代名詞，意思不變。", "⚠️ 當主詞時不能只省略它，要連 be 動詞一起省略。"],
         "blocks": [
           { "type": "group", "id": "g08-omit-object", "blocks": [
             { "type": "subheading", "text": "7. 當受詞時可以省略" },
@@ -1195,6 +1208,7 @@
     "sections": [
       {
         "heading": "一、使役動詞",
+        "notes": ["表示「讓、叫、使」別人做事的動詞。", "⚠️ 人的後面用原形動詞，但 get 要用 to V，help 兩種都可以。"],
         "blocks": [
           { "type": "group", "id": "g09-make", "blocks": [
             { "type": "subheading", "text": "1. make + 人 + 原形動詞（使、強迫）" },
@@ -1229,6 +1243,7 @@
       },
       {
         "heading": "二、感官動詞",
+        "notes": ["表示「看、聽、感覺」的動詞。", "⚠️ 受詞後面用原形動詞或 V-ing，被動時用 p.p.(過去分詞)，不能用 to V。"],
         "blocks": [
           { "type": "group", "id": "g09-see-watch-v", "blocks": [
             { "type": "subheading", "text": "7. see／watch + 受詞 + 原形動詞" },
@@ -1257,6 +1272,7 @@
       },
       {
         "heading": "三、連綴動詞",
+        "notes": ["連接主詞和形容詞，說明主詞的狀態。", "⚠️ look、sound、smell、taste、feel 接名詞時要加 like。"],
         "blocks": [
           { "type": "group", "id": "g09-look", "blocks": [
             { "type": "subheading", "text": "12. look + 形容詞（看起來）" },
@@ -1288,6 +1304,7 @@
       },
       {
         "heading": "四、授與動詞",
+        "notes": ["有「給」的意思，後面接人和物兩個受詞。", "⚠️ 先說人就不加介系詞；先說物，人的前面要加 to 或 for。"],
         "blocks": [
           { "type": "group", "id": "g09-give-person-thing", "blocks": [
             { "type": "subheading", "text": "18. give + 人 + 物" },
@@ -1384,6 +1401,7 @@
       },
       {
         "heading": "二、和現在事實相反",
+        "notes": ["假設一件現在不是真的事。", "⚠️ if 後面用過去式，但說的是現在的事。"],
         "blocks": [
           { "type": "group", "id": "g10-if-past-would", "blocks": [
             { "type": "subheading", "text": "4. If + 過去式, would + 原形動詞" },
@@ -1403,6 +1421,7 @@
       },
       {
         "heading": "三、和過去事實相反",
+        "notes": ["假設一件過去沒有這樣發生的事。", "⚠️ if 後面用 had p.p.(過去分詞)，主要句子用 would have p.p.。"],
         "blocks": [
           { "type": "group", "id": "g10-if-had-pp", "blocks": [
             { "type": "subheading", "text": "7. If + had p.p.(過去分詞), would have p.p." },
@@ -1493,6 +1512,7 @@
     "sections": [
       {
         "heading": "一、間接問句",
+        "notes": ["把問句放進另一個句子裡，成為句子的一部分。", "⚠️ 不用問句的順序，主詞放在動詞前面。"],
         "blocks": [
           { "type": "group", "id": "g11-wh-be", "blocks": [
             { "type": "subheading", "text": "1. 疑問詞 + 主詞 + be 動詞" },
@@ -1549,6 +1569,7 @@
       },
       {
         "heading": "二、反身代名詞",
+        "notes": ["表示「自己」的代名詞，字尾是 self 或 selves。", "⚠️ 要和主詞是同一個人，單複數也要一致。"],
         "blocks": [
           { "type": "group", "id": "g11-self", "blocks": [
             { "type": "subheading", "text": "12. 單數 + self" },
