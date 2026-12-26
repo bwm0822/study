@@ -78,7 +78,6 @@
         .reader[data-mode="line"] .reader-controls { margin-top: 8px; }
         .reader:not([data-mode="line"]) .reader-controls { margin-bottom: 8px; }
         .reader:not([data-mode="line"]) [data-line-control], .reader:not([data-mode="quiz"]) [data-quiz-control] { display: none; }
-        .reader:not([data-mode="full"]) [data-full-control] { display: none; }
         .reader[data-mode="quiz"] .reader-controls > :not([data-quiz-control]) { display: none; }
         .reader[data-mode="stats"] .reader-controls { display: none; }
         .reader-controls > * { flex: 0 0 auto; }
@@ -295,12 +294,12 @@
         <section class="reader" id="reader" hidden>
             <div class="reader-top"><button data-library>← 返回</button><div class="reader-modes" role="group" aria-label="閱讀模式"><button type="button" data-reader-mode="line" aria-pressed="true">逐句</button><button type="button" data-reader-mode="full" aria-pressed="false">全文</button><button type="button" data-reader-mode="quiz" aria-pressed="false">測驗</button><button type="button" data-reader-mode="stats" aria-pressed="false">統計</button></div></div>
             <div id="lifeReader"><div class="stage"><img class="stage-bg" id="sceneImage" alt=""><div class="scene-name" id="sceneName"></div><div id="actors" class="actors"></div></div>
-                <div class="dialogue"><p id="speaker" class="speaker"></p><div id="englishSentence" class="sentence" tabindex="0" aria-label="朗讀本句"></div><div id="chineseSentence" class="translation" hidden></div></div>
+                <div class="dialogue"><p id="speaker" class="speaker"></p><div id="lifeSentenceHost"><div id="englishSentence" class="sentence" tabindex="0" aria-label="朗讀本句"></div></div><div id="chineseSentence" class="translation" hidden></div></div>
             </div>
             <div id="knowledgeReader" class="knowledge-body" hidden></div>
             <div class="reader-controls" role="group" aria-label="閱讀控制">
                 <button id="previous" data-line-control aria-label="上一句" title="上一句">◀</button><button id="play" class="primary">▶ 播放</button><button id="next" data-line-control aria-label="下一句">▶</button><button id="listen" data-line-control aria-label="重聽本句" title="重聽本句">🔊</button>
-                <label><input type="checkbox" id="showChinese"> 中譯</label><label><input type="checkbox" id="showMarks" checked> 標記</label><label data-full-control><input type="checkbox" id="showSyntax"> 分析</label><label>讀速 <select id="rate"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+                <label><input type="checkbox" id="showChinese"> 中譯</label><label><input type="checkbox" id="showMarks" checked> 標記</label><label><input type="checkbox" id="showSyntax"> 分析</label><label>讀速 <select id="rate"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
                 <button id="quizRestart" data-quiz-control>重測</button><button id="quizPrevious" data-quiz-control>上一題</button><button id="quizNext" data-quiz-control>下一題</button>
             </div>
             <div id="readerPanes" class="reader-panes" hidden>
@@ -948,9 +947,13 @@
             $('speaker').replaceChildren();
             if (article.characters[line.speaker]) { const avatar = element('img'); avatar.src = article.characters[line.speaker]; avatar.alt = ''; $('speaker').append(avatar); }
             $('speaker').append(document.createTextNode(speakerLabel(line.speaker)));
-            fillSentence($('englishSentence'), line.en, line.marks);
-            renderAlignedTranslation($('englishSentence'), $('chineseSentence'), line.zh, line.alignment);
+            const sentence = $('englishSentence');
+            fillSentence(sentence, line.en, line.marks);
+            syntaxLayouts = [];
+            $('lifeSentenceHost').replaceChildren(createSyntaxLayout(sentence, line));
+            renderAlignedTranslation(sentence, $('chineseSentence'), line.zh, line.alignment);
             $('chineseSentence').hidden = !storage.showChinese;
+            if (storage.showSyntax) layoutSyntaxReader();
         } else renderTextArticle($('knowledgeReader'), false);
         $('previous').disabled = cursor === 0;
         $('next').setAttribute('aria-label', cursor === lines.length - 1 ? '完成閱讀' : '下一句');
@@ -1014,6 +1017,7 @@
         modal(label, content);
     }
     function createSyntaxLayout(sentence, line) {
+        if (!storage.showSyntax || !line.syntax?.length) return sentence;
         const layout = element('div', undefined, 'syntax-layout');
         const overlay = element('div', undefined, 'syntax-overlay');
         layout.append(sentence, overlay);
@@ -1099,11 +1103,17 @@
         const labelWidths = new Map([...labels].map(([role, label]) => [role, label.getBoundingClientRect().width]));
         const trackHeight = Math.max(...[...labels.values()].map(label => label.getBoundingClientRect().height)) + 5;
         overlay.replaceChildren();
-        const width = layout.clientWidth;
-        const tracks = arrangeSyntaxRows(measureSyntaxRows(entry), width, labelWidths);
-        layout.style.setProperty('--syntax-space', `${tracks * trackHeight + 5}px`);
-        const rows = measureSyntaxRows(entry);
-        arrangeSyntaxRows(rows, width, labelWidths);
+        let tracks = arrangeSyntaxRows(measureSyntaxRows(entry), layout.clientWidth, labelWidths);
+        let rows;
+        // Adding annotations can introduce a vertical scrollbar and change
+        // the available text width. Measure again at the resulting width.
+        while (true) {
+            layout.style.setProperty('--syntax-space', `${tracks * trackHeight + 5}px`);
+            rows = measureSyntaxRows(entry);
+            const requiredTracks = arrangeSyntaxRows(rows, layout.clientWidth, labelWidths);
+            if (requiredTracks <= tracks) break;
+            tracks = requiredTracks;
+        }
         for (const row of rows) {
             for (const { part, left, right, track, labelLeft } of row.segments.values()) {
                 const [text, color] = syntaxRoles[part.role];
@@ -1119,13 +1129,17 @@
         }
     }
     function layoutSyntaxReader() {
-        syntaxReaderWidth = $('fullReader').clientWidth;
+        const initialWidth = syntaxLayouts[0]?.layout.clientWidth ?? 0;
         for (const entry of syntaxLayouts) layoutSyntaxLine(entry);
+        if (syntaxLayouts.length > 1 && syntaxLayouts[0].layout.clientWidth !== initialWidth) {
+            for (const entry of syntaxLayouts) layoutSyntaxLine(entry);
+        }
+        syntaxReaderWidth = syntaxLayouts[0]?.layout.clientWidth ?? 0;
     }
     function renderTextArticle(container, full) {
         container.replaceChildren();
+        syntaxLayouts = [];
         if (full) {
-            syntaxLayouts = [];
             fullPassages = [];
             const heading = element('h1', undefined, 'sentence article-title');
             heading.id = 'fullTitle';
@@ -1165,7 +1179,7 @@
                     const listen = () => { pause(); cursor = position; renderReadingLine(); speakCurrent(false); };
                     sentence.onclick = listen; sentence.onkeydown = event => { if (event.target === sentence && event.key === 'Enter') listen(); };
                 }
-                wrapper.append(full && storage.showSyntax && line.syntax?.length ? createSyntaxLayout(sentence, line) : sentence);
+                wrapper.append(createSyntaxLayout(sentence, line));
                 if (storage.showChinese) {
                     const translation = element('div', undefined, 'translation');
                     renderAlignedTranslation(sentence, translation, line.zh, line.alignment);
@@ -1174,7 +1188,7 @@
                 container.append(wrapper);
             }
         }
-        if (full && storage.showSyntax) layoutSyntaxReader();
+        if (storage.showSyntax) layoutSyntaxReader();
     }
     function trackSpokenWords(speech, words, token, startOffset = 0, translations = []) {
         if (!words.length) return null;
@@ -1560,13 +1574,16 @@
         if (event.key === 'Escape' && !$('fullWordMenu').hidden) { event.preventDefault(); closeFullWordMenu(true); }
     });
     function refreshSyntaxLayoutOnResize() {
-        if (readerMode === 'full' && storage.showSyntax && !$('reader').hidden && $('fullReader').clientWidth !== syntaxReaderWidth) {
+        if (['line', 'full'].includes(readerMode) && storage.showSyntax && !$('reader').hidden &&
+            syntaxLayouts.length && syntaxLayouts[0].layout.clientWidth !== syntaxReaderWidth) {
             layoutSyntaxReader();
         }
     }
     window.addEventListener('resize', () => { closeFullWordMenu(); refreshSyntaxLayoutOnResize(); });
     const syntaxResizeObserver = new ResizeObserver(refreshSyntaxLayoutOnResize);
     syntaxResizeObserver.observe($('fullReader'));
+    syntaxResizeObserver.observe($('knowledgeReader'));
+    syntaxResizeObserver.observe($('lifeSentenceHost'));
     window.addEventListener('storage', event => {
         if (event.key === 'english' || event.key === 'customWords' || event.key === null) {
             refreshCustomDictionary();
