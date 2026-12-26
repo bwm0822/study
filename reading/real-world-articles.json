@@ -1,0 +1,480 @@
+[
+  {
+    "id": "life001",
+    "type": "life",
+    "number": 1,
+    "title": "北海道滑雪之旅",
+    "englishTitle": "My Ski Trip to Hokkaido",
+    "topic": "生活與旅遊",
+    "difficulty": "進階",
+    "wordCount": 280,
+    "cover": "reading/assets/real-world/life001/cover.png",
+    "characters": {
+      "Tony": "reading/assets/real-world/life001/tony.png",
+      "媽媽": "reading/assets/real-world/life001/mom.png",
+      "滑雪教練": "reading/assets/real-world/life001/instructor.png"
+    },
+    "scenes": [
+      {
+        "title": "飛往北海道",
+        "image": "reading/assets/real-world/life001/s1.png",
+        "actors": [],
+        "lines": [
+          {
+            "speaker": "Tony",
+            "en": "Last winter, my mom and I flew to Hokkaido, Japan, <u>to go **skiing**</u>.",
+            "zh": "去年冬天，我和媽媽搭飛機去日本北海道滑雪。"
+          },
+          {
+            "speaker": "Tony",
+            "en": "I was <u>so **excited** that I could hardly sleep</u> the night before our **flight**.",
+            "zh": "我興奮得在搭飛機的前一晚幾乎睡不著。"
+          },
+          {
+            "speaker": "Tony",
+            "en": "On the airplane, I sat by the window and watched the clouds below us.",
+            "zh": "在飛機上，我坐在窗邊，看著我們下方的雲朵。"
+          },
+          {
+            "speaker": "Tony",
+            "en": "As we got closer to Hokkaido, I saw <u>mountains covered with snow</u>.",
+            "zh": "當我們逐漸接近北海道時，我看見了白雪覆蓋的山脈。"
+          },
+          {
+            "speaker": "Tony",
+            "en": "“Wow, Mom! Everything looks like a winter wonderland!”",
+            "zh": "「哇，媽媽！一切看起來就像冬日童話世界！」"
+          },
+          {
+            "speaker": "Tony",
+            "en": "When we **arrived**, the **temperature** was <u>much lower than it was in Taiwan</u>, so I quickly put on my warm coat.",
+            "zh": "我們抵達時，氣溫比台灣低得多，所以我趕快穿上厚外套。"
+          }
+        ]
+      },
+      {
+        "title": "滑雪課的第一天",
+        "image": "reading/assets/real-world/life001/s2.png",
+        "actors": [
+          "Tony",
+          "滑雪教練",
+          "媽媽"
+        ],
+        "lines": [
+          {
+            "speaker": "Tony",
+            "en": "The next morning, we **rented** skis, boots, and **helmets** at the ski resort.",
+            "zh": "隔天早上，我們在滑雪場租了滑雪板、滑雪靴和安全帽。"
+          },
+          {
+            "speaker": "Tony",
+            "en": "It was my first skiing **lesson**, and I felt a little **nervous** when I looked at the snowy **slope**.",
+            "zh": "那是我的第一堂滑雪課，看著白雪覆蓋的坡道，我有點緊張。"
+          },
+          {
+            "speaker": "Tony",
+            "en": "My ski **instructor** <u>told me to bend my knees and look ahead</u>.",
+            "zh": "滑雪教練叫我彎曲膝蓋並看向前方。"
+          },
+          {
+            "speaker": "Tony",
+            "en": "At first, I lost my **balance** and fell into the snow several times.",
+            "zh": "一開始，我失去平衡，好幾次跌進雪裡。"
+          },
+          {
+            "speaker": "Tony",
+            "en": "“Mom, skiing is harder than I thought!”",
+            "zh": "「媽媽，滑雪比我想像的還要難！」"
+          },
+          {
+            "speaker": "媽媽",
+            "en": "“Don't be afraid of making **mistakes**, Tony. Just get up and try again.”",
+            "zh": "「Tony，別怕犯錯。站起來再試一次就好。」"
+          }
+        ]
+      },
+      {
+        "title": "終於成功了",
+        "image": "reading/assets/real-world/life001/s3.png",
+        "actors": [
+          "Tony",
+          "媽媽"
+        ],
+        "lines": [
+          {
+            "speaker": "Tony",
+            "en": "I decided not to **give up**.",
+            "zh": "我決定不要放棄。"
+          },
+          {
+            "speaker": "Tony",
+            "en": "I listened to my instructor's **advice** and <u>**practiced** turning and stopping</u> slowly.",
+            "zh": "我聽從教練的建議，慢慢練習轉彎和停下來。"
+          },
+          {
+            "speaker": "Tony",
+            "en": "<u>The more I practiced, the more confident I became</u>.",
+            "zh": "我練習得越多，就越有信心。"
+          },
+          {
+            "speaker": "Tony",
+            "en": "By the afternoon, I could **finally** ski down the beginner slope and stop without falling.",
+            "zh": "到了下午，我終於能夠從初學者坡道滑下來，而且停住時沒有摔倒。"
+          },
+          {
+            "speaker": "Tony",
+            "en": "“Look at me, Mom! I did it!”",
+            "zh": "「媽媽，快看我！我成功了！」"
+          },
+          {
+            "speaker": "Tony",
+            "en": "My mom smiled and took a picture of me.",
+            "zh": "媽媽笑了，還幫我拍了一張照片。"
+          },
+          {
+            "speaker": "媽媽",
+            "en": "“I'm so **proud** of you!”",
+            "zh": "「我真為你感到驕傲！」"
+          }
+        ]
+      },
+      {
+        "title": "雪地裡的美好回憶",
+        "image": "reading/assets/real-world/life001/s4.png",
+        "actors": [],
+        "lines": [
+          {
+            "speaker": "Tony",
+            "en": "That evening, we had hot ramen at a small restaurant near our hotel.",
+            "zh": "那天晚上，我們在飯店附近的一家小餐廳吃了熱騰騰的拉麵。"
+          },
+          {
+            "speaker": "Tony",
+            "en": "My legs were tired, but I couldn't stop smiling.",
+            "zh": "我的雙腿很累，卻忍不住一直微笑。"
+          },
+          {
+            "speaker": "Tony",
+            "en": "The trip taught me that trying something new can be a **challenge**, but with enough practice, I can do things that once seemed scary.",
+            "zh": "這趟旅行讓我明白，嘗試新事物可能是一項挑戰，但只要充分練習，我就能做到那些曾經看起來令人害怕的事。"
+          },
+          {
+            "speaker": "Tony",
+            "en": "Skiing in Hokkaido was a wonderful **experience** that I will always remember.",
+            "zh": "在北海道滑雪是一段我會永遠記得的美好經歷。"
+          }
+        ]
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "skiing",
+        "phonetic": "[ˈskiɪŋ]",
+        "part": "n.",
+        "meaning": "滑雪（運動）",
+        "source": "主題補充"
+      },
+      {
+        "word": "excited",
+        "phonetic": "[ɪkˈsaɪtɪd]",
+        "part": "adj.",
+        "meaning": "興奮的",
+        "source": "家-進階文法 · U14"
+      },
+      {
+        "word": "flight",
+        "phonetic": "[flaɪt]",
+        "part": "n.",
+        "meaning": "航班、飛行航程",
+        "source": "英-文法進階篇 · U11"
+      },
+      {
+        "word": "arrive",
+        "phonetic": "[əˈraɪv]",
+        "part": "v.",
+        "meaning": "到達",
+        "source": "家-進階文法 · U12-14"
+      },
+      {
+        "word": "temperature",
+        "phonetic": "['tɛmprətʃɚ]",
+        "part": "n.",
+        "meaning": "溫度",
+        "source": "全民英檢-補充1 · U12"
+      },
+      {
+        "word": "rent",
+        "phonetic": "[rɛnt]",
+        "part": "v.",
+        "meaning": "租",
+        "source": "家-GEPT · U9"
+      },
+      {
+        "word": "helmet",
+        "phonetic": "[ˈhɛlmət]",
+        "part": "n.",
+        "meaning": "安全帽",
+        "source": "主題補充"
+      },
+      {
+        "word": "lesson",
+        "phonetic": "[ˈlɛsən]",
+        "part": "n.",
+        "meaning": "課程",
+        "source": "家-GEPT · U3"
+      },
+      {
+        "word": "nervous",
+        "phonetic": "[ˈnɝvəs]",
+        "part": "adj.",
+        "meaning": "緊張的",
+        "source": "家-進階文法 · U19"
+      },
+      {
+        "word": "slope",
+        "phonetic": "[slop]",
+        "part": "n.",
+        "meaning": "坡道",
+        "source": "主題補充"
+      },
+      {
+        "word": "instructor",
+        "phonetic": "[ɪnˈstrʌktɚ]",
+        "part": "n.",
+        "meaning": "教練、指導員",
+        "source": "主題補充"
+      },
+      {
+        "word": "balance",
+        "phonetic": "[ˈbæləns]",
+        "part": "n.",
+        "meaning": "平衡",
+        "source": "主題補充"
+      },
+      {
+        "word": "mistake",
+        "phonetic": "[mɪ'stek]",
+        "part": "n.",
+        "meaning": "錯誤",
+        "source": "英-全民英檢(上) · U1"
+      },
+      {
+        "word": "give up",
+        "phonetic": "[gɪv ʌp]",
+        "part": "ph.",
+        "meaning": "放棄",
+        "source": "家-GEPT · U2"
+      },
+      {
+        "word": "advice",
+        "phonetic": "[ədˈvaɪs]",
+        "part": "n.",
+        "meaning": "建議",
+        "source": "家-進階文法 · U15"
+      },
+      {
+        "word": "practice",
+        "phonetic": "[ˈpræktɪs]",
+        "part": "v.",
+        "meaning": "練習",
+        "source": "家-GEPT · U7"
+      },
+      {
+        "word": "finally",
+        "phonetic": "[ˈfaɪnəlɪ]",
+        "part": "adv.",
+        "meaning": "終於",
+        "source": "英-全民英檢(上) · U4"
+      },
+      {
+        "word": "proud",
+        "phonetic": "[praʊd]",
+        "part": "adj.",
+        "meaning": "自豪的",
+        "source": "家-GEPT · U3"
+      },
+      {
+        "word": "challenge",
+        "phonetic": "['tʃælɪndʒ]",
+        "part": "n.",
+        "meaning": "挑戰",
+        "source": "私測單 · Test 2"
+      },
+      {
+        "word": "experience",
+        "phonetic": "[ɪkˋspɪrɪəns]",
+        "part": "n.",
+        "meaning": "經驗、經歷",
+        "source": "英-文法進階篇 · U4"
+      }
+    ],
+    "grammar": [
+      {
+        "pattern": "to go skiing",
+        "topic": "分詞",
+        "explanation": "不定詞表示目的，go + V-ing 表示去進行某項活動。",
+        "ref": "g04-go-ving",
+        "highlights": [
+          "go skiing"
+        ]
+      },
+      {
+        "pattern": "so excited that I could hardly sleep",
+        "topic": "連接詞",
+        "explanation": "so + 形容詞 + that 子句，表示「如此……以致於……」。",
+        "ref": "g01-so-that",
+        "highlights": [
+          "so",
+          "that"
+        ]
+      },
+      {
+        "pattern": "mountains covered with snow",
+        "topic": "分詞",
+        "explanation": "名詞後接過去分詞片語，表示「被白雪覆蓋的山脈」。",
+        "ref": "g04-noun-pp",
+        "highlights": [
+          "covered"
+        ]
+      },
+      {
+        "pattern": "much lower than it was in Taiwan",
+        "topic": "比較級與最高級",
+        "explanation": "much 加在比較級前，加強程度，表示「比台灣低得多」。",
+        "ref": "g03-much-comparative",
+        "highlights": [
+          "much lower"
+        ]
+      },
+      {
+        "pattern": "told me to bend my knees and look ahead",
+        "topic": "不定詞與動名詞",
+        "explanation": "tell + 人 + to V，表示叫某人做某事，and 連接相同形式的動詞。",
+        "ref": "g02-ask-tell-want-to-v",
+        "highlights": [
+          "told",
+          "to bend",
+          "look"
+        ]
+      },
+      {
+        "pattern": "practiced turning and stopping",
+        "topic": "不定詞與動名詞",
+        "explanation": "practice 後面接動名詞 V-ing。",
+        "ref": "g02-finish-practice",
+        "highlights": [
+          "practiced turning",
+          "stopping"
+        ]
+      },
+      {
+        "pattern": "The more I practiced, the more confident I became.",
+        "topic": "比較級與最高級",
+        "explanation": "The + 比較級，the + 比較級，表示「越……就越……」。",
+        "ref": "g03-the-comparative-the-comparative",
+        "highlights": [
+          "The more",
+          "the more confident"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why did Tony and his mom fly to Hokkaido?",
+        "options": [
+          "To visit Tony's school.",
+          "To go skiing.",
+          "To buy a new airplane.",
+          "To visit a friend."
+        ],
+        "correct": 1,
+        "category": "閱讀理解",
+        "explanation": "第一段明確說明 Tony 和媽媽搭飛機去北海道滑雪。"
+      },
+      {
+        "question": "How was the weather in Hokkaido compared with Taiwan?",
+        "options": [
+          "It was much warmer.",
+          "It was just as warm.",
+          "It was much colder.",
+          "It was raining all day."
+        ],
+        "correct": 2,
+        "category": "閱讀理解",
+        "explanation": "文中提到當地氣溫比台灣低得多。"
+      },
+      {
+        "question": "What happened during Tony's first skiing lesson?",
+        "options": [
+          "He lost his balance and fell several times.",
+          "He broke his skis.",
+          "He decided to go back to the hotel.",
+          "He taught his mom how to ski."
+        ],
+        "correct": 0,
+        "category": "閱讀理解",
+        "explanation": "Tony 一開始失去平衡，跌進雪裡好幾次。"
+      },
+      {
+        "question": "What does “give up” mean in the story?",
+        "options": [
+          "To move faster.",
+          "To ask for advice.",
+          "To get ready.",
+          "To stop trying."
+        ],
+        "correct": 3,
+        "category": "單字",
+        "explanation": "give up 在此表示放棄繼續嘗試。"
+      },
+      {
+        "question": "My instructor told me _____ my knees.",
+        "options": [
+          "bend",
+          "bending",
+          "to bend",
+          "bent"
+        ],
+        "correct": 2,
+        "category": "文法",
+        "explanation": "tell + 人 + to V，故使用 to bend。"
+      },
+      {
+        "question": "Tony practiced _____ and stopping on the slope.",
+        "options": [
+          "turning",
+          "to turn",
+          "turned",
+          "turns"
+        ],
+        "correct": 0,
+        "category": "文法",
+        "explanation": "practice 後接動名詞，因此使用 turning。"
+      },
+      {
+        "question": "The _____ Tony practiced, the _____ confident he became.",
+        "options": [
+          "most / most",
+          "more / most",
+          "much / more",
+          "more / more"
+        ],
+        "correct": 3,
+        "category": "文法",
+        "explanation": "The + 比較級，the + 比較級，故兩個空格均填 more。"
+      },
+      {
+        "question": "What is the main idea of the story?",
+        "options": [
+          "Skiing is the easiest winter sport.",
+          "Practice and encouragement can help us overcome challenges.",
+          "Hokkaido is too cold to visit.",
+          "Traveling by airplane is always difficult."
+        ],
+        "correct": 1,
+        "category": "閱讀理解",
+        "explanation": "Tony 在媽媽的鼓勵下持續練習，逐漸克服對滑雪的恐懼並成功滑下初學者坡道。"
+      }
+    ]
+  }
+]

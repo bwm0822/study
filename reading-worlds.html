@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#15152a">
+    <link rel="manifest" href="manifest.json">
+    <title>閱讀 | Study</title>
+    <style>
+        :root { color-scheme: dark; --bg: #101020; --panel: #1a1b32; --line: #3c3f61; --gold: #fbd276; --text: #f6f2ff; --muted: #a8abc6; --cyan: #a2e8ff; }
+        * { box-sizing: border-box; }
+        body { margin: 0; min-height: 100dvh; color: var(--text); background: radial-gradient(ellipse at 50% 0%, #302346, var(--bg) 60%); font: 16px/1.5 system-ui, "Microsoft JhengHei", sans-serif; }
+        main { max-width: 1040px; margin: auto; padding: clamp(16px, 4vw, 42px); }
+        header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+        h1 { margin: 0; font-size: clamp(24px, 4vw, 36px); color: var(--gold); }
+        .back { color: var(--muted); text-decoration: none; }
+        .worlds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 3vw, 24px); }
+        .world { display: flex; flex-direction: column; overflow: hidden; text-decoration: none; color: var(--gold); background: var(--panel); border-radius: 18px; box-shadow: 0 6px 26px #08081080; border: 1px solid var(--line); transition: transform .2s, box-shadow .2s; }
+        .world:hover { transform: translateY(-3px); border-color: var(--gold); box-shadow: 0 12px 24px #08081099; }
+        .world:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+        .world img { display: block; width: 100%; aspect-ratio: 3/2; object-fit: cover; }
+        .world h2 { font-size: clamp(20px, 3vw, 30px); margin: 14px 16px 5px; }
+        .world p { margin: 0 16px 20px; color: var(--muted); font-size: clamp(12px, 2vw, 16px); }
+        @media (max-width: 420px) { main { padding: 12px; } .world h2 { margin: 10px 10px 3px; } .world p { margin: 0 10px 14px; } }
+    </style>
+</head>
+<body>
+<main>
+    <header><h1>閱讀</h1><a class="back" href="index.html">← 主頁</a></header>
+    <div class="worlds">
+        <a class="world" href="reading.html"><img src="reading/assets/backgrounds/s2-purple-forest.png" alt="紫色森林"><h2>異世界</h2><p>單字冒險與劇情連載</p></a>
+        <a class="world" href="reading-real.html"><img src="reading/assets/real-world/life001/cover.png" alt="北海道雪地中的 Tony 和媽媽"><h2>現實世界</h2><p>生活情境與知識閱讀</p></a>
+    </div>
+</main>
+</body>
+</html>
