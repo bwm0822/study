@@ -177,6 +177,67 @@
                 "zhStart": 18,
                 "zhEnd": 20
               }
+            ],
+            "syntax": [
+              {
+                "text": "Last winter, my mom and I flew to Hokkaido, Japan, to go skiing.",
+                "pattern": "S + V（附時間、地點與目的）",
+                "note": "一般過去式。to go skiing 說明搭飛機的目的。",
+                "parts": [
+                  {
+                    "role": "M",
+                    "start": 0,
+                    "end": 11,
+                    "note": "時間副詞片語，修飾 flew。"
+                  },
+                  {
+                    "role": "S",
+                    "start": 13,
+                    "end": 25,
+                    "note": "由 and 連接的兩個主詞。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 26,
+                    "end": 30,
+                    "note": "fly 的過去式。"
+                  },
+                  {
+                    "role": "M",
+                    "start": 31,
+                    "end": 49,
+                    "note": "方向介系詞片語，Japan 補充北海道的位置。",
+                    "children": [
+                      {
+                        "role": "PP",
+                        "start": 0,
+                        "end": 11,
+                        "note": "to 表示目的地。"
+                      },
+                      {
+                        "role": "App",
+                        "start": 13,
+                        "end": 18,
+                        "note": "地名補充說明。"
+                      }
+                    ]
+                  },
+                  {
+                    "role": "M",
+                    "start": 51,
+                    "end": 63,
+                    "note": "不定詞片語作目的副詞。",
+                    "children": [
+                      {
+                        "role": "Inf",
+                        "start": 0,
+                        "end": 12,
+                        "note": "to + 原形動詞 go；go skiing 表示去滑雪。"
+                      }
+                    ]
+                  }
+                ]
+              }
             ]
           },
           {
@@ -279,6 +340,85 @@
                 "zhStart": 5,
                 "zhEnd": 8
               }
+            ],
+            "syntax": [
+              {
+                "text": "I was so excited that I could hardly sleep the night before our flight.",
+                "pattern": "S + V + C + 結果副詞子句",
+                "note": "so + 形容詞 + that 子句，表示程度及其結果。",
+                "parts": [
+                  {
+                    "role": "S",
+                    "start": 0,
+                    "end": 1,
+                    "note": "談論的人。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 2,
+                    "end": 5,
+                    "note": "過去式連綴動詞。"
+                  },
+                  {
+                    "role": "C",
+                    "start": 6,
+                    "end": 16,
+                    "note": "主詞補語，描述 I 的感受。so 修飾 excited。"
+                  },
+                  {
+                    "role": "AdvCl",
+                    "start": 17,
+                    "end": 70,
+                    "note": "結果副詞子句，說明興奮的結果。",
+                    "children": [
+                      {
+                        "role": "Conj",
+                        "start": 0,
+                        "end": 4,
+                        "note": "引導結果子句。"
+                      },
+                      {
+                        "role": "S",
+                        "start": 5,
+                        "end": 6,
+                        "note": "子句主詞。"
+                      },
+                      {
+                        "role": "V",
+                        "start": 7,
+                        "end": 12,
+                        "note": "情態助動詞，後接原形動詞。"
+                      },
+                      {
+                        "role": "M",
+                        "start": 13,
+                        "end": 19,
+                        "note": "程度副詞，意為幾乎不。"
+                      },
+                      {
+                        "role": "V",
+                        "start": 20,
+                        "end": 25,
+                        "note": "原形動詞，與 could 構成動詞片語。"
+                      },
+                      {
+                        "role": "M",
+                        "start": 26,
+                        "end": 53,
+                        "note": "時間名詞片語。",
+                        "children": [
+                          {
+                            "role": "PP",
+                            "start": 10,
+                            "end": 27,
+                            "note": "修飾 the night，指出是哪一晚。"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
             ]
           },
           {
@@ -357,6 +497,65 @@
                 "enEnd": 68,
                 "zhStart": 13,
                 "zhEnd": 15
+              }
+            ],
+            "syntax": [
+              {
+                "text": "On the airplane, I sat by the window and watched the clouds below us.",
+                "pattern": "S + V₁ + and + V₂ + O",
+                "note": "同一個主詞 I 搭配兩個並列的過去式動詞。",
+                "parts": [
+                  {
+                    "role": "M",
+                    "start": 0,
+                    "end": 15,
+                    "note": "地點介系詞片語，修飾整個主要子句。"
+                  },
+                  {
+                    "role": "S",
+                    "start": 17,
+                    "end": 18,
+                    "note": "兩個動作的共同主詞。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 19,
+                    "end": 22,
+                    "note": "sit 的過去式，不及物動詞。"
+                  },
+                  {
+                    "role": "M",
+                    "start": 23,
+                    "end": 36,
+                    "note": "地點介系詞片語，修飾 sat。"
+                  },
+                  {
+                    "role": "Conj",
+                    "start": 37,
+                    "end": 40,
+                    "note": "連接兩個動詞片語。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 41,
+                    "end": 48,
+                    "note": "及物動詞 watch 的過去式。"
+                  },
+                  {
+                    "role": "O",
+                    "start": 49,
+                    "end": 68,
+                    "note": "watched 的受詞。",
+                    "children": [
+                      {
+                        "role": "PP",
+                        "start": 11,
+                        "end": 19,
+                        "note": "介系詞片語修飾 the clouds。"
+                      }
+                    ]
+                  }
+                ]
               }
             ]
           },
@@ -456,6 +655,97 @@
                 "zhStart": 16,
                 "zhEnd": 18
               }
+            ],
+            "syntax": [
+              {
+                "text": "As we got closer to Hokkaido, I saw mountains covered with snow.",
+                "pattern": "時間副詞子句 + S + V + O",
+                "note": "as 引導時間副詞子句；covered with snow 是修飾 mountains 的過去分詞片語。",
+                "parts": [
+                  {
+                    "role": "AdvCl",
+                    "start": 0,
+                    "end": 28,
+                    "note": "表示兩件事發生的時間關係。",
+                    "children": [
+                      {
+                        "role": "Conj",
+                        "start": 0,
+                        "end": 2,
+                        "note": "在此意為「當……時、隨著」。"
+                      },
+                      {
+                        "role": "S",
+                        "start": 3,
+                        "end": 5,
+                        "note": "子句主詞。"
+                      },
+                      {
+                        "role": "V",
+                        "start": 6,
+                        "end": 9,
+                        "note": "get 在此為連綴動詞，表示變得。"
+                      },
+                      {
+                        "role": "C",
+                        "start": 10,
+                        "end": 28,
+                        "note": "主詞補語，closer 是比較級。",
+                        "children": [
+                          {
+                            "role": "PP",
+                            "start": 7,
+                            "end": 18,
+                            "note": "補充 closer 接近的對象。"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "role": "Main",
+                    "start": 30,
+                    "end": 63,
+                    "note": "主要子句，描述看到的景象。",
+                    "children": [
+                      {
+                        "role": "S",
+                        "start": 0,
+                        "end": 1,
+                        "note": "主詞。"
+                      },
+                      {
+                        "role": "V",
+                        "start": 2,
+                        "end": 5,
+                        "note": "see 的過去式。"
+                      },
+                      {
+                        "role": "O",
+                        "start": 6,
+                        "end": 33,
+                        "note": "saw 的受詞。",
+                        "children": [
+                          {
+                            "role": "Part",
+                            "start": 10,
+                            "end": 27,
+                            "note": "過去分詞片語修飾 mountains，可還原為 that were covered with snow。",
+                            "children": [
+                              {
+                                "role": "PP",
+                                "start": 8,
+                                "end": 17,
+                                "note": "補充覆蓋的事物。"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
             ]
           },
           {
@@ -520,6 +810,52 @@
                 "enEnd": 52,
                 "zhStart": 15,
                 "zhEnd": 19
+              }
+            ],
+            "syntax": [
+              {
+                "text": "“Wow, Mom!",
+                "pattern": "感嘆語 + 呼語",
+                "note": "口語感嘆，沒有完整的主詞與述語。",
+                "parts": [
+                  {
+                    "role": "Excl",
+                    "start": 1,
+                    "end": 4,
+                    "note": "感嘆詞，表達驚喜。"
+                  },
+                  {
+                    "role": "Voc",
+                    "start": 6,
+                    "end": 9,
+                    "note": "呼語，稱呼說話對象。"
+                  }
+                ]
+              },
+              {
+                "text": "Everything looks like a winter wonderland!”",
+                "pattern": "S + V + C",
+                "note": "look like 表示看起來像；like 引導描述主詞的介系詞片語。",
+                "parts": [
+                  {
+                    "role": "S",
+                    "start": 0,
+                    "end": 10,
+                    "note": "不定代名詞，作單數主詞。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 11,
+                    "end": 16,
+                    "note": "連綴動詞，因主詞為第三人稱單數而加 s。"
+                  },
+                  {
+                    "role": "C",
+                    "start": 17,
+                    "end": 41,
+                    "note": "介系詞片語作主詞補語。"
+                  }
+                ]
               }
             ]
           },
@@ -689,6 +1025,139 @@
                 "zhStart": 23,
                 "zhEnd": 25
               }
+            ],
+            "syntax": [
+              {
+                "text": "When we arrived, the temperature was much lower than it was in Taiwan, so I quickly put on my warm coat.",
+                "pattern": "時間子句 + 主要子句 + so + 主要子句",
+                "note": "複合複句，包含時間、比較和因果關係。",
+                "parts": [
+                  {
+                    "role": "AdvCl",
+                    "start": 0,
+                    "end": 15,
+                    "note": "時間副詞子句。",
+                    "children": [
+                      {
+                        "role": "Conj",
+                        "start": 0,
+                        "end": 4,
+                        "note": "引導時間子句。"
+                      },
+                      {
+                        "role": "S",
+                        "start": 5,
+                        "end": 7,
+                        "note": "子句主詞。"
+                      },
+                      {
+                        "role": "V",
+                        "start": 8,
+                        "end": 15,
+                        "note": "不及物動詞過去式。"
+                      }
+                    ]
+                  },
+                  {
+                    "role": "Main",
+                    "start": 17,
+                    "end": 69,
+                    "note": "描述氣溫及比較對象。",
+                    "children": [
+                      {
+                        "role": "S",
+                        "start": 0,
+                        "end": 15,
+                        "note": "主詞。"
+                      },
+                      {
+                        "role": "V",
+                        "start": 16,
+                        "end": 19,
+                        "note": "過去式連綴動詞。"
+                      },
+                      {
+                        "role": "C",
+                        "start": 20,
+                        "end": 52,
+                        "note": "主詞補語，much 加強比較級 lower。",
+                        "children": [
+                          {
+                            "role": "Compare",
+                            "start": 11,
+                            "end": 32,
+                            "note": "比較子句；was 後省略重複的氣溫高低描述。",
+                            "children": [
+                              {
+                                "role": "Conj",
+                                "start": 0,
+                                "end": 4,
+                                "note": "引導比較子句。"
+                              },
+                              {
+                                "role": "S",
+                                "start": 5,
+                                "end": 7,
+                                "note": "代替 the temperature。"
+                              },
+                              {
+                                "role": "V",
+                                "start": 8,
+                                "end": 11,
+                                "note": "過去式連綴動詞。"
+                              },
+                              {
+                                "role": "M",
+                                "start": 12,
+                                "end": 21,
+                                "note": "地點介系詞片語。"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "role": "Conj",
+                    "start": 71,
+                    "end": 73,
+                    "note": "對等連接詞，表示結果。"
+                  },
+                  {
+                    "role": "Main",
+                    "start": 74,
+                    "end": 103,
+                    "note": "表示因氣溫低而採取的動作。",
+                    "children": [
+                      {
+                        "role": "S",
+                        "start": 0,
+                        "end": 1,
+                        "note": "主詞。"
+                      },
+                      {
+                        "role": "M",
+                        "start": 2,
+                        "end": 9,
+                        "note": "副詞修飾 put on。"
+                      },
+                      {
+                        "role": "V",
+                        "start": 10,
+                        "end": 16,
+                        "note": "片語動詞，put 的過去式同原形。"
+                      },
+                      {
+                        "role": "O",
+                        "start": 17,
+                        "end": 29,
+                        "note": "put on 的受詞。"
+                      }
+                    ]
+                  }
+                ]
+              }
             ]
           }
         ]
@@ -804,6 +1273,45 @@
                 "enEnd": 70,
                 "zhStart": 8,
                 "zhEnd": 11
+              }
+            ],
+            "syntax": [
+              {
+                "text": "The next morning, we rented skis, boots, and helmets at the ski resort.",
+                "pattern": "S + V + O（附時間與地點）",
+                "note": "及物動詞 rented 後接三個並列的名詞。",
+                "parts": [
+                  {
+                    "role": "M",
+                    "start": 0,
+                    "end": 16,
+                    "note": "時間名詞片語。"
+                  },
+                  {
+                    "role": "S",
+                    "start": 18,
+                    "end": 20,
+                    "note": "主詞。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 21,
+                    "end": 27,
+                    "note": "rent 的過去式。"
+                  },
+                  {
+                    "role": "O",
+                    "start": 28,
+                    "end": 52,
+                    "note": "三個並列名詞共同作 rented 的受詞。"
+                  },
+                  {
+                    "role": "M",
+                    "start": 53,
+                    "end": 70,
+                    "note": "地點介系詞片語。"
+                  }
+                ]
               }
             ]
           },
@@ -943,6 +1451,105 @@
                 "zhStart": 18,
                 "zhEnd": 20
               }
+            ],
+            "syntax": [
+              {
+                "text": "It was my first skiing lesson, and I felt a little nervous when I looked at the snowy slope.",
+                "pattern": "S + V + C + and + S + V + C + 時間子句",
+                "note": "兩個主要子句由 and 連接，第二個子句含 when 時間副詞子句。",
+                "parts": [
+                  {
+                    "role": "Main",
+                    "start": 0,
+                    "end": 29,
+                    "note": "第一個主要子句。",
+                    "children": [
+                      {
+                        "role": "S",
+                        "start": 0,
+                        "end": 2,
+                        "note": "指當時的滑雪課。"
+                      },
+                      {
+                        "role": "V",
+                        "start": 3,
+                        "end": 6,
+                        "note": "連綴動詞。"
+                      },
+                      {
+                        "role": "C",
+                        "start": 7,
+                        "end": 29,
+                        "note": "名詞片語作主詞補語。"
+                      }
+                    ]
+                  },
+                  {
+                    "role": "Conj",
+                    "start": 31,
+                    "end": 34,
+                    "note": "連接兩個主要子句。"
+                  },
+                  {
+                    "role": "Main",
+                    "start": 35,
+                    "end": 91,
+                    "note": "第二個主要子句。",
+                    "children": [
+                      {
+                        "role": "S",
+                        "start": 0,
+                        "end": 1,
+                        "note": "主詞。"
+                      },
+                      {
+                        "role": "V",
+                        "start": 2,
+                        "end": 6,
+                        "note": "feel 的過去式，在此為連綴動詞。"
+                      },
+                      {
+                        "role": "C",
+                        "start": 7,
+                        "end": 23,
+                        "note": "形容詞補語，a little 修飾 nervous。"
+                      },
+                      {
+                        "role": "AdvCl",
+                        "start": 24,
+                        "end": 56,
+                        "note": "說明感到緊張的時間。",
+                        "children": [
+                          {
+                            "role": "Conj",
+                            "start": 0,
+                            "end": 4,
+                            "note": "引導時間子句。"
+                          },
+                          {
+                            "role": "S",
+                            "start": 5,
+                            "end": 6,
+                            "note": "子句主詞。"
+                          },
+                          {
+                            "role": "V",
+                            "start": 7,
+                            "end": 13,
+                            "note": "look 的過去式。"
+                          },
+                          {
+                            "role": "PP",
+                            "start": 14,
+                            "end": 32,
+                            "note": "at 引出觀看的對象。"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
             ]
           },
           {
@@ -1025,6 +1632,71 @@
                 "enEnd": 57,
                 "zhStart": 12,
                 "zhEnd": 15
+              }
+            ],
+            "syntax": [
+              {
+                "text": "My ski instructor told me to bend my knees and look ahead.",
+                "pattern": "S + V + O + OC",
+                "note": "tell + 人 + to V，表示叫某人做某事。to 同時作用於 bend 和 look。",
+                "parts": [
+                  {
+                    "role": "S",
+                    "start": 0,
+                    "end": 17,
+                    "note": "主詞。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 18,
+                    "end": 22,
+                    "note": "tell 的過去式。"
+                  },
+                  {
+                    "role": "O",
+                    "start": 23,
+                    "end": 25,
+                    "note": "told 的受詞，也是後面動作的執行者。"
+                  },
+                  {
+                    "role": "OC",
+                    "start": 26,
+                    "end": 57,
+                    "note": "不定詞片語作受詞補語，說明 me 被要求做什麼。",
+                    "children": [
+                      {
+                        "role": "V",
+                        "start": 0,
+                        "end": 7,
+                        "note": "不定詞的第一個動詞。"
+                      },
+                      {
+                        "role": "O",
+                        "start": 8,
+                        "end": 16,
+                        "note": "bend 的受詞。"
+                      },
+                      {
+                        "role": "Conj",
+                        "start": 17,
+                        "end": 20,
+                        "note": "連接兩個動作。"
+                      },
+                      {
+                        "role": "V",
+                        "start": 21,
+                        "end": 25,
+                        "note": "與 bend 並列，省略重複的 to。"
+                      },
+                      {
+                        "role": "M",
+                        "start": 26,
+                        "end": 31,
+                        "note": "方向副詞，修飾 look。"
+                      }
+                    ]
+                  }
+                ]
               }
             ]
           },
@@ -1128,6 +1800,63 @@
                 "zhStart": 10,
                 "zhEnd": 13
               }
+            ],
+            "syntax": [
+              {
+                "text": "At first, I lost my balance and fell into the snow several times.",
+                "pattern": "S + V₁ + O + and + V₂",
+                "note": "兩個並列動詞共用主詞 I。fell 是不及物動詞。",
+                "parts": [
+                  {
+                    "role": "M",
+                    "start": 0,
+                    "end": 8,
+                    "note": "時間副詞片語，表示起初。"
+                  },
+                  {
+                    "role": "S",
+                    "start": 10,
+                    "end": 11,
+                    "note": "共同主詞。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 12,
+                    "end": 16,
+                    "note": "lose 的過去式。"
+                  },
+                  {
+                    "role": "O",
+                    "start": 17,
+                    "end": 27,
+                    "note": "lost 的受詞。"
+                  },
+                  {
+                    "role": "Conj",
+                    "start": 28,
+                    "end": 31,
+                    "note": "連接兩個動詞片語。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 32,
+                    "end": 36,
+                    "note": "fall 的過去式。"
+                  },
+                  {
+                    "role": "M",
+                    "start": 37,
+                    "end": 50,
+                    "note": "方向介系詞片語。"
+                  },
+                  {
+                    "role": "M",
+                    "start": 51,
+                    "end": 64,
+                    "note": "次數名詞片語，修飾 fell。"
+                  }
+                ]
+              }
             ]
           },
           {
@@ -1207,6 +1936,67 @@
                 "enEnd": 37,
                 "zhStart": 8,
                 "zhEnd": 11
+              }
+            ],
+            "syntax": [
+              {
+                "text": "“Mom, skiing is harder than I thought!”",
+                "pattern": "S + V + C（含比較子句）",
+                "note": "動名詞 skiing 作主詞，harder than 表示比預期更難。",
+                "parts": [
+                  {
+                    "role": "Voc",
+                    "start": 1,
+                    "end": 4,
+                    "note": "呼語。"
+                  },
+                  {
+                    "role": "S",
+                    "start": 6,
+                    "end": 12,
+                    "note": "動名詞作單數主詞。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 13,
+                    "end": 15,
+                    "note": "連綴動詞。"
+                  },
+                  {
+                    "role": "C",
+                    "start": 16,
+                    "end": 37,
+                    "note": "比較級形容詞補語。",
+                    "children": [
+                      {
+                        "role": "Compare",
+                        "start": 7,
+                        "end": 21,
+                        "note": "比較子句，省略 thought 後重複的內容，完整意思是 than I thought it would be。",
+                        "children": [
+                          {
+                            "role": "Conj",
+                            "start": 0,
+                            "end": 4,
+                            "note": "比較連接詞。"
+                          },
+                          {
+                            "role": "S",
+                            "start": 5,
+                            "end": 6,
+                            "note": "子句主詞。"
+                          },
+                          {
+                            "role": "V",
+                            "start": 7,
+                            "end": 14,
+                            "note": "think 的過去式。"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
               }
             ]
           },
@@ -1295,6 +2085,100 @@
                 "zhStart": 14,
                 "zhEnd": 15
               }
+            ],
+            "syntax": [
+              {
+                "text": "“Don't be afraid of making mistakes, Tony.",
+                "pattern": "否定祈使句：Don't + V + C",
+                "note": "祈使句省略主詞 you；don't + 原形動詞構成否定命令或勸告。",
+                "parts": [
+                  {
+                    "role": "V",
+                    "start": 1,
+                    "end": 9,
+                    "note": "do not + 原形 be。"
+                  },
+                  {
+                    "role": "C",
+                    "start": 10,
+                    "end": 35,
+                    "note": "主詞補語。",
+                    "children": [
+                      {
+                        "role": "PP",
+                        "start": 7,
+                        "end": 25,
+                        "note": "of 引出害怕的對象，介系詞後接動名詞。",
+                        "children": [
+                          {
+                            "role": "Ger",
+                            "start": 3,
+                            "end": 18,
+                            "note": "動名詞片語，作 of 的受詞。",
+                            "children": [
+                              {
+                                "role": "V",
+                                "start": 0,
+                                "end": 6,
+                                "note": "動名詞，保留動詞帶受詞的能力。"
+                              },
+                              {
+                                "role": "O",
+                                "start": 7,
+                                "end": 15,
+                                "note": "making 的受詞。"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "role": "Voc",
+                    "start": 37,
+                    "end": 41,
+                    "note": "呼語。"
+                  }
+                ]
+              },
+              {
+                "text": "Just get up and try again.”",
+                "pattern": "祈使句：V₁ + and + V₂",
+                "note": "省略共同主詞 you，使用兩個並列的原形動詞給予鼓勵。",
+                "parts": [
+                  {
+                    "role": "M",
+                    "start": 0,
+                    "end": 4,
+                    "note": "副詞，表示只要。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 5,
+                    "end": 11,
+                    "note": "片語動詞，意為站起來。"
+                  },
+                  {
+                    "role": "Conj",
+                    "start": 12,
+                    "end": 15,
+                    "note": "連接兩個動作。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 16,
+                    "end": 19,
+                    "note": "原形動詞。"
+                  },
+                  {
+                    "role": "M",
+                    "start": 20,
+                    "end": 25,
+                    "note": "副詞修飾 try。"
+                  }
+                ]
+              }
             ]
           }
         ]
@@ -1372,6 +2256,47 @@
                 "enEnd": 24,
                 "zhStart": 5,
                 "zhEnd": 7
+              }
+            ],
+            "syntax": [
+              {
+                "text": "I decided not to give up.",
+                "pattern": "S + V + O",
+                "note": "decide + to V；否定不定詞使用 not to V。",
+                "parts": [
+                  {
+                    "role": "S",
+                    "start": 0,
+                    "end": 1,
+                    "note": "主詞。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 2,
+                    "end": 9,
+                    "note": "decide 的過去式。"
+                  },
+                  {
+                    "role": "O",
+                    "start": 10,
+                    "end": 24,
+                    "note": "否定不定詞片語作 decide 的內容補語（學校文法常稱受詞）。",
+                    "children": [
+                      {
+                        "role": "M",
+                        "start": 0,
+                        "end": 3,
+                        "note": "否定不定詞。"
+                      },
+                      {
+                        "role": "Inf",
+                        "start": 4,
+                        "end": 14,
+                        "note": "to + 片語動詞 give up。"
+                      }
+                    ]
+                  }
+                ]
               }
             ]
           },
@@ -1476,6 +2401,85 @@
                 "zhStart": 9,
                 "zhEnd": 11
               }
+            ],
+            "syntax": [
+              {
+                "text": "I listened to my instructor's advice and practiced turning and stopping slowly.",
+                "pattern": "S + V₁ + 介系詞片語 + and + V₂ + O",
+                "note": "兩個動詞共用主詞 I；practice + V-ing 是固定用法。",
+                "parts": [
+                  {
+                    "role": "S",
+                    "start": 0,
+                    "end": 1,
+                    "note": "共同主詞。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 2,
+                    "end": 10,
+                    "note": "listen 的過去式。"
+                  },
+                  {
+                    "role": "PP",
+                    "start": 11,
+                    "end": 36,
+                    "note": "to 引出聽從的對象；advice 是不可數名詞。"
+                  },
+                  {
+                    "role": "Conj",
+                    "start": 37,
+                    "end": 40,
+                    "note": "連接兩個動詞片語。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 41,
+                    "end": 50,
+                    "note": "practice 的過去式。"
+                  },
+                  {
+                    "role": "O",
+                    "start": 51,
+                    "end": 78,
+                    "note": "並列動名詞結構作 practiced 的受詞。",
+                    "children": [
+                      {
+                        "role": "Ger",
+                        "start": 0,
+                        "end": 7,
+                        "note": "第一個動名詞。"
+                      },
+                      {
+                        "role": "Conj",
+                        "start": 8,
+                        "end": 11,
+                        "note": "連接兩個動名詞。"
+                      },
+                      {
+                        "role": "Ger",
+                        "start": 12,
+                        "end": 27,
+                        "note": "第二個動名詞片語。",
+                        "children": [
+                          {
+                            "role": "V",
+                            "start": 0,
+                            "end": 8,
+                            "note": "stop 的動名詞。"
+                          },
+                          {
+                            "role": "M",
+                            "start": 9,
+                            "end": 15,
+                            "note": "方式副詞；可連同 turning 一起理解。"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
             ]
           },
           {
@@ -1556,6 +2560,67 @@
                 "enEnd": 49,
                 "zhStart": 7,
                 "zhEnd": 8
+              }
+            ],
+            "syntax": [
+              {
+                "text": "The more I practiced, the more confident I became.",
+                "pattern": "The + 比較級 + S + V, the + 比較級 + S + V",
+                "note": "相互比較句型，表示「越……，就越……」。比較成分前移到子句開頭。",
+                "parts": [
+                  {
+                    "role": "Compare",
+                    "start": 0,
+                    "end": 20,
+                    "note": "第一個比較子句，表示練習的程度或次數越多。",
+                    "children": [
+                      {
+                        "role": "M",
+                        "start": 0,
+                        "end": 8,
+                        "note": "前移的比較程度副詞。"
+                      },
+                      {
+                        "role": "S",
+                        "start": 9,
+                        "end": 10,
+                        "note": "子句主詞。"
+                      },
+                      {
+                        "role": "V",
+                        "start": 11,
+                        "end": 20,
+                        "note": "動詞過去式。"
+                      }
+                    ]
+                  },
+                  {
+                    "role": "Main",
+                    "start": 22,
+                    "end": 49,
+                    "note": "第二個比較子句，表示信心隨之增加。",
+                    "children": [
+                      {
+                        "role": "C",
+                        "start": 0,
+                        "end": 18,
+                        "note": "前移的主詞補語。"
+                      },
+                      {
+                        "role": "S",
+                        "start": 19,
+                        "end": 20,
+                        "note": "主詞。"
+                      },
+                      {
+                        "role": "V",
+                        "start": 21,
+                        "end": 27,
+                        "note": "become 的過去式，連綴動詞。"
+                      }
+                    ]
+                  }
+                ]
               }
             ]
           },
@@ -1678,6 +2743,77 @@
                 "zhStart": 27,
                 "zhEnd": 29
               }
+            ],
+            "syntax": [
+              {
+                "text": "By the afternoon, I could finally ski down the beginner slope and stop without falling.",
+                "pattern": "S + 助動詞 + V₁ + and + V₂",
+                "note": "could 同時支配原形動詞 ski 與 stop；without 後使用動名詞。",
+                "parts": [
+                  {
+                    "role": "M",
+                    "start": 0,
+                    "end": 16,
+                    "note": "時間介系詞片語，表示截至下午。"
+                  },
+                  {
+                    "role": "S",
+                    "start": 18,
+                    "end": 19,
+                    "note": "共同主詞。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 20,
+                    "end": 25,
+                    "note": "情態助動詞。"
+                  },
+                  {
+                    "role": "M",
+                    "start": 26,
+                    "end": 33,
+                    "note": "副詞，表示終於。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 34,
+                    "end": 37,
+                    "note": "第一個原形動詞。"
+                  },
+                  {
+                    "role": "M",
+                    "start": 38,
+                    "end": 61,
+                    "note": "方向介系詞片語，修飾 ski。"
+                  },
+                  {
+                    "role": "Conj",
+                    "start": 62,
+                    "end": 65,
+                    "note": "連接兩個動詞片語。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 66,
+                    "end": 70,
+                    "note": "第二個原形動詞，共用 could。"
+                  },
+                  {
+                    "role": "M",
+                    "start": 71,
+                    "end": 86,
+                    "note": "介系詞片語修飾 stop，表示沒有摔倒。",
+                    "children": [
+                      {
+                        "role": "Ger",
+                        "start": 8,
+                        "end": 15,
+                        "note": "動名詞，作 without 的受詞。"
+                      }
+                    ]
+                  }
+                ]
+              }
             ]
           },
           {
@@ -1721,6 +2857,58 @@
                 "enEnd": 26,
                 "zhStart": 9,
                 "zhEnd": 12
+              }
+            ],
+            "syntax": [
+              {
+                "text": "“Look at me, Mom!",
+                "pattern": "祈使句：V + 介系詞片語",
+                "note": "省略主詞 you，直接以原形動詞開頭。",
+                "parts": [
+                  {
+                    "role": "V",
+                    "start": 1,
+                    "end": 5,
+                    "note": "原形動詞。"
+                  },
+                  {
+                    "role": "PP",
+                    "start": 6,
+                    "end": 11,
+                    "note": "at 引出觀看對象；me 是介系詞受詞。"
+                  },
+                  {
+                    "role": "Voc",
+                    "start": 13,
+                    "end": 16,
+                    "note": "呼語。"
+                  }
+                ]
+              },
+              {
+                "text": "I did it!”",
+                "pattern": "S + V + O",
+                "note": "一般過去式，表示成功完成前文的動作。",
+                "parts": [
+                  {
+                    "role": "S",
+                    "start": 0,
+                    "end": 1,
+                    "note": "主詞。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 2,
+                    "end": 5,
+                    "note": "do 的過去式。"
+                  },
+                  {
+                    "role": "O",
+                    "start": 6,
+                    "end": 8,
+                    "note": "受詞，指成功滑雪這件事。"
+                  }
+                ]
               }
             ]
           },
@@ -1788,6 +2976,53 @@
                 "zhStart": 6,
                 "zhEnd": 8
               }
+            ],
+            "syntax": [
+              {
+                "text": "My mom smiled and took a picture of me.",
+                "pattern": "S + V₁ + and + V₂ + O",
+                "note": "共用主詞 My mom；smiled 不及物，took 為及物動詞。",
+                "parts": [
+                  {
+                    "role": "S",
+                    "start": 0,
+                    "end": 6,
+                    "note": "共同主詞。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 7,
+                    "end": 13,
+                    "note": "smile 的過去式。"
+                  },
+                  {
+                    "role": "Conj",
+                    "start": 14,
+                    "end": 17,
+                    "note": "連接兩個動詞片語。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 18,
+                    "end": 22,
+                    "note": "take 的過去式。"
+                  },
+                  {
+                    "role": "O",
+                    "start": 23,
+                    "end": 38,
+                    "note": "took 的受詞。",
+                    "children": [
+                      {
+                        "role": "PP",
+                        "start": 10,
+                        "end": 15,
+                        "note": "修飾 a picture，表示照片的內容。"
+                      }
+                    ]
+                  }
+                ]
+              }
             ]
           },
           {
@@ -1831,6 +3066,47 @@
                 "enEnd": 20,
                 "zhStart": 4,
                 "zhEnd": 5
+              }
+            ],
+            "syntax": [
+              {
+                "text": "“I'm so proud of you!”",
+                "pattern": "S + V + C",
+                "note": "I'm 是 I am 的縮寫；be proud of 表示以……為榮。",
+                "parts": [
+                  {
+                    "role": "S",
+                    "start": 1,
+                    "end": 2,
+                    "note": "第一人稱主詞。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 2,
+                    "end": 4,
+                    "note": "am 的縮寫，連綴動詞。"
+                  },
+                  {
+                    "role": "C",
+                    "start": 5,
+                    "end": 20,
+                    "note": "形容詞片語作主詞補語。",
+                    "children": [
+                      {
+                        "role": "M",
+                        "start": 0,
+                        "end": 2,
+                        "note": "程度副詞修飾 proud。"
+                      },
+                      {
+                        "role": "PP",
+                        "start": 9,
+                        "end": 15,
+                        "note": "補充 proud 的對象；you 為介系詞受詞。"
+                      }
+                    ]
+                  }
+                ]
               }
             ]
           }
@@ -1967,6 +3243,53 @@
                 "zhStart": 8,
                 "zhEnd": 10
               }
+            ],
+            "syntax": [
+              {
+                "text": "That evening, we had hot ramen at a small restaurant near our hotel.",
+                "pattern": "S + V + O（附時間與地點）",
+                "note": "一般過去式；had 在此表示吃。",
+                "parts": [
+                  {
+                    "role": "M",
+                    "start": 0,
+                    "end": 12,
+                    "note": "時間名詞片語。"
+                  },
+                  {
+                    "role": "S",
+                    "start": 14,
+                    "end": 16,
+                    "note": "主詞。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 17,
+                    "end": 20,
+                    "note": "have 的過去式。"
+                  },
+                  {
+                    "role": "O",
+                    "start": 21,
+                    "end": 30,
+                    "note": "had 的受詞。"
+                  },
+                  {
+                    "role": "M",
+                    "start": 31,
+                    "end": 67,
+                    "note": "地點介系詞片語。",
+                    "children": [
+                      {
+                        "role": "PP",
+                        "start": 22,
+                        "end": 36,
+                        "note": "修飾 a small restaurant，說明餐廳的位置。"
+                      }
+                    ]
+                  }
+                ]
+              }
             ]
           },
           {
@@ -2057,6 +3380,73 @@
                 "enEnd": 47,
                 "zhStart": 11,
                 "zhEnd": 15
+              }
+            ],
+            "syntax": [
+              {
+                "text": "My legs were tired, but I couldn't stop smiling.",
+                "pattern": "S + V + C + but + S + V + O",
+                "note": "對等連接詞 but 連接兩個主要子句，表示轉折；stop + V-ing 指停止某個動作。",
+                "parts": [
+                  {
+                    "role": "Main",
+                    "start": 0,
+                    "end": 18,
+                    "note": "第一個主要子句。",
+                    "children": [
+                      {
+                        "role": "S",
+                        "start": 0,
+                        "end": 7,
+                        "note": "複數主詞。"
+                      },
+                      {
+                        "role": "V",
+                        "start": 8,
+                        "end": 12,
+                        "note": "複數主詞搭配的過去式連綴動詞。"
+                      },
+                      {
+                        "role": "C",
+                        "start": 13,
+                        "end": 18,
+                        "note": "形容詞作主詞補語。"
+                      }
+                    ]
+                  },
+                  {
+                    "role": "Conj",
+                    "start": 20,
+                    "end": 23,
+                    "note": "表示轉折。"
+                  },
+                  {
+                    "role": "Main",
+                    "start": 24,
+                    "end": 47,
+                    "note": "第二個主要子句。",
+                    "children": [
+                      {
+                        "role": "S",
+                        "start": 0,
+                        "end": 1,
+                        "note": "主詞。"
+                      },
+                      {
+                        "role": "V",
+                        "start": 2,
+                        "end": 15,
+                        "note": "could not + 原形動詞 stop。"
+                      },
+                      {
+                        "role": "O",
+                        "start": 16,
+                        "end": 23,
+                        "note": "動名詞作 stop 的內容補語（學校文法常稱受詞）。"
+                      }
+                    ]
+                  }
+                ]
               }
             ]
           },
@@ -2224,6 +3614,167 @@
                 "zhStart": 42,
                 "zhEnd": 46
               }
+            ],
+            "syntax": [
+              {
+                "text": "The trip taught me that trying something new can be a challenge, but with enough practice, I can do things that once seemed scary.",
+                "pattern": "S + V + IO + DO + but + S + V + O",
+                "note": "複合複句。第一個 that 引出學到的內容，最後的 that 是關係代名詞；but 後也可理解為承接前面名詞子句的第二個觀點。",
+                "parts": [
+                  {
+                    "role": "Main",
+                    "start": 0,
+                    "end": 63,
+                    "note": "第一個主要子句。",
+                    "children": [
+                      {
+                        "role": "S",
+                        "start": 0,
+                        "end": 8,
+                        "note": "主詞。"
+                      },
+                      {
+                        "role": "V",
+                        "start": 9,
+                        "end": 15,
+                        "note": "teach 的過去式。"
+                      },
+                      {
+                        "role": "IO",
+                        "start": 16,
+                        "end": 18,
+                        "note": "間接受詞，學到的人。"
+                      },
+                      {
+                        "role": "DO",
+                        "start": 19,
+                        "end": 63,
+                        "note": "that 名詞子句作直接受詞，說明學到的內容。",
+                        "children": [
+                          {
+                            "role": "NounCl",
+                            "start": 0,
+                            "end": 44,
+                            "note": "名詞子句。",
+                            "children": [
+                              {
+                                "role": "Conj",
+                                "start": 0,
+                                "end": 4,
+                                "note": "引導名詞子句。"
+                              },
+                              {
+                                "role": "S",
+                                "start": 5,
+                                "end": 25,
+                                "note": "動名詞片語作主詞。",
+                                "children": [
+                                  {
+                                    "role": "V",
+                                    "start": 0,
+                                    "end": 6,
+                                    "note": "動名詞，保留動詞帶受詞的能力。"
+                                  },
+                                  {
+                                    "role": "O",
+                                    "start": 7,
+                                    "end": 20,
+                                    "note": "trying 的受詞，new 後位修飾不定代名詞 something。"
+                                  }
+                                ]
+                              },
+                              {
+                                "role": "V",
+                                "start": 26,
+                                "end": 32,
+                                "note": "情態助動詞 can + 連綴動詞 be。"
+                              },
+                              {
+                                "role": "C",
+                                "start": 33,
+                                "end": 44,
+                                "note": "名詞片語作主詞補語。"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "role": "Conj",
+                    "start": 65,
+                    "end": 68,
+                    "note": "連接有轉折關係的觀點。"
+                  },
+                  {
+                    "role": "Main",
+                    "start": 69,
+                    "end": 129,
+                    "note": "第二個主要子句，說明有足夠練習時能做到的事。",
+                    "children": [
+                      {
+                        "role": "M",
+                        "start": 0,
+                        "end": 20,
+                        "note": "介系詞片語，表示條件。"
+                      },
+                      {
+                        "role": "S",
+                        "start": 22,
+                        "end": 23,
+                        "note": "子句主詞。"
+                      },
+                      {
+                        "role": "V",
+                        "start": 24,
+                        "end": 30,
+                        "note": "情態助動詞加原形動詞。"
+                      },
+                      {
+                        "role": "O",
+                        "start": 31,
+                        "end": 60,
+                        "note": "do 的受詞，包含關係子句。",
+                        "children": [
+                          {
+                            "role": "RelCl",
+                            "start": 7,
+                            "end": 29,
+                            "note": "關係子句修飾 things。",
+                            "children": [
+                              {
+                                "role": "S",
+                                "start": 0,
+                                "end": 4,
+                                "note": "關係代名詞，代替 things 並在子句中作主詞。"
+                              },
+                              {
+                                "role": "M",
+                                "start": 5,
+                                "end": 9,
+                                "note": "時間副詞，意為曾經。"
+                              },
+                              {
+                                "role": "V",
+                                "start": 10,
+                                "end": 16,
+                                "note": "過去式連綴動詞。"
+                              },
+                              {
+                                "role": "C",
+                                "start": 17,
+                                "end": 22,
+                                "note": "形容詞作主詞補語。"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
             ]
           },
           {
@@ -2323,6 +3874,87 @@
                 "enEnd": 73,
                 "zhStart": 13,
                 "zhEnd": 15
+              }
+            ],
+            "syntax": [
+              {
+                "text": "Skiing in Hokkaido was a wonderful experience that I will always remember.",
+                "pattern": "S + V + C（含關係子句）",
+                "note": "動名詞片語作主詞，that 關係子句修飾 experience。",
+                "parts": [
+                  {
+                    "role": "S",
+                    "start": 0,
+                    "end": 18,
+                    "note": "動名詞片語作單數主詞。",
+                    "children": [
+                      {
+                        "role": "Ger",
+                        "start": 0,
+                        "end": 6,
+                        "note": "動名詞。"
+                      },
+                      {
+                        "role": "PP",
+                        "start": 7,
+                        "end": 18,
+                        "note": "修飾 Skiing，表示滑雪地點。"
+                      }
+                    ]
+                  },
+                  {
+                    "role": "V",
+                    "start": 19,
+                    "end": 22,
+                    "note": "連綴動詞過去式。"
+                  },
+                  {
+                    "role": "C",
+                    "start": 23,
+                    "end": 73,
+                    "note": "名詞片語作主詞補語。",
+                    "children": [
+                      {
+                        "role": "RelCl",
+                        "start": 23,
+                        "end": 50,
+                        "note": "關係子句修飾 experience；關係代名詞 that 在子句開頭作 remember 的受詞。",
+                        "children": [
+                          {
+                            "role": "O",
+                            "start": 0,
+                            "end": 4,
+                            "note": "關係代名詞，代替 experience。"
+                          },
+                          {
+                            "role": "S",
+                            "start": 5,
+                            "end": 6,
+                            "note": "子句主詞。"
+                          },
+                          {
+                            "role": "V",
+                            "start": 7,
+                            "end": 11,
+                            "note": "情態助動詞，表示未來。"
+                          },
+                          {
+                            "role": "M",
+                            "start": 12,
+                            "end": 18,
+                            "note": "頻率副詞。"
+                          },
+                          {
+                            "role": "V",
+                            "start": 19,
+                            "end": 27,
+                            "note": "原形動詞，與 will 組成動詞片語。"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
               }
             ]
           }

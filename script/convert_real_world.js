@@ -88,11 +88,50 @@ function parseAlignment(english, chinese, annotation, context) {
     });
 }
 
+const syntaxRoles = new Set(['S', 'V', 'O', 'IO', 'DO', 'C', 'OC', 'M', 'Main', 'AdvCl', 'NounCl', 'RelCl', 'Compare', 'PP', 'Inf', 'Ger', 'Part', 'Conj', 'App', 'Voc', 'Excl']);
+
+function locateSyntaxParts(text, parts, context, requireCoverage = false) {
+    if (!Array.isArray(parts) || !parts.length) throw new Error(`${context} 缺少文法成分`);
+    let cursor = 0;
+    const result = parts.map(([role, phrase, note, children]) => {
+        const start = text.indexOf(phrase, cursor);
+        if (!syntaxRoles.has(role) || !phrase || !note || start < 0) {
+            throw new Error(`${context} 文法成分有誤：${phrase}`);
+        }
+        if (requireCoverage && /[\p{L}\p{N}]/u.test(text.slice(cursor, start))) {
+            throw new Error(`${context} 文法成分未涵蓋：${text.slice(cursor, start)}`);
+        }
+        cursor = start + phrase.length;
+        const clause = ['Main', 'AdvCl', 'NounCl', 'RelCl', 'Compare'].includes(role);
+        return {
+            role, start, end: cursor, note,
+            ...(children ? { children: locateSyntaxParts(phrase, children, `${context} / ${phrase}`, clause) } : {})
+        };
+    });
+    if (requireCoverage && /[\p{L}\p{N}]/u.test(text.slice(cursor))) {
+        throw new Error(`${context} 文法成分未涵蓋：${text.slice(cursor)}`);
+    }
+    return result;
+}
+
+function parseSyntax(english, entries, context) {
+    if (!Array.isArray(entries) || !entries.length) throw new Error(`${context} 缺少逐句文法分析`);
+    if (entries.map(entry => entry[0]).join(' ') !== english) {
+        throw new Error(`${context} 文法分析的完整句子與正文不符`);
+    }
+    return entries.map(([text, pattern, note, parts]) => {
+        if (!pattern || !note) throw new Error(`${context} 缺少句型或說明`);
+        return { text, pattern, note, parts: locateSyntaxParts(text, parts, context, true) };
+    });
+}
+
 function convert(name) {
     const id = path.basename(name, '.md');
     const type = id.startsWith('life') ? 'life' : 'knowledge';
     const number = Number(id.match(/\d+$/)[0]);
     const markdown = fs.readFileSync(path.join(directory, name), 'utf8').replace(/\r\n/g, '\n');
+    const syntaxSource = JSON.parse(fs.readFileSync(path.join(directory, `${id}.syntax.json`), 'utf8'));
+    const usedSyntax = new Set();
     const title = markdown.match(/^# .+?：(.+)$/m)?.[1];
     const englishTitle = markdown.match(/^## (.+)$/m)?.[1].replace(/\*\*/g, '');
     const metadata = label => markdown.match(new RegExp(`^- ${label}：(.+)$`, 'm'))?.[1];
@@ -140,11 +179,14 @@ function convert(name) {
             const speaker = english.match(/^\*\*(.+?)\*\* — /);
             const location = `${header[1]}.${lineIndex + 1}`;
             const { text: en, marks } = annotate(speaker ? english.slice(speaker[0].length) : english, location);
-            return { speaker: speaker?.[1] || narrator, en, zh: chinese, marks, alignment: alignmentFor(location, en, chinese) };
+            const syntax = parseSyntax(en, syntaxSource[location], `${name} ${location}`);
+            usedSyntax.add(location);
+            return { speaker: speaker?.[1] || narrator, en, zh: chinese, marks, alignment: alignmentFor(location, en, chinese), syntax };
         });
         const [title, englishTitle] = header[2].split('｜').map(value => value.trim().replace(/\*\*/g, ''));
         return { title, englishTitle, alignment: alignmentFor(header[1], englishTitle, title), image: `${assetRoot}/${id}/${header[1].toLowerCase()}.png`, actors, lines };
     });
+    if (Object.keys(syntaxSource).some(location => !usedSyntax.has(location))) throw new Error(`${name} 有不存在的文法分析位置`);
     if (usedVocabulary.size !== vocabulary.length) throw new Error(`${name} 未標示單字：${vocabulary.filter((_, index) => !usedVocabulary.has(index)).map(word => word.word).join('、')}`);
     if (usedGrammar.size !== grammar.length) throw new Error(`${name} 文法位置有誤：${grammar.filter((_, index) => !usedGrammar.has(index)).map(item => item.location).join('、')}`);
     const answers = tableRows(section(markdown, '答案與詳解'));

@@ -78,6 +78,7 @@
         .reader[data-mode="line"] .reader-controls { margin-top: 8px; }
         .reader:not([data-mode="line"]) .reader-controls { margin-bottom: 8px; }
         .reader:not([data-mode="line"]) [data-line-control], .reader:not([data-mode="quiz"]) [data-quiz-control] { display: none; }
+        .reader:not([data-mode="full"]) [data-full-control] { display: none; }
         .reader[data-mode="quiz"] .reader-controls > :not([data-quiz-control]) { display: none; }
         .reader[data-mode="stats"] .reader-controls { display: none; }
         .reader-controls > * { flex: 0 0 auto; }
@@ -98,6 +99,27 @@
         .full-article button.reading-word { display: inline; padding: 0; border: 0; border-radius: 3px; background: transparent; font: inherit; color: inherit; }
         .full-article button.reading-word:hover { background: #5c5172; }
         .full-article button.reading-word.speaking { background: #ffdf55; color: #191919; }
+        .syntax-layout { position: relative; display: flow-root; --syntax-space: 0px; }
+        .syntax-layout > .sentence { line-height: calc(1.65em + var(--syntax-space)); margin-top: calc(var(--syntax-space) * -.5); padding-bottom: calc(var(--syntax-space) * .5); }
+        .syntax-layout > .sentence .reading-word { line-height: 1.65; }
+        .syntax-overlay { position: absolute; inset: 0; pointer-events: none; }
+        .syntax-underline { position: absolute; height: 4px; border-bottom: 1.5px solid currentColor; border-inline: 1px solid currentColor; }
+        .syntax-label { position: absolute; pointer-events: auto; padding: 0 2px; border: 0; border-radius: 3px; background: transparent; font: 600 16px/22px system-ui, "Microsoft JhengHei", sans-serif; white-space: nowrap; }
+        .syntax-label:hover, .syntax-label:focus-visible { background: #343653; }
+        .syntax-detail { font-size: 22px; }
+        .syntax-detail p { margin: 8px 0; overflow-wrap: anywhere; }
+        .syntax-detail .syntax-phrase { color: var(--ink); font-weight: 650; }
+        .syntax-role-badge { display: inline-block; max-width: 100%; padding: 3px 8px; border: 1px solid currentColor; border-radius: 4px; background: #343653; background: color-mix(in srgb, currentColor 20%, transparent); font-size: 16px; font-weight: 650; line-height: 1.4; }
+        .syntax-detail .syntax-pattern { color: var(--gold); font-weight: 650; }
+        .syntax-detail .syntax-context { color: var(--muted); }
+        .syntax-subject { color: #9dcaff; }
+        .syntax-verb { color: #ffabae; }
+        .syntax-object { color: #a3e6b0; }
+        .syntax-complement { color: #f8d78e; }
+        .syntax-modifier { color: #d8b9ff; }
+        .syntax-clause { color: #80e3e4; }
+        .syntax-phrase-type { color: #ffbf9b; }
+        .syntax-other { color: #b5b9d2; }
         .word-menu { position: fixed; z-index: 10; display: flex; flex-wrap: wrap; gap: 4px; width: max-content; max-width: calc(100vw - 16px); padding: 5px; background: #272945; border: 1px solid #77718e; border-radius: 10px; box-shadow: 0 4px 18px #0009; }
         .word-menu button { padding: 7px 11px; white-space: nowrap; }
         .status-note { font-size: 13px; color: var(--muted); margin: 10px 0 0; min-height: 1.5em; }
@@ -105,8 +127,9 @@
         .panel { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: clamp(16px, 4vw, 28px); }
         .panel h1, .panel h2 { margin-top: 0; }
         .quiz-options { display: grid; gap: 10px; }
-        .quiz-option { display: flex; gap: 9px; align-items: center; text-align: left; padding: 12px 14px; line-height: 1.4; }
-        .quiz-option .letter { background: #15172c; color: #c4bfdc; border: 1px solid #575b82; border-radius: 6px; padding: 3px 8px; }
+        .quiz-option { display: flex; gap: 9px; align-items: center; min-width: 0; text-align: left; padding: 12px 14px; font-size: 20px; line-height: 1.4; }
+        .quiz-option .letter { flex-shrink: 0; background: #15172c; color: #c4bfdc; border: 1px solid #575b82; border-radius: 6px; padding: 3px 8px; }
+        .quiz-option > span:last-child { min-width: 0; overflow-wrap: anywhere; }
         .quiz-option.selected { border-color: var(--blue); background: #343653; }
         .quiz-option.correct { border-color: #83d9a0; background: #245340; opacity: 1; }
         .quiz-option.wrong { border-color: #ff9a9e; background: #643846; opacity: 1; }
@@ -277,7 +300,7 @@
             <div id="knowledgeReader" class="knowledge-body" hidden></div>
             <div class="reader-controls" role="group" aria-label="閱讀控制">
                 <button id="previous" data-line-control aria-label="上一句" title="上一句">◀</button><button id="play" class="primary">▶ 播放</button><button id="next" data-line-control aria-label="下一句">▶</button><button id="listen" data-line-control aria-label="重聽本句" title="重聽本句">🔊</button>
-                <label><input type="checkbox" id="showChinese"> 中譯</label><label><input type="checkbox" id="showMarks" checked> 標記</label><label>讀速 <select id="rate"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+                <label><input type="checkbox" id="showChinese"> 中譯</label><label><input type="checkbox" id="showMarks" checked> 標記</label><label data-full-control><input type="checkbox" id="showSyntax"> 分析</label><label>讀速 <select id="rate"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
                 <button id="quizRestart" data-quiz-control>重測</button><button id="quizPrevious" data-quiz-control>上一題</button><button id="quizNext" data-quiz-control>下一題</button>
             </div>
             <div id="readerPanes" class="reader-panes" hidden>
@@ -309,6 +332,7 @@
     storage.savedWords ||= {};
     storage.showChinese = storage.showChinese === true;
     storage.showMarks = storage.showMarks !== false;
+    storage.showSyntax = storage.showSyntax === true;
     if (!rates.includes(storage.rate)) storage.rate = 1;
     let catalogue = [], grammarData = [], dictionary = [], article, lines = [], record, cursor = 0;
     let fullPassages = [], fullCursor = 0, fullOffset = 0;
@@ -318,6 +342,7 @@
     let dictionaryReady, grammarReady, dictionaryLoaded = false, grammarLoaded = false;
     let playing = false, speechToken = 0, utterance = null, speechElement = null, clearSpeechHighlight = null;
     let readerMode = 'line', quizSession = null;
+    let syntaxLayouts = [], syntaxReaderWidth = 0;
 
     function element(tag, text, className) {
         const node = document.createElement(tag);
@@ -402,6 +427,7 @@
     function backToLibrary() { pause(); save(); showView('library'); renderLibrary(); }
     function openArticle(item, restart = false, mode = 'line') {
         pause(); article = item; record = articleRecord(item.id);
+        syntaxLayouts = [];
         lines = item.scenes.flatMap((scene, sceneIndex) => scene.lines.map(line => ({ ...line, scene, sceneIndex })));
         cursor = restart || record.completed ? 0 : Math.min(record.cursor || 0, lines.length - 1);
         fullPassages = []; fullCursor = 0; fullOffset = 0;
@@ -428,14 +454,24 @@
         renderReaderText();
         if (mode === 'quiz' && !quizSession) startQuiz(quizIndex);
     }
-    function renderReaderText() {
+    function renderReaderText(preserveLine = false) {
         closeFullWordMenu();
         if (readerMode === 'line') renderReadingLine();
         else if (readerMode === 'full') {
             const fullReader = $('fullReader');
             const scrollTop = fullReader.scrollTop;
+            const top = fullReader.getBoundingClientRect().top;
+            const anchor = preserveLine && scrollTop > 0
+                ? [...fullReader.querySelectorAll('.line')].find(line => line.getBoundingClientRect().bottom > top)
+                : null;
+            const anchorId = anchor?.querySelector('.sentence')?.id;
+            const anchorOffset = anchor ? anchor.getBoundingClientRect().top - top : 0;
             renderTextArticle(fullReader, true);
             fullReader.scrollTop = scrollTop;
+            if (anchorId) {
+                const replacement = $(anchorId).closest('.line');
+                fullReader.scrollTop += replacement.getBoundingClientRect().top - top - anchorOffset;
+            }
         } else if (readerMode === 'stats') renderStatistics();
     }
     function plain(text) { return text.replace(/<\/?u>|\*\*/g, ''); }
@@ -926,9 +962,170 @@
         fullPassages.push({ target, text, speaker, lineIndex });
         fillSentence(target, text, marks, position);
     }
+    const syntaxRoles = {
+        S: ['主詞 S', 'syntax-subject', 'Subject'],
+        V: ['動詞 V', 'syntax-verb', 'Verb'],
+        O: ['受詞 O', 'syntax-object', 'Object'],
+        IO: ['間接受詞 IO', 'syntax-object', 'Indirect object'],
+        DO: ['直接受詞 DO', 'syntax-object', 'Direct object'],
+        C: ['主詞補語 C', 'syntax-complement', 'Subject complement'],
+        OC: ['受詞補語 OC', 'syntax-complement', 'Object complement'],
+        M: ['修飾語 M', 'syntax-modifier', 'Modifier'],
+        Main: ['主要子句 Main', 'syntax-clause', 'Main clause'],
+        AdvCl: ['副詞子句 Adv', 'syntax-clause', 'Adverb clause'],
+        NounCl: ['名詞子句 N', 'syntax-clause', 'Noun clause'],
+        RelCl: ['關係子句 Rel', 'syntax-clause', 'Relative clause'],
+        Compare: ['比較子句 Comp', 'syntax-clause', 'Comparative clause'],
+        PP: ['介系詞片語 PP', 'syntax-phrase-type', 'Prepositional phrase'],
+        Inf: ['不定詞 Inf', 'syntax-phrase-type', 'Infinitive'],
+        Ger: ['動名詞 Ger', 'syntax-phrase-type', 'Gerund'],
+        Part: ['分詞片語 Part', 'syntax-phrase-type', 'Participial phrase'],
+        Conj: ['連接詞 Conj', 'syntax-other', 'Conjunction'],
+        App: ['地名補充 App', 'syntax-modifier', 'Apposition'],
+        Voc: ['呼語 Voc', 'syntax-other', 'Vocative'],
+        Excl: ['感嘆語 Excl', 'syntax-other', 'Interjection']
+    };
+    function syntaxPartsForLine(line) {
+        const parts = [];
+        let offset = 0;
+        for (const analysis of line.syntax) {
+            const start = line.en.indexOf(analysis.text, offset);
+            if (start < 0) continue;
+            function addParts(entries, base, depth) {
+                for (const part of entries) {
+                    const start = base + part.start, end = base + part.end;
+                    parts.push({ role: part.role, note: part.note, start, end, depth, analysis, phrase: line.en.slice(start, end) });
+                    if (part.children) addParts(part.children, start, depth + 1);
+                }
+            }
+            addParts(analysis.parts, start, 0);
+            offset = start + analysis.text.length;
+        }
+        return parts;
+    }
+    function showSyntaxPart(part) {
+        const [label, color, englishLabel] = syntaxRoles[part.role];
+        const content = element('div', undefined, 'syntax-detail');
+        const role = element('p');
+        role.append(element('span', `${label} · ${englishLabel}`, `syntax-role-badge ${color}`));
+        content.append(element('p', part.phrase, 'syntax-phrase'), role,
+            element('p', part.note), element('p', part.analysis.text, 'syntax-context'),
+            element('p', part.analysis.pattern, 'syntax-pattern'), element('p', part.analysis.note, 'syntax-context'));
+        modal(label, content);
+    }
+    function createSyntaxLayout(sentence, line) {
+        const layout = element('div', undefined, 'syntax-layout');
+        const overlay = element('div', undefined, 'syntax-overlay');
+        layout.append(sentence, overlay);
+        syntaxLayouts.push({ layout, sentence, overlay, parts: syntaxPartsForLine(line) });
+        return layout;
+    }
+    // Measure the actual rendered text (including vocabulary buttons) so even a
+    // single word or a constituent that crosses a visual line has exact bounds.
+    function measureSyntaxRows({ layout, sentence, parts }) {
+        const bounds = layout.getBoundingClientRect();
+        const walker = document.createTreeWalker(sentence, NodeFilter.SHOW_TEXT);
+        const nodes = [], rows = [];
+        let offset = 0;
+        while (walker.nextNode()) {
+            const node = walker.currentNode;
+            nodes.push({ node, start: offset, end: offset + node.length });
+            offset += node.length;
+        }
+        const range = document.createRange();
+        for (const part of parts) {
+            for (const item of nodes) {
+                if (item.end <= part.start || item.start >= part.end) continue;
+                range.setStart(item.node, Math.max(0, part.start - item.start));
+                range.setEnd(item.node, Math.min(item.node.length, part.end - item.start));
+                for (const rect of range.getClientRects()) {
+                    if (!rect.width || !rect.height) continue;
+                    const top = rect.top - bounds.top, bottom = rect.bottom - bounds.top;
+                    let row = rows.find(row => Math.abs(row.top - top) < 3);
+                    if (!row) {
+                        row = { top, bottom, segments: new Map() };
+                        rows.push(row);
+                    }
+                    row.bottom = Math.max(row.bottom, bottom);
+                    const left = rect.left - bounds.left, right = rect.right - bounds.left;
+                    const segment = row.segments.get(part);
+                    if (segment) {
+                        segment.left = Math.min(segment.left, left);
+                        segment.right = Math.max(segment.right, right);
+                    } else row.segments.set(part, { part, left, right });
+                }
+            }
+        }
+        return rows;
+    }
+    // Inner constituents occupy the tracks nearest the text. A parent always
+    // has a lower underline, and labels on the same track never overlap.
+    function arrangeSyntaxRows(rows, width, labelWidths) {
+        let maxTracks = 0;
+        for (const row of rows) {
+            const placed = [];
+            const segments = [...row.segments.values()].sort((a, b) => b.part.depth - a.part.depth || a.left - b.left);
+            for (const segment of segments) {
+                const { part, left, right } = segment;
+                const labelWidth = labelWidths.get(part.role);
+                const labelLeft = Math.max(0, Math.min((left + right - labelWidth) / 2, width - labelWidth));
+                const spanLeft = Math.min(left, labelLeft), spanRight = Math.max(right, labelLeft + labelWidth);
+                let track = 0;
+                for (const other of placed) {
+                    if (other.part.depth > part.depth && other.part.start >= part.start && other.part.end <= part.end) {
+                        track = Math.max(track, other.track + 1);
+                    }
+                }
+                while (placed.some(other => other.track === track && spanLeft < other.spanRight + 3 && spanRight + 3 > other.spanLeft)) track++;
+                Object.assign(segment, { track, labelLeft, spanLeft, spanRight });
+                placed.push(segment);
+                maxTracks = Math.max(maxTracks, track + 1);
+            }
+        }
+        return maxTracks;
+    }
+    function layoutSyntaxLine(entry) {
+        const { layout, overlay, parts } = entry;
+        overlay.replaceChildren();
+        layout.style.setProperty('--syntax-space', '0px');
+        const labels = new Map();
+        for (const { role } of parts) {
+            if (labels.has(role)) continue;
+            const sample = element('span', syntaxRoles[role][0], 'syntax-label');
+            sample.style.visibility = 'hidden';
+            labels.set(role, sample);
+            overlay.append(sample);
+        }
+        const labelWidths = new Map([...labels].map(([role, label]) => [role, label.getBoundingClientRect().width]));
+        const trackHeight = Math.max(...[...labels.values()].map(label => label.getBoundingClientRect().height)) + 5;
+        overlay.replaceChildren();
+        const width = layout.clientWidth;
+        const tracks = arrangeSyntaxRows(measureSyntaxRows(entry), width, labelWidths);
+        layout.style.setProperty('--syntax-space', `${tracks * trackHeight + 5}px`);
+        const rows = measureSyntaxRows(entry);
+        arrangeSyntaxRows(rows, width, labelWidths);
+        for (const row of rows) {
+            for (const { part, left, right, track, labelLeft } of row.segments.values()) {
+                const [text, color] = syntaxRoles[part.role];
+                const top = row.bottom + track * trackHeight + 2;
+                const underline = element('span', undefined, `syntax-underline ${color}`);
+                underline.setAttribute('aria-hidden', 'true');
+                Object.assign(underline.style, { left: `${left}px`, width: `${right - left}px`, top: `${top}px` });
+                const label = button(text, () => showSyntaxPart(part), `syntax-label ${color}`);
+                label.setAttribute('aria-label', `${text}：${part.phrase}`);
+                Object.assign(label.style, { left: `${labelLeft}px`, top: `${top + 4}px` });
+                overlay.append(underline, label);
+            }
+        }
+    }
+    function layoutSyntaxReader() {
+        syntaxReaderWidth = $('fullReader').clientWidth;
+        for (const entry of syntaxLayouts) layoutSyntaxLine(entry);
+    }
     function renderTextArticle(container, full) {
         container.replaceChildren();
         if (full) {
+            syntaxLayouts = [];
             fullPassages = [];
             const heading = element('h1', undefined, 'sentence article-title');
             heading.id = 'fullTitle';
@@ -968,7 +1165,7 @@
                     const listen = () => { pause(); cursor = position; renderReadingLine(); speakCurrent(false); };
                     sentence.onclick = listen; sentence.onkeydown = event => { if (event.target === sentence && event.key === 'Enter') listen(); };
                 }
-                wrapper.append(sentence);
+                wrapper.append(full && storage.showSyntax && line.syntax?.length ? createSyntaxLayout(sentence, line) : sentence);
                 if (storage.showChinese) {
                     const translation = element('div', undefined, 'translation');
                     renderAlignedTranslation(sentence, translation, line.zh, line.alignment);
@@ -977,6 +1174,7 @@
                 container.append(wrapper);
             }
         }
+        if (full && storage.showSyntax) layoutSyntaxReader();
     }
     function trackSpokenWords(speech, words, token, startOffset = 0, translations = []) {
         if (!words.length) return null;
@@ -1332,6 +1530,7 @@
     $('closeDetail').onclick = () => $('detail').close(); $('detail').addEventListener('close', cancelSpeech);
     $('showChinese').checked = storage.showChinese; $('showChinese').onchange = () => { pause(); storage.showChinese = $('showChinese').checked; save(); renderReaderText(); };
     $('showMarks').checked = storage.showMarks; $('showMarks').onchange = () => { storage.showMarks = $('showMarks').checked; save(); pause(); renderReaderText(); };
+    $('showSyntax').checked = storage.showSyntax; $('showSyntax').onchange = () => { pause(); storage.showSyntax = $('showSyntax').checked; save(); renderReaderText(true); };
     $('rate').value = String(storage.rate); $('rate').onchange = () => { storage.rate = Number($('rate').value); save(); if (playing) speakCurrent(true); };
     $('play').onclick = () => { if (playing) pause(); else { playing = true; $('play').textContent = '⏸ 暫停'; speakCurrent(true); } };
     $('previous').onclick = () => { if (cursor > 0) { pause(); cursor--; renderReadingLine(); } };
@@ -1360,7 +1559,14 @@
     document.addEventListener('keydown', event => {
         if (event.key === 'Escape' && !$('fullWordMenu').hidden) { event.preventDefault(); closeFullWordMenu(true); }
     });
-    window.addEventListener('resize', () => closeFullWordMenu());
+    function refreshSyntaxLayoutOnResize() {
+        if (readerMode === 'full' && storage.showSyntax && !$('reader').hidden && $('fullReader').clientWidth !== syntaxReaderWidth) {
+            layoutSyntaxReader();
+        }
+    }
+    window.addEventListener('resize', () => { closeFullWordMenu(); refreshSyntaxLayoutOnResize(); });
+    const syntaxResizeObserver = new ResizeObserver(refreshSyntaxLayoutOnResize);
+    syntaxResizeObserver.observe($('fullReader'));
     window.addEventListener('storage', event => {
         if (event.key === 'english' || event.key === 'customWords' || event.key === null) {
             refreshCustomDictionary();
