@@ -71,8 +71,45 @@
         "lines": [
           {
             "speaker": "Tony",
-            "en": "Last winter, my mom and I flew to Hokkaido, Japan, <u>to go **skiing**</u>.",
+            "en": "Last winter, my mom and I flew to Hokkaido, Japan, to go skiing.",
             "zh": "去年冬天，我和媽媽搭飛機去日本北海道滑雪。",
+            "marks": [
+              {
+                "start": 5,
+                "end": 11,
+                "vocabulary": 0
+              },
+              {
+                "start": 44,
+                "end": 49,
+                "vocabulary": 1
+              },
+              {
+                "start": 54,
+                "end": 56,
+                "vocabulary": 2
+              },
+              {
+                "start": 20,
+                "end": 23,
+                "grammar": 0
+              },
+              {
+                "start": 26,
+                "end": 30,
+                "grammar": 1
+              },
+              {
+                "start": 54,
+                "end": 56,
+                "grammar": 2
+              },
+              {
+                "start": 60,
+                "end": 63,
+                "grammar": 2
+              }
+            ],
             "alignment": [
               {
                 "enStart": 0,
@@ -144,8 +181,55 @@
           },
           {
             "speaker": "Tony",
-            "en": "I was <u>so **excited** that I could hardly sleep</u> the night before our **flight**.",
+            "en": "I was so excited that I could hardly sleep the night before our flight.",
             "zh": "我興奮得在搭飛機的前一晚幾乎睡不著。",
+            "marks": [
+              {
+                "start": 9,
+                "end": 16,
+                "vocabulary": 3
+              },
+              {
+                "start": 24,
+                "end": 29,
+                "vocabulary": 4
+              },
+              {
+                "start": 30,
+                "end": 36,
+                "vocabulary": 5
+              },
+              {
+                "start": 37,
+                "end": 42,
+                "vocabulary": 6
+              },
+              {
+                "start": 64,
+                "end": 70,
+                "vocabulary": 7
+              },
+              {
+                "start": 6,
+                "end": 8,
+                "grammar": 3
+              },
+              {
+                "start": 17,
+                "end": 21,
+                "grammar": 3
+              },
+              {
+                "start": 24,
+                "end": 29,
+                "grammar": 4
+              },
+              {
+                "start": 2,
+                "end": 5,
+                "grammar": 5
+              }
+            ],
             "alignment": [
               {
                 "enStart": 0,
@@ -201,6 +285,18 @@
             "speaker": "Tony",
             "en": "On the airplane, I sat by the window and watched the clouds below us.",
             "zh": "在飛機上，我坐在窗邊，看著我們下方的雲朵。",
+            "marks": [
+              {
+                "start": 7,
+                "end": 15,
+                "vocabulary": 8
+              },
+              {
+                "start": 37,
+                "end": 40,
+                "grammar": 6
+              }
+            ],
             "alignment": [
               {
                 "enStart": 0,
@@ -266,8 +362,45 @@
           },
           {
             "speaker": "Tony",
-            "en": "As we got closer to Hokkaido, I saw <u>mountains covered with snow</u>.",
+            "en": "As we got closer to Hokkaido, I saw mountains covered with snow.",
             "zh": "當我們逐漸接近北海道時，我看見了白雪覆蓋的山脈。",
+            "marks": [
+              {
+                "start": 10,
+                "end": 16,
+                "vocabulary": 9
+              },
+              {
+                "start": 10,
+                "end": 19,
+                "vocabulary": 10
+              },
+              {
+                "start": 32,
+                "end": 35,
+                "vocabulary": 11
+              },
+              {
+                "start": 46,
+                "end": 53,
+                "vocabulary": 12
+              },
+              {
+                "start": 6,
+                "end": 9,
+                "grammar": 7
+              },
+              {
+                "start": 15,
+                "end": 16,
+                "grammar": 8
+              },
+              {
+                "start": 51,
+                "end": 53,
+                "grammar": 9
+              }
+            ],
             "alignment": [
               {
                 "enStart": 0,
@@ -329,6 +462,28 @@
             "speaker": "Tony",
             "en": "“Wow, Mom! Everything looks like a winter wonderland!”",
             "zh": "「哇，媽媽！一切看起來就像冬日童話世界！」",
+            "marks": [
+              {
+                "start": 22,
+                "end": 27,
+                "vocabulary": 13
+              },
+              {
+                "start": 28,
+                "end": 32,
+                "vocabulary": 14
+              },
+              {
+                "start": 35,
+                "end": 41,
+                "vocabulary": 0
+              },
+              {
+                "start": 22,
+                "end": 32,
+                "grammar": 10
+              }
+            ],
             "alignment": [
               {
                 "enStart": 1,
@@ -370,8 +525,85 @@
           },
           {
             "speaker": "Tony",
-            "en": "When we **arrived**, the **temperature** was <u>much lower than it was in Taiwan</u>, so I quickly put on my warm coat.",
+            "en": "When we arrived, the temperature was much lower than it was in Taiwan, so I quickly put on my warm coat.",
             "zh": "我們抵達時，氣溫比台灣低得多，所以我趕快穿上厚外套。",
+            "marks": [
+              {
+                "start": 8,
+                "end": 15,
+                "vocabulary": 15
+              },
+              {
+                "start": 21,
+                "end": 32,
+                "vocabulary": 16
+              },
+              {
+                "start": 42,
+                "end": 47,
+                "vocabulary": 17
+              },
+              {
+                "start": 48,
+                "end": 52,
+                "vocabulary": 18
+              },
+              {
+                "start": 63,
+                "end": 69,
+                "vocabulary": 19
+              },
+              {
+                "start": 76,
+                "end": 83,
+                "vocabulary": 20
+              },
+              {
+                "start": 84,
+                "end": 90,
+                "vocabulary": 21
+              },
+              {
+                "start": 94,
+                "end": 98,
+                "vocabulary": 22
+              },
+              {
+                "start": 0,
+                "end": 4,
+                "grammar": 11
+              },
+              {
+                "start": 37,
+                "end": 41,
+                "grammar": 12
+              },
+              {
+                "start": 45,
+                "end": 47,
+                "grammar": 12
+              },
+              {
+                "start": 45,
+                "end": 47,
+                "grammar": 13
+              },
+              {
+                "start": 45,
+                "end": 47,
+                "grammar": 14
+              },
+              {
+                "start": 48,
+                "end": 52,
+                "grammar": 14
+              },
+              {
+                "start": 71,
+                "end": 73,
+                "grammar": 15
+              }
+            ],
             "alignment": [
               {
                 "enStart": 0,
@@ -493,8 +725,25 @@
         "lines": [
           {
             "speaker": "Tony",
-            "en": "The next morning, we **rented** skis, boots, and **helmets** at the ski resort.",
+            "en": "The next morning, we rented skis, boots, and helmets at the ski resort.",
             "zh": "隔天早上，我們在滑雪場租了滑雪板、滑雪靴和安全帽。",
+            "marks": [
+              {
+                "start": 21,
+                "end": 27,
+                "vocabulary": 25
+              },
+              {
+                "start": 25,
+                "end": 27,
+                "grammar": 16
+              },
+              {
+                "start": 41,
+                "end": 44,
+                "grammar": 17
+              }
+            ],
             "alignment": [
               {
                 "enStart": 4,
@@ -560,8 +809,55 @@
           },
           {
             "speaker": "Tony",
-            "en": "It was my first skiing **lesson**, and I felt a little **nervous** when I looked at the snowy **slope**.",
+            "en": "It was my first skiing lesson, and I felt a little nervous when I looked at the snowy slope.",
             "zh": "那是我的第一堂滑雪課，看著白雪覆蓋的坡道，我有點緊張。",
+            "marks": [
+              {
+                "start": 10,
+                "end": 15,
+                "vocabulary": 23
+              },
+              {
+                "start": 23,
+                "end": 29,
+                "vocabulary": 24
+              },
+              {
+                "start": 37,
+                "end": 41,
+                "vocabulary": 26
+              },
+              {
+                "start": 51,
+                "end": 58,
+                "vocabulary": 27
+              },
+              {
+                "start": 66,
+                "end": 75,
+                "vocabulary": 28
+              },
+              {
+                "start": 80,
+                "end": 85,
+                "vocabulary": 29
+              },
+              {
+                "start": 31,
+                "end": 34,
+                "grammar": 18
+              },
+              {
+                "start": 37,
+                "end": 41,
+                "grammar": 19
+              },
+              {
+                "start": 59,
+                "end": 63,
+                "grammar": 20
+              }
+            ],
             "alignment": [
               {
                 "enStart": 0,
@@ -651,8 +947,30 @@
           },
           {
             "speaker": "Tony",
-            "en": "My ski **instructor** <u>told me to bend my knees and look ahead</u>.",
+            "en": "My ski instructor told me to bend my knees and look ahead.",
             "zh": "滑雪教練叫我彎曲膝蓋並看向前方。",
+            "marks": [
+              {
+                "start": 18,
+                "end": 22,
+                "vocabulary": 30
+              },
+              {
+                "start": 18,
+                "end": 22,
+                "grammar": 21
+              },
+              {
+                "start": 26,
+                "end": 28,
+                "grammar": 21
+              },
+              {
+                "start": 43,
+                "end": 46,
+                "grammar": 22
+              }
+            ],
             "alignment": [
               {
                 "enStart": 3,
@@ -712,8 +1030,55 @@
           },
           {
             "speaker": "Tony",
-            "en": "At first, I lost my **balance** and fell into the snow several times.",
+            "en": "At first, I lost my balance and fell into the snow several times.",
             "zh": "一開始，我失去平衡，好幾次跌進雪裡。",
+            "marks": [
+              {
+                "start": 3,
+                "end": 8,
+                "vocabulary": 23
+              },
+              {
+                "start": 0,
+                "end": 8,
+                "vocabulary": 31
+              },
+              {
+                "start": 12,
+                "end": 16,
+                "vocabulary": 32
+              },
+              {
+                "start": 32,
+                "end": 36,
+                "vocabulary": 33
+              },
+              {
+                "start": 37,
+                "end": 41,
+                "vocabulary": 34
+              },
+              {
+                "start": 51,
+                "end": 58,
+                "vocabulary": 35
+              },
+              {
+                "start": 59,
+                "end": 64,
+                "vocabulary": 36
+              },
+              {
+                "start": 51,
+                "end": 64,
+                "vocabulary": 37
+              },
+              {
+                "start": 28,
+                "end": 31,
+                "grammar": 23
+              }
+            ],
             "alignment": [
               {
                 "enStart": 0,
@@ -769,6 +1134,43 @@
             "speaker": "Tony",
             "en": "“Mom, skiing is harder than I thought!”",
             "zh": "「媽媽，滑雪比我想像的還要難！」",
+            "marks": [
+              {
+                "start": 16,
+                "end": 22,
+                "vocabulary": 38
+              },
+              {
+                "start": 23,
+                "end": 27,
+                "vocabulary": 18
+              },
+              {
+                "start": 30,
+                "end": 37,
+                "vocabulary": 39
+              },
+              {
+                "start": 9,
+                "end": 12,
+                "grammar": 24
+              },
+              {
+                "start": 20,
+                "end": 22,
+                "grammar": 25
+              },
+              {
+                "start": 20,
+                "end": 22,
+                "grammar": 26
+              },
+              {
+                "start": 23,
+                "end": 27,
+                "grammar": 26
+              }
+            ],
             "alignment": [
               {
                 "enStart": 1,
@@ -810,8 +1212,40 @@
           },
           {
             "speaker": "媽媽",
-            "en": "“Don't be afraid of making **mistakes**, Tony. Just get up and try again.”",
+            "en": "“Don't be afraid of making mistakes, Tony. Just get up and try again.”",
             "zh": "「Tony，別怕犯錯。站起來再試一次就好。」",
+            "marks": [
+              {
+                "start": 10,
+                "end": 19,
+                "vocabulary": 40
+              },
+              {
+                "start": 20,
+                "end": 35,
+                "vocabulary": 41
+              },
+              {
+                "start": 27,
+                "end": 35,
+                "vocabulary": 42
+              },
+              {
+                "start": 17,
+                "end": 19,
+                "grammar": 27
+              },
+              {
+                "start": 23,
+                "end": 26,
+                "grammar": 27
+              },
+              {
+                "start": 55,
+                "end": 58,
+                "grammar": 28
+              }
+            ],
             "alignment": [
               {
                 "enStart": 1,
@@ -890,8 +1324,30 @@
         "lines": [
           {
             "speaker": "Tony",
-            "en": "I decided not to **give up**.",
+            "en": "I decided not to give up.",
             "zh": "我決定不要放棄。",
+            "marks": [
+              {
+                "start": 2,
+                "end": 9,
+                "vocabulary": 44
+              },
+              {
+                "start": 17,
+                "end": 24,
+                "vocabulary": 45
+              },
+              {
+                "start": 2,
+                "end": 9,
+                "grammar": 29
+              },
+              {
+                "start": 10,
+                "end": 16,
+                "grammar": 29
+              }
+            ],
             "alignment": [
               {
                 "enStart": 0,
@@ -921,8 +1377,50 @@
           },
           {
             "speaker": "Tony",
-            "en": "I listened to my instructor's **advice** and <u>**practiced** turning and stopping</u> slowly.",
+            "en": "I listened to my instructor's advice and practiced turning and stopping slowly.",
             "zh": "我聽從教練的建議，慢慢練習轉彎和停下來。",
+            "marks": [
+              {
+                "start": 30,
+                "end": 36,
+                "vocabulary": 46
+              },
+              {
+                "start": 41,
+                "end": 50,
+                "vocabulary": 47
+              },
+              {
+                "start": 72,
+                "end": 78,
+                "vocabulary": 48
+              },
+              {
+                "start": 37,
+                "end": 40,
+                "grammar": 30
+              },
+              {
+                "start": 41,
+                "end": 50,
+                "grammar": 31
+              },
+              {
+                "start": 55,
+                "end": 58,
+                "grammar": 31
+              },
+              {
+                "start": 68,
+                "end": 71,
+                "grammar": 31
+              },
+              {
+                "start": 59,
+                "end": 62,
+                "grammar": 32
+              }
+            ],
             "alignment": [
               {
                 "enStart": 0,
@@ -982,8 +1480,40 @@
           },
           {
             "speaker": "Tony",
-            "en": "<u>The more I practiced, the more confident I became</u>.",
+            "en": "The more I practiced, the more confident I became.",
             "zh": "我練習得越多，就越有信心。",
+            "marks": [
+              {
+                "start": 11,
+                "end": 20,
+                "vocabulary": 47
+              },
+              {
+                "start": 43,
+                "end": 49,
+                "vocabulary": 49
+              },
+              {
+                "start": 0,
+                "end": 8,
+                "grammar": 33
+              },
+              {
+                "start": 22,
+                "end": 30,
+                "grammar": 33
+              },
+              {
+                "start": 26,
+                "end": 30,
+                "grammar": 34
+              },
+              {
+                "start": 43,
+                "end": 49,
+                "grammar": 35
+              }
+            ],
             "alignment": [
               {
                 "enStart": 0,
@@ -1031,8 +1561,50 @@
           },
           {
             "speaker": "Tony",
-            "en": "By the afternoon, I could **finally** ski down the beginner slope and stop without falling.",
+            "en": "By the afternoon, I could finally ski down the beginner slope and stop without falling.",
             "zh": "到了下午，我終於能夠從初學者坡道滑下來，而且停住時沒有摔倒。",
+            "marks": [
+              {
+                "start": 20,
+                "end": 25,
+                "vocabulary": 4
+              },
+              {
+                "start": 26,
+                "end": 33,
+                "vocabulary": 43
+              },
+              {
+                "start": 71,
+                "end": 78,
+                "vocabulary": 50
+              },
+              {
+                "start": 79,
+                "end": 86,
+                "vocabulary": 51
+              },
+              {
+                "start": 20,
+                "end": 25,
+                "grammar": 36
+              },
+              {
+                "start": 62,
+                "end": 65,
+                "grammar": 37
+              },
+              {
+                "start": 71,
+                "end": 78,
+                "grammar": 38
+              },
+              {
+                "start": 83,
+                "end": 86,
+                "grammar": 38
+              }
+            ],
             "alignment": [
               {
                 "enStart": 0,
@@ -1112,6 +1684,13 @@
             "speaker": "Tony",
             "en": "“Look at me, Mom! I did it!”",
             "zh": "「媽媽，快看我！我成功了！」",
+            "marks": [
+              {
+                "start": 1,
+                "end": 8,
+                "vocabulary": 28
+              }
+            ],
             "alignment": [
               {
                 "enStart": 1,
@@ -1149,6 +1728,23 @@
             "speaker": "Tony",
             "en": "My mom smiled and took a picture of me.",
             "zh": "媽媽笑了，還幫我拍了一張照片。",
+            "marks": [
+              {
+                "start": 7,
+                "end": 13,
+                "vocabulary": 52
+              },
+              {
+                "start": 18,
+                "end": 22,
+                "vocabulary": 53
+              },
+              {
+                "start": 14,
+                "end": 17,
+                "grammar": 39
+              }
+            ],
             "alignment": [
               {
                 "enStart": 0,
@@ -1196,8 +1792,15 @@
           },
           {
             "speaker": "媽媽",
-            "en": "“I'm so **proud** of you!”",
+            "en": "“I'm so proud of you!”",
             "zh": "「我真為你感到驕傲！」",
+            "marks": [
+              {
+                "start": 8,
+                "end": 13,
+                "vocabulary": 54
+              }
+            ],
             "alignment": [
               {
                 "enStart": 1,
@@ -1269,6 +1872,28 @@
             "speaker": "Tony",
             "en": "That evening, we had hot ramen at a small restaurant near our hotel.",
             "zh": "那天晚上，我們在飯店附近的一家小餐廳吃了熱騰騰的拉麵。",
+            "marks": [
+              {
+                "start": 21,
+                "end": 24,
+                "vocabulary": 55
+              },
+              {
+                "start": 42,
+                "end": 52,
+                "vocabulary": 56
+              },
+              {
+                "start": 62,
+                "end": 67,
+                "vocabulary": 57
+              },
+              {
+                "start": 17,
+                "end": 20,
+                "grammar": 40
+              }
+            ],
             "alignment": [
               {
                 "enStart": 0,
@@ -1348,6 +1973,48 @@
             "speaker": "Tony",
             "en": "My legs were tired, but I couldn't stop smiling.",
             "zh": "我的雙腿很累，卻忍不住一直微笑。",
+            "marks": [
+              {
+                "start": 3,
+                "end": 7,
+                "vocabulary": 58
+              },
+              {
+                "start": 13,
+                "end": 18,
+                "vocabulary": 59
+              },
+              {
+                "start": 26,
+                "end": 34,
+                "vocabulary": 4
+              },
+              {
+                "start": 40,
+                "end": 47,
+                "vocabulary": 52
+              },
+              {
+                "start": 20,
+                "end": 23,
+                "grammar": 41
+              },
+              {
+                "start": 26,
+                "end": 34,
+                "grammar": 42
+              },
+              {
+                "start": 35,
+                "end": 39,
+                "grammar": 43
+              },
+              {
+                "start": 44,
+                "end": 47,
+                "grammar": 43
+              }
+            ],
             "alignment": [
               {
                 "enStart": 0,
@@ -1395,8 +2062,65 @@
           },
           {
             "speaker": "Tony",
-            "en": "The trip taught me that trying something new can be a **challenge**, but with enough practice, I can do things that once seemed scary.",
+            "en": "The trip taught me that trying something new can be a challenge, but with enough practice, I can do things that once seemed scary.",
             "zh": "這趟旅行讓我明白，嘗試新事物可能是一項挑戰，但只要充分練習，我就能做到那些曾經看起來令人害怕的事。",
+            "marks": [
+              {
+                "start": 9,
+                "end": 15,
+                "vocabulary": 60
+              },
+              {
+                "start": 45,
+                "end": 48,
+                "vocabulary": 61
+              },
+              {
+                "start": 54,
+                "end": 63,
+                "vocabulary": 62
+              },
+              {
+                "start": 74,
+                "end": 80,
+                "vocabulary": 63
+              },
+              {
+                "start": 93,
+                "end": 96,
+                "vocabulary": 61
+              },
+              {
+                "start": 19,
+                "end": 23,
+                "grammar": 44
+              },
+              {
+                "start": 27,
+                "end": 30,
+                "grammar": 45
+              },
+              {
+                "start": 45,
+                "end": 48,
+                "grammar": 46
+              },
+              {
+                "start": 65,
+                "end": 68,
+                "grammar": 47
+              },
+              {
+                "start": 93,
+                "end": 96,
+                "grammar": 48
+              },
+              {
+                "start": 107,
+                "end": 111,
+                "grammar": 49
+              }
+            ],
             "alignment": [
               {
                 "enStart": 0,
@@ -1504,8 +2228,35 @@
           },
           {
             "speaker": "Tony",
-            "en": "Skiing in Hokkaido was a wonderful **experience** that I will always remember.",
+            "en": "Skiing in Hokkaido was a wonderful experience that I will always remember.",
             "zh": "在北海道滑雪是一段我會永遠記得的美好經歷。",
+            "marks": [
+              {
+                "start": 35,
+                "end": 45,
+                "vocabulary": 64
+              },
+              {
+                "start": 58,
+                "end": 64,
+                "vocabulary": 65
+              },
+              {
+                "start": 65,
+                "end": 73,
+                "vocabulary": 66
+              },
+              {
+                "start": 3,
+                "end": 6,
+                "grammar": 50
+              },
+              {
+                "start": 46,
+                "end": 50,
+                "grammar": 51
+              }
+            ],
             "alignment": [
               {
                 "enStart": 0,
@@ -1580,214 +2331,1212 @@
     ],
     "vocabulary": [
       {
-        "word": "skiing",
-        "phonetic": "[ˈskiɪŋ]",
+        "word": "winter",
+        "phonetic": "[ˈwɪntɚ]",
         "part": "n.",
-        "meaning": "滑雪（運動）",
-        "source": "主題補充"
+        "meaning": "冬天",
+        "source": "補充-2 · 日期",
+        "forms": [
+          "winter"
+        ]
+      },
+      {
+        "word": "Japan",
+        "phonetic": "[dʒəˈpæn]",
+        "part": "n.",
+        "meaning": "日本",
+        "source": "家-進階文法 · U15",
+        "forms": [
+          "Japan"
+        ]
+      },
+      {
+        "word": "go",
+        "phonetic": "[goʊ]",
+        "part": "v.",
+        "meaning": "去",
+        "source": "補充-1 · 動詞-2",
+        "forms": [
+          "go"
+        ]
       },
       {
         "word": "excited",
         "phonetic": "[ɪkˈsaɪtɪd]",
         "part": "adj.",
         "meaning": "興奮的",
-        "source": "家-進階文法 · U14"
+        "source": "家-進階文法 · U14",
+        "forms": [
+          "excited"
+        ]
+      },
+      {
+        "word": "could",
+        "phonetic": "[kʊd]",
+        "part": "v.",
+        "meaning": "能夠",
+        "source": "家-進階文法 · U15",
+        "forms": [
+          "could",
+          "couldn't"
+        ]
+      },
+      {
+        "word": "hardly",
+        "phonetic": "[ˈhɑrdlɪ]",
+        "part": "adv.",
+        "meaning": "幾乎不",
+        "source": "英-全民英檢(上) · U9",
+        "forms": [
+          "hardly"
+        ]
+      },
+      {
+        "word": "sleep",
+        "phonetic": "[slip]",
+        "part": "v.",
+        "meaning": "睡覺",
+        "source": "補充-1 · 動詞-1",
+        "forms": [
+          "sleep"
+        ]
       },
       {
         "word": "flight",
         "phonetic": "[flaɪt]",
         "part": "n.",
-        "meaning": "航班、飛行航程",
-        "source": "英-文法進階篇 · U11"
+        "meaning": "航程",
+        "source": "英-文法進階篇 · U11",
+        "forms": [
+          "flight"
+        ]
+      },
+      {
+        "word": "airplane",
+        "phonetic": "[ˈɛrˌplen]",
+        "part": "n.",
+        "meaning": "飛機",
+        "source": "補充-1 · 交通工具",
+        "forms": [
+          "airplane"
+        ]
+      },
+      {
+        "word": "close",
+        "phonetic": "[klos]",
+        "part": "adj.",
+        "meaning": "接近的",
+        "source": "家-進階文法 · U17",
+        "forms": [
+          "closer"
+        ]
+      },
+      {
+        "word": "close to",
+        "phonetic": "[klos tu]",
+        "part": "ph.",
+        "meaning": "接近",
+        "source": "英-全民英檢(上) · U2",
+        "forms": [
+          "closer to"
+        ]
+      },
+      {
+        "word": "saw",
+        "phonetic": "[sɔ]",
+        "part": "v.",
+        "meaning": "看見（過去式）",
+        "source": "補充-1 · 動詞-2",
+        "forms": [
+          "saw"
+        ]
+      },
+      {
+        "word": "cover",
+        "phonetic": "[ˋkʌvɚ]",
+        "part": "v.",
+        "meaning": "覆蓋",
+        "source": "英-文法進階篇 · U2",
+        "forms": [
+          "covered"
+        ]
+      },
+      {
+        "word": "look",
+        "phonetic": "[lʊk]",
+        "part": "v.",
+        "meaning": "看起來",
+        "source": "英-全民英檢(上) · U9",
+        "forms": [
+          "looks"
+        ]
+      },
+      {
+        "word": "like",
+        "phonetic": "[laɪk]",
+        "part": "prep.",
+        "meaning": "像是",
+        "source": "家-GEPT · U1",
+        "forms": [
+          "like"
+        ]
       },
       {
         "word": "arrive",
         "phonetic": "[əˈraɪv]",
         "part": "v.",
-        "meaning": "到達",
-        "source": "家-進階文法 · U12-14"
+        "meaning": "抵達",
+        "source": "家-進階文法 · U12-14",
+        "forms": [
+          "arrived"
+        ]
       },
       {
         "word": "temperature",
         "phonetic": "['tɛmprətʃɚ]",
         "part": "n.",
         "meaning": "溫度",
-        "source": "全民英檢-補充1 · U12"
+        "source": "全民英檢-補充1 · U12",
+        "forms": [
+          "temperature"
+        ]
       },
       {
-        "word": "rent",
-        "phonetic": "[rɛnt]",
-        "part": "v.",
-        "meaning": "租",
-        "source": "家-GEPT · U9"
+        "word": "low",
+        "phonetic": "[lo]",
+        "part": "adj.",
+        "meaning": "低的",
+        "source": "家-進階文法 · U17",
+        "forms": [
+          "lower"
+        ]
       },
       {
-        "word": "helmet",
-        "phonetic": "[ˈhɛlmət]",
+        "word": "than",
+        "phonetic": "[ðæn]",
+        "part": "conj.",
+        "meaning": "比",
+        "source": "家-進階文法 · U17",
+        "forms": [
+          "than"
+        ]
+      },
+      {
+        "word": "Taiwan",
+        "phonetic": "[ˈtaɪˈwɑn]",
         "part": "n.",
-        "meaning": "安全帽",
-        "source": "主題補充"
+        "meaning": "台灣",
+        "source": "家-進階文法 · U15-1",
+        "forms": [
+          "Taiwan"
+        ]
+      },
+      {
+        "word": "quickly",
+        "phonetic": "[ˈkwɪklɪ]",
+        "part": "adv.",
+        "meaning": "很快地",
+        "source": "英-全民英檢(上) · U4",
+        "forms": [
+          "quickly"
+        ]
+      },
+      {
+        "word": "put on",
+        "phonetic": "[pʊt ɑn]",
+        "part": "ph.",
+        "meaning": "穿上",
+        "source": "英-文法進階篇 · U10",
+        "forms": [
+          "put on"
+        ]
+      },
+      {
+        "word": "warm",
+        "phonetic": "[wɔrm]",
+        "part": "adj.",
+        "meaning": "溫暖的",
+        "source": "補充-2 · 天氣",
+        "forms": [
+          "warm"
+        ]
+      },
+      {
+        "word": "first",
+        "phonetic": "[fɝst]",
+        "part": "adj.",
+        "meaning": "第一的",
+        "source": "家-GEPT · U3",
+        "forms": [
+          "first"
+        ]
       },
       {
         "word": "lesson",
         "phonetic": "[ˈlɛsən]",
         "part": "n.",
         "meaning": "課程",
-        "source": "家-GEPT · U3"
+        "source": "家-GEPT · U3",
+        "forms": [
+          "lesson"
+        ]
+      },
+      {
+        "word": "rent",
+        "phonetic": "[rɛnt]",
+        "part": "v.",
+        "meaning": "租",
+        "source": "家-GEPT · U9",
+        "forms": [
+          "rented"
+        ]
+      },
+      {
+        "word": "felt",
+        "phonetic": "[fɛlt]",
+        "part": "v.",
+        "meaning": "感覺（過去式）",
+        "source": "補充-1 · 動詞-2",
+        "forms": [
+          "felt"
+        ]
       },
       {
         "word": "nervous",
         "phonetic": "[ˈnɝvəs]",
         "part": "adj.",
         "meaning": "緊張的",
-        "source": "家-進階文法 · U19"
+        "source": "家-進階文法 · U19",
+        "forms": [
+          "nervous"
+        ]
       },
       {
-        "word": "slope",
-        "phonetic": "[slop]",
-        "part": "n.",
-        "meaning": "坡道",
-        "source": "主題補充"
+        "word": "look at",
+        "phonetic": "[lʊk æt]",
+        "part": "v. phr.",
+        "meaning": "看著",
+        "source": "家-進階文法 · U12",
+        "forms": [
+          "looked at",
+          "look at"
+        ]
       },
       {
-        "word": "instructor",
-        "phonetic": "[ɪnˈstrʌktɚ]",
-        "part": "n.",
-        "meaning": "教練、指導員",
-        "source": "主題補充"
+        "word": "snowy",
+        "phonetic": "['snoɪ]",
+        "part": "a.",
+        "meaning": "多雪的",
+        "source": "長春藤U7-U10 · U10",
+        "forms": [
+          "snowy"
+        ]
       },
       {
-        "word": "balance",
-        "phonetic": "[ˈbæləns]",
+        "word": "told",
+        "phonetic": "[toʊld]",
+        "part": "v.",
+        "meaning": "告訴（過去式）",
+        "source": "補充-1 · 動詞-2",
+        "forms": [
+          "told"
+        ]
+      },
+      {
+        "word": "at first",
+        "phonetic": "[æt fɝst]",
+        "part": "ph.",
+        "meaning": "起初",
+        "source": "全民英檢-補充1 · U10",
+        "forms": [
+          "at first"
+        ]
+      },
+      {
+        "word": "lost",
+        "phonetic": "[lɔst]",
+        "part": "v.",
+        "meaning": "失去",
+        "source": "長春藤U7-U10 · U7",
+        "forms": [
+          "lost"
+        ]
+      },
+      {
+        "word": "fell",
+        "phonetic": "[fɛl]",
+        "part": "v.",
+        "meaning": "跌倒（過去式）",
+        "source": "補充-1 · 動詞-1",
+        "forms": [
+          "fell"
+        ]
+      },
+      {
+        "word": "into",
+        "phonetic": "[ˈɪntu]",
+        "part": "prep.",
+        "meaning": "進入",
+        "source": "家-GEPT · U4",
+        "forms": [
+          "into"
+        ]
+      },
+      {
+        "word": "several",
+        "phonetic": "[ˋsɛvərəl]",
+        "part": "adj.",
+        "meaning": "數個",
+        "source": "英-文法進階篇 · U5",
+        "forms": [
+          "several"
+        ]
+      },
+      {
+        "word": "time",
+        "phonetic": "[taɪm]",
         "part": "n.",
-        "meaning": "平衡",
-        "source": "主題補充"
+        "meaning": "次數",
+        "source": "英-文法進階篇 · U5",
+        "forms": [
+          "times"
+        ]
+      },
+      {
+        "word": "several times",
+        "phonetic": "[ˋsɛvərəl taɪmz]",
+        "part": "ph.",
+        "meaning": "數次",
+        "source": "英-文法進階篇 · U7",
+        "forms": [
+          "several times"
+        ]
+      },
+      {
+        "word": "hard",
+        "phonetic": "[hɑrd]",
+        "part": "adj.",
+        "meaning": "困難的",
+        "source": "家-進階文法 · U14",
+        "forms": [
+          "harder"
+        ]
+      },
+      {
+        "word": "thought",
+        "phonetic": "[θɔt]",
+        "part": "v.",
+        "meaning": "想（過去式）",
+        "source": "補充-1 · 動詞-1",
+        "forms": [
+          "thought"
+        ]
+      },
+      {
+        "word": "afraid of",
+        "phonetic": "[əˈfred ʌv]",
+        "part": "ph.",
+        "meaning": "害怕",
+        "source": "英-全民英檢(上) · U2",
+        "forms": [
+          "afraid of"
+        ]
+      },
+      {
+        "word": "make mistakes",
+        "phonetic": "[mek məˋsteks]",
+        "part": "ph.",
+        "meaning": "犯錯",
+        "source": "英-文法進階篇 · U1",
+        "forms": [
+          "making mistakes"
+        ]
       },
       {
         "word": "mistake",
         "phonetic": "[mɪ'stek]",
         "part": "n.",
         "meaning": "錯誤",
-        "source": "英-全民英檢(上) · U1"
-      },
-      {
-        "word": "give up",
-        "phonetic": "[gɪv ʌp]",
-        "part": "ph.",
-        "meaning": "放棄",
-        "source": "家-GEPT · U2"
-      },
-      {
-        "word": "advice",
-        "phonetic": "[ədˈvaɪs]",
-        "part": "n.",
-        "meaning": "建議",
-        "source": "家-進階文法 · U15"
-      },
-      {
-        "word": "practice",
-        "phonetic": "[ˈpræktɪs]",
-        "part": "v.",
-        "meaning": "練習",
-        "source": "家-GEPT · U7"
+        "source": "英-全民英檢(上) · U1",
+        "forms": [
+          "mistakes"
+        ]
       },
       {
         "word": "finally",
         "phonetic": "[ˈfaɪnəlɪ]",
         "part": "adv.",
         "meaning": "終於",
-        "source": "英-全民英檢(上) · U4"
+        "source": "英-全民英檢(上) · U4",
+        "forms": [
+          "finally"
+        ]
+      },
+      {
+        "word": "decide",
+        "phonetic": "[dɪˋsaɪd]",
+        "part": "v.",
+        "meaning": "決定",
+        "source": "英-文法進階篇 · U1",
+        "forms": [
+          "decided"
+        ]
+      },
+      {
+        "word": "give up",
+        "phonetic": "[gɪv ʌp]",
+        "part": "ph.",
+        "meaning": "放棄",
+        "source": "家-GEPT · U2",
+        "forms": [
+          "give up"
+        ]
+      },
+      {
+        "word": "advice",
+        "phonetic": "[ədˈvaɪs]",
+        "part": "n.",
+        "meaning": "建議",
+        "source": "家-進階文法 · U15",
+        "forms": [
+          "advice"
+        ]
+      },
+      {
+        "word": "practice",
+        "phonetic": "[ˈpræktɪs]",
+        "part": "v.",
+        "meaning": "練習",
+        "source": "家-GEPT · U7",
+        "forms": [
+          "practiced"
+        ]
+      },
+      {
+        "word": "slowly",
+        "phonetic": "[ˈslolɪ]",
+        "part": "adv.",
+        "meaning": "慢慢地",
+        "source": "英-全民英檢(上) · U9",
+        "forms": [
+          "slowly"
+        ]
+      },
+      {
+        "word": "became",
+        "phonetic": "[bɪˈkem]",
+        "part": "v.",
+        "meaning": "變成（過去式）",
+        "source": "補充-1 · 動詞-1",
+        "forms": [
+          "became"
+        ]
+      },
+      {
+        "word": "without",
+        "phonetic": "[wɪˈðaʊt]",
+        "part": "prep.",
+        "meaning": "沒有",
+        "source": "家-GEPT · U6",
+        "forms": [
+          "without"
+        ]
+      },
+      {
+        "word": "fall",
+        "phonetic": "[fɔl]",
+        "part": "v.",
+        "meaning": "跌倒",
+        "source": "補充-1 · 動詞-1",
+        "forms": [
+          "falling"
+        ]
+      },
+      {
+        "word": "smile",
+        "phonetic": "[smaɪl]",
+        "part": "v.",
+        "meaning": "微笑",
+        "source": "英-全民英檢(上) · U10",
+        "forms": [
+          "smiled",
+          "smiling"
+        ]
+      },
+      {
+        "word": "took",
+        "phonetic": "[tʊk]",
+        "part": "v.",
+        "meaning": "拍攝（本文義，單字庫例句亦為拍照）",
+        "source": "補充-1 · 動詞-2",
+        "forms": [
+          "took"
+        ]
       },
       {
         "word": "proud",
         "phonetic": "[praʊd]",
         "part": "adj.",
         "meaning": "自豪的",
-        "source": "家-GEPT · U3"
+        "source": "家-GEPT · U3",
+        "forms": [
+          "proud"
+        ]
+      },
+      {
+        "word": "hot",
+        "phonetic": "[hɑt]",
+        "part": "adj.",
+        "meaning": "熱的",
+        "source": "補充-2 · 天氣",
+        "forms": [
+          "hot"
+        ]
+      },
+      {
+        "word": "restaurant",
+        "phonetic": "[ˈrɛstərənt]",
+        "part": "n.",
+        "meaning": "餐廳",
+        "source": "家-進階文法 · U15",
+        "forms": [
+          "restaurant"
+        ]
+      },
+      {
+        "word": "hotel",
+        "phonetic": "[hoˈtɛl]",
+        "part": "n.",
+        "meaning": "飯店",
+        "source": "英-全民英檢(上) · U2",
+        "forms": [
+          "hotel"
+        ]
+      },
+      {
+        "word": "leg",
+        "phonetic": "[lɛg]",
+        "part": "n.",
+        "meaning": "腿",
+        "source": "補充-1 · 身體部位",
+        "forms": [
+          "legs"
+        ]
+      },
+      {
+        "word": "tired",
+        "phonetic": "[taɪrd]",
+        "part": "adj.",
+        "meaning": "疲累的",
+        "source": "補充-2 · 情緒",
+        "forms": [
+          "tired"
+        ]
+      },
+      {
+        "word": "taught",
+        "phonetic": "[tɔt]",
+        "part": "v.",
+        "meaning": "教導（過去式）",
+        "source": "補充-1 · 動詞-1",
+        "forms": [
+          "taught"
+        ]
+      },
+      {
+        "word": "can",
+        "phonetic": "[kæn]",
+        "part": "v.",
+        "meaning": "能夠",
+        "source": "家-進階文法 · U15",
+        "forms": [
+          "can"
+        ]
       },
       {
         "word": "challenge",
         "phonetic": "['tʃælɪndʒ]",
-        "part": "n.",
+        "part": "n./v.",
         "meaning": "挑戰",
-        "source": "私測單 · Test 2"
+        "source": "私測單 · Test 2",
+        "forms": [
+          "challenge"
+        ]
+      },
+      {
+        "word": "enough",
+        "phonetic": "[ɪˈnʌf]",
+        "part": "adj.",
+        "meaning": "足夠的",
+        "source": "家-GEPT · U9",
+        "forms": [
+          "enough"
+        ]
       },
       {
         "word": "experience",
         "phonetic": "[ɪkˋspɪrɪəns]",
         "part": "n.",
-        "meaning": "經驗、經歷",
-        "source": "英-文法進階篇 · U4"
+        "meaning": "經驗",
+        "source": "英-文法進階篇 · U4",
+        "forms": [
+          "experience"
+        ]
+      },
+      {
+        "word": "always",
+        "phonetic": "[ˈɔlwez]",
+        "part": "adv.",
+        "meaning": "總是",
+        "source": "家-進階文法 · U13",
+        "forms": [
+          "always"
+        ]
+      },
+      {
+        "word": "remember",
+        "phonetic": "[rɪˈmɛmbɚ]",
+        "part": "v.",
+        "meaning": "記得",
+        "source": "家-GEPT · U6",
+        "forms": [
+          "remember"
+        ]
       }
     ],
     "grammar": [
       {
-        "pattern": "to go skiing",
+        "pattern": "my mom and I",
+        "topic": "連接詞",
+        "explanation": "and 連接並列的主詞。",
+        "ref": "g01-and",
+        "highlights": [
+          "and"
+        ],
+        "location": "S1.1"
+      },
+      {
+        "pattern": "Last winter, my mom and I flew",
+        "topic": "現在完成式",
+        "explanation": "有明確的過去時間，因此使用過去式 flew。",
+        "ref": "g05-past-time",
+        "highlights": [
+          "flew"
+        ],
+        "location": "S1.1"
+      },
+      {
+        "pattern": "go skiing",
         "topic": "分詞",
-        "explanation": "不定詞表示目的，go + V-ing 表示去進行某項活動。",
+        "explanation": "go + V-ing 表示去進行某項活動。",
         "ref": "g04-go-ving",
         "highlights": [
-          "go skiing"
-        ]
+          "go",
+          "ski[ing]"
+        ],
+        "location": "S1.1"
       },
       {
         "pattern": "so excited that I could hardly sleep",
         "topic": "連接詞",
-        "explanation": "so + 形容詞 + that 子句，表示「如此……以致於……」。",
+        "explanation": "so + 形容詞 + that 子句，表示如此……以致於……。",
         "ref": "g01-so-that",
         "highlights": [
           "so",
           "that"
-        ]
+        ],
+        "location": "S1.2"
+      },
+      {
+        "pattern": "could hardly sleep",
+        "topic": "被動態與助動詞",
+        "explanation": "could + 原形動詞，表示過去的能力。",
+        "ref": "g06-could",
+        "highlights": [
+          "could"
+        ],
+        "location": "S1.2"
+      },
+      {
+        "pattern": "was so excited that I could hardly sleep the night before our flight",
+        "topic": "現在完成式",
+        "explanation": "明確的過去時間搭配過去式。",
+        "ref": "g05-past-time",
+        "highlights": [
+          "was"
+        ],
+        "location": "S1.2"
+      },
+      {
+        "pattern": "sat by the window and watched",
+        "topic": "連接詞",
+        "explanation": "and 連接兩個並列的過去式動作。",
+        "ref": "g01-and",
+        "highlights": [
+          "and"
+        ],
+        "location": "S1.3"
+      },
+      {
+        "pattern": "got closer",
+        "topic": "特殊的動詞",
+        "explanation": "get + 形容詞表示變得。",
+        "ref": "g09-become-get-turn",
+        "highlights": [
+          "got"
+        ],
+        "location": "S1.4"
+      },
+      {
+        "pattern": "closer",
+        "topic": "比較級與最高級",
+        "explanation": "形容詞 close 字尾是 e，加 r 成為比較級。",
+        "ref": "g03-e-r-st",
+        "highlights": [
+          "close[r]"
+        ],
+        "location": "S1.4"
       },
       {
         "pattern": "mountains covered with snow",
         "topic": "分詞",
-        "explanation": "名詞後接過去分詞片語，表示「被白雪覆蓋的山脈」。",
+        "explanation": "名詞後接過去分詞片語，表示被白雪覆蓋的山脈。",
         "ref": "g04-noun-pp",
         "highlights": [
-          "covered"
-        ]
+          "cover[ed]"
+        ],
+        "location": "S1.4"
       },
       {
-        "pattern": "much lower than it was in Taiwan",
+        "pattern": "looks like a winter wonderland",
+        "topic": "特殊的動詞",
+        "explanation": "look like + 名詞表示看起來像。",
+        "ref": "g09-look-like",
+        "highlights": [
+          "looks like"
+        ],
+        "location": "S1.5"
+      },
+      {
+        "pattern": "When we arrived",
+        "topic": "連接詞",
+        "explanation": "when 引導時間副詞子句。",
+        "ref": "g01-when",
+        "highlights": [
+          "When"
+        ],
+        "location": "S1.6"
+      },
+      {
+        "pattern": "much lower",
         "topic": "比較級與最高級",
-        "explanation": "much 加在比較級前，加強程度，表示「比台灣低得多」。",
+        "explanation": "much 修飾比較級，加強程度。",
         "ref": "g03-much-comparative",
         "highlights": [
-          "much lower"
-        ]
+          "much",
+          "low[er]"
+        ],
+        "location": "S1.6"
+      },
+      {
+        "pattern": "lower",
+        "topic": "比較級與最高級",
+        "explanation": "low 加 er 形成比較級。",
+        "ref": "g03-er-est",
+        "highlights": [
+          "low[er]"
+        ],
+        "location": "S1.6"
+      },
+      {
+        "pattern": "lower than it was in Taiwan",
+        "topic": "比較級與最高級",
+        "explanation": "比較級 + than 表示比……更……。",
+        "ref": "g03-comparative-than",
+        "highlights": [
+          "low[er]",
+          "than"
+        ],
+        "location": "S1.6"
+      },
+      {
+        "pattern": "so I quickly put on",
+        "topic": "連接詞",
+        "explanation": "so 引導結果，表示所以。",
+        "ref": "g01-so",
+        "highlights": [
+          "so"
+        ],
+        "location": "S1.6"
+      },
+      {
+        "pattern": "The next morning, we rented",
+        "topic": "現在完成式",
+        "explanation": "明確的過去時間搭配過去式。",
+        "ref": "g05-past-time",
+        "highlights": [
+          "rent[ed]"
+        ],
+        "location": "S2.1"
+      },
+      {
+        "pattern": "boots, and helmets",
+        "topic": "連接詞",
+        "explanation": "and 連接並列名詞。",
+        "ref": "g01-and",
+        "highlights": [
+          "and"
+        ],
+        "location": "S2.1"
+      },
+      {
+        "pattern": "lesson, and I felt",
+        "topic": "連接詞",
+        "explanation": "and 連接兩個並列的子句。",
+        "ref": "g01-and",
+        "highlights": [
+          "and"
+        ],
+        "location": "S2.2"
+      },
+      {
+        "pattern": "felt a little nervous",
+        "topic": "特殊的動詞",
+        "explanation": "feel + 形容詞表示感覺如何。",
+        "ref": "g09-feel-adj",
+        "highlights": [
+          "felt"
+        ],
+        "location": "S2.2"
+      },
+      {
+        "pattern": "when I looked at",
+        "topic": "連接詞",
+        "explanation": "when 引導時間副詞子句。",
+        "ref": "g01-when",
+        "highlights": [
+          "when"
+        ],
+        "location": "S2.2"
       },
       {
         "pattern": "told me to bend my knees and look ahead",
         "topic": "不定詞與動名詞",
-        "explanation": "tell + 人 + to V，表示叫某人做某事，and 連接相同形式的動詞。",
+        "explanation": "tell + 人 + to V，表示叫某人做某事。",
         "ref": "g02-ask-tell-want-to-v",
         "highlights": [
           "told",
-          "to bend",
-          "look"
-        ]
+          "to"
+        ],
+        "location": "S2.3"
+      },
+      {
+        "pattern": "bend my knees and look ahead",
+        "topic": "連接詞",
+        "explanation": "and 連接受同一個 to 支配的兩個原形動詞。",
+        "ref": "g01-and",
+        "highlights": [
+          "and"
+        ],
+        "location": "S2.3"
+      },
+      {
+        "pattern": "lost my balance and fell",
+        "topic": "連接詞",
+        "explanation": "and 連接兩個過去式動作。",
+        "ref": "g01-and",
+        "highlights": [
+          "and"
+        ],
+        "location": "S2.4"
+      },
+      {
+        "pattern": "skiing is",
+        "topic": "不定詞與動名詞",
+        "explanation": "動名詞 skiing 當主詞。",
+        "ref": "g02-subject",
+        "highlights": [
+          "ski[ing]"
+        ],
+        "location": "S2.5"
+      },
+      {
+        "pattern": "harder",
+        "topic": "比較級與最高級",
+        "explanation": "hard 加 er 形成比較級。",
+        "ref": "g03-er-est",
+        "highlights": [
+          "hard[er]"
+        ],
+        "location": "S2.5"
+      },
+      {
+        "pattern": "harder than I thought",
+        "topic": "比較級與最高級",
+        "explanation": "比較級 + than 表示比……更……。",
+        "ref": "g03-comparative-than",
+        "highlights": [
+          "hard[er]",
+          "than"
+        ],
+        "location": "S2.5"
+      },
+      {
+        "pattern": "of making mistakes",
+        "topic": "不定詞與動名詞",
+        "explanation": "介系詞 of 後接動名詞。",
+        "ref": "g02-prep-ving",
+        "highlights": [
+          "of",
+          "mak[ing]"
+        ],
+        "location": "S2.6"
+      },
+      {
+        "pattern": "get up and try again",
+        "topic": "連接詞",
+        "explanation": "and 連接兩個並列動作。",
+        "ref": "g01-and",
+        "highlights": [
+          "and"
+        ],
+        "location": "S2.6"
+      },
+      {
+        "pattern": "decided not to give up",
+        "topic": "不定詞與動名詞",
+        "explanation": "decide + (not) to V 表示決定（不）做某事。",
+        "ref": "g02-plan-hope-decide",
+        "highlights": [
+          "decided",
+          "not to"
+        ],
+        "location": "S3.1"
+      },
+      {
+        "pattern": "advice and practiced",
+        "topic": "連接詞",
+        "explanation": "and 連接 listened 和 practiced 兩個過去式動作。",
+        "ref": "g01-and",
+        "highlights": [
+          "and"
+        ],
+        "location": "S3.2"
       },
       {
         "pattern": "practiced turning and stopping",
         "topic": "不定詞與動名詞",
-        "explanation": "practice 後面接動名詞 V-ing。",
+        "explanation": "practice 後接動名詞 V-ing。",
         "ref": "g02-finish-practice",
         "highlights": [
-          "practiced turning",
-          "stopping"
-        ]
+          "practiced",
+          "turn[ing]",
+          "stopp[ing]"
+        ],
+        "location": "S3.2"
       },
       {
-        "pattern": "The more I practiced, the more confident I became.",
+        "pattern": "turning and stopping",
+        "topic": "連接詞",
+        "explanation": "and 連接兩個並列動名詞。",
+        "ref": "g01-and",
+        "highlights": [
+          "and"
+        ],
+        "location": "S3.2"
+      },
+      {
+        "pattern": "The more I practiced, the more confident I became",
         "topic": "比較級與最高級",
-        "explanation": "The + 比較級，the + 比較級，表示「越……就越……」。",
+        "explanation": "The + 比較級，the + 比較級表示越……就越……。",
         "ref": "g03-the-comparative-the-comparative",
         "highlights": [
           "The more",
-          "the more confident"
-        ]
+          "the more"
+        ],
+        "location": "S3.3"
+      },
+      {
+        "pattern": "more confident",
+        "topic": "比較級與最高級",
+        "explanation": "較長的形容詞前加 more 形成比較級。",
+        "ref": "g03-more-most",
+        "highlights": [
+          "more"
+        ],
+        "location": "S3.3"
+      },
+      {
+        "pattern": "more confident I became",
+        "topic": "特殊的動詞",
+        "explanation": "become + 形容詞表示變得，本文因比較級句型而將 more confident 提前。",
+        "ref": "g09-become-get-turn",
+        "highlights": [
+          "became"
+        ],
+        "location": "S3.3"
+      },
+      {
+        "pattern": "could finally ski",
+        "topic": "被動態與助動詞",
+        "explanation": "could + 原形動詞表示過去能夠。",
+        "ref": "g06-could",
+        "highlights": [
+          "could"
+        ],
+        "location": "S3.4"
+      },
+      {
+        "pattern": "slope and stop",
+        "topic": "連接詞",
+        "explanation": "and 連接受 could 支配的兩個原形動詞。",
+        "ref": "g01-and",
+        "highlights": [
+          "and"
+        ],
+        "location": "S3.4"
+      },
+      {
+        "pattern": "without falling",
+        "topic": "不定詞與動名詞",
+        "explanation": "介系詞 without 後接動名詞。",
+        "ref": "g02-prep-ving",
+        "highlights": [
+          "without",
+          "fall[ing]"
+        ],
+        "location": "S3.4"
+      },
+      {
+        "pattern": "smiled and took",
+        "topic": "連接詞",
+        "explanation": "and 連接兩個並列過去式動作。",
+        "ref": "g01-and",
+        "highlights": [
+          "and"
+        ],
+        "location": "S3.6"
+      },
+      {
+        "pattern": "That evening, we had",
+        "topic": "現在完成式",
+        "explanation": "明確的過去時間搭配過去式。",
+        "ref": "g05-past-time",
+        "highlights": [
+          "had"
+        ],
+        "location": "S4.1"
+      },
+      {
+        "pattern": "tired, but I couldn't",
+        "topic": "連接詞",
+        "explanation": "but 連接語意轉折的子句。",
+        "ref": "g01-but",
+        "highlights": [
+          "but"
+        ],
+        "location": "S4.2"
+      },
+      {
+        "pattern": "couldn't stop",
+        "topic": "被動態與助動詞",
+        "explanation": "could not + 原形動詞表示過去無法做到。",
+        "ref": "g06-could",
+        "highlights": [
+          "couldn't"
+        ],
+        "location": "S4.2"
+      },
+      {
+        "pattern": "stop smiling",
+        "topic": "不定詞與動名詞",
+        "explanation": "stop + V-ing 表示停止做某事。",
+        "ref": "g02-stop-ving",
+        "highlights": [
+          "stop",
+          "smil[ing]"
+        ],
+        "location": "S4.2"
+      },
+      {
+        "pattern": "taught me that trying",
+        "topic": "連接詞",
+        "explanation": "that 引導名詞子句，作 taught 的受詞內容。",
+        "ref": "g01-that",
+        "highlights": [
+          "that"
+        ],
+        "location": "S4.3"
+      },
+      {
+        "pattern": "trying something new can be",
+        "topic": "不定詞與動名詞",
+        "explanation": "動名詞 trying 作子句主詞。",
+        "ref": "g02-subject",
+        "highlights": [
+          "try[ing]"
+        ],
+        "location": "S4.3"
+      },
+      {
+        "pattern": "can be a challenge",
+        "topic": "被動態與助動詞",
+        "explanation": "can + 原形動詞表示可能或能夠。",
+        "ref": "g06-can",
+        "highlights": [
+          "can"
+        ],
+        "location": "S4.3"
+      },
+      {
+        "pattern": "challenge, but with enough practice",
+        "topic": "連接詞",
+        "explanation": "but 連接語意轉折的子句。",
+        "ref": "g01-but",
+        "highlights": [
+          "but"
+        ],
+        "location": "S4.3"
+      },
+      {
+        "pattern": "can do things",
+        "topic": "被動態與助動詞",
+        "explanation": "can + 原形動詞表示能夠。",
+        "ref": "g06-can",
+        "highlights": [
+          "can"
+        ],
+        "location": "S4.3"
+      },
+      {
+        "pattern": "things that once seemed scary",
+        "topic": "關係代名詞",
+        "explanation": "關係代名詞 that 代替 things，在關係子句中當主詞。",
+        "ref": "g08-that",
+        "highlights": [
+          "that"
+        ],
+        "location": "S4.3"
+      },
+      {
+        "pattern": "Skiing in Hokkaido was",
+        "topic": "不定詞與動名詞",
+        "explanation": "動名詞 Skiing 當主詞。",
+        "ref": "g02-subject",
+        "highlights": [
+          "Ski[ing]"
+        ],
+        "location": "S4.4"
+      },
+      {
+        "pattern": "experience that I will always remember",
+        "topic": "關係代名詞",
+        "explanation": "關係代名詞 that 代替 experience，在關係子句中當受詞。",
+        "ref": "g08-that",
+        "highlights": [
+          "that"
+        ],
+        "location": "S4.4"
       }
     ],
     "questions": [

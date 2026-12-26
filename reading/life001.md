@@ -11,123 +11,215 @@
 - 旁白：Tony
 - 人物立繪：Tony=tony.png；媽媽=mom.png；滑雪教練=instructor.png
 
-> **場景 S1｜飛往北海道｜Flying to Hokkaido**
+> 場景 S1｜飛往北海道｜Flying to Hokkaido
 
-Last winter, my mom and I flew to Hokkaido, Japan, <u>to go **skiing**</u>.
+Last **winter**, my mom and I flew to Hokkaido, **Japan**, to **go** skiing.
 去年冬天，我和媽媽搭飛機去日本北海道滑雪。
 
-I was <u>so **excited** that I could hardly sleep</u> the night before our **flight**.
+I was so **excited** that I **could** **hardly** **sleep** the night before our **flight**.
 我興奮得在搭飛機的前一晚幾乎睡不著。
 
-On the airplane, I sat by the window and watched the clouds below us.
+On the **airplane**, I sat by the window and watched the clouds below us.
 在飛機上，我坐在窗邊，看著我們下方的雲朵。
 
-As we got closer to Hokkaido, I saw <u>mountains covered with snow</u>.
+As we got **closer to** Hokkaido, I **saw** mountains **covered** with snow.
 當我們逐漸接近北海道時，我看見了白雪覆蓋的山脈。
 
-**Tony** — “Wow, Mom! Everything looks like a winter wonderland!”
+**Tony** — “Wow, Mom! Everything **looks like** a **winter** wonderland!”
 「哇，媽媽！一切看起來就像冬日童話世界！」
 
-When we **arrived**, the **temperature** was <u>much lower than it was in Taiwan</u>, so I quickly put on my warm coat.
+When we **arrived**, the **temperature** was much **lower** **than** it was in **Taiwan**, so I **quickly** **put on** my **warm** coat.
 我們抵達時，氣溫比台灣低得多，所以我趕快穿上厚外套。
 
-> **場景 S2｜滑雪課的第一天｜My First Skiing Lesson**
+> 場景 S2｜滑雪課的第一天｜My First Skiing Lesson
 
 > 人物：Tony、滑雪教練、媽媽
 
-The next morning, we **rented** skis, boots, and **helmets** at the ski resort.
+The next morning, we **rented** skis, boots, and helmets at the ski resort.
 隔天早上，我們在滑雪場租了滑雪板、滑雪靴和安全帽。
 
-It was my first skiing **lesson**, and I felt a little **nervous** when I looked at the snowy **slope**.
+It was my **first** skiing **lesson**, and I **felt** a little **nervous** when I **looked at** the **snowy** slope.
 那是我的第一堂滑雪課，看著白雪覆蓋的坡道，我有點緊張。
 
-My ski **instructor** <u>told me to bend my knees and look ahead</u>.
+My ski instructor **told** me to bend my knees and look ahead.
 滑雪教練叫我彎曲膝蓋並看向前方。
 
-At first, I lost my **balance** and fell into the snow several times.
+**At first**, I **lost** my balance and **fell** **into** the snow **several times**.
 一開始，我失去平衡，好幾次跌進雪裡。
 
-**Tony** — “Mom, skiing is harder than I thought!”
+**Tony** — “Mom, skiing is **harder** **than** I **thought**!”
 「媽媽，滑雪比我想像的還要難！」
 
-**媽媽** — “Don't be afraid of making **mistakes**, Tony. Just get up and try again.”
+**媽媽** — “Don't be **afraid of** **making mistakes**, Tony. Just get up and try again.”
 「Tony，別怕犯錯。站起來再試一次就好。」
 
-> **場景 S3｜終於成功了｜I Finally Did It!**
+> 場景 S3｜終於成功了｜I Finally Did It!
 
 > 人物：Tony、媽媽
 
-I decided not to **give up**.
+I **decided** not to **give up**.
 我決定不要放棄。
 
-I listened to my instructor's **advice** and <u>**practiced** turning and stopping</u> slowly.
+I listened to my instructor's **advice** and **practiced** turning and stopping **slowly**.
 我聽從教練的建議，慢慢練習轉彎和停下來。
 
-<u>The more I practiced, the more confident I became</u>.
+The more I **practiced**, the more confident I **became**.
 我練習得越多，就越有信心。
 
-By the afternoon, I could **finally** ski down the beginner slope and stop without falling.
+By the afternoon, I **could** **finally** ski down the beginner slope and stop **without** **falling**.
 到了下午，我終於能夠從初學者坡道滑下來，而且停住時沒有摔倒。
 
-**Tony** — “Look at me, Mom! I did it!”
+**Tony** — “**Look at** me, Mom! I did it!”
 「媽媽，快看我！我成功了！」
 
-My mom smiled and took a picture of me.
+My mom **smiled** and **took** a picture of me.
 媽媽笑了，還幫我拍了一張照片。
 
 **媽媽** — “I'm so **proud** of you!”
 「我真為你感到驕傲！」
 
-> **場景 S4｜雪地裡的美好回憶｜Wonderful Memories in the Snow**
+> 場景 S4｜雪地裡的美好回憶｜Wonderful Memories in the Snow
 
-That evening, we had hot ramen at a small restaurant near our hotel.
+That evening, we had **hot** ramen at a small **restaurant** near our **hotel**.
 那天晚上，我們在飯店附近的一家小餐廳吃了熱騰騰的拉麵。
 
-My legs were tired, but I couldn't stop smiling.
+My **legs** were **tired**, but I **couldn't** stop **smiling**.
 我的雙腿很累，卻忍不住一直微笑。
 
-The trip taught me that trying something new can be a **challenge**, but with enough practice, I can do things that once seemed scary.
+The trip **taught** me that trying something new **can** be a **challenge**, but with **enough** practice, I **can** do things that once seemed scary.
 這趟旅行讓我明白，嘗試新事物可能是一項挑戰，但只要充分練習，我就能做到那些曾經看起來令人害怕的事。
 
-Skiing in Hokkaido was a wonderful **experience** that I will always remember.
+Skiing in Hokkaido was a wonderful **experience** that I will **always** **remember**.
 在北海道滑雪是一段我會永遠記得的美好經歷。
 
 ## 目標單字
 
-| 單字 | 音標 | 詞性 | 本文中文 | 單字庫出處 |
-|---|---|---|---|---|
-| skiing | [ˈskiɪŋ] | n. | 滑雪（運動） | 主題補充 |
-| excited | [ɪkˈsaɪtɪd] | adj. | 興奮的 | 家-進階文法 · U14 |
-| flight | [flaɪt] | n. | 航班、飛行航程 | 英-文法進階篇 · U11 |
-| arrive | [əˈraɪv] | v. | 到達 | 家-進階文法 · U12-14 |
-| temperature | ['tɛmprətʃɚ] | n. | 溫度 | 全民英檢-補充1 · U12 |
-| rent | [rɛnt] | v. | 租 | 家-GEPT · U9 |
-| helmet | [ˈhɛlmət] | n. | 安全帽 | 主題補充 |
-| lesson | [ˈlɛsən] | n. | 課程 | 家-GEPT · U3 |
-| nervous | [ˈnɝvəs] | adj. | 緊張的 | 家-進階文法 · U19 |
-| slope | [slop] | n. | 坡道 | 主題補充 |
-| instructor | [ɪnˈstrʌktɚ] | n. | 教練、指導員 | 主題補充 |
-| balance | [ˈbæləns] | n. | 平衡 | 主題補充 |
-| mistake | [mɪ'stek] | n. | 錯誤 | 英-全民英檢(上) · U1 |
-| give up | [gɪv ʌp] | ph. | 放棄 | 家-GEPT · U2 |
-| advice | [ədˈvaɪs] | n. | 建議 | 家-進階文法 · U15 |
-| practice | [ˈpræktɪs] | v. | 練習 | 家-GEPT · U7 |
-| finally | [ˈfaɪnəlɪ] | adv. | 終於 | 英-全民英檢(上) · U4 |
-| proud | [praʊd] | adj. | 自豪的 | 家-GEPT · U3 |
-| challenge | ['tʃælɪndʒ] | n. | 挑戰 | 私測單 · Test 2 |
-| experience | [ɪkˋspɪrɪəns] | n. | 經驗、經歷 | 英-文法進階篇 · U4 |
+| 單字 | 音標 | 詞性 | 本文中文 | 單字庫出處 | 本文詞形 |
+|---|---|---|---|---|---|
+| winter | [ˈwɪntɚ] | n. | 冬天 | 補充-2 · 日期 | winter |
+| Japan | [dʒəˈpæn] | n. | 日本 | 家-進階文法 · U15 | Japan |
+| go | [goʊ] | v. | 去 | 補充-1 · 動詞-2 | go |
+| excited | [ɪkˈsaɪtɪd] | adj. | 興奮的 | 家-進階文法 · U14 | excited |
+| could | [kʊd] | v. | 能夠 | 家-進階文法 · U15 | could／couldn't |
+| hardly | [ˈhɑrdlɪ] | adv. | 幾乎不 | 英-全民英檢(上) · U9 | hardly |
+| sleep | [slip] | v. | 睡覺 | 補充-1 · 動詞-1 | sleep |
+| flight | [flaɪt] | n. | 航程 | 英-文法進階篇 · U11 | flight |
+| airplane | [ˈɛrˌplen] | n. | 飛機 | 補充-1 · 交通工具 | airplane |
+| close | [klos] | adj. | 接近的 | 家-進階文法 · U17 | closer |
+| close to | [klos tu] | ph. | 接近 | 英-全民英檢(上) · U2 | closer to |
+| saw | [sɔ] | v. | 看見（過去式） | 補充-1 · 動詞-2 | saw |
+| cover | [ˋkʌvɚ] | v. | 覆蓋 | 英-文法進階篇 · U2 | covered |
+| look | [lʊk] | v. | 看起來 | 英-全民英檢(上) · U9 | looks |
+| like | [laɪk] | prep. | 像是 | 家-GEPT · U1 | like |
+| arrive | [əˈraɪv] | v. | 抵達 | 家-進階文法 · U12-14 | arrived |
+| temperature | ['tɛmprətʃɚ] | n. | 溫度 | 全民英檢-補充1 · U12 | temperature |
+| low | [lo] | adj. | 低的 | 家-進階文法 · U17 | lower |
+| than | [ðæn] | conj. | 比 | 家-進階文法 · U17 | than |
+| Taiwan | [ˈtaɪˈwɑn] | n. | 台灣 | 家-進階文法 · U15-1 | Taiwan |
+| quickly | [ˈkwɪklɪ] | adv. | 很快地 | 英-全民英檢(上) · U4 | quickly |
+| put on | [pʊt ɑn] | ph. | 穿上 | 英-文法進階篇 · U10 | put on |
+| warm | [wɔrm] | adj. | 溫暖的 | 補充-2 · 天氣 | warm |
+| first | [fɝst] | adj. | 第一的 | 家-GEPT · U3 | first |
+| lesson | [ˈlɛsən] | n. | 課程 | 家-GEPT · U3 | lesson |
+| rent | [rɛnt] | v. | 租 | 家-GEPT · U9 | rented |
+| felt | [fɛlt] | v. | 感覺（過去式） | 補充-1 · 動詞-2 | felt |
+| nervous | [ˈnɝvəs] | adj. | 緊張的 | 家-進階文法 · U19 | nervous |
+| look at | [lʊk æt] | v. phr. | 看著 | 家-進階文法 · U12 | looked at／look at |
+| snowy | ['snoɪ] | a. | 多雪的 | 長春藤U7-U10 · U10 | snowy |
+| told | [toʊld] | v. | 告訴（過去式） | 補充-1 · 動詞-2 | told |
+| at first | [æt fɝst] | ph. | 起初 | 全民英檢-補充1 · U10 | at first |
+| lost | [lɔst] | v. | 失去 | 長春藤U7-U10 · U7 | lost |
+| fell | [fɛl] | v. | 跌倒（過去式） | 補充-1 · 動詞-1 | fell |
+| into | [ˈɪntu] | prep. | 進入 | 家-GEPT · U4 | into |
+| several | [ˋsɛvərəl] | adj. | 數個 | 英-文法進階篇 · U5 | several |
+| time | [taɪm] | n. | 次數 | 英-文法進階篇 · U5 | times |
+| several times | [ˋsɛvərəl taɪmz] | ph. | 數次 | 英-文法進階篇 · U7 | several times |
+| hard | [hɑrd] | adj. | 困難的 | 家-進階文法 · U14 | harder |
+| thought | [θɔt] | v. | 想（過去式） | 補充-1 · 動詞-1 | thought |
+| afraid of | [əˈfred ʌv] | ph. | 害怕 | 英-全民英檢(上) · U2 | afraid of |
+| make mistakes | [mek məˋsteks] | ph. | 犯錯 | 英-文法進階篇 · U1 | making mistakes |
+| mistake | [mɪ'stek] | n. | 錯誤 | 英-全民英檢(上) · U1 | mistakes |
+| finally | [ˈfaɪnəlɪ] | adv. | 終於 | 英-全民英檢(上) · U4 | finally |
+| decide | [dɪˋsaɪd] | v. | 決定 | 英-文法進階篇 · U1 | decided |
+| give up | [gɪv ʌp] | ph. | 放棄 | 家-GEPT · U2 | give up |
+| advice | [ədˈvaɪs] | n. | 建議 | 家-進階文法 · U15 | advice |
+| practice | [ˈpræktɪs] | v. | 練習 | 家-GEPT · U7 | practiced |
+| slowly | [ˈslolɪ] | adv. | 慢慢地 | 英-全民英檢(上) · U9 | slowly |
+| became | [bɪˈkem] | v. | 變成（過去式） | 補充-1 · 動詞-1 | became |
+| without | [wɪˈðaʊt] | prep. | 沒有 | 家-GEPT · U6 | without |
+| fall | [fɔl] | v. | 跌倒 | 補充-1 · 動詞-1 | falling |
+| smile | [smaɪl] | v. | 微笑 | 英-全民英檢(上) · U10 | smiled／smiling |
+| took | [tʊk] | v. | 拍攝（本文義，單字庫例句亦為拍照） | 補充-1 · 動詞-2 | took |
+| proud | [praʊd] | adj. | 自豪的 | 家-GEPT · U3 | proud |
+| hot | [hɑt] | adj. | 熱的 | 補充-2 · 天氣 | hot |
+| restaurant | [ˈrɛstərənt] | n. | 餐廳 | 家-進階文法 · U15 | restaurant |
+| hotel | [hoˈtɛl] | n. | 飯店 | 英-全民英檢(上) · U2 | hotel |
+| leg | [lɛg] | n. | 腿 | 補充-1 · 身體部位 | legs |
+| tired | [taɪrd] | adj. | 疲累的 | 補充-2 · 情緒 | tired |
+| taught | [tɔt] | v. | 教導（過去式） | 補充-1 · 動詞-1 | taught |
+| can | [kæn] | v. | 能夠 | 家-進階文法 · U15 | can |
+| challenge | ['tʃælɪndʒ] | n./v. | 挑戰 | 私測單 · Test 2 | challenge |
+| enough | [ɪˈnʌf] | adj. | 足夠的 | 家-GEPT · U9 | enough |
+| experience | [ɪkˋspɪrɪəns] | n. | 經驗 | 英-文法進階篇 · U4 | experience |
+| always | [ˈɔlwez] | adv. | 總是 | 家-進階文法 · U13 | always |
+| remember | [rɪˈmɛmbɚ] | v. | 記得 | 家-GEPT · U6 | remember |
 
 ## 文法重點
 
-| 本文句型 | 文法分頁 | 解說 | 文法 ID | 淡藍色片段 |
-|---|---|---|---|---|
-| to go skiing | 分詞 | 不定詞表示目的，go + V-ing 表示去進行某項活動。 | g04-go-ving | go skiing |
-| so excited that I could hardly sleep | 連接詞 | so + 形容詞 + that 子句，表示「如此……以致於……」。 | g01-so-that | so／that |
-| mountains covered with snow | 分詞 | 名詞後接過去分詞片語，表示「被白雪覆蓋的山脈」。 | g04-noun-pp | covered |
-| much lower than it was in Taiwan | 比較級與最高級 | much 加在比較級前，加強程度，表示「比台灣低得多」。 | g03-much-comparative | much lower |
-| told me to bend my knees and look ahead | 不定詞與動名詞 | tell + 人 + to V，表示叫某人做某事，and 連接相同形式的動詞。 | g02-ask-tell-want-to-v | told／to bend／look |
-| practiced turning and stopping | 不定詞與動名詞 | practice 後面接動名詞 V-ing。 | g02-finish-practice | practiced turning／stopping |
-| The more I practiced, the more confident I became. | 比較級與最高級 | The + 比較級，the + 比較級，表示「越……就越……」。 | g03-the-comparative-the-comparative | The more／the more confident |
+| 本文句型 | 文法分頁 | 解說 | 文法 ID | 淡藍色片段 | 位置 |
+|---|---|---|---|---|---|
+| my mom and I | 連接詞 | and 連接並列的主詞。 | g01-and | and | S1.1 |
+| Last winter, my mom and I flew | 現在完成式 | 有明確的過去時間，因此使用過去式 flew。 | g05-past-time | flew | S1.1 |
+| go skiing | 分詞 | go + V-ing 表示去進行某項活動。 | g04-go-ving | go／ski[ing] | S1.1 |
+| so excited that I could hardly sleep | 連接詞 | so + 形容詞 + that 子句，表示如此……以致於……。 | g01-so-that | so／that | S1.2 |
+| could hardly sleep | 被動態與助動詞 | could + 原形動詞，表示過去的能力。 | g06-could | could | S1.2 |
+| was so excited that I could hardly sleep the night before our flight | 現在完成式 | 明確的過去時間搭配過去式。 | g05-past-time | was | S1.2 |
+| sat by the window and watched | 連接詞 | and 連接兩個並列的過去式動作。 | g01-and | and | S1.3 |
+| got closer | 特殊的動詞 | get + 形容詞表示變得。 | g09-become-get-turn | got | S1.4 |
+| closer | 比較級與最高級 | 形容詞 close 字尾是 e，加 r 成為比較級。 | g03-e-r-st | close[r] | S1.4 |
+| mountains covered with snow | 分詞 | 名詞後接過去分詞片語，表示被白雪覆蓋的山脈。 | g04-noun-pp | cover[ed] | S1.4 |
+| looks like a winter wonderland | 特殊的動詞 | look like + 名詞表示看起來像。 | g09-look-like | looks like | S1.5 |
+| When we arrived | 連接詞 | when 引導時間副詞子句。 | g01-when | When | S1.6 |
+| much lower | 比較級與最高級 | much 修飾比較級，加強程度。 | g03-much-comparative | much／low[er] | S1.6 |
+| lower | 比較級與最高級 | low 加 er 形成比較級。 | g03-er-est | low[er] | S1.6 |
+| lower than it was in Taiwan | 比較級與最高級 | 比較級 + than 表示比……更……。 | g03-comparative-than | low[er]／than | S1.6 |
+| so I quickly put on | 連接詞 | so 引導結果，表示所以。 | g01-so | so | S1.6 |
+| The next morning, we rented | 現在完成式 | 明確的過去時間搭配過去式。 | g05-past-time | rent[ed] | S2.1 |
+| boots, and helmets | 連接詞 | and 連接並列名詞。 | g01-and | and | S2.1 |
+| lesson, and I felt | 連接詞 | and 連接兩個並列的子句。 | g01-and | and | S2.2 |
+| felt a little nervous | 特殊的動詞 | feel + 形容詞表示感覺如何。 | g09-feel-adj | felt | S2.2 |
+| when I looked at | 連接詞 | when 引導時間副詞子句。 | g01-when | when | S2.2 |
+| told me to bend my knees and look ahead | 不定詞與動名詞 | tell + 人 + to V，表示叫某人做某事。 | g02-ask-tell-want-to-v | told／to | S2.3 |
+| bend my knees and look ahead | 連接詞 | and 連接受同一個 to 支配的兩個原形動詞。 | g01-and | and | S2.3 |
+| lost my balance and fell | 連接詞 | and 連接兩個過去式動作。 | g01-and | and | S2.4 |
+| skiing is | 不定詞與動名詞 | 動名詞 skiing 當主詞。 | g02-subject | ski[ing] | S2.5 |
+| harder | 比較級與最高級 | hard 加 er 形成比較級。 | g03-er-est | hard[er] | S2.5 |
+| harder than I thought | 比較級與最高級 | 比較級 + than 表示比……更……。 | g03-comparative-than | hard[er]／than | S2.5 |
+| of making mistakes | 不定詞與動名詞 | 介系詞 of 後接動名詞。 | g02-prep-ving | of／mak[ing] | S2.6 |
+| get up and try again | 連接詞 | and 連接兩個並列動作。 | g01-and | and | S2.6 |
+| decided not to give up | 不定詞與動名詞 | decide + (not) to V 表示決定（不）做某事。 | g02-plan-hope-decide | decided／not to | S3.1 |
+| advice and practiced | 連接詞 | and 連接 listened 和 practiced 兩個過去式動作。 | g01-and | and | S3.2 |
+| practiced turning and stopping | 不定詞與動名詞 | practice 後接動名詞 V-ing。 | g02-finish-practice | practiced／turn[ing]／stopp[ing] | S3.2 |
+| turning and stopping | 連接詞 | and 連接兩個並列動名詞。 | g01-and | and | S3.2 |
+| The more I practiced, the more confident I became | 比較級與最高級 | The + 比較級，the + 比較級表示越……就越……。 | g03-the-comparative-the-comparative | The more／the more | S3.3 |
+| more confident | 比較級與最高級 | 較長的形容詞前加 more 形成比較級。 | g03-more-most | more | S3.3 |
+| more confident I became | 特殊的動詞 | become + 形容詞表示變得，本文因比較級句型而將 more confident 提前。 | g09-become-get-turn | became | S3.3 |
+| could finally ski | 被動態與助動詞 | could + 原形動詞表示過去能夠。 | g06-could | could | S3.4 |
+| slope and stop | 連接詞 | and 連接受 could 支配的兩個原形動詞。 | g01-and | and | S3.4 |
+| without falling | 不定詞與動名詞 | 介系詞 without 後接動名詞。 | g02-prep-ving | without／fall[ing] | S3.4 |
+| smiled and took | 連接詞 | and 連接兩個並列過去式動作。 | g01-and | and | S3.6 |
+| That evening, we had | 現在完成式 | 明確的過去時間搭配過去式。 | g05-past-time | had | S4.1 |
+| tired, but I couldn't | 連接詞 | but 連接語意轉折的子句。 | g01-but | but | S4.2 |
+| couldn't stop | 被動態與助動詞 | could not + 原形動詞表示過去無法做到。 | g06-could | couldn't | S4.2 |
+| stop smiling | 不定詞與動名詞 | stop + V-ing 表示停止做某事。 | g02-stop-ving | stop／smil[ing] | S4.2 |
+| taught me that trying | 連接詞 | that 引導名詞子句，作 taught 的受詞內容。 | g01-that | that | S4.3 |
+| trying something new can be | 不定詞與動名詞 | 動名詞 trying 作子句主詞。 | g02-subject | try[ing] | S4.3 |
+| can be a challenge | 被動態與助動詞 | can + 原形動詞表示可能或能夠。 | g06-can | can | S4.3 |
+| challenge, but with enough practice | 連接詞 | but 連接語意轉折的子句。 | g01-but | but | S4.3 |
+| can do things | 被動態與助動詞 | can + 原形動詞表示能夠。 | g06-can | can | S4.3 |
+| things that once seemed scary | 關係代名詞 | 關係代名詞 that 代替 things，在關係子句中當主詞。 | g08-that | that | S4.3 |
+| Skiing in Hokkaido was | 不定詞與動名詞 | 動名詞 Skiing 當主詞。 | g02-subject | Ski[ing] | S4.4 |
+| experience that I will always remember | 關係代名詞 | 關係代名詞 that 代替 experience，在關係子句中當受詞。 | g08-that | that | S4.4 |
 
 ## 閱讀測驗
 

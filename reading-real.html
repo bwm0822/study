@@ -69,15 +69,17 @@
         .sentence.speaking { background: #3c3f61; }
         .text-token { display: inline; padding: 0; border: 0; border-radius: 3px; background: transparent; color: inherit; font: inherit; text-align: inherit; cursor: pointer; }
         .text-token:hover { background: #5c5172; }
-        .dictionary-mark { color: #fff; }
-        .vocab-mark { color: #fff; font-weight: 750; }
-        .grammar-mark { color: var(--blue); text-decoration: none; font-weight: normal; }
+        .text-token.vocab-mark, .full-article button.reading-word.vocab-mark { color: #fff; font-weight: 750; }
+        .grammar-mark { color: var(--blue); text-decoration: none; font-weight: inherit; }
+        .text-token.reading-word.speaking, .full-article button.reading-word.speaking { color: #191919; }
+        .reading-word.speaking .grammar-mark { color: inherit; }
         .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; }
         .reader-controls { display: flex; align-items: center; justify-content: safe center; gap: 8px; padding: 4px; overflow-x: auto; white-space: nowrap; }
         .reader[data-mode="line"] .reader-controls { margin-top: 8px; }
         .reader:not([data-mode="line"]) .reader-controls { margin-bottom: 8px; }
         .reader:not([data-mode="line"]) [data-line-control], .reader:not([data-mode="quiz"]) [data-quiz-control] { display: none; }
         .reader[data-mode="quiz"] .reader-controls > :not([data-quiz-control]) { display: none; }
+        .reader[data-mode="stats"] .reader-controls { display: none; }
         .reader-controls > * { flex: 0 0 auto; }
         .reader-controls label { display: inline-flex; gap: 4px; align-items: center; color: var(--muted); }
         .reader-controls input { accent-color: var(--gold); }
@@ -123,7 +125,18 @@
         .windowed-reader .reader > :not(#readerPanes) { flex: none; }
         .reader-panes { flex: 1; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr); }
         .reader-panes > * { min-height: 0; min-width: 0; }
-        #fullReader, .quiz-scroll { overflow-y: auto; overscroll-behavior: contain; }
+        #fullReader, #statsArea, .quiz-scroll { overflow-y: auto; overscroll-behavior: contain; }
+        .statistics h2 { font-size: 20px; color: var(--gold); margin: 0 0 10px; }
+        .statistics section + section { margin-top: 24px; }
+        .statistics-list { margin: 0; }
+        .stat-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 62%); align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+        .stat-row dt { min-width: 0; overflow-wrap: anywhere; }
+        .stat-row dd { display: grid; grid-template-columns: minmax(0, 1fr) 10ch; align-items: center; gap: 6px; margin: 0; color: var(--blue); white-space: nowrap; font-variant-numeric: tabular-nums; }
+        .stat-row .progress-meter { font-size: .85em; }
+        .stat-row .progress-meter progress { height: 24px; }
+        .stat-ratio { text-align: right; }
+        .stat-total { font-weight: 750; color: var(--gold); }
+        .stat-total dd { color: var(--gold); }
         .reader-panes .quiz-section { margin: 0; display: flex; flex-direction: column; gap: 6px; }
         .quiz-scroll { flex: 1; min-height: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
         .quiz-scroll .question-card { margin: 0; padding: clamp(10px, 2vw, 18px); border: 0; }
@@ -195,11 +208,11 @@
         .achievement-stats { display: grid; grid-template-columns: max-content minmax(0, 50%); align-items: center; gap: 12px 16px; margin: 0 0 18px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
         .achievement-stats dt { color: var(--muted); }
         .achievement-stats dd { margin: 0; font-weight: 700; color: var(--gold); }
-        .achievement-meter { display: grid; align-items: center; text-align: center; color: var(--ink); }
-        .achievement-meter > * { grid-area: 1 / 1; }
-        .achievement-meter progress { height: 32px; margin: 0; border: 1px solid var(--line); border-radius: 8px; }
-        .achievement-meter progress::-webkit-progress-value { background: #8b672c; }
-        .achievement-meter progress::-moz-progress-bar { background: #8b672c; }
+        .progress-meter { display: grid; align-items: center; text-align: center; color: var(--ink); }
+        .progress-meter > * { grid-area: 1 / 1; }
+        .progress-meter progress { height: 32px; margin: 0; border: 1px solid var(--line); border-radius: 8px; }
+        .progress-meter progress::-webkit-progress-value { background: #8b672c; }
+        .progress-meter progress::-moz-progress-bar { background: #8b672c; }
         .achievement-articles { display: grid; align-content: start; gap: 8px; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 5px; }
         .achievement-article { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; width: 100%; text-align: left; }
         .difficulty-badge { display: inline-block; padding: 2px 8px; border-radius: 4px; background: #414174; color: #fff; font-size: .85em; font-weight: 700; white-space: nowrap; }
@@ -220,7 +233,8 @@
             .reader-controls button, .reader-controls select { padding: 6px; }
             .reader-controls input { margin: 0; }
             .reader-controls label { gap: 2px; }
-            .reader-top button { padding-inline: 8px; }
+            .reader-top, .reader-modes { gap: 4px; }
+            .reader-top button { padding-inline: 6px; }
         }
         @media (max-width: 360px) {
             .reader-controls { gap: 3px; padding-inline: 1px; font-size: 11px; }
@@ -256,7 +270,7 @@
             <div class="shelves"><section class="shelf"><h1>生活</h1><div class="cards" id="lifeCards" tabindex="0" role="region" aria-label="生活文章"><p class="empty">載入中…</p></div></section><section class="shelf knowledge"><h1>知識</h1><div class="cards" id="knowledgeCards" tabindex="0" role="region" aria-label="知識文章"><p class="empty">載入中…</p></div></section></div>
         </section>
         <section class="reader" id="reader" hidden>
-            <div class="reader-top"><button data-library>← 返回</button><div class="reader-modes" role="group" aria-label="閱讀模式"><button type="button" data-reader-mode="line" aria-pressed="true">逐句</button><button type="button" data-reader-mode="full" aria-pressed="false">全文</button><button type="button" data-reader-mode="quiz" aria-pressed="false">測驗</button></div></div>
+            <div class="reader-top"><button data-library>← 返回</button><div class="reader-modes" role="group" aria-label="閱讀模式"><button type="button" data-reader-mode="line" aria-pressed="true">逐句</button><button type="button" data-reader-mode="full" aria-pressed="false">全文</button><button type="button" data-reader-mode="quiz" aria-pressed="false">測驗</button><button type="button" data-reader-mode="stats" aria-pressed="false">統計</button></div></div>
             <div id="lifeReader"><div class="stage"><img class="stage-bg" id="sceneImage" alt=""><div class="scene-name" id="sceneName"></div><div id="actors" class="actors"></div></div>
                 <div class="dialogue"><p id="speaker" class="speaker"></p><div id="englishSentence" class="sentence" tabindex="0" aria-label="朗讀本句"></div><div id="chineseSentence" class="translation" hidden></div></div>
             </div>
@@ -273,6 +287,7 @@
                         <div id="quizContent"></div><div id="quizSummary" class="panel quiz-summary" aria-live="polite" hidden></div>
                     </div>
                 </section>
+                <div id="statsArea" class="knowledge-body statistics" tabindex="0" role="region" aria-label="文章統計" hidden></div>
             </div>
             <p id="statusNote" class="status-note" aria-live="polite"></p>
         </section>
@@ -298,10 +313,9 @@
     let catalogue = [], grammarData = [], dictionary = [], article, lines = [], record, cursor = 0;
     let fullPassages = [], fullCursor = 0, fullOffset = 0;
     const dictionaryIndex = new Map();
-    const grammarActions = new WeakMap();
     const translationLinks = new WeakMap();
     let fullWordMenuAnchor = null;
-    let dictionaryReady, grammarReady;
+    let dictionaryReady, grammarReady, dictionaryLoaded = false, grammarLoaded = false;
     let playing = false, speechToken = 0, utterance = null, speechElement = null, clearSpeechHighlight = null;
     let readerMode = 'line', quizSession = null;
 
@@ -410,6 +424,7 @@
         $('readerPanes').hidden = lineMode;
         $('fullReader').hidden = mode !== 'full';
         $('quizArea').hidden = mode !== 'quiz';
+        $('statsArea').hidden = mode !== 'stats';
         renderReaderText();
         if (mode === 'quiz' && !quizSession) startQuiz(quizIndex);
     }
@@ -421,16 +436,17 @@
             const scrollTop = fullReader.scrollTop;
             renderTextArticle(fullReader, true);
             fullReader.scrollTop = scrollTop;
-        }
+        } else if (readerMode === 'stats') renderStatistics();
     }
     function plain(text) { return text.replace(/<\/?u>|\*\*/g, ''); }
     function normalized(text) { return plain(text).toLowerCase().replace(/[^a-z0-9\s]/g, '').trim(); }
-    const irregularVerbs = { flew: 'fly', saw: 'see', seen: 'see', went: 'go', gone: 'go', took: 'take', had: 'have', got: 'get', fell: 'fall', felt: 'feel', told: 'tell', thought: 'think', taught: 'teach', became: 'become', did: 'do', was: 'be', were: 'be', am: 'be', is: 'be', are: 'be', could: 'can', made: 'make', left: 'leave', slept: 'sleep', lost: 'lose' };
+    const irregularVerbs = { flew: 'fly', saw: 'see', seen: 'see', went: 'go', gone: 'go', took: 'take', had: 'have', has: 'have', got: 'get', fell: 'fall', felt: 'feel', told: 'tell', thought: 'think', taught: 'teach', became: 'become', did: 'do', does: 'do', was: 'be', were: 'be', am: 'be', is: 'be', are: 'be', been: 'be', could: 'can', made: 'make', left: 'leave', slept: 'sleep', lost: 'lose' };
     function wordForms(text) {
         const base = normalized(text);
         const forms = [base];
         if (Object.hasOwn(irregularVerbs, base)) forms.push(irregularVerbs[base]);
         if (base.endsWith('ies')) forms.push(base.slice(0, -3) + 'y');
+        if (base.endsWith('ied')) forms.push(base.slice(0, -3) + 'y');
         if (base.endsWith('s')) forms.push(base.slice(0, -1));
         if (base.endsWith('es')) forms.push(base.slice(0, -2));
         for (const suffix of ['ed', 'ing']) if (base.endsWith(suffix)) {
@@ -439,6 +455,121 @@
             if (/(.)\1$/.test(stem)) forms.push(stem.slice(0, -1));
         }
         return [...new Set(forms.filter(Boolean))];
+    }
+    function vocabularyStatistics(item) {
+        const sources = new Map();
+        const entriesByKey = new Map();
+        let maxTerms = 1;
+        for (const entry of dictionary) {
+            const key = normalized(entry.單字).replace(/\s+/g, ' ');
+            if (!key || !entry.sheet) continue;
+            if (!sources.has(entry.sheet)) sources.set(entry.sheet, { total: new Set(), matched: new Set() });
+            sources.get(entry.sheet).total.add(key);
+            if (!entriesByKey.has(key)) entriesByKey.set(key, []);
+            entriesByKey.get(key).push(entry);
+            maxTerms = Math.max(maxTerms, key.split(' ').length);
+        }
+        const bodyLines = item.scenes.flatMap(scene => scene.lines);
+        const annotated = bodyLines.every(line => Array.isArray(line.marks));
+        if (annotated) {
+            const parts = part => (part || '').toLowerCase().split(/[\s./]+/).map(value => value === 'a' ? 'adj' : value === 'aux' ? 'v' : value);
+            const vocabularyIndices = new Set(bodyLines.flatMap(line => line.marks.filter(mark => mark.vocabulary !== undefined).map(mark => mark.vocabulary)));
+            for (const index of vocabularyIndices) {
+                const word = item.vocabulary[index];
+                const forms = wordForms(word.word);
+                const sourceEntry = entriesByKey.get(forms[0])?.find(entry => `${entry.sheet} · ${entry.tag}` === word.source);
+                const matchedSheets = new Set();
+                for (const key of forms) {
+                    for (const entry of entriesByKey.get(key) || []) {
+                        if (entry.sheet === '自訂' || matchedSheets.has(entry.sheet)) continue;
+                        const samePart = parts(word.part).some(part => part && parts(entry.詞性).includes(part));
+                        if (!key.includes(' ') && !samePart && entry.中文 !== sourceEntry?.中文) continue;
+                        sources.get(entry.sheet).matched.add(key);
+                        matchedSheets.add(entry.sheet);
+                    }
+                }
+            }
+        }
+        const texts = bodyLines.map(line => line.en);
+        const runs = texts.filter(Boolean).flatMap(text => plain(text).split(/[^A-Za-z'’\-\s]+/).map(run => (run.match(/[A-Za-z]+(?:['’\-][A-Za-z]+)*/g) || []).map(normalized)).filter(run => run.length));
+        for (const terms of runs) {
+            for (let start = 0; start < terms.length; start++) {
+                for (let length = 1; length <= Math.min(maxTerms, terms.length - start); length++) {
+                    const phrase = terms.slice(start, start + length);
+                    const exact = phrase.join(' ');
+                    const firstForms = wordForms(phrase[0]);
+                    const lastForms = wordForms(phrase.at(-1));
+                    const variants = length === 1 ? [...firstForms.slice(1), exact] : [...new Set([exact, ...firstForms.flatMap(first => lastForms.map(last => [first, ...phrase.slice(1, -1), last].join(' ')))])];
+                    const matches = new Map();
+                    for (const key of variants) for (const entry of entriesByKey.get(key) || []) {
+                        if (annotated && entry.sheet !== '自訂') continue;
+                        if (matches.has(entry.sheet)) continue;
+                        if (length === 1 && key !== exact) {
+                            const verbForm = /(?:ed|ing)$/.test(exact) || Object.hasOwn(irregularVerbs, exact);
+                            const part = entry.詞性 || '';
+                            if (verbForm ? !/(?:^|[\s/])v\.|aux\./i.test(part) : !/(?:^|[\s/])(?:n|v)\./i.test(part)) continue;
+                        }
+                        matches.set(entry.sheet, key);
+                    }
+                    for (const [sheet, key] of matches) sources.get(sheet).matched.add(key);
+                }
+            }
+        }
+        return [...sources].map(([name, counts]) => ({ name, matched: counts.matched.size, total: counts.total.size }));
+    }
+    function grammarStatistics(item) {
+        const bodyLines = item.scenes.flatMap(scene => scene.lines);
+        const articleRefs = new Set(bodyLines.every(line => Array.isArray(line.marks))
+            ? bodyLines.flatMap(line => line.marks.filter(mark => mark.grammar !== undefined).map(mark => item.grammar[mark.grammar].ref))
+            : item.grammar.map(grammar => grammar.ref));
+        return grammarData.map(unit => {
+            const refs = new Set(unit.sections.flatMap(section => (section.blocks || []).map(block => block.id)).filter(Boolean));
+            return { name: unit.tag, matched: [...refs].filter(ref => articleRefs.has(ref)).length, total: refs.size };
+        });
+    }
+    function progressMeter(value, max, text, label) {
+        const meter = element('div', undefined, 'progress-meter');
+        const progress = element('progress');
+        progress.max = max || 1; progress.value = value;
+        progress.setAttribute('aria-label', label);
+        const caption = element('span', text);
+        caption.setAttribute('aria-hidden', 'true');
+        meter.append(progress, caption);
+        return meter;
+    }
+    function statisticsRow(name, matched, total, isTotal = false) {
+        const percent = total ? Number((matched / total * 100).toFixed(2)) : 0;
+        const row = element('div', undefined, isTotal ? 'stat-row stat-total' : 'stat-row');
+        const value = element('dd');
+        value.append(progressMeter(matched, total, `${percent}%`, `${name}佔比`), element('span', `${matched}/${total}`, 'stat-ratio'));
+        row.append(element('dt', name), value);
+        return row;
+    }
+    function coverageSection(title, data, unavailable) {
+        const section = element('section');
+        section.append(element('h2', title));
+        if (!data) { section.append(element('p', unavailable, 'detail-note')); return section; }
+        const list = element('dl', undefined, 'statistics-list');
+        for (const { name, matched, total } of data) {
+            list.append(statisticsRow(name, matched, total));
+        }
+        const matchedTotal = data.reduce((sum, category) => sum + category.matched, 0);
+        const total = data.reduce((sum, category) => sum + category.total, 0);
+        list.append(statisticsRow('總計', matchedTotal, total, true));
+        section.append(list);
+        return section;
+    }
+    async function renderStatistics() {
+        const item = article;
+        const area = $('statsArea');
+        area.replaceChildren(element('p', '載入統計中…', 'detail-note'));
+        await Promise.all([dictionaryReady, grammarReady]);
+        if (article !== item || readerMode !== 'stats' || $('reader').hidden) return;
+        const vocabulary = dictionaryLoaded ? vocabularyStatistics(item) : null;
+        area.replaceChildren(
+            coverageSection('單字佔比', vocabulary, '目前無法載入單字庫。'),
+            coverageSection('文法佔比', grammarLoaded ? grammarStatistics(item) : null, '目前無法載入文法資料。')
+        );
     }
     function findWord(text) {
         const forms = wordForms(text);
@@ -463,9 +594,6 @@
             const entries = dictionaryIndex.get(key) || [];
             entries.push(word);
             dictionaryIndex.set(key, entries);
-        }
-        for (const token of document.querySelectorAll('.sentence .text-token:not(.grammar-mark)')) {
-            token.classList.toggle('dictionary-mark', Boolean(storage.showMarks && findDictionaryEntry(token.textContent)));
         }
     }
     function addReadingCustomWord(word, surface) {
@@ -571,84 +699,91 @@
         }
         render(); return marker;
     }
-    function wordToken(text, word, marked = false, full = false) {
-        const known = storage.showMarks && findDictionaryEntry(text);
-        const className = `text-token${marked ? ' vocab-mark' : ''}${known ? ' dictionary-mark' : ''}`;
-        if (full) return element('span', text, className);
-        return button(text, async event => {
-            event.stopPropagation(); pause();
-            if (dictionaryReady) await dictionaryReady;
-            showWord(word ? enrichWord(word) : lookupWord(text), text);
-        }, className);
+    function grammarLabel(grammar) {
+        return grammarEntry(grammar.ref)?.group.blocks.find(block => block.type === 'subheading')?.text || grammar.pattern;
     }
-    function appendPlainWords(parent, text, full) {
-        for (const part of text.split(/([A-Za-z]+(?:['’\-][A-Za-z]+)*)/)) {
-            if (!part) continue;
-            parent.append(/^[A-Za-z]/.test(part) ? wordToken(part, undefined, false, full) : document.createTextNode(part));
-        }
-    }
-    function renderMarkedText(parent, markup, grammar, full) {
-        const text = plain(markup), vocabulary = [], grammarRanges = [];
+    function legacyMarks(markup) {
+        const marks = [];
         let offset = 0;
-        for (const [index, part] of markup.split('**').entries()) {
-            if (index % 2 && storage.showMarks) {
-                const word = findWord(part);
-                if (word) vocabulary.push({ start: offset, end: offset + part.length, word });
+        for (const part of markup.split(/(<u>[\s\S]*?<\/u>)/)) {
+            const content = part.replace(/<\/?u>/g, '');
+            let position = offset;
+            for (const [index, fragment] of content.split('**').entries()) {
+                const word = index % 2 ? findWord(fragment) : undefined;
+                if (word) marks.push({ start: position, end: position + fragment.length, vocabulary: article.vocabulary.indexOf(word) });
+                position += fragment.length;
             }
-            offset += part.length;
-        }
-        offset = 0;
-        for (const highlight of storage.showMarks ? grammar?.highlights || [] : []) {
-            const start = text.toLowerCase().indexOf(highlight.toLowerCase(), offset);
-            if (start === -1) continue;
-            grammarRanges.push({ start, end: start + highlight.length });
-            offset = start + highlight.length;
-        }
-        function appendSection(start, end) {
-            let position = start;
-            for (const range of vocabulary) {
-                const left = Math.max(start, range.start), right = Math.min(end, range.end);
-                if (left >= right) continue;
-                appendPlainWords(parent, text.slice(position, left), full);
-                parent.append(wordToken(text.slice(left, right), range.word, true, full));
-                position = right;
+            const text = plain(content);
+            if (part.startsWith('<u>')) {
+                const index = article.grammar.findIndex(item => normalized(item.pattern) === normalized(text));
+                let position = 0;
+                for (const highlight of article.grammar[index]?.highlights || []) {
+                    const start = text.toLowerCase().indexOf(highlight.toLowerCase(), position);
+                    if (start < 0) continue;
+                    marks.push({ start: offset + start, end: offset + start + highlight.length, grammar: index });
+                    position = start + highlight.length;
+                }
             }
-            appendPlainWords(parent, text.slice(position, end), full);
+            offset += text.length;
         }
-        offset = 0;
-        for (const range of grammarRanges) {
-            appendSection(offset, range.start);
-            const related = vocabulary.filter(word => word.start < range.end && word.end > range.start).map(item => item.word);
-            const label = text.slice(range.start, range.end);
-            const openGrammar = () => showGrammar(grammar, related);
-            const target = full ? element('span', label, 'text-token grammar-mark') : button(label, event => { event.stopPropagation(); openGrammar(); }, 'text-token grammar-mark');
-            if (full) grammarActions.set(target, openGrammar);
-            else target.setAttribute('aria-label', `文法：${target.textContent}`);
-            parent.append(target); offset = range.end;
-        }
-        appendSection(offset, text.length);
+        return marks;
     }
-    function fillSentence(container, text, fullPosition) {
-        container.replaceChildren();
-        const full = fullPosition !== undefined;
-        for (const part of text.split(/(<u>[\s\S]*?<\/u>)/)) {
-            if (!part.startsWith('<u>')) { renderMarkedText(container, part, undefined, full); continue; }
-            const content = part.slice(3, -4);
-            const grammar = article.grammar.find(item => normalized(item.pattern) === normalized(content));
-            renderMarkedText(container, content, grammar, full);
+    async function openReadingDetails(text, vocabulary, grammar) {
+        pause();
+        await Promise.all([dictionaryReady, grammarReady]);
+        if (grammar.length === 1) {
+            showGrammar(grammar[0], vocabulary.map(item => item.word));
+            return;
         }
-        markReadingWords(container);
-        if (full) {
-            for (const word of container.querySelectorAll('.reading-word')) {
-                const openGrammar = grammarActions.get(word.closest('.grammar-mark'));
-                const control = button(word.textContent, event => { event.stopPropagation(); showFullWordMenu(control, fullPosition, openGrammar); }, 'reading-word');
-                control.dataset.start = word.dataset.start;
-                control.dataset.end = word.dataset.end;
+        if (!grammar.length && vocabulary.length <= 1) {
+            const item = vocabulary[0];
+            showWord(item ? item.word : lookupWord(text), item?.surface || text);
+            return;
+        }
+        const choices = element('div', undefined, 'controls');
+        for (const entry of grammar) choices.append(button(`文法：${grammarLabel(entry)}`, () => showGrammar(entry, vocabulary.map(item => item.word))));
+        for (const item of vocabulary) choices.append(button(`單字：${item.word.word}`, () => showWord(item.word, item.surface)));
+        modal('學習標記', choices);
+    }
+    function fillSentence(container, markup, marks, fullPosition) {
+        container.replaceChildren();
+        const text = plain(markup);
+        const annotations = marks || legacyMarks(markup);
+        const full = fullPosition !== undefined;
+        let position = 0;
+        for (const match of text.matchAll(/[A-Za-z0-9]+(?:['’\-][A-Za-z0-9]+)*/g)) {
+            const start = match.index, end = start + match[0].length;
+            container.append(document.createTextNode(text.slice(position, start)));
+            const ranges = annotations.filter(range => range.start < end && range.end > start);
+            const vocabulary = ranges.filter(range => range.vocabulary !== undefined).map(range => ({
+                word: article.vocabulary[range.vocabulary], surface: text.slice(range.start, range.end)
+            }));
+            const grammarRanges = storage.showMarks ? ranges.filter(range => range.grammar !== undefined) : [];
+            const grammar = [...new Set(grammarRanges.map(range => article.grammar[range.grammar]))];
+            const marked = storage.showMarks && vocabulary.length > 0;
+            const control = button('', event => {
+                event.stopPropagation();
+                if (full) showFullWordMenu(control, fullPosition, vocabulary, grammar);
+                else openReadingDetails(match[0], vocabulary, grammar);
+            }, `text-token reading-word${marked ? ' vocab-mark' : ''}`);
+            control.dataset.start = start; control.dataset.end = end;
+            const boundaries = [...new Set([start, end, ...grammarRanges.flatMap(range => [
+                Math.max(start, range.start), Math.min(end, range.end)
+            ])])].sort((a, b) => a - b);
+            for (let index = 0; index < boundaries.length - 1; index++) {
+                const left = boundaries[index], right = boundaries[index + 1];
+                const label = text.slice(left, right);
+                control.append(grammarRanges.some(range => range.start < right && range.end > left)
+                    ? element('span', label, 'grammar-mark') : document.createTextNode(label));
+            }
+            if (full) {
                 control.setAttribute('aria-controls', 'fullWordMenu');
                 control.setAttribute('aria-expanded', 'false');
-                word.replaceWith(control);
             }
+            container.append(control);
+            position = end;
         }
+        container.append(document.createTextNode(text.slice(position)));
     }
     function closeFullWordMenu(restoreFocus = false) {
         const menu = $('fullWordMenu');
@@ -661,17 +796,21 @@
         fullWordMenuAnchor = null;
         menu.replaceChildren();
     }
-    function showFullWordMenu(word, position, openGrammar) {
+    function showFullWordMenu(word, position, vocabulary, grammar) {
         pause(); closeFullWordMenu();
         fullWordMenuAnchor = word;
         word.setAttribute('aria-expanded', 'true');
         const menu = $('fullWordMenu'), text = word.textContent;
         const action = (label, callback) => button(label, () => { closeFullWordMenu(true); callback(); });
-        menu.append(
-            action('翻譯', async () => {
+        const translations = vocabulary.length ? vocabulary : [{ surface: text }];
+        for (const item of translations) {
+            const label = translations.length > 1 ? `翻譯：${item.word.word}` : '翻譯';
+            menu.append(action(label, async () => {
                 if (dictionaryReady) await dictionaryReady;
-                if (readerMode === 'full' && word.isConnected && !$('reader').hidden) showWord(lookupWord(text), text);
-            }),
+                if (readerMode === 'full' && word.isConnected && !$('reader').hidden) showWord(item.word || lookupWord(text), item.surface);
+            }));
+        }
+        menu.append(
             action('發音', () => speakText(text, fullPassages[position]?.speaker, word)),
             action('播放', () => {
                 fullCursor = position; fullOffset = Number(word.dataset.start);
@@ -679,7 +818,10 @@
                 speakFullArticle();
             })
         );
-        if (openGrammar) menu.append(action('文法', openGrammar));
+        for (const entry of grammar) {
+            const label = grammar.length > 1 ? `文法：${grammarLabel(entry)}` : '文法';
+            menu.append(action(label, () => showGrammar(entry, vocabulary.map(item => item.word))));
+        }
         menu.hidden = false;
         const rect = word.getBoundingClientRect();
         const margin = 8, gap = 5;
@@ -762,12 +904,15 @@
         record.cursor = cursor; record.furthest = Math.max(record.furthest || 0, cursor + 1); save();
         if (article.type === 'life') {
             $('sceneImage').src = line.scene.image; $('sceneImage').alt = sceneLabel(line.scene);
-            $('sceneName').textContent = `${line.sceneIndex + 1} / ${article.scenes.length}　${sceneLabel(line.scene)}`;
+            const sceneHeading = element('span');
+            fillSentence(sceneHeading, line.scene.englishTitle || '', []);
+            $('sceneName').replaceChildren(document.createTextNode(`${line.sceneIndex + 1} / ${article.scenes.length}　`), sceneHeading);
+            if (storage.showChinese && line.scene.title) $('sceneName').append(document.createTextNode(`（${line.scene.title}）`));
             renderActors(line);
             $('speaker').replaceChildren();
             if (article.characters[line.speaker]) { const avatar = element('img'); avatar.src = article.characters[line.speaker]; avatar.alt = ''; $('speaker').append(avatar); }
             $('speaker').append(document.createTextNode(speakerLabel(line.speaker)));
-            fillSentence($('englishSentence'), line.en);
+            fillSentence($('englishSentence'), line.en, line.marks);
             renderAlignedTranslation($('englishSentence'), $('chineseSentence'), line.zh, line.alignment);
             $('chineseSentence').hidden = !storage.showChinese;
         } else renderTextArticle($('knowledgeReader'), false);
@@ -776,10 +921,10 @@
         $('next').textContent = cursor === lines.length - 1 ? '完成 ✓' : '▶';
         $('play').textContent = playing ? '⏸ 暫停' : '▶ 播放';
     }
-    function fillFullPassage(target, text, speaker, lineIndex) {
+    function fillFullPassage(target, text, marks, speaker, lineIndex) {
         const position = fullPassages.length;
         fullPassages.push({ target, text, speaker, lineIndex });
-        fillSentence(target, text, position);
+        fillSentence(target, text, marks, position);
     }
     function renderTextArticle(container, full) {
         container.replaceChildren();
@@ -787,7 +932,7 @@
             fullPassages = [];
             const heading = element('h1', undefined, 'sentence article-title');
             heading.id = 'fullTitle';
-            fillFullPassage(heading, article.englishTitle, lines[0]?.speaker);
+            fillFullPassage(heading, article.englishTitle, [], lines[0]?.speaker);
             container.append(heading);
             if (storage.showChinese) {
                 const translation = element('p', undefined, 'article-title-zh');
@@ -799,7 +944,7 @@
         for (const scene of article.scenes) {
             if (full && scene.englishTitle) {
                 const heading = element('h2', undefined, 'sentence scene-heading');
-                fillFullPassage(heading, scene.englishTitle, scene.lines[0]?.speaker);
+                fillFullPassage(heading, scene.englishTitle, [], scene.lines[0]?.speaker);
                 container.append(heading);
                 if (storage.showChinese && scene.title) {
                     const translation = element('p', undefined, 'scene-heading-zh');
@@ -816,9 +961,9 @@
                 previousSpeaker = line.speaker;
                 const sentence = element('div', undefined, 'sentence');
                 sentence.id = `${full ? 'fullLine' : 'knowledgeLine'}-${position}`;
-                if (full) fillFullPassage(sentence, line.en, line.speaker, position);
+                if (full) fillFullPassage(sentence, line.en, line.marks, line.speaker, position);
                 else {
-                    fillSentence(sentence, line.en);
+                    fillSentence(sentence, line.en, line.marks);
                     sentence.tabIndex = 0;
                     const listen = () => { pause(); cursor = position; renderReadingLine(); speakCurrent(false); };
                     sentence.onclick = listen; sentence.onkeydown = event => { if (event.target === sentence && event.key === 'Enter') listen(); };
@@ -1098,13 +1243,8 @@
         const currentPoints = totalPoints % pointsPerLevel;
         const titles = [[50, '閱讀傳奇'], [30, '知識大師'], [20, '閱讀達人'], [10, '知識旅人'], [5, '閱讀探索者'], [1, '閱讀新手']];
         const title = titles.find(([minimum]) => level >= minimum)[1];
-        const meter = element('div', undefined, 'achievement-meter');
-        const progress = element('progress');
-        progress.max = pointsPerLevel; progress.value = currentPoints;
-        progress.setAttribute('aria-label', '升級積分');
-        const progressText = element('span', `${currentPoints}/${pointsPerLevel}`);
-        progressText.setAttribute('aria-hidden', 'true');
-        meter.append(progress, progressText);
+        const meter = progressMeter(currentPoints, pointsPerLevel, `${currentPoints}/${pointsPerLevel}`, '升級積分');
+        meter.classList.add('achievement-meter');
         const stats = element('dl', undefined, 'achievement-stats');
         const pointsValue = element('dd'); pointsValue.append(meter);
         stats.append(element('dt', '等級'), element('dd', `Lv.${level}`), element('dt', '積分'), pointsValue, element('dt', '稱號'), element('dd', title));
@@ -1222,14 +1362,18 @@
     });
     window.addEventListener('resize', () => closeFullWordMenu());
     window.addEventListener('storage', event => {
-        if (event.key === 'english' || event.key === 'customWords' || event.key === null) refreshCustomDictionary();
+        if (event.key === 'english' || event.key === 'customWords' || event.key === null) {
+            refreshCustomDictionary();
+            if (readerMode === 'stats' && !$('reader').hidden) renderStatistics();
+        }
     });
     document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
     window.addEventListener('pagehide', () => { pause(); save(); });
     dictionaryReady = getJSON('json/english.json').then(data => {
         dictionary = Object.values(data).flat().filter(word => word?.單字);
+        dictionaryLoaded = true;
     }).catch(() => {}).then(() => { refreshCustomDictionary(); migrateSavedWords(); });
-    grammarReady = getJSON('json/grammar.json').then(data => { grammarData = data; }).catch(() => { grammarData = []; });
+    grammarReady = getJSON('json/grammar.json').then(data => { grammarData = data; grammarLoaded = true; }).catch(() => { grammarData = []; });
     (async () => {
         try { catalogue = await getJSON('reading/real-world-articles.json'); renderLibrary(); }
         catch (error) { $('lifeCards').textContent = `文章載入失敗：${error.message}`; $('knowledgeCards').textContent = ''; }
