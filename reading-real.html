@@ -19,24 +19,31 @@
         .primary { background: var(--gold); color: #242030; border-color: #ffe9a5; font-weight: 700; }
         .primary:hover { background: #ffe3a2; }
         .wrap { max-width: 1120px; margin: auto; padding: 18px clamp(10px, 3vw, 28px) 32px; }
-        header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 18px; }
-        .back { color: var(--muted); text-decoration: none; font-size: 14px; white-space: nowrap; }
+        header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 18px; font-size: 18px; }
+        .back { color: var(--muted); text-decoration: none; white-space: nowrap; }
         .world-tabs { display: flex; gap: 4px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 4px; }
         .world-tabs a { padding: 7px 15px; border-radius: 7px; text-decoration: none; font-weight: 650; white-space: nowrap; color: var(--muted); }
         .world-tabs a[aria-current] { background: #343653; color: var(--gold); }
-        .learning-info { padding: 7px 10px; white-space: nowrap; font-size: 14px; }
-        .shelves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 3vw, 28px); }
+        .learning-info { padding: 7px 10px; white-space: nowrap; }
+        body.library-view { overflow: hidden; }
+        .library-view .wrap { height: 100dvh; display: flex; flex-direction: column; padding-bottom: env(safe-area-inset-bottom, 0px); }
+        .library-view main, .library-view #library { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+        .shelves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); gap: clamp(10px, 3vw, 28px); flex: 1; min-height: 0; }
+        .shelf { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
         .shelf h1 { font-size: clamp(21px, 3vw, 30px); margin: 0 0 12px; color: var(--gold); }
         .knowledge h1 { color: var(--blue); }
-        .cards { display: grid; align-content: start; gap: 16px; }
-        .card { display: flex; flex-direction: column; text-align: left; padding: 0; width: 100%; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--paper); box-shadow: 0 3px 14px #08081080; }
-        .card img { width: 100%; aspect-ratio: 3/2; object-fit: cover; display: block; background: var(--paper); }
-        .card-info { padding: clamp(8px, 1.7vw, 17px); width: 100%; min-width: 0; }
+        .cards { display: grid; grid-auto-rows: 50%; align-content: start; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scroll-snap-type: y mandatory; }
+        .card { display: flex; flex-direction: column; text-align: left; padding: 0; width: 100%; min-height: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--paper); box-shadow: 0 3px 14px #08081080; scroll-snap-align: start; }
+        .card:focus-visible { outline-offset: -3px; }
+        .card img { width: 100%; flex: 1; min-height: 0; object-fit: contain; object-position: center; display: block; background: var(--paper); }
+        .card-info { flex: none; padding: clamp(8px, 1.7vw, 17px); width: 100%; min-width: 0; }
         .card-en { display: block; font-size: clamp(15px, 2.4vw, 23px); line-height: 1.35; font-weight: 750; overflow-wrap: anywhere; }
-        .card-zh { display: block; margin-top: 3px; font-size: clamp(13px, 1.7vw, 17px); }
-        .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 10px; font-size: clamp(11px, 1.5vw, 14px); color: var(--muted); }
+        .card-zh-row { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-top: 3px; }
+        .card-zh { flex: 1; min-width: 0; font-size: clamp(13px, 1.7vw, 17px); }
+        .meta { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; column-gap: 6px; row-gap: 3px; max-width: 58%; font-size: clamp(13px, 1.7vw, 17px); color: var(--muted); }
+        .meta > span { white-space: nowrap; }
+        .meta .difficulty-badge { padding: 1px 5px; font-size: inherit; }
         .status { margin-top: 9px; font-size: 13px; color: var(--muted); display: flex; gap: 5px; flex-wrap: wrap; justify-content: space-between; }
-        .done { color: var(--green); font-weight: 700; }
         progress { width: 100%; height: 6px; display: block; margin-top: 7px; appearance: none; background: #0c0e20; accent-color: var(--gold); border: 0; border-radius: 5px; overflow: hidden; }
         progress::-webkit-progress-bar { background: #0c0e20; }
         progress::-webkit-progress-value { background: var(--gold); border-radius: 5px; }
@@ -44,13 +51,13 @@
         .empty { color: var(--muted); text-align: center; background: var(--paper); border: 1px dashed var(--line); border-radius: 12px; padding: 34px 8px; }
         .reader, .finish { max-width: 840px; margin: auto; }
         .reader-top { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
-        .reader-top button { white-space: nowrap; font-size: 14px; }
+        .reader-top button { white-space: nowrap; font-size: 18px; }
         .reader-modes { display: flex; flex: 1; gap: 6px; min-width: 0; }
         .reader-modes button { flex: 1; }
         .reader-modes button[aria-pressed="true"] { background: var(--gold); color: #242030; border-color: #ffe9a5; font-weight: 700; }
         .stage { position: relative; overflow: hidden; width: 100%; aspect-ratio: 3/2; max-height: 52vh; border: 2px solid #696088; border-radius: 14px 14px 0 0; background: #1d1938; isolation: isolate; }
         .stage-bg { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .scene-name { position: absolute; top: 10px; left: 10px; padding: 6px 10px; background: #11132bd9; border: 1px solid #a0a1c573; border-radius: 6px; color: var(--gold); font-size: 13px; font-weight: 700; z-index: 3; }
+        .scene-name { position: absolute; top: 10px; left: 10px; max-width: calc(100% - 20px); overflow-wrap: anywhere; padding: 6px 10px; background: #11132bd9; border: 1px solid #a0a1c573; border-radius: 6px; color: var(--gold); font-size: 13px; font-weight: 700; z-index: 3; }
         .actors { position: absolute; inset: 0; display: flex; align-items: end; justify-content: center; pointer-events: none; gap: 0; }
         .actors img { height: 89%; width: 35%; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 4px 5px #1c315c45); }
         .actors img.speaking { filter: drop-shadow(0 3px 9px #ffffffb0); }
@@ -78,10 +85,12 @@
         .knowledge-body { background: var(--paper); padding: 16px; border: 1px solid var(--line); border-radius: 14px; }
         .knowledge-body img { display: block; width: 100%; border-radius: 8px; margin: 12px 0; }
         .knowledge-body .line { padding: 5px 0; }
-        .full-article .scene-heading { color: var(--gold); margin: 16px 0 8px; font-size: 18px; }
-        .full-article .scene-heading:first-child { margin-top: 0; }
         .full-article .speaker { margin: 0 0 2px; }
         .full-article .sentence { font-size: clamp(18px, 2.5vw, 22px); cursor: default; }
+        .full-article .scene-heading { color: var(--gold); margin: 16px 0 8px; font-size: clamp(18px, 2.6vw, 22px); font-weight: 750; }
+        .full-article .scene-heading-zh { margin: -4px 0 8px; font-size: clamp(14px, 1.8vw, 17px); color: var(--muted); }
+        .full-article .article-title { margin: 0 0 6px; font-size: clamp(22px, 3.6vw, 30px); line-height: 1.35; font-weight: 750; color: var(--ink); text-align: center; }
+        .full-article .article-title-zh { margin: 0 0 12px; font-size: clamp(16px, 2.2vw, 20px); color: var(--muted); text-align: center; }
         .full-article .translation { margin-top: 3px; }
         .full-article span.text-token { cursor: default; background: transparent; }
         .full-article button.reading-word { display: inline; padding: 0; border: 0; border-radius: 3px; background: transparent; font: inherit; color: inherit; }
@@ -175,16 +184,34 @@
         .grammar-detail .grammar-note { font-size: 1.05em; color: #ffa500; margin: 6px 0 0; }
         .grammar-detail .grammar-example-note { font-size: .95em; color: #ffa500; margin-top: 4px; }
         .grammar-detail .grammar-small { font-size: .65em; font-weight: normal; white-space: nowrap; border: 1px solid currentColor; border-radius: 3px; padding: 1px 4px; margin: 0 4px; vertical-align: middle; }
-        .reading-word.speaking, .text-token.speaking { background: #ffdf55; color: #191919; border-radius: 3px; }
+        .reading-word.speaking, .text-token.speaking, .translation-word.speaking { background: #ffdf55; color: #191919; border-radius: 3px; }
         .detail-link { display: inline-block; }
         .detail-controls { justify-content: flex-start; }
-        .record-row { border-bottom: 1px solid var(--line); padding: 9px 0; }
-        .record-row button { margin-top: 7px; }
+        dialog[open]:has(.achievement-content) { display: flex; flex-direction: column; height: 80dvh; max-height: 80dvh; overflow: hidden; }
+        dialog:has(.achievement-content) .modal-body { display: flex; flex: 1; min-height: 0; overflow: hidden; }
+        .achievement-content { display: flex; flex-direction: column; width: 100%; min-height: 0; }
+        .achievement-content > :not(.achievement-articles) { flex: none; }
+        .achievement-content h3 { margin: 0 0 10px; }
+        .achievement-stats { display: grid; grid-template-columns: max-content minmax(0, 50%); align-items: center; gap: 12px 16px; margin: 0 0 18px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+        .achievement-stats dt { color: var(--muted); }
+        .achievement-stats dd { margin: 0; font-weight: 700; color: var(--gold); }
+        .achievement-meter { display: grid; align-items: center; text-align: center; color: var(--ink); }
+        .achievement-meter > * { grid-area: 1 / 1; }
+        .achievement-meter progress { height: 32px; margin: 0; border: 1px solid var(--line); border-radius: 8px; }
+        .achievement-meter progress::-webkit-progress-value { background: #8b672c; }
+        .achievement-meter progress::-moz-progress-bar { background: #8b672c; }
+        .achievement-articles { display: grid; align-content: start; gap: 8px; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 5px; }
+        .achievement-article { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; width: 100%; text-align: left; }
+        .difficulty-badge { display: inline-block; padding: 2px 8px; border-radius: 4px; background: #414174; color: #fff; font-size: .85em; font-weight: 700; white-space: nowrap; }
+        .difficulty-badge[data-level="基礎"] { background: #ccfbf1; color: #134e4a; }
+        .difficulty-badge[data-level="進階"] { background: #fef3c7; color: #78350f; }
+        .difficulty-badge[data-level="挑戰"] { background: #fecaca; color: #7f1d1d; }
+        .achievement-contribution { color: var(--gold); font-weight: 700; white-space: nowrap; }
         @media (max-width: 520px) {
             .wrap { padding: 10px 9px 24px; }
-            header { margin-bottom: 7px; }
-            .world-tabs a { padding: 6px 10px; font-size: 13px; }
-            .learning-info { padding: 6px 5px; font-size: 12px; }
+            header { margin-bottom: 7px; gap: 6px; }
+            .world-tabs a { padding: 6px 7px; }
+            .learning-info { padding: 6px 5px; }
             .card { border-radius: 9px; }
             .status { font-size: 11px; }
             .stage { max-height: none; }
@@ -201,22 +228,32 @@
             .reader-controls label { gap: 1px; }
         }
         @media (max-height: 540px) {
+            .library-view .wrap { padding-top: 5px; }
+            .library-view header { margin-bottom: 6px; }
+            .library-view .shelf h1 { margin-bottom: 4px; font-size: 20px; }
+            .card-info { padding: 6px 8px; }
+            .card-en { font-size: clamp(14px, 2.4vw, 19px); }
+            .status { margin-top: 3px; }
             .windowed-reader .wrap { padding-top: 5px; padding-bottom: 5px; }
             .windowed-reader .reader-top, .windowed-reader .reader-controls { margin-bottom: 4px; }
             .windowed-reader .reader-top button, .windowed-reader .reader-controls button, .windowed-reader .reader-controls select { padding-block: 3px; }
+            dialog:has(.achievement-content) .modal-body { padding-block: 10px; }
+            .achievement-stats { gap: 4px 16px; margin-bottom: 8px; padding-bottom: 8px; }
+            .achievement-content h3 { margin-bottom: 4px; }
+            .achievement-meter progress { height: 26px; }
         }
     </style>
 </head>
-<body>
+<body class="library-view">
 <div class="wrap">
     <header id="worldHeader">
         <a class="back" href="index.html">← 主頁</a>
         <nav class="world-tabs" aria-label="閱讀世界"><a href="reading.html">異世界</a><a href="reading-real.html" aria-current="page">現實世界</a></nav>
-        <button id="learningInfo" class="learning-info">學習紀錄</button>
+        <button id="learningInfo" class="learning-info">成就</button>
     </header>
     <main>
         <section id="library">
-            <div class="shelves"><section class="shelf"><h1>生活</h1><div class="cards" id="lifeCards"><p class="empty">載入中…</p></div></section><section class="shelf knowledge"><h1>知識</h1><div class="cards" id="knowledgeCards"><p class="empty">載入中…</p></div></section></div>
+            <div class="shelves"><section class="shelf"><h1>生活</h1><div class="cards" id="lifeCards" tabindex="0" role="region" aria-label="生活文章"><p class="empty">載入中…</p></div></section><section class="shelf knowledge"><h1>知識</h1><div class="cards" id="knowledgeCards" tabindex="0" role="region" aria-label="知識文章"><p class="empty">載入中…</p></div></section></div>
         </section>
         <section class="reader" id="reader" hidden>
             <div class="reader-top"><button data-library>← 返回</button><div class="reader-modes" role="group" aria-label="閱讀模式"><button type="button" data-reader-mode="line" aria-pressed="true">逐句</button><button type="button" data-reader-mode="full" aria-pressed="false">全文</button><button type="button" data-reader-mode="quiz" aria-pressed="false">測驗</button></div></div>
@@ -258,9 +295,11 @@
     storage.showChinese = storage.showChinese === true;
     storage.showMarks = storage.showMarks !== false;
     if (!rates.includes(storage.rate)) storage.rate = 1;
-    let catalogue = [], grammarData = [], dictionary = [], article, lines = [], record, cursor = 0, fullCursor = 0, fullOffset = 0;
+    let catalogue = [], grammarData = [], dictionary = [], article, lines = [], record, cursor = 0;
+    let fullPassages = [], fullCursor = 0, fullOffset = 0;
     const dictionaryIndex = new Map();
     const grammarActions = new WeakMap();
+    const translationLinks = new WeakMap();
     let fullWordMenuAnchor = null;
     let dictionaryReady, grammarReady;
     let playing = false, speechToken = 0, utterance = null, speechElement = null, clearSpeechHighlight = null;
@@ -289,10 +328,17 @@
     function articleRecord(id) {
         return storage.articles[id] ||= { cursor: 0, furthest: 0, completed: false, correct: {}, wrong: {}, best: null, last: null, attempts: 0 };
     }
-    function number(item) { return String(item.number).padStart(3, '0'); }
+    function difficultyBadge(level) {
+        const badge = element('span', level, 'difficulty-badge');
+        badge.dataset.level = level;
+        return badge;
+    }
     function progressFor(item, state) {
         const count = item.scenes.reduce((total, scene) => total + scene.lines.length, 0);
         return state.completed ? 100 : Math.min(99, Math.round((state.furthest || 0) / Math.max(1, count) * 100));
+    }
+    function quizCorrectCount(item, state) {
+        return item.questions.filter((_, index) => state.correct?.[index] === true).length;
     }
     function renderLibrary() {
         for (const type of ['life', 'knowledge']) {
@@ -305,15 +351,18 @@
                 const card = button('', () => openArticle(item), 'card');
                 const img = element('img'); img.src = item.cover; img.alt = item.title; img.loading = 'lazy';
                 const info = element('div', undefined, 'card-info');
-                info.append(element('span', `${number(item)} ${item.englishTitle}`, 'card-en'), element('span', item.title, 'card-zh'));
+                info.append(element('span', item.englishTitle, 'card-en'));
+                const chineseRow = element('div', undefined, 'card-zh-row');
                 const meta = element('div', undefined, 'meta');
-                meta.append(element('span', `${item.wordCount} 字`));
-                const status = element('div', undefined, 'status');
-                const progress = progressFor(item, state);
-                status.append(element('span', state.completed ? '✓ 已讀' : progress ? `閱讀中 ${progress}%` : '未讀', state.completed ? 'done' : ''));
-                if (state.best !== null) status.append(element('span', `最高 ${state.best} 分`));
-                info.append(meta, status);
-                if (progress > 0 && !state.completed) { const bar = element('progress'); bar.max = 100; bar.value = progress; bar.setAttribute('aria-label', '閱讀進度'); info.append(bar); }
+                const quizScore = element('span', item.questions.length ? `測驗 ${quizCorrectCount(item, state)}/${item.questions.length}` : '無測驗');
+                meta.append(difficultyBadge(item.difficulty), element('span', `${item.wordCount}字`), quizScore);
+                chineseRow.append(element('span', item.title, 'card-zh'), meta);
+                info.append(chineseRow);
+                if (!state.completed) {
+                    const progress = progressFor(item, state);
+                    info.append(element('div', progress ? `閱讀中 ${progress}%` : '未讀', 'status'));
+                    if (progress > 0) { const bar = element('progress'); bar.max = 100; bar.value = progress; bar.setAttribute('aria-label', '閱讀進度'); info.append(bar); }
+                }
                 card.append(img, info); container.append(card);
             }
         }
@@ -322,6 +371,7 @@
         closeFullWordMenu();
         for (const id of ['library', 'reader', 'finish']) $(id).hidden = id !== view;
         $('worldHeader').hidden = view === 'reader';
+        document.body.classList.toggle('library-view', view === 'library');
         document.body.classList.toggle('windowed-reader', view === 'reader' && readerMode !== 'line');
         window.scrollTo({ top: 0, behavior: 'instant' });
     }
@@ -336,19 +386,20 @@
     }
     function pause() { playing = false; cancelSpeech(); $('play').textContent = '▶ 播放'; }
     function backToLibrary() { pause(); save(); showView('library'); renderLibrary(); }
-    function openArticle(item, restart = false) {
+    function openArticle(item, restart = false, mode = 'line') {
         pause(); article = item; record = articleRecord(item.id);
         lines = item.scenes.flatMap((scene, sceneIndex) => scene.lines.map(line => ({ ...line, scene, sceneIndex })));
         cursor = restart || record.completed ? 0 : Math.min(record.cursor || 0, lines.length - 1);
-        fullCursor = 0; fullOffset = 0;
+        fullPassages = []; fullCursor = 0; fullOffset = 0;
         $('reader').setAttribute('aria-label', `${item.englishTitle} · ${item.title}`);
         quizSession = null;
         $('fullReader').replaceChildren();
         $('fullReader').scrollTop = 0;
         $('statusNote').textContent = '';
-        selectReaderMode('line');
+        const quizIndex = mode === 'quiz' ? Math.max(0, item.questions.findIndex((_, index) => !record.correct?.[index])) : 0;
+        selectReaderMode(mode, quizIndex);
     }
-    function selectReaderMode(mode) {
+    function selectReaderMode(mode, quizIndex = 0) {
         pause(); readerMode = mode;
         $('reader').dataset.mode = mode;
         showView('reader');
@@ -360,7 +411,7 @@
         $('fullReader').hidden = mode !== 'full';
         $('quizArea').hidden = mode !== 'quiz';
         renderReaderText();
-        if (mode === 'quiz' && !quizSession) startQuiz();
+        if (mode === 'quiz' && !quizSession) startQuiz(quizIndex);
     }
     function renderReaderText() {
         closeFullWordMenu();
@@ -621,7 +672,7 @@
                 if (dictionaryReady) await dictionaryReady;
                 if (readerMode === 'full' && word.isConnected && !$('reader').hidden) showWord(lookupWord(text), text);
             }),
-            action('發音', () => speakText(text, lines[position].speaker, word)),
+            action('發音', () => speakText(text, fullPassages[position]?.speaker, word)),
             action('播放', () => {
                 fullCursor = position; fullOffset = Number(word.dataset.start);
                 playing = true; $('play').textContent = '⏸ 暫停';
@@ -666,12 +717,41 @@
             offset += text.length;
         }
     }
+    function renderAlignedTranslation(source, target, text, alignment = []) {
+        target.replaceChildren();
+        translationLinks.delete(source);
+        if (!alignment.length) {
+            target.textContent = text;
+            return;
+        }
+        const boundaries = [...new Set([0, text.length, ...alignment.flatMap(({ zhStart, zhEnd }) => [zhStart, zhEnd])])].sort((a, b) => a - b);
+        const segments = boundaries.slice(0, -1).map((start, index) => {
+            const end = boundaries[index + 1];
+            const node = element('span', text.slice(start, end), 'translation-word');
+            target.append(node);
+            return { start, end, node };
+        });
+        translationLinks.set(source, alignment.map(({ enStart, enEnd, zhStart, zhEnd }) => ({
+            enStart, enEnd,
+            nodes: segments.filter(segment => segment.start < zhEnd && segment.end > zhStart).map(segment => segment.node)
+        })));
+    }
     function currentSentenceElement() { return article.type === 'life' ? $('englishSentence') : $(`knowledgeLine-${cursor}`); }
+    function speakerLabel(speaker) {
+        const names = article.speakerNames?.[speaker];
+        if (!names) return speaker;
+        return storage.showChinese && names.zh !== names.en ? `${names.en}（${names.zh}）` : names.en;
+    }
+    function sceneLabel(scene) {
+        const english = scene.englishTitle || '';
+        const chinese = storage.showChinese ? scene.title : '';
+        return english && chinese ? `${english}（${chinese}）` : english || chinese;
+    }
     function renderActors(line) {
         const container = $('actors'); container.replaceChildren();
         for (const speaker of line.scene.actors || []) {
             if (!article.characters[speaker]) continue;
-            const img = element('img'); img.src = article.characters[speaker]; img.alt = speaker;
+            const img = element('img'); img.src = article.characters[speaker]; img.alt = speakerLabel(speaker);
             if (line.speaker === speaker) img.classList.add('speaking');
             container.append(img);
         }
@@ -681,49 +761,85 @@
         if (!line) return;
         record.cursor = cursor; record.furthest = Math.max(record.furthest || 0, cursor + 1); save();
         if (article.type === 'life') {
-            $('sceneImage').src = line.scene.image; $('sceneImage').alt = line.scene.title;
-            $('sceneName').textContent = `${line.sceneIndex + 1} / ${article.scenes.length}　${line.scene.title}`;
+            $('sceneImage').src = line.scene.image; $('sceneImage').alt = sceneLabel(line.scene);
+            $('sceneName').textContent = `${line.sceneIndex + 1} / ${article.scenes.length}　${sceneLabel(line.scene)}`;
             renderActors(line);
             $('speaker').replaceChildren();
             if (article.characters[line.speaker]) { const avatar = element('img'); avatar.src = article.characters[line.speaker]; avatar.alt = ''; $('speaker').append(avatar); }
-            $('speaker').append(document.createTextNode(line.speaker));
+            $('speaker').append(document.createTextNode(speakerLabel(line.speaker)));
             fillSentence($('englishSentence'), line.en);
-            $('chineseSentence').textContent = line.zh; $('chineseSentence').hidden = !storage.showChinese;
+            renderAlignedTranslation($('englishSentence'), $('chineseSentence'), line.zh, line.alignment);
+            $('chineseSentence').hidden = !storage.showChinese;
         } else renderTextArticle($('knowledgeReader'), false);
         $('previous').disabled = cursor === 0;
         $('next').setAttribute('aria-label', cursor === lines.length - 1 ? '完成閱讀' : '下一句');
         $('next').textContent = cursor === lines.length - 1 ? '完成 ✓' : '▶';
         $('play').textContent = playing ? '⏸ 暫停' : '▶ 播放';
     }
+    function fillFullPassage(target, text, speaker, lineIndex) {
+        const position = fullPassages.length;
+        fullPassages.push({ target, text, speaker, lineIndex });
+        fillSentence(target, text, position);
+    }
     function renderTextArticle(container, full) {
         container.replaceChildren();
+        if (full) {
+            fullPassages = [];
+            const heading = element('h1', undefined, 'sentence article-title');
+            heading.id = 'fullTitle';
+            fillFullPassage(heading, article.englishTitle, lines[0]?.speaker);
+            container.append(heading);
+            if (storage.showChinese) {
+                const translation = element('p', undefined, 'article-title-zh');
+                renderAlignedTranslation(heading, translation, article.title, article.titleAlignment);
+                container.append(translation);
+            }
+        }
         let index = 0;
         for (const scene of article.scenes) {
-            if (full && scene.title) container.append(element('h2', scene.title, 'scene-heading'));
-            if (scene.image && article.type === 'knowledge') { const image = element('img'); image.src = scene.image; image.alt = scene.title; container.append(image); }
+            if (full && scene.englishTitle) {
+                const heading = element('h2', undefined, 'sentence scene-heading');
+                fillFullPassage(heading, scene.englishTitle, scene.lines[0]?.speaker);
+                container.append(heading);
+                if (storage.showChinese && scene.title) {
+                    const translation = element('p', undefined, 'scene-heading-zh');
+                    renderAlignedTranslation(heading, translation, scene.title, scene.alignment);
+                    container.append(translation);
+                }
+            } else if (full && storage.showChinese && scene.title) container.append(element('p', scene.title, 'scene-heading-zh'));
+            if (scene.image && article.type === 'knowledge') { const image = element('img'); image.src = scene.image; image.alt = sceneLabel(scene); container.append(image); }
             let previousSpeaker;
             for (const line of scene.lines) {
                 const position = index++;
                 const wrapper = element('div', undefined, 'line');
-                if (full && article.type === 'life' && line.speaker && line.speaker !== previousSpeaker) wrapper.append(element('p', line.speaker, 'speaker'));
+                if (full && article.type === 'life' && line.speaker && line.speaker !== previousSpeaker) wrapper.append(element('p', speakerLabel(line.speaker), 'speaker'));
                 previousSpeaker = line.speaker;
                 const sentence = element('div', undefined, 'sentence');
                 sentence.id = `${full ? 'fullLine' : 'knowledgeLine'}-${position}`;
-                fillSentence(sentence, line.en, full ? position : undefined);
-                if (!full) {
+                if (full) fillFullPassage(sentence, line.en, line.speaker, position);
+                else {
+                    fillSentence(sentence, line.en);
                     sentence.tabIndex = 0;
                     const listen = () => { pause(); cursor = position; renderReadingLine(); speakCurrent(false); };
                     sentence.onclick = listen; sentence.onkeydown = event => { if (event.target === sentence && event.key === 'Enter') listen(); };
                 }
                 wrapper.append(sentence);
-                if (storage.showChinese) wrapper.append(element('div', line.zh, 'translation'));
+                if (storage.showChinese) {
+                    const translation = element('div', undefined, 'translation');
+                    renderAlignedTranslation(sentence, translation, line.zh, line.alignment);
+                    wrapper.append(translation);
+                }
                 container.append(wrapper);
             }
         }
     }
-    function trackSpokenWords(speech, words, token, startOffset = 0) {
+    function trackSpokenWords(speech, words, token, startOffset = 0, translations = []) {
         if (!words.length) return null;
         let activeIndex = -1, timer, startedAt, hasBoundaries = false, finished = false;
+        const alignedWords = words.map(word => {
+            const start = Number(word.dataset.start), end = Number(word.dataset.end);
+            return new Set(translations.filter(link => link.enStart < end && link.enEnd > start).flatMap(link => link.nodes));
+        });
         const pace = 185 / speech.rate;
         let totalWeight = 0;
         const offsets = words.map((word, index) => {
@@ -736,8 +852,10 @@
         });
         function highlight(index) {
             words[activeIndex]?.classList.remove('speaking');
+            for (const node of alignedWords[activeIndex] || []) node.classList.remove('speaking');
             activeIndex = index;
             words[index]?.classList.add('speaking');
+            for (const node of alignedWords[index] || []) node.classList.add('speaking');
         }
         function estimate() {
             if (finished || token !== speechToken || hasBoundaries) return;
@@ -778,7 +896,7 @@
         utterance = speech; speechElement = target;
         const words = Array.from(target?.querySelectorAll('.reading-word') || []).filter(word => Number(word.dataset.start) >= startOffset);
         if (!words.length || target.classList.contains('sentence')) target?.classList.add('speaking');
-        clearSpeechHighlight = trackSpokenWords(speech, words, token, startOffset);
+        clearSpeechHighlight = trackSpokenWords(speech, words, token, startOffset, storage.showChinese ? translationLinks.get(target) : undefined);
         if (target?.classList.contains('sentence') && (readerMode !== 'line' || article?.type === 'knowledge')) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
         speech.onend = () => { if (token !== speechToken) return; clearSpeechHighlight?.(); clearSpeechHighlight = null; target?.classList.remove('speaking'); speechElement = null; utterance = null; onend?.(); };
         speech.onerror = event => { if (token !== speechToken) return; pause(); if (event.error !== 'interrupted' && event.error !== 'canceled') $('statusNote').textContent = '朗讀暫時無法使用，請重新播放。'; };
@@ -795,18 +913,17 @@
         speakText(lines[cursor].en, lines[cursor].speaker, currentSentenceElement(), () => { if (auto && playing) advance(true); });
     }
     function speakFullArticle() {
-        const line = lines[fullCursor];
-        if (!line) { pause(); return; }
+        const passage = fullPassages[fullCursor];
+        if (!passage) { pause(); return; }
         $('statusNote').textContent = '';
-        speakText(line.en, line.speaker, $(`fullLine-${fullCursor}`), () => {
+        speakText(passage.text, passage.speaker, passage.target, () => {
             if (!playing) return;
-            const furthest = fullCursor + 1;
-            if (furthest >= lines.length) {
+            if (fullCursor === fullPassages.length - 1) {
                 pause(); fullCursor = 0; fullOffset = 0;
                 markReadingComplete();
                 return;
             }
-            if (furthest > (record.furthest || 0)) { record.furthest = furthest; save(); }
+            if (passage.lineIndex !== undefined && passage.lineIndex + 1 > (record.furthest || 0)) { record.furthest = passage.lineIndex + 1; save(); }
             fullCursor++; fullOffset = 0;
             speakFullArticle();
         }, 'en-US', fullOffset);
@@ -954,35 +1071,49 @@
         }
         modal('文法句型', content);
     }
-    function showLearningRecord() {
-        const content = element('div');
-        const completed = Object.values(storage.articles).filter(state => state.completed).length;
-        const savedWords = Object.values(storage.savedWords).filter(word => wordMarker(word));
-        const perfect = Object.values(storage.articles).some(state => state.best === 100);
-        content.append(element('p', `已讀 ${completed} 篇 · 收藏生字 ${savedWords.length} 個`), element('h3', '成就'));
-        content.append(element('p', completed ? '🏅 初次閱讀' : '尚未完成第一篇閱讀'), element('p', perfect ? '🏅 滿分挑戰' : '尚未取得測驗滿分'));
-        content.append(element('h3', '閱讀與測驗'));
+    function showAchievements() {
+        const content = element('div', undefined, 'achievement-content');
+        const articles = element('div', undefined, 'achievement-articles');
+        articles.tabIndex = 0;
+        articles.setAttribute('role', 'region');
+        articles.setAttribute('aria-label', '測驗完成度');
+        const pointsPerQuestion = 10, pointsPerLevel = 100;
+        let totalPoints = 0;
         for (const item of catalogue) {
             const state = articleRecord(item.id);
-            if (!state.furthest && !state.attempts) continue;
-            const row = element('div', `${item.title} · ${progressFor(item, state)}%${state.best === null ? '' : ` · 最高 ${state.best} 分（${state.attempts} 次）`}`, 'record-row');
-            row.append(element('br'), button('閱讀', () => { $('detail').close(); openArticle(item); })); content.append(row);
+            if (!item.questions.length) continue;
+            const correctCount = quizCorrectCount(item, state);
+            const attempted = correctCount > 0 || state.attempts > 0 || item.questions.some((_, index) => Object.hasOwn(state.wrong || {}, index));
+            if (!attempted) continue;
+            const points = correctCount * pointsPerQuestion;
+            const completion = Math.round(correctCount / item.questions.length * 100);
+            totalPoints += points;
+            const row = button('', () => { $('detail').close(); openArticle(item, false, 'quiz'); }, 'achievement-article');
+            const label = element('span');
+            label.append(difficultyBadge(item.difficulty), document.createTextNode(` ${item.title}（${completion}%）`));
+            row.append(label, element('span', `－ ${points} 積分`, 'achievement-contribution'));
+            articles.append(row);
         }
-        content.append(element('h3', '收藏生字'));
-        for (const word of savedWords) { const row = element('div', undefined, 'record-row'); row.append(markerButton(() => wordMarker(word), value => setWordMarker(word, value)), button(`${word.word}　${word.meaning || ''}`, () => showWord(word)), button('🔊', () => speakText(word.word, 'Tony'))); content.append(row); }
-        if (!savedWords.length) content.append(element('p', '尚未收藏生字。', 'detail-note'));
-        for (const category of ['單字', '文法', '閱讀理解']) {
-            content.append(element('h3', `${category}錯題`)); let count = 0;
-            for (const item of catalogue) for (const index of Object.keys(articleRecord(item.id).wrong || {})) {
-                const question = item.questions[index]; if (!question || question.category !== category) continue;
-                count++; const row = element('div', undefined, 'record-row'); row.append(element('strong', question.question), element('p', `${item.title} · 正解：${question.options[question.correct]}`), element('p', question.explanation, 'detail-note')); content.append(row);
-            }
-            if (!count) content.append(element('p', '目前沒有錯題。', 'detail-note'));
-        }
-        modal('學習紀錄', content);
+        const level = Math.floor(totalPoints / pointsPerLevel) + 1;
+        const currentPoints = totalPoints % pointsPerLevel;
+        const titles = [[50, '閱讀傳奇'], [30, '知識大師'], [20, '閱讀達人'], [10, '知識旅人'], [5, '閱讀探索者'], [1, '閱讀新手']];
+        const title = titles.find(([minimum]) => level >= minimum)[1];
+        const meter = element('div', undefined, 'achievement-meter');
+        const progress = element('progress');
+        progress.max = pointsPerLevel; progress.value = currentPoints;
+        progress.setAttribute('aria-label', '升級積分');
+        const progressText = element('span', `${currentPoints}/${pointsPerLevel}`);
+        progressText.setAttribute('aria-hidden', 'true');
+        meter.append(progress, progressText);
+        const stats = element('dl', undefined, 'achievement-stats');
+        const pointsValue = element('dd'); pointsValue.append(meter);
+        stats.append(element('dt', '等級'), element('dd', `Lv.${level}`), element('dt', '積分'), pointsValue, element('dt', '稱號'), element('dd', title));
+        if (!articles.childElementCount) articles.append(element('p', '尚未進行任何測驗。', 'detail-note'));
+        content.append(stats, element('h3', '完成度'), articles);
+        modal('成就', content);
     }
-    function startQuiz() {
-        quizSession = { answers: Array(article.questions.length).fill(null), index: 0, finished: false };
+    function startQuiz(index = 0) {
+        quizSession = { answers: Array(article.questions.length).fill(null), index, finished: false };
         $('quizSummary').hidden = true; $('quizSummary').replaceChildren();
         renderQuizQuestion();
     }
@@ -1057,7 +1188,7 @@
     }
 
     document.querySelectorAll('[data-library]').forEach(node => node.onclick = backToLibrary);
-    $('learningInfo').onclick = showLearningRecord;
+    $('learningInfo').onclick = showAchievements;
     $('closeDetail').onclick = () => $('detail').close(); $('detail').addEventListener('close', cancelSpeech);
     $('showChinese').checked = storage.showChinese; $('showChinese').onchange = () => { pause(); storage.showChinese = $('showChinese').checked; save(); renderReaderText(); };
     $('showMarks').checked = storage.showMarks; $('showMarks').onchange = () => { storage.showMarks = $('showMarks').checked; save(); pause(); renderReaderText(); };
@@ -1069,7 +1200,7 @@
     $('englishSentence').onclick = () => { pause(); speakCurrent(false); };
     $('englishSentence').onkeydown = event => { if (event.target === $('englishSentence') && ['Enter', ' '].includes(event.key)) { event.preventDefault(); pause(); speakCurrent(false); } };
     for (const button of document.querySelectorAll('[data-reader-mode]')) button.onclick = () => selectReaderMode(button.dataset.readerMode);
-    $('quizRestart').onclick = startQuiz;
+    $('quizRestart').onclick = () => startQuiz();
     $('quizPrevious').onclick = () => moveQuizQuestion(-1);
     $('quizNext').onclick = () => moveQuizQuestion(1);
     $('fullReader').onscroll = () => {

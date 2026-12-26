@@ -7,10 +7,11 @@
 - 英文字數：280 字
 - 文章類型：生活情境
 - 角色：Tony Lin、媽媽、滑雪教練
+- 角色中英名稱：Tony=Tony｜庭宇；媽媽=Mom｜媽媽；滑雪教練=Instructor｜滑雪教練
 - 旁白：Tony
 - 人物立繪：Tony=tony.png；媽媽=mom.png；滑雪教練=instructor.png
 
-> **場景 S1｜飛往北海道**
+> **場景 S1｜飛往北海道｜Flying to Hokkaido**
 
 Last winter, my mom and I flew to Hokkaido, Japan, <u>to go **skiing**</u>.
 去年冬天，我和媽媽搭飛機去日本北海道滑雪。
@@ -30,7 +31,7 @@ As we got closer to Hokkaido, I saw <u>mountains covered with snow</u>.
 When we **arrived**, the **temperature** was <u>much lower than it was in Taiwan</u>, so I quickly put on my warm coat.
 我們抵達時，氣溫比台灣低得多，所以我趕快穿上厚外套。
 
-> **場景 S2｜滑雪課的第一天**
+> **場景 S2｜滑雪課的第一天｜My First Skiing Lesson**
 
 > 人物：Tony、滑雪教練、媽媽
 
@@ -52,7 +53,7 @@ At first, I lost my **balance** and fell into the snow several times.
 **媽媽** — “Don't be afraid of making **mistakes**, Tony. Just get up and try again.”
 「Tony，別怕犯錯。站起來再試一次就好。」
 
-> **場景 S3｜終於成功了**
+> **場景 S3｜終於成功了｜I Finally Did It!**
 
 > 人物：Tony、媽媽
 
@@ -77,7 +78,7 @@ My mom smiled and took a picture of me.
 **媽媽** — “I'm so **proud** of you!”
 「我真為你感到驕傲！」
 
-> **場景 S4｜雪地裡的美好回憶**
+> **場景 S4｜雪地裡的美好回憶｜Wonderful Memories in the Snow**
 
 That evening, we had hot ramen at a small restaurant near our hotel.
 那天晚上，我們在飯店附近的一家小餐廳吃了熱騰騰的拉麵。
@@ -208,3 +209,34 @@ Skiing in Hokkaido was a wonderful **experience** that I will always remember.
 - [雪地裡的美好回憶](assets/real-world/life001/s4.png)
 - 人物立繪：[Tony](assets/real-world/life001/tony.png)、[媽媽](assets/real-world/life001/mom.png)、[滑雪教練](assets/real-world/life001/instructor.png)
 - [完整圖像提示詞](assets/real-world/life001/prompts.md)
+
+## 中英朗讀對照
+
+- title：Ski=滑雪；Trip=之旅；Hokkaido=北海道
+- S1：Flying to=飛往；Hokkaido=北海道
+- S1.1：Last=去年；winter=冬天；my=我；mom=媽媽；and=和；I=我；flew=搭飛機；to=去；Hokkaido=北海道；Japan=日本；to go skiing=滑雪
+- S1.2：I=我；so excited=興奮；that=得；I=我；could hardly=幾乎；sleep=睡不著；the night before=前一晚；our flight=搭飛機
+- S1.3：On=在；airplane=飛機上；I=我；sat=坐；by=在@2；window=窗邊；watched=看著；clouds=雲朵；below=下方；us=我們
+- S1.4：As=當；we=我們；got closer=逐漸接近；Hokkaido=北海道；I=我@2；saw=看見了；mountains=山脈；covered=覆蓋；with snow=白雪
+- S1.5：Wow=哇；Mom=媽媽；Everything=一切；looks like=看起來就像；winter=冬日；wonderland=童話世界
+- S1.6：When=時；we=我們；arrived=抵達；temperature=氣溫；much=多；lower=低；than=比；Taiwan=台灣；so=所以；I=我@2；quickly=趕快；put on=穿上；warm=厚；coat=外套
+- S2：First=第一天；Skiing=滑雪；Lesson=課
+- S2.1：next=隔天；morning=早上；we=我們；rented=租了；skis=滑雪板；boots=滑雪靴；and=和；helmets=安全帽；at=在；ski resort=滑雪場
+- S2.2：It=那；was=是；my=我的；first=第一堂；skiing=滑雪；lesson=課；I=我@2；felt=有；a little=有點；nervous=緊張；I=我@2；looked at=看著；snowy=白雪覆蓋；slope=坡道
+- S2.3：ski=滑雪；instructor=教練；told=叫；me=我；bend=彎曲；knees=膝蓋；and=並；look=看；ahead=向前方
+- S2.4：At first=一開始；I=我；lost=失去；balance=平衡；fell=跌；into=進；snow=雪裡；several times=好幾次
+- S2.5：Mom=媽媽；skiing=滑雪；harder=還要難；than=比；I=我；thought=想像的
+- S2.6：Don't=別；be afraid=怕；making mistakes=犯錯；Tony=Tony；Just=就好；get up=站起來；try=試一次；again=再
+- S3：Finally=終於；Did It=成功了
+- S3.1：I=我；decided=決定；not to=不要；give up=放棄
+- S3.2：I=我；listened to=聽從；instructor's=教練的；advice=建議；practiced=練習；turning=轉彎；and=和；stopping=停下來；slowly=慢慢
+- S3.3：The more=越多；I=我；practiced=練習得；the more=越@2；confident=有信心；I=我；became=就
+- S3.4：By=到了；afternoon=下午；I=我；could=能夠；finally=終於；ski down=滑下來；beginner=初學者；slope=坡道；and=而且；stop=停住；without=沒有；falling=摔倒
+- S3.5：Look at=快看；me=我；Mom=媽媽；I=我@2；did it=成功了
+- S3.6：My=我；mom=媽媽；smiled=笑了；and=還；took=拍；a picture=一張照片；of me=幫我
+- S3.7：I'm=我；so=真；proud=感到驕傲；of=為；you=你
+- S4：Wonderful=美好；Memories=回憶；in=裡；Snow=雪地
+- S4.1：That=那天；evening=晚上；we=我們；had=吃了；hot=熱騰騰的；ramen=拉麵；at=在；small=小；restaurant=餐廳；near=附近；our=我們；hotel=飯店
+- S4.2：My=我的；legs=雙腿；were tired=很累；but=卻；I=我；couldn't stop=忍不住；smiling=一直微笑
+- S4.3：The trip=這趟旅行；taught=明白；me=我；trying=嘗試；something new=新事物；can be=可能是；a challenge=一項挑戰；but=但；with enough=只要充分；practice=練習；I=我@2；can=就能；do=做到；things=事；that once=曾經；seemed=看起來；scary=令人害怕
+- S4.4：Skiing=滑雪；in=在；Hokkaido=北海道；was=是；a=一段；wonderful=美好；experience=經歷；I=我；will=會；always=永遠；remember=記得

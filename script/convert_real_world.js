@@ -17,6 +17,30 @@ function section(markdown, title) {
     return rest.split('\n## ')[0].trim();
 }
 
+function parseAlignment(english, chinese, annotation, context) {
+    if (!annotation) return undefined;
+    const text = english.replace(/<\/?u>|\*\*/g, '');
+    const words = [...text.matchAll(/[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu)];
+    const wordEnds = new Set(words.map(word => word.index + word[0].length));
+    const lower = text.toLowerCase();
+    let offset = 0;
+    return annotation.split('；').map(pair => {
+        const [phrase, reference] = pair.split('=').map(value => value.trim());
+        const [meaning, occurrence = '1'] = (reference || '').split('@');
+        const count = Number(occurrence);
+        const word = phrase && words.find(word => word.index >= offset && lower.startsWith(phrase.toLowerCase(), word.index) && wordEnds.has(word.index + phrase.length));
+        if (!word || !meaning || !Number.isInteger(count) || count < 1) throw new Error(`${context} 對照格式錯誤：${pair}`);
+        let zhStart = -1;
+        for (let index = 0; index < count; index++) {
+            zhStart = chinese.indexOf(meaning, zhStart + 1);
+            if (zhStart < 0) throw new Error(`${context} 找不到中文對照：${reference}`);
+        }
+        const enStart = word.index;
+        offset = enStart + phrase.length;
+        return { enStart, enEnd: offset, zhStart, zhEnd: zhStart + meaning.length };
+    });
+}
+
 function convert(name) {
     const id = path.basename(name, '.md');
     const type = id.startsWith('life') ? 'life' : 'knowledge';
@@ -25,9 +49,19 @@ function convert(name) {
     const title = markdown.match(/^# .+?：(.+)$/m)?.[1];
     const englishTitle = markdown.match(/^## (.+)$/m)?.[1];
     const metadata = label => markdown.match(new RegExp(`^- ${label}：(.+)$`, 'm'))?.[1];
+    const alignmentEntries = markdown.includes('\n## 中英朗讀對照\n')
+        ? Object.fromEntries([...section(markdown, '中英朗讀對照').matchAll(/^- ([^：\s]+)：(.+)$/gm)].map(match => [match[1], match[2]]))
+        : {};
+    const alignmentFor = (key, english, chinese) => parseAlignment(english, chinese, alignmentEntries[key], `${name} ${key}`);
     const characters = Object.fromEntries((metadata('人物立繪') || '').split('；').filter(Boolean).map(pair => {
         const [speaker, file] = pair.split('=');
         return [speaker, `${assetRoot}/${id}/${file}`];
+    }));
+    const speakerNames = Object.fromEntries((metadata('角色中英名稱') || '').split('；').filter(Boolean).map(pair => {
+        const [speaker, names] = pair.split('=');
+        const [en, zh] = (names || '').split('｜');
+        if (!speaker || !en || !zh) throw new Error(`${name} 角色中英名稱格式錯誤：${pair}`);
+        return [speaker, { en, zh }];
     }));
     const narrator = metadata('旁白') || (type === 'life' ? 'Tony' : '旁白');
     // A scene extends to the next scene heading, including blank lines between sentences.
@@ -42,13 +76,15 @@ function convert(name) {
         const actors = actorLine ? actorLine[1].split('、') : [];
         if (actors.some(speaker => !characters[speaker])) throw new Error(`${name} ${header[1]} 人物立繪未定義`);
         const paragraphs = sceneContent.replace(/^> 人物：.+$/m, '').trim().split(/\n\s*\n/);
-        const lines = paragraphs.map(paragraph => {
+        const lines = paragraphs.map((paragraph, lineIndex) => {
             const [english, chinese] = paragraph.trim().split('\n');
             if (!english || !chinese) throw new Error(`${name} ${header[1]} 缺少中英對照`);
             const speaker = english.match(/^\*\*(.+?)\*\* — /);
-            return { speaker: speaker?.[1] || narrator, en: speaker ? english.slice(speaker[0].length) : english, zh: chinese };
+            const en = speaker ? english.slice(speaker[0].length) : english;
+            return { speaker: speaker?.[1] || narrator, en, zh: chinese, alignment: alignmentFor(`${header[1]}.${lineIndex + 1}`, en, chinese) };
         });
-        return { title: header[2], image: `${assetRoot}/${id}/${header[1].toLowerCase()}.png`, actors, lines };
+        const [title, englishTitle] = header[2].split('｜').map(value => value.trim());
+        return { title, englishTitle, alignment: alignmentFor(header[1], englishTitle, title), image: `${assetRoot}/${id}/${header[1].toLowerCase()}.png`, actors, lines };
     });
     const vocabulary = tableRows(section(markdown, '目標單字')).map(([word, phonetic, part, meaning, source]) => ({ word, phonetic, part, meaning, source }));
     const grammar = tableRows(section(markdown, '文法重點')).map(([pattern, topic, explanation, ref, marked]) => {
@@ -71,9 +107,9 @@ function convert(name) {
     });
     if (questions.length < 5 || questions.length > 10) throw new Error(`${name} 測驗題數錯誤`);
     return {
-        id, type, number, title, englishTitle, topic: metadata('分類'), difficulty: metadata('難度').split('（')[0],
+        id, type, number, title, englishTitle, titleAlignment: alignmentFor('title', englishTitle, title), topic: metadata('分類'), difficulty: metadata('難度').split('（')[0],
         wordCount: Number(metadata('英文字數').match(/\d+/)[0]), cover: `${assetRoot}/${id}/cover.png`,
-        characters,
+        characters, speakerNames,
         scenes: articleScenes, vocabulary, grammar, questions
     };
 }

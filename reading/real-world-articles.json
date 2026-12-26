@@ -5,6 +5,26 @@
     "number": 1,
     "title": "北海道滑雪之旅",
     "englishTitle": "My Ski Trip to Hokkaido",
+    "titleAlignment": [
+      {
+        "enStart": 3,
+        "enEnd": 6,
+        "zhStart": 3,
+        "zhEnd": 5
+      },
+      {
+        "enStart": 7,
+        "enEnd": 11,
+        "zhStart": 5,
+        "zhEnd": 7
+      },
+      {
+        "enStart": 15,
+        "enEnd": 23,
+        "zhStart": 0,
+        "zhEnd": 3
+      }
+    ],
     "topic": "生活與旅遊",
     "difficulty": "進階",
     "wordCount": 280,
@@ -14,46 +34,456 @@
       "媽媽": "reading/assets/real-world/life001/mom.png",
       "滑雪教練": "reading/assets/real-world/life001/instructor.png"
     },
+    "speakerNames": {
+      "Tony": {
+        "en": "Tony",
+        "zh": "庭宇"
+      },
+      "媽媽": {
+        "en": "Mom",
+        "zh": "媽媽"
+      },
+      "滑雪教練": {
+        "en": "Instructor",
+        "zh": "滑雪教練"
+      }
+    },
     "scenes": [
       {
         "title": "飛往北海道",
+        "englishTitle": "Flying to Hokkaido",
+        "alignment": [
+          {
+            "enStart": 0,
+            "enEnd": 9,
+            "zhStart": 0,
+            "zhEnd": 2
+          },
+          {
+            "enStart": 10,
+            "enEnd": 18,
+            "zhStart": 2,
+            "zhEnd": 5
+          }
+        ],
         "image": "reading/assets/real-world/life001/s1.png",
         "actors": [],
         "lines": [
           {
             "speaker": "Tony",
             "en": "Last winter, my mom and I flew to Hokkaido, Japan, <u>to go **skiing**</u>.",
-            "zh": "去年冬天，我和媽媽搭飛機去日本北海道滑雪。"
+            "zh": "去年冬天，我和媽媽搭飛機去日本北海道滑雪。",
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 4,
+                "zhStart": 0,
+                "zhEnd": 2
+              },
+              {
+                "enStart": 5,
+                "enEnd": 11,
+                "zhStart": 2,
+                "zhEnd": 4
+              },
+              {
+                "enStart": 13,
+                "enEnd": 15,
+                "zhStart": 5,
+                "zhEnd": 6
+              },
+              {
+                "enStart": 16,
+                "enEnd": 19,
+                "zhStart": 7,
+                "zhEnd": 9
+              },
+              {
+                "enStart": 20,
+                "enEnd": 23,
+                "zhStart": 6,
+                "zhEnd": 7
+              },
+              {
+                "enStart": 24,
+                "enEnd": 25,
+                "zhStart": 5,
+                "zhEnd": 6
+              },
+              {
+                "enStart": 26,
+                "enEnd": 30,
+                "zhStart": 9,
+                "zhEnd": 12
+              },
+              {
+                "enStart": 31,
+                "enEnd": 33,
+                "zhStart": 0,
+                "zhEnd": 1
+              },
+              {
+                "enStart": 34,
+                "enEnd": 42,
+                "zhStart": 15,
+                "zhEnd": 18
+              },
+              {
+                "enStart": 44,
+                "enEnd": 49,
+                "zhStart": 13,
+                "zhEnd": 15
+              },
+              {
+                "enStart": 51,
+                "enEnd": 63,
+                "zhStart": 18,
+                "zhEnd": 20
+              }
+            ]
           },
           {
             "speaker": "Tony",
             "en": "I was <u>so **excited** that I could hardly sleep</u> the night before our **flight**.",
-            "zh": "我興奮得在搭飛機的前一晚幾乎睡不著。"
+            "zh": "我興奮得在搭飛機的前一晚幾乎睡不著。",
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 1,
+                "zhStart": 0,
+                "zhEnd": 1
+              },
+              {
+                "enStart": 6,
+                "enEnd": 16,
+                "zhStart": 1,
+                "zhEnd": 3
+              },
+              {
+                "enStart": 17,
+                "enEnd": 21,
+                "zhStart": 3,
+                "zhEnd": 4
+              },
+              {
+                "enStart": 22,
+                "enEnd": 23,
+                "zhStart": 0,
+                "zhEnd": 1
+              },
+              {
+                "enStart": 24,
+                "enEnd": 36,
+                "zhStart": 12,
+                "zhEnd": 14
+              },
+              {
+                "enStart": 37,
+                "enEnd": 42,
+                "zhStart": 14,
+                "zhEnd": 17
+              },
+              {
+                "enStart": 43,
+                "enEnd": 59,
+                "zhStart": 9,
+                "zhEnd": 12
+              },
+              {
+                "enStart": 60,
+                "enEnd": 70,
+                "zhStart": 5,
+                "zhEnd": 8
+              }
+            ]
           },
           {
             "speaker": "Tony",
             "en": "On the airplane, I sat by the window and watched the clouds below us.",
-            "zh": "在飛機上，我坐在窗邊，看著我們下方的雲朵。"
+            "zh": "在飛機上，我坐在窗邊，看著我們下方的雲朵。",
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 2,
+                "zhStart": 0,
+                "zhEnd": 1
+              },
+              {
+                "enStart": 7,
+                "enEnd": 15,
+                "zhStart": 1,
+                "zhEnd": 4
+              },
+              {
+                "enStart": 17,
+                "enEnd": 18,
+                "zhStart": 5,
+                "zhEnd": 6
+              },
+              {
+                "enStart": 19,
+                "enEnd": 22,
+                "zhStart": 6,
+                "zhEnd": 7
+              },
+              {
+                "enStart": 23,
+                "enEnd": 25,
+                "zhStart": 7,
+                "zhEnd": 8
+              },
+              {
+                "enStart": 30,
+                "enEnd": 36,
+                "zhStart": 8,
+                "zhEnd": 10
+              },
+              {
+                "enStart": 41,
+                "enEnd": 48,
+                "zhStart": 11,
+                "zhEnd": 13
+              },
+              {
+                "enStart": 53,
+                "enEnd": 59,
+                "zhStart": 18,
+                "zhEnd": 20
+              },
+              {
+                "enStart": 60,
+                "enEnd": 65,
+                "zhStart": 15,
+                "zhEnd": 17
+              },
+              {
+                "enStart": 66,
+                "enEnd": 68,
+                "zhStart": 13,
+                "zhEnd": 15
+              }
+            ]
           },
           {
             "speaker": "Tony",
             "en": "As we got closer to Hokkaido, I saw <u>mountains covered with snow</u>.",
-            "zh": "當我們逐漸接近北海道時，我看見了白雪覆蓋的山脈。"
+            "zh": "當我們逐漸接近北海道時，我看見了白雪覆蓋的山脈。",
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 2,
+                "zhStart": 0,
+                "zhEnd": 1
+              },
+              {
+                "enStart": 3,
+                "enEnd": 5,
+                "zhStart": 1,
+                "zhEnd": 3
+              },
+              {
+                "enStart": 6,
+                "enEnd": 16,
+                "zhStart": 3,
+                "zhEnd": 7
+              },
+              {
+                "enStart": 20,
+                "enEnd": 28,
+                "zhStart": 7,
+                "zhEnd": 10
+              },
+              {
+                "enStart": 30,
+                "enEnd": 31,
+                "zhStart": 12,
+                "zhEnd": 13
+              },
+              {
+                "enStart": 32,
+                "enEnd": 35,
+                "zhStart": 13,
+                "zhEnd": 16
+              },
+              {
+                "enStart": 36,
+                "enEnd": 45,
+                "zhStart": 21,
+                "zhEnd": 23
+              },
+              {
+                "enStart": 46,
+                "enEnd": 53,
+                "zhStart": 18,
+                "zhEnd": 20
+              },
+              {
+                "enStart": 54,
+                "enEnd": 63,
+                "zhStart": 16,
+                "zhEnd": 18
+              }
+            ]
           },
           {
             "speaker": "Tony",
             "en": "“Wow, Mom! Everything looks like a winter wonderland!”",
-            "zh": "「哇，媽媽！一切看起來就像冬日童話世界！」"
+            "zh": "「哇，媽媽！一切看起來就像冬日童話世界！」",
+            "alignment": [
+              {
+                "enStart": 1,
+                "enEnd": 4,
+                "zhStart": 1,
+                "zhEnd": 2
+              },
+              {
+                "enStart": 6,
+                "enEnd": 9,
+                "zhStart": 3,
+                "zhEnd": 5
+              },
+              {
+                "enStart": 11,
+                "enEnd": 21,
+                "zhStart": 6,
+                "zhEnd": 8
+              },
+              {
+                "enStart": 22,
+                "enEnd": 32,
+                "zhStart": 8,
+                "zhEnd": 13
+              },
+              {
+                "enStart": 35,
+                "enEnd": 41,
+                "zhStart": 13,
+                "zhEnd": 15
+              },
+              {
+                "enStart": 42,
+                "enEnd": 52,
+                "zhStart": 15,
+                "zhEnd": 19
+              }
+            ]
           },
           {
             "speaker": "Tony",
             "en": "When we **arrived**, the **temperature** was <u>much lower than it was in Taiwan</u>, so I quickly put on my warm coat.",
-            "zh": "我們抵達時，氣溫比台灣低得多，所以我趕快穿上厚外套。"
+            "zh": "我們抵達時，氣溫比台灣低得多，所以我趕快穿上厚外套。",
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 4,
+                "zhStart": 4,
+                "zhEnd": 5
+              },
+              {
+                "enStart": 5,
+                "enEnd": 7,
+                "zhStart": 0,
+                "zhEnd": 2
+              },
+              {
+                "enStart": 8,
+                "enEnd": 15,
+                "zhStart": 2,
+                "zhEnd": 4
+              },
+              {
+                "enStart": 21,
+                "enEnd": 32,
+                "zhStart": 6,
+                "zhEnd": 8
+              },
+              {
+                "enStart": 37,
+                "enEnd": 41,
+                "zhStart": 13,
+                "zhEnd": 14
+              },
+              {
+                "enStart": 42,
+                "enEnd": 47,
+                "zhStart": 11,
+                "zhEnd": 12
+              },
+              {
+                "enStart": 48,
+                "enEnd": 52,
+                "zhStart": 8,
+                "zhEnd": 9
+              },
+              {
+                "enStart": 63,
+                "enEnd": 69,
+                "zhStart": 9,
+                "zhEnd": 11
+              },
+              {
+                "enStart": 71,
+                "enEnd": 73,
+                "zhStart": 15,
+                "zhEnd": 17
+              },
+              {
+                "enStart": 74,
+                "enEnd": 75,
+                "zhStart": 17,
+                "zhEnd": 18
+              },
+              {
+                "enStart": 76,
+                "enEnd": 83,
+                "zhStart": 18,
+                "zhEnd": 20
+              },
+              {
+                "enStart": 84,
+                "enEnd": 90,
+                "zhStart": 20,
+                "zhEnd": 22
+              },
+              {
+                "enStart": 94,
+                "enEnd": 98,
+                "zhStart": 22,
+                "zhEnd": 23
+              },
+              {
+                "enStart": 99,
+                "enEnd": 103,
+                "zhStart": 23,
+                "zhEnd": 25
+              }
+            ]
           }
         ]
       },
       {
         "title": "滑雪課的第一天",
+        "englishTitle": "My First Skiing Lesson",
+        "alignment": [
+          {
+            "enStart": 3,
+            "enEnd": 8,
+            "zhStart": 4,
+            "zhEnd": 7
+          },
+          {
+            "enStart": 9,
+            "enEnd": 15,
+            "zhStart": 0,
+            "zhEnd": 2
+          },
+          {
+            "enStart": 16,
+            "enEnd": 22,
+            "zhStart": 2,
+            "zhEnd": 3
+          }
+        ],
         "image": "reading/assets/real-world/life001/s2.png",
         "actors": [
           "Tony",
@@ -64,37 +494,394 @@
           {
             "speaker": "Tony",
             "en": "The next morning, we **rented** skis, boots, and **helmets** at the ski resort.",
-            "zh": "隔天早上，我們在滑雪場租了滑雪板、滑雪靴和安全帽。"
+            "zh": "隔天早上，我們在滑雪場租了滑雪板、滑雪靴和安全帽。",
+            "alignment": [
+              {
+                "enStart": 4,
+                "enEnd": 8,
+                "zhStart": 0,
+                "zhEnd": 2
+              },
+              {
+                "enStart": 9,
+                "enEnd": 16,
+                "zhStart": 2,
+                "zhEnd": 4
+              },
+              {
+                "enStart": 18,
+                "enEnd": 20,
+                "zhStart": 5,
+                "zhEnd": 7
+              },
+              {
+                "enStart": 21,
+                "enEnd": 27,
+                "zhStart": 11,
+                "zhEnd": 13
+              },
+              {
+                "enStart": 28,
+                "enEnd": 32,
+                "zhStart": 13,
+                "zhEnd": 16
+              },
+              {
+                "enStart": 34,
+                "enEnd": 39,
+                "zhStart": 17,
+                "zhEnd": 20
+              },
+              {
+                "enStart": 41,
+                "enEnd": 44,
+                "zhStart": 20,
+                "zhEnd": 21
+              },
+              {
+                "enStart": 45,
+                "enEnd": 52,
+                "zhStart": 21,
+                "zhEnd": 24
+              },
+              {
+                "enStart": 53,
+                "enEnd": 55,
+                "zhStart": 7,
+                "zhEnd": 8
+              },
+              {
+                "enStart": 60,
+                "enEnd": 70,
+                "zhStart": 8,
+                "zhEnd": 11
+              }
+            ]
           },
           {
             "speaker": "Tony",
             "en": "It was my first skiing **lesson**, and I felt a little **nervous** when I looked at the snowy **slope**.",
-            "zh": "那是我的第一堂滑雪課，看著白雪覆蓋的坡道，我有點緊張。"
+            "zh": "那是我的第一堂滑雪課，看著白雪覆蓋的坡道，我有點緊張。",
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 2,
+                "zhStart": 0,
+                "zhEnd": 1
+              },
+              {
+                "enStart": 3,
+                "enEnd": 6,
+                "zhStart": 1,
+                "zhEnd": 2
+              },
+              {
+                "enStart": 7,
+                "enEnd": 9,
+                "zhStart": 2,
+                "zhEnd": 4
+              },
+              {
+                "enStart": 10,
+                "enEnd": 15,
+                "zhStart": 4,
+                "zhEnd": 7
+              },
+              {
+                "enStart": 16,
+                "enEnd": 22,
+                "zhStart": 7,
+                "zhEnd": 9
+              },
+              {
+                "enStart": 23,
+                "enEnd": 29,
+                "zhStart": 9,
+                "zhEnd": 10
+              },
+              {
+                "enStart": 35,
+                "enEnd": 36,
+                "zhStart": 21,
+                "zhEnd": 22
+              },
+              {
+                "enStart": 37,
+                "enEnd": 41,
+                "zhStart": 22,
+                "zhEnd": 23
+              },
+              {
+                "enStart": 42,
+                "enEnd": 50,
+                "zhStart": 22,
+                "zhEnd": 24
+              },
+              {
+                "enStart": 51,
+                "enEnd": 58,
+                "zhStart": 24,
+                "zhEnd": 26
+              },
+              {
+                "enStart": 64,
+                "enEnd": 65,
+                "zhStart": 21,
+                "zhEnd": 22
+              },
+              {
+                "enStart": 66,
+                "enEnd": 75,
+                "zhStart": 11,
+                "zhEnd": 13
+              },
+              {
+                "enStart": 80,
+                "enEnd": 85,
+                "zhStart": 13,
+                "zhEnd": 17
+              },
+              {
+                "enStart": 86,
+                "enEnd": 91,
+                "zhStart": 18,
+                "zhEnd": 20
+              }
+            ]
           },
           {
             "speaker": "Tony",
             "en": "My ski **instructor** <u>told me to bend my knees and look ahead</u>.",
-            "zh": "滑雪教練叫我彎曲膝蓋並看向前方。"
+            "zh": "滑雪教練叫我彎曲膝蓋並看向前方。",
+            "alignment": [
+              {
+                "enStart": 3,
+                "enEnd": 6,
+                "zhStart": 0,
+                "zhEnd": 2
+              },
+              {
+                "enStart": 7,
+                "enEnd": 17,
+                "zhStart": 2,
+                "zhEnd": 4
+              },
+              {
+                "enStart": 18,
+                "enEnd": 22,
+                "zhStart": 4,
+                "zhEnd": 5
+              },
+              {
+                "enStart": 23,
+                "enEnd": 25,
+                "zhStart": 5,
+                "zhEnd": 6
+              },
+              {
+                "enStart": 29,
+                "enEnd": 33,
+                "zhStart": 6,
+                "zhEnd": 8
+              },
+              {
+                "enStart": 37,
+                "enEnd": 42,
+                "zhStart": 8,
+                "zhEnd": 10
+              },
+              {
+                "enStart": 43,
+                "enEnd": 46,
+                "zhStart": 10,
+                "zhEnd": 11
+              },
+              {
+                "enStart": 47,
+                "enEnd": 51,
+                "zhStart": 11,
+                "zhEnd": 12
+              },
+              {
+                "enStart": 52,
+                "enEnd": 57,
+                "zhStart": 12,
+                "zhEnd": 15
+              }
+            ]
           },
           {
             "speaker": "Tony",
             "en": "At first, I lost my **balance** and fell into the snow several times.",
-            "zh": "一開始，我失去平衡，好幾次跌進雪裡。"
+            "zh": "一開始，我失去平衡，好幾次跌進雪裡。",
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 8,
+                "zhStart": 0,
+                "zhEnd": 3
+              },
+              {
+                "enStart": 10,
+                "enEnd": 11,
+                "zhStart": 4,
+                "zhEnd": 5
+              },
+              {
+                "enStart": 12,
+                "enEnd": 16,
+                "zhStart": 5,
+                "zhEnd": 7
+              },
+              {
+                "enStart": 20,
+                "enEnd": 27,
+                "zhStart": 7,
+                "zhEnd": 9
+              },
+              {
+                "enStart": 32,
+                "enEnd": 36,
+                "zhStart": 13,
+                "zhEnd": 14
+              },
+              {
+                "enStart": 37,
+                "enEnd": 41,
+                "zhStart": 14,
+                "zhEnd": 15
+              },
+              {
+                "enStart": 46,
+                "enEnd": 50,
+                "zhStart": 15,
+                "zhEnd": 17
+              },
+              {
+                "enStart": 51,
+                "enEnd": 64,
+                "zhStart": 10,
+                "zhEnd": 13
+              }
+            ]
           },
           {
             "speaker": "Tony",
             "en": "“Mom, skiing is harder than I thought!”",
-            "zh": "「媽媽，滑雪比我想像的還要難！」"
+            "zh": "「媽媽，滑雪比我想像的還要難！」",
+            "alignment": [
+              {
+                "enStart": 1,
+                "enEnd": 4,
+                "zhStart": 1,
+                "zhEnd": 3
+              },
+              {
+                "enStart": 6,
+                "enEnd": 12,
+                "zhStart": 4,
+                "zhEnd": 6
+              },
+              {
+                "enStart": 16,
+                "enEnd": 22,
+                "zhStart": 11,
+                "zhEnd": 14
+              },
+              {
+                "enStart": 23,
+                "enEnd": 27,
+                "zhStart": 6,
+                "zhEnd": 7
+              },
+              {
+                "enStart": 28,
+                "enEnd": 29,
+                "zhStart": 7,
+                "zhEnd": 8
+              },
+              {
+                "enStart": 30,
+                "enEnd": 37,
+                "zhStart": 8,
+                "zhEnd": 11
+              }
+            ]
           },
           {
             "speaker": "媽媽",
             "en": "“Don't be afraid of making **mistakes**, Tony. Just get up and try again.”",
-            "zh": "「Tony，別怕犯錯。站起來再試一次就好。」"
+            "zh": "「Tony，別怕犯錯。站起來再試一次就好。」",
+            "alignment": [
+              {
+                "enStart": 1,
+                "enEnd": 6,
+                "zhStart": 6,
+                "zhEnd": 7
+              },
+              {
+                "enStart": 7,
+                "enEnd": 16,
+                "zhStart": 7,
+                "zhEnd": 8
+              },
+              {
+                "enStart": 20,
+                "enEnd": 35,
+                "zhStart": 8,
+                "zhEnd": 10
+              },
+              {
+                "enStart": 37,
+                "enEnd": 41,
+                "zhStart": 1,
+                "zhEnd": 5
+              },
+              {
+                "enStart": 43,
+                "enEnd": 47,
+                "zhStart": 18,
+                "zhEnd": 20
+              },
+              {
+                "enStart": 48,
+                "enEnd": 54,
+                "zhStart": 11,
+                "zhEnd": 14
+              },
+              {
+                "enStart": 59,
+                "enEnd": 62,
+                "zhStart": 15,
+                "zhEnd": 18
+              },
+              {
+                "enStart": 63,
+                "enEnd": 68,
+                "zhStart": 14,
+                "zhEnd": 15
+              }
+            ]
           }
         ]
       },
       {
         "title": "終於成功了",
+        "englishTitle": "I Finally Did It!",
+        "alignment": [
+          {
+            "enStart": 2,
+            "enEnd": 9,
+            "zhStart": 0,
+            "zhEnd": 2
+          },
+          {
+            "enStart": 10,
+            "enEnd": 16,
+            "zhStart": 2,
+            "zhEnd": 5
+          }
+        ],
         "image": "reading/assets/real-world/life001/s3.png",
         "actors": [
           "Tony",
@@ -104,64 +891,689 @@
           {
             "speaker": "Tony",
             "en": "I decided not to **give up**.",
-            "zh": "我決定不要放棄。"
+            "zh": "我決定不要放棄。",
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 1,
+                "zhStart": 0,
+                "zhEnd": 1
+              },
+              {
+                "enStart": 2,
+                "enEnd": 9,
+                "zhStart": 1,
+                "zhEnd": 3
+              },
+              {
+                "enStart": 10,
+                "enEnd": 16,
+                "zhStart": 3,
+                "zhEnd": 5
+              },
+              {
+                "enStart": 17,
+                "enEnd": 24,
+                "zhStart": 5,
+                "zhEnd": 7
+              }
+            ]
           },
           {
             "speaker": "Tony",
             "en": "I listened to my instructor's **advice** and <u>**practiced** turning and stopping</u> slowly.",
-            "zh": "我聽從教練的建議，慢慢練習轉彎和停下來。"
+            "zh": "我聽從教練的建議，慢慢練習轉彎和停下來。",
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 1,
+                "zhStart": 0,
+                "zhEnd": 1
+              },
+              {
+                "enStart": 2,
+                "enEnd": 13,
+                "zhStart": 1,
+                "zhEnd": 3
+              },
+              {
+                "enStart": 17,
+                "enEnd": 29,
+                "zhStart": 3,
+                "zhEnd": 6
+              },
+              {
+                "enStart": 30,
+                "enEnd": 36,
+                "zhStart": 6,
+                "zhEnd": 8
+              },
+              {
+                "enStart": 41,
+                "enEnd": 50,
+                "zhStart": 11,
+                "zhEnd": 13
+              },
+              {
+                "enStart": 51,
+                "enEnd": 58,
+                "zhStart": 13,
+                "zhEnd": 15
+              },
+              {
+                "enStart": 59,
+                "enEnd": 62,
+                "zhStart": 15,
+                "zhEnd": 16
+              },
+              {
+                "enStart": 63,
+                "enEnd": 71,
+                "zhStart": 16,
+                "zhEnd": 19
+              },
+              {
+                "enStart": 72,
+                "enEnd": 78,
+                "zhStart": 9,
+                "zhEnd": 11
+              }
+            ]
           },
           {
             "speaker": "Tony",
             "en": "<u>The more I practiced, the more confident I became</u>.",
-            "zh": "我練習得越多，就越有信心。"
+            "zh": "我練習得越多，就越有信心。",
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 8,
+                "zhStart": 4,
+                "zhEnd": 6
+              },
+              {
+                "enStart": 9,
+                "enEnd": 10,
+                "zhStart": 0,
+                "zhEnd": 1
+              },
+              {
+                "enStart": 11,
+                "enEnd": 20,
+                "zhStart": 1,
+                "zhEnd": 4
+              },
+              {
+                "enStart": 22,
+                "enEnd": 30,
+                "zhStart": 8,
+                "zhEnd": 9
+              },
+              {
+                "enStart": 31,
+                "enEnd": 40,
+                "zhStart": 9,
+                "zhEnd": 12
+              },
+              {
+                "enStart": 41,
+                "enEnd": 42,
+                "zhStart": 0,
+                "zhEnd": 1
+              },
+              {
+                "enStart": 43,
+                "enEnd": 49,
+                "zhStart": 7,
+                "zhEnd": 8
+              }
+            ]
           },
           {
             "speaker": "Tony",
             "en": "By the afternoon, I could **finally** ski down the beginner slope and stop without falling.",
-            "zh": "到了下午，我終於能夠從初學者坡道滑下來，而且停住時沒有摔倒。"
+            "zh": "到了下午，我終於能夠從初學者坡道滑下來，而且停住時沒有摔倒。",
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 2,
+                "zhStart": 0,
+                "zhEnd": 2
+              },
+              {
+                "enStart": 7,
+                "enEnd": 16,
+                "zhStart": 2,
+                "zhEnd": 4
+              },
+              {
+                "enStart": 18,
+                "enEnd": 19,
+                "zhStart": 5,
+                "zhEnd": 6
+              },
+              {
+                "enStart": 20,
+                "enEnd": 25,
+                "zhStart": 8,
+                "zhEnd": 10
+              },
+              {
+                "enStart": 26,
+                "enEnd": 33,
+                "zhStart": 6,
+                "zhEnd": 8
+              },
+              {
+                "enStart": 34,
+                "enEnd": 42,
+                "zhStart": 16,
+                "zhEnd": 19
+              },
+              {
+                "enStart": 47,
+                "enEnd": 55,
+                "zhStart": 11,
+                "zhEnd": 14
+              },
+              {
+                "enStart": 56,
+                "enEnd": 61,
+                "zhStart": 14,
+                "zhEnd": 16
+              },
+              {
+                "enStart": 62,
+                "enEnd": 65,
+                "zhStart": 20,
+                "zhEnd": 22
+              },
+              {
+                "enStart": 66,
+                "enEnd": 70,
+                "zhStart": 22,
+                "zhEnd": 24
+              },
+              {
+                "enStart": 71,
+                "enEnd": 78,
+                "zhStart": 25,
+                "zhEnd": 27
+              },
+              {
+                "enStart": 79,
+                "enEnd": 86,
+                "zhStart": 27,
+                "zhEnd": 29
+              }
+            ]
           },
           {
             "speaker": "Tony",
             "en": "“Look at me, Mom! I did it!”",
-            "zh": "「媽媽，快看我！我成功了！」"
+            "zh": "「媽媽，快看我！我成功了！」",
+            "alignment": [
+              {
+                "enStart": 1,
+                "enEnd": 8,
+                "zhStart": 4,
+                "zhEnd": 6
+              },
+              {
+                "enStart": 9,
+                "enEnd": 11,
+                "zhStart": 6,
+                "zhEnd": 7
+              },
+              {
+                "enStart": 13,
+                "enEnd": 16,
+                "zhStart": 1,
+                "zhEnd": 3
+              },
+              {
+                "enStart": 18,
+                "enEnd": 19,
+                "zhStart": 8,
+                "zhEnd": 9
+              },
+              {
+                "enStart": 20,
+                "enEnd": 26,
+                "zhStart": 9,
+                "zhEnd": 12
+              }
+            ]
           },
           {
             "speaker": "Tony",
             "en": "My mom smiled and took a picture of me.",
-            "zh": "媽媽笑了，還幫我拍了一張照片。"
+            "zh": "媽媽笑了，還幫我拍了一張照片。",
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 2,
+                "zhStart": 7,
+                "zhEnd": 8
+              },
+              {
+                "enStart": 3,
+                "enEnd": 6,
+                "zhStart": 0,
+                "zhEnd": 2
+              },
+              {
+                "enStart": 7,
+                "enEnd": 13,
+                "zhStart": 2,
+                "zhEnd": 4
+              },
+              {
+                "enStart": 14,
+                "enEnd": 17,
+                "zhStart": 5,
+                "zhEnd": 6
+              },
+              {
+                "enStart": 18,
+                "enEnd": 22,
+                "zhStart": 8,
+                "zhEnd": 9
+              },
+              {
+                "enStart": 23,
+                "enEnd": 32,
+                "zhStart": 10,
+                "zhEnd": 14
+              },
+              {
+                "enStart": 33,
+                "enEnd": 38,
+                "zhStart": 6,
+                "zhEnd": 8
+              }
+            ]
           },
           {
             "speaker": "媽媽",
             "en": "“I'm so **proud** of you!”",
-            "zh": "「我真為你感到驕傲！」"
+            "zh": "「我真為你感到驕傲！」",
+            "alignment": [
+              {
+                "enStart": 1,
+                "enEnd": 4,
+                "zhStart": 1,
+                "zhEnd": 2
+              },
+              {
+                "enStart": 5,
+                "enEnd": 7,
+                "zhStart": 2,
+                "zhEnd": 3
+              },
+              {
+                "enStart": 8,
+                "enEnd": 13,
+                "zhStart": 5,
+                "zhEnd": 9
+              },
+              {
+                "enStart": 14,
+                "enEnd": 16,
+                "zhStart": 3,
+                "zhEnd": 4
+              },
+              {
+                "enStart": 17,
+                "enEnd": 20,
+                "zhStart": 4,
+                "zhEnd": 5
+              }
+            ]
           }
         ]
       },
       {
         "title": "雪地裡的美好回憶",
+        "englishTitle": "Wonderful Memories in the Snow",
+        "alignment": [
+          {
+            "enStart": 0,
+            "enEnd": 9,
+            "zhStart": 4,
+            "zhEnd": 6
+          },
+          {
+            "enStart": 10,
+            "enEnd": 18,
+            "zhStart": 6,
+            "zhEnd": 8
+          },
+          {
+            "enStart": 19,
+            "enEnd": 21,
+            "zhStart": 2,
+            "zhEnd": 3
+          },
+          {
+            "enStart": 26,
+            "enEnd": 30,
+            "zhStart": 0,
+            "zhEnd": 2
+          }
+        ],
         "image": "reading/assets/real-world/life001/s4.png",
         "actors": [],
         "lines": [
           {
             "speaker": "Tony",
             "en": "That evening, we had hot ramen at a small restaurant near our hotel.",
-            "zh": "那天晚上，我們在飯店附近的一家小餐廳吃了熱騰騰的拉麵。"
+            "zh": "那天晚上，我們在飯店附近的一家小餐廳吃了熱騰騰的拉麵。",
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 4,
+                "zhStart": 0,
+                "zhEnd": 2
+              },
+              {
+                "enStart": 5,
+                "enEnd": 12,
+                "zhStart": 2,
+                "zhEnd": 4
+              },
+              {
+                "enStart": 14,
+                "enEnd": 16,
+                "zhStart": 5,
+                "zhEnd": 7
+              },
+              {
+                "enStart": 17,
+                "enEnd": 20,
+                "zhStart": 18,
+                "zhEnd": 20
+              },
+              {
+                "enStart": 21,
+                "enEnd": 24,
+                "zhStart": 20,
+                "zhEnd": 24
+              },
+              {
+                "enStart": 25,
+                "enEnd": 30,
+                "zhStart": 24,
+                "zhEnd": 26
+              },
+              {
+                "enStart": 31,
+                "enEnd": 33,
+                "zhStart": 7,
+                "zhEnd": 8
+              },
+              {
+                "enStart": 36,
+                "enEnd": 41,
+                "zhStart": 15,
+                "zhEnd": 16
+              },
+              {
+                "enStart": 42,
+                "enEnd": 52,
+                "zhStart": 16,
+                "zhEnd": 18
+              },
+              {
+                "enStart": 53,
+                "enEnd": 57,
+                "zhStart": 10,
+                "zhEnd": 12
+              },
+              {
+                "enStart": 58,
+                "enEnd": 61,
+                "zhStart": 5,
+                "zhEnd": 7
+              },
+              {
+                "enStart": 62,
+                "enEnd": 67,
+                "zhStart": 8,
+                "zhEnd": 10
+              }
+            ]
           },
           {
             "speaker": "Tony",
             "en": "My legs were tired, but I couldn't stop smiling.",
-            "zh": "我的雙腿很累，卻忍不住一直微笑。"
+            "zh": "我的雙腿很累，卻忍不住一直微笑。",
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 2,
+                "zhStart": 0,
+                "zhEnd": 2
+              },
+              {
+                "enStart": 3,
+                "enEnd": 7,
+                "zhStart": 2,
+                "zhEnd": 4
+              },
+              {
+                "enStart": 8,
+                "enEnd": 18,
+                "zhStart": 4,
+                "zhEnd": 6
+              },
+              {
+                "enStart": 20,
+                "enEnd": 23,
+                "zhStart": 7,
+                "zhEnd": 8
+              },
+              {
+                "enStart": 24,
+                "enEnd": 25,
+                "zhStart": 0,
+                "zhEnd": 1
+              },
+              {
+                "enStart": 26,
+                "enEnd": 39,
+                "zhStart": 8,
+                "zhEnd": 11
+              },
+              {
+                "enStart": 40,
+                "enEnd": 47,
+                "zhStart": 11,
+                "zhEnd": 15
+              }
+            ]
           },
           {
             "speaker": "Tony",
             "en": "The trip taught me that trying something new can be a **challenge**, but with enough practice, I can do things that once seemed scary.",
-            "zh": "這趟旅行讓我明白，嘗試新事物可能是一項挑戰，但只要充分練習，我就能做到那些曾經看起來令人害怕的事。"
+            "zh": "這趟旅行讓我明白，嘗試新事物可能是一項挑戰，但只要充分練習，我就能做到那些曾經看起來令人害怕的事。",
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 8,
+                "zhStart": 0,
+                "zhEnd": 4
+              },
+              {
+                "enStart": 9,
+                "enEnd": 15,
+                "zhStart": 6,
+                "zhEnd": 8
+              },
+              {
+                "enStart": 16,
+                "enEnd": 18,
+                "zhStart": 5,
+                "zhEnd": 6
+              },
+              {
+                "enStart": 24,
+                "enEnd": 30,
+                "zhStart": 9,
+                "zhEnd": 11
+              },
+              {
+                "enStart": 31,
+                "enEnd": 44,
+                "zhStart": 11,
+                "zhEnd": 14
+              },
+              {
+                "enStart": 45,
+                "enEnd": 51,
+                "zhStart": 14,
+                "zhEnd": 17
+              },
+              {
+                "enStart": 52,
+                "enEnd": 63,
+                "zhStart": 17,
+                "zhEnd": 21
+              },
+              {
+                "enStart": 65,
+                "enEnd": 68,
+                "zhStart": 22,
+                "zhEnd": 23
+              },
+              {
+                "enStart": 69,
+                "enEnd": 80,
+                "zhStart": 23,
+                "zhEnd": 27
+              },
+              {
+                "enStart": 81,
+                "enEnd": 89,
+                "zhStart": 27,
+                "zhEnd": 29
+              },
+              {
+                "enStart": 91,
+                "enEnd": 92,
+                "zhStart": 30,
+                "zhEnd": 31
+              },
+              {
+                "enStart": 93,
+                "enEnd": 96,
+                "zhStart": 31,
+                "zhEnd": 33
+              },
+              {
+                "enStart": 97,
+                "enEnd": 99,
+                "zhStart": 33,
+                "zhEnd": 35
+              },
+              {
+                "enStart": 100,
+                "enEnd": 106,
+                "zhStart": 12,
+                "zhEnd": 13
+              },
+              {
+                "enStart": 107,
+                "enEnd": 116,
+                "zhStart": 37,
+                "zhEnd": 39
+              },
+              {
+                "enStart": 117,
+                "enEnd": 123,
+                "zhStart": 39,
+                "zhEnd": 42
+              },
+              {
+                "enStart": 124,
+                "enEnd": 129,
+                "zhStart": 42,
+                "zhEnd": 46
+              }
+            ]
           },
           {
             "speaker": "Tony",
             "en": "Skiing in Hokkaido was a wonderful **experience** that I will always remember.",
-            "zh": "在北海道滑雪是一段我會永遠記得的美好經歷。"
+            "zh": "在北海道滑雪是一段我會永遠記得的美好經歷。",
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 6,
+                "zhStart": 4,
+                "zhEnd": 6
+              },
+              {
+                "enStart": 7,
+                "enEnd": 9,
+                "zhStart": 0,
+                "zhEnd": 1
+              },
+              {
+                "enStart": 10,
+                "enEnd": 18,
+                "zhStart": 1,
+                "zhEnd": 4
+              },
+              {
+                "enStart": 19,
+                "enEnd": 22,
+                "zhStart": 6,
+                "zhEnd": 7
+              },
+              {
+                "enStart": 23,
+                "enEnd": 24,
+                "zhStart": 7,
+                "zhEnd": 9
+              },
+              {
+                "enStart": 25,
+                "enEnd": 34,
+                "zhStart": 16,
+                "zhEnd": 18
+              },
+              {
+                "enStart": 35,
+                "enEnd": 45,
+                "zhStart": 18,
+                "zhEnd": 20
+              },
+              {
+                "enStart": 51,
+                "enEnd": 52,
+                "zhStart": 9,
+                "zhEnd": 10
+              },
+              {
+                "enStart": 53,
+                "enEnd": 57,
+                "zhStart": 10,
+                "zhEnd": 11
+              },
+              {
+                "enStart": 58,
+                "enEnd": 64,
+                "zhStart": 11,
+                "zhEnd": 13
+              },
+              {
+                "enStart": 65,
+                "enEnd": 73,
+                "zhStart": 13,
+                "zhEnd": 15
+              }
+            ]
           }
         ]
       }
