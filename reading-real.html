@@ -24,11 +24,7 @@
         .world-tabs { display: flex; gap: 4px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 4px; }
         .world-tabs a { padding: 7px 15px; border-radius: 7px; text-decoration: none; font-weight: 650; white-space: nowrap; color: var(--muted); }
         .world-tabs a[aria-current] { background: #343653; color: var(--gold); }
-        .toolbar { display: flex; align-items: center; justify-content: space-between; gap: clamp(4px, 1vw, 12px); padding: 10px 0 14px; }
-        .learning-info { display: flex; align-items: center; gap: clamp(3px, 1vw, 10px); padding: 8px 10px; white-space: nowrap; border: 1px solid #65563c; background: #342d36; color: var(--gold); min-width: 0; font-weight: 700; }
-        .xp { font-size: 13px; font-weight: 500; }
-        .filters { display: flex; gap: 5px; margin-left: auto; min-width: 0; }
-        .filters select { min-width: 0; max-width: 100%; font-size: 14px; }
+        .learning-info { padding: 7px 10px; white-space: nowrap; font-size: 14px; }
         .shelves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 3vw, 28px); }
         .shelf h1 { font-size: clamp(21px, 3vw, 30px); margin: 0 0 12px; color: var(--gold); }
         .knowledge h1 { color: var(--blue); }
@@ -39,7 +35,6 @@
         .card-en { display: block; font-size: clamp(15px, 2.4vw, 23px); line-height: 1.35; font-weight: 750; overflow-wrap: anywhere; }
         .card-zh { display: block; margin-top: 3px; font-size: clamp(13px, 1.7vw, 17px); }
         .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 10px; font-size: clamp(11px, 1.5vw, 14px); color: var(--muted); }
-        .number, .difficulty { color: var(--gold); font-weight: 650; }
         .status { margin-top: 9px; font-size: 13px; color: var(--muted); display: flex; gap: 5px; flex-wrap: wrap; justify-content: space-between; }
         .done { color: var(--green); font-weight: 700; }
         progress { width: 100%; height: 6px; display: block; margin-top: 7px; appearance: none; background: #0c0e20; accent-color: var(--gold); border: 0; border-radius: 5px; overflow: hidden; }
@@ -48,11 +43,9 @@
         progress::-moz-progress-bar { background: var(--gold); border-radius: 5px; }
         .empty { color: var(--muted); text-align: center; background: var(--paper); border: 1px dashed var(--line); border-radius: 12px; padding: 34px 8px; }
         .reader, .finish { max-width: 840px; margin: auto; }
-        .reader-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+        .reader-top { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
         .reader-top button { white-space: nowrap; font-size: 14px; }
-        .reader-title { margin: 12px 0 4px; font-size: clamp(22px, 4vw, 32px); line-height: 1.25; }
-        .article-subtitle { color: var(--muted); margin: 0 0 14px; }
-        .reader-modes { display: flex; gap: 6px; margin-bottom: 12px; }
+        .reader-modes { display: flex; flex: 1; gap: 6px; min-width: 0; }
         .reader-modes button { flex: 1; }
         .reader-modes button[aria-pressed="true"] { background: var(--gold); color: #242030; border-color: #ffe9a5; font-weight: 700; }
         .stage { position: relative; overflow: hidden; width: 100%; aspect-ratio: 3/2; max-height: 52vh; border: 2px solid #696088; border-radius: 14px 14px 0 0; background: #1d1938; isolation: isolate; }
@@ -72,27 +65,32 @@
         .dictionary-mark { color: #fff; }
         .vocab-mark { color: #fff; font-weight: 750; }
         .grammar-mark { color: var(--blue); text-decoration: none; font-weight: normal; }
-        .controls, .preferences { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
-        .controls { justify-content: center; }
-        .reader-controls { display: flex; align-items: center; justify-content: safe center; gap: 16px; margin-top: 12px; padding: 5px; overflow-x: auto; }
-        .reader-controls > div { flex: 0 0 auto; flex-wrap: nowrap; margin-top: 0; white-space: nowrap; }
-        .preferences { justify-content: space-between; color: var(--muted); }
-        .preferences label { display: inline-flex; gap: 4px; align-items: center; }
-        .preferences input { accent-color: var(--gold); }
-        .preferences select { padding: 6px; }
-        .reader-preferences { justify-content: flex-start; gap: 12px; margin: 0 0 12px; }
-        .article-progress { color: var(--muted); font-size: 13px; display: flex; gap: 12px; align-items: center; margin-top: 12px; }
-        .article-progress progress { flex: 1; margin: 0; }
+        .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; }
+        .reader-controls { display: flex; align-items: center; justify-content: safe center; gap: 8px; padding: 4px; overflow-x: auto; white-space: nowrap; }
+        .reader[data-mode="line"] .reader-controls { margin-top: 8px; }
+        .reader:not([data-mode="line"]) .reader-controls { margin-bottom: 8px; }
+        .reader:not([data-mode="line"]) [data-line-control], .reader:not([data-mode="quiz"]) [data-quiz-control] { display: none; }
+        .reader[data-mode="quiz"] .reader-controls > :not([data-quiz-control]) { display: none; }
+        .reader-controls > * { flex: 0 0 auto; }
+        .reader-controls label { display: inline-flex; gap: 4px; align-items: center; color: var(--muted); }
+        .reader-controls input { accent-color: var(--gold); }
+        .reader-controls select { padding: 6px; }
         .knowledge-body { background: var(--paper); padding: 16px; border: 1px solid var(--line); border-radius: 14px; }
         .knowledge-body img { display: block; width: 100%; border-radius: 8px; margin: 12px 0; }
         .knowledge-body .line { padding: 5px 0; }
         .full-article .scene-heading { color: var(--gold); margin: 16px 0 8px; font-size: 18px; }
         .full-article .scene-heading:first-child { margin-top: 0; }
         .full-article .speaker { margin: 0 0 2px; }
-        .full-article .sentence { font-size: clamp(18px, 2.5vw, 22px); }
+        .full-article .sentence { font-size: clamp(18px, 2.5vw, 22px); cursor: default; }
         .full-article .translation { margin-top: 3px; }
-        #fullComplete { display: block; margin: 16px auto 0; }
+        .full-article span.text-token { cursor: default; background: transparent; }
+        .full-article button.reading-word { display: inline; padding: 0; border: 0; border-radius: 3px; background: transparent; font: inherit; color: inherit; }
+        .full-article button.reading-word:hover { background: #5c5172; }
+        .full-article button.reading-word.speaking { background: #ffdf55; color: #191919; }
+        .word-menu { position: fixed; z-index: 10; display: flex; flex-wrap: wrap; gap: 4px; width: max-content; max-width: calc(100vw - 16px); padding: 5px; background: #272945; border: 1px solid #77718e; border-radius: 10px; box-shadow: 0 4px 18px #0009; }
+        .word-menu button { padding: 7px 11px; white-space: nowrap; }
         .status-note { font-size: 13px; color: var(--muted); margin: 10px 0 0; min-height: 1.5em; }
+        .status-note:empty { display: none; }
         .panel { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: clamp(16px, 4vw, 28px); }
         .panel h1, .panel h2 { margin-top: 0; }
         .quiz-options { display: grid; gap: 10px; }
@@ -109,6 +107,18 @@
         .quiz-summary { margin-top: 16px; }
         .quiz-summary p { margin: 6px 0; }
         .question-meta { margin: 0 0 6px; color: var(--muted); font-size: 14px; }
+        body.windowed-reader { overflow: hidden; }
+        .windowed-reader .wrap { height: 100dvh; display: flex; flex-direction: column; padding-bottom: 10px; }
+        .windowed-reader main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+        .windowed-reader .reader { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; margin: 0 auto; }
+        .windowed-reader .reader > :not(#readerPanes) { flex: none; }
+        .reader-panes { flex: 1; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr); }
+        .reader-panes > * { min-height: 0; min-width: 0; }
+        #fullReader, .quiz-scroll { overflow-y: auto; overscroll-behavior: contain; }
+        .reader-panes .quiz-section { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+        .quiz-scroll { flex: 1; min-height: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
+        .quiz-scroll .question-card { margin: 0; padding: clamp(10px, 2vw, 18px); border: 0; }
+        .quiz-scroll .quiz-summary { margin: 8px; }
         dialog { width: min(620px, calc(100vw - 24px)); max-height: 86dvh; padding: 0; border: 1px solid #77718e; border-radius: 14px; background: #20223a; color: var(--ink); box-shadow: 0 15px 60px #000a; }
         dialog::backdrop { background: #080913bc; }
         .modal-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 13px 16px; position: sticky; top: 0; z-index: 1; background: #272945; border-bottom: 1px solid var(--line); }
@@ -144,6 +154,7 @@
         .word-detail .detail-category > span { padding: 4px 10px; }
         .word-detail .detail-heading { margin: 0 0 4px; }
         .word-detail p { margin: 4px 0; }
+        .word-detail .custom-meaning { display: block; width: 100%; margin-top: 8px; padding: 8px; font: inherit; color: var(--ink); background: var(--control); border: 1px solid var(--line); border-radius: 8px; }
         .word-detail .detail-part { display: inline-block; border: 1px solid #000; border-radius: 4px; background: #ffa500; color: #000; font-size: .75em; padding: 1px 5px; margin-right: 6px; vertical-align: middle; }
         .word-detail .detail-example { padding: 6px 10px; margin-top: 4px; }
         dialog:has(.word-detail) .modal-header h2,
@@ -173,63 +184,69 @@
             .wrap { padding: 10px 9px 24px; }
             header { margin-bottom: 7px; }
             .world-tabs a { padding: 6px 10px; font-size: 13px; }
-            .learning-info { padding: 6px 5px; gap: 4px; font-size: 12px; }
-            .xp { font-size: 11px; }
-            .filters { flex: 1; justify-content: flex-end; }
-            .filters select { font-size: 11px; padding: 6px 2px; max-width: 48%; }
+            .learning-info { padding: 6px 5px; font-size: 12px; }
             .card { border-radius: 9px; }
             .status { font-size: 11px; }
             .stage { max-height: none; }
             .dialogue { min-height: 128px; }
-            .reader-controls, .reader-controls > div { gap: 4px; }
-            .reader-controls { font-size: 12px; }
+            .reader-controls { gap: 4px; font-size: 12px; }
             .reader-controls button, .reader-controls select { padding: 6px; }
-            .reader-preferences { font-size: 13px; gap: 10px; }
-            .reader-preferences input { margin: 0; }
+            .reader-controls input { margin: 0; }
+            .reader-controls label { gap: 2px; }
+            .reader-top button { padding-inline: 8px; }
+        }
+        @media (max-width: 360px) {
+            .reader-controls { gap: 3px; padding-inline: 1px; font-size: 11px; }
+            .reader-controls button, .reader-controls select { padding-inline: 3px; }
+            .reader-controls label { gap: 1px; }
+        }
+        @media (max-height: 540px) {
+            .windowed-reader .wrap { padding-top: 5px; padding-bottom: 5px; }
+            .windowed-reader .reader-top, .windowed-reader .reader-controls { margin-bottom: 4px; }
+            .windowed-reader .reader-top button, .windowed-reader .reader-controls button, .windowed-reader .reader-controls select { padding-block: 3px; }
         }
     </style>
 </head>
 <body>
 <div class="wrap">
-    <header>
+    <header id="worldHeader">
         <a class="back" href="index.html">← 主頁</a>
         <nav class="world-tabs" aria-label="閱讀世界"><a href="reading.html">異世界</a><a href="reading-real.html" aria-current="page">現實世界</a></nav>
+        <button id="learningInfo" class="learning-info">學習紀錄</button>
     </header>
     <main>
         <section id="library">
-            <div class="toolbar">
-                <button id="learningInfo" class="learning-info" aria-label="學習紀錄及成就"><span id="level">Lv.1</span><span class="xp" id="xp">EXP 0/100</span><span aria-hidden="true">🏅</span></button>
-                <div class="filters"><select id="difficulty" aria-label="難度"><option value="">全部難度</option><option>基礎</option><option>進階</option><option>挑戰</option></select><select id="topic" aria-label="主題分類"><option value="">全部主題</option></select></div>
-            </div>
             <div class="shelves"><section class="shelf"><h1>生活</h1><div class="cards" id="lifeCards"><p class="empty">載入中…</p></div></section><section class="shelf knowledge"><h1>知識</h1><div class="cards" id="knowledgeCards"><p class="empty">載入中…</p></div></section></div>
         </section>
         <section class="reader" id="reader" hidden>
-            <div class="reader-top"><button data-library>← 文章圖書館</button><button id="studyNotes">學習重點</button></div>
-            <h1 id="readerTitle" class="reader-title"></h1><p id="readerSubtitle" class="article-subtitle"></p>
-            <div class="reader-modes" role="group" aria-label="閱讀模式"><button type="button" data-reader-mode="line" aria-pressed="true">逐句</button><button type="button" data-reader-mode="full" aria-pressed="false">全文</button><button type="button" data-reader-mode="quiz" aria-pressed="false">測驗</button></div>
-            <div class="preferences reader-preferences"><label><input type="checkbox" id="showChinese"> 中譯</label><label><input type="checkbox" id="showMarks" checked> 標記</label><label>讀速 <select id="rate"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label></div>
+            <div class="reader-top"><button data-library>← 返回</button><div class="reader-modes" role="group" aria-label="閱讀模式"><button type="button" data-reader-mode="line" aria-pressed="true">逐句</button><button type="button" data-reader-mode="full" aria-pressed="false">全文</button><button type="button" data-reader-mode="quiz" aria-pressed="false">測驗</button></div></div>
             <div id="lifeReader"><div class="stage"><img class="stage-bg" id="sceneImage" alt=""><div class="scene-name" id="sceneName"></div><div id="actors" class="actors"></div></div>
                 <div class="dialogue"><p id="speaker" class="speaker"></p><div id="englishSentence" class="sentence" tabindex="0" aria-label="朗讀本句"></div><div id="chineseSentence" class="translation" hidden></div></div>
             </div>
             <div id="knowledgeReader" class="knowledge-body" hidden></div>
-            <div class="reader-controls" id="readerControls">
-                <div class="controls"><button id="previous" aria-label="上一句">◀</button><button id="play" class="primary">▶ 播放</button><button id="next" aria-label="下一句">▶</button><button id="listen" aria-label="重聽本句">🔊</button></div>
+            <div class="reader-controls" role="group" aria-label="閱讀控制">
+                <button id="previous" data-line-control aria-label="上一句" title="上一句">◀</button><button id="play" class="primary">▶ 播放</button><button id="next" data-line-control aria-label="下一句">▶</button><button id="listen" data-line-control aria-label="重聽本句" title="重聽本句">🔊</button>
+                <label><input type="checkbox" id="showChinese"> 中譯</label><label><input type="checkbox" id="showMarks" checked> 標記</label><label>讀速 <select id="rate"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+                <button id="quizRestart" data-quiz-control>重測</button><button id="quizPrevious" data-quiz-control>上一題</button><button id="quizNext" data-quiz-control>下一題</button>
             </div>
-            <div class="article-progress" id="articleProgress"><span id="lineProgress"></span><progress id="readProgress" max="100" value="0"></progress></div>
-            <div id="fullReader" class="knowledge-body full-article" hidden></div>
-            <button class="primary" id="fullComplete" hidden>完成閱讀</button>
-            <section class="quiz-section" id="quizArea" hidden><h2>閱讀測驗</h2><div id="quizContent"></div><div id="quizSummary" class="panel quiz-summary" aria-live="polite" hidden></div></section>
+            <div id="readerPanes" class="reader-panes" hidden>
+                <div id="fullReader" class="knowledge-body full-article" tabindex="0" role="region" aria-label="全文"></div>
+                <section class="quiz-section" id="quizArea" aria-label="閱讀測驗" hidden>
+                    <div class="quiz-scroll" id="quizScroll" tabindex="0" role="region" aria-label="考題與詳解">
+                        <div id="quizContent"></div><div id="quizSummary" class="panel quiz-summary" aria-live="polite" hidden></div>
+                    </div>
+                </section>
+            </div>
             <p id="statusNote" class="status-note" aria-live="polite"></p>
         </section>
         <section class="finish" id="finish" hidden><div class="panel"><h1>閱讀完成！</h1><p id="finishMessage"></p><div class="controls"><button class="primary" id="finishQuiz">閱讀測驗</button><button id="reread">重新閱讀</button><button data-library>文章圖書館</button></div></div></section>
     </main>
 </div>
+<div id="fullWordMenu" class="word-menu" role="group" aria-label="單字操作" hidden></div>
 <dialog id="detail"><div class="modal-header"><h2 id="detailTitle"></h2><div id="detailActions"></div><button id="closeDetail" aria-label="關閉">×</button></div><div class="modal-body" id="detailBody"></div></dialog>
 <script>
     const $ = id => document.getElementById(id);
     const STORAGE_KEY = 'readingRealWorld';
-    const XP_PER_LEVEL = 100;
-    const topics = ['校園與家庭', '生活與旅遊', '科學與自然', '歷史與文化', '健康與運動', '科技與環境', '社會與時事'];
     const rates = [.5, .75, 1, 1.25, 1.5, 2];
     function readStorage(key) {
         try { return JSON.parse(localStorage.getItem(key) || '{}') || {}; }
@@ -241,8 +258,10 @@
     storage.showChinese = storage.showChinese === true;
     storage.showMarks = storage.showMarks !== false;
     if (!rates.includes(storage.rate)) storage.rate = 1;
-    let catalogue = [], grammarData = [], dictionary = [], article, lines = [], record, cursor = 0;
+    let catalogue = [], grammarData = [], dictionary = [], article, lines = [], record, cursor = 0, fullCursor = 0, fullOffset = 0;
     const dictionaryIndex = new Map();
+    const grammarActions = new WeakMap();
+    let fullWordMenuAnchor = null;
     let dictionaryReady, grammarReady;
     let playing = false, speechToken = 0, utterance = null, speechElement = null, clearSpeechHighlight = null;
     let readerMode = 'line', quizSession = null;
@@ -270,26 +289,17 @@
     function articleRecord(id) {
         return storage.articles[id] ||= { cursor: 0, furthest: 0, completed: false, correct: {}, wrong: {}, best: null, last: null, attempts: 0 };
     }
-    function xpTotal() {
-        return Object.values(storage.articles).reduce((sum, item) => sum + (item.completed ? 20 : 0) + Object.keys(item.correct || {}).length * 10, 0);
-    }
-    function renderLevel() {
-        const xp = xpTotal();
-        $('level').textContent = `Lv.${Math.floor(xp / XP_PER_LEVEL) + 1}`;
-        $('xp').textContent = `EXP ${xp % XP_PER_LEVEL}/${XP_PER_LEVEL}`;
-    }
     function number(item) { return String(item.number).padStart(3, '0'); }
     function progressFor(item, state) {
         const count = item.scenes.reduce((total, scene) => total + scene.lines.length, 0);
         return state.completed ? 100 : Math.min(99, Math.round((state.furthest || 0) / Math.max(1, count) * 100));
     }
     function renderLibrary() {
-        renderLevel();
         for (const type of ['life', 'knowledge']) {
             const container = $(`${type}Cards`);
-            const items = catalogue.filter(item => item.type === type && (!$('difficulty').value || item.difficulty === $('difficulty').value) && (!$('topic').value || item.topic === $('topic').value)).sort((a, b) => a.number - b.number);
+            const items = catalogue.filter(item => item.type === type).sort((a, b) => a.number - b.number);
             container.replaceChildren();
-            if (!items.length) container.append(element('p', catalogue.some(item => item.type === type) ? '目前沒有符合條件的文章' : `尚無${type === 'life' ? '生活' : '知識'}文章`, 'empty'));
+            if (!items.length) container.append(element('p', `尚無${type === 'life' ? '生活' : '知識'}文章`, 'empty'));
             for (const item of items) {
                 const state = articleRecord(item.id);
                 const card = button('', () => openArticle(item), 'card');
@@ -297,7 +307,7 @@
                 const info = element('div', undefined, 'card-info');
                 info.append(element('span', `${number(item)} ${item.englishTitle}`, 'card-en'), element('span', item.title, 'card-zh'));
                 const meta = element('div', undefined, 'meta');
-                meta.append(element('span', item.difficulty, 'difficulty'), element('span', `· ${item.wordCount} 字`));
+                meta.append(element('span', `${item.wordCount} 字`));
                 const status = element('div', undefined, 'status');
                 const progress = progressFor(item, state);
                 status.append(element('span', state.completed ? '✓ 已讀' : progress ? `閱讀中 ${progress}%` : '未讀', state.completed ? 'done' : ''));
@@ -309,7 +319,10 @@
         }
     }
     function showView(view) {
+        closeFullWordMenu();
         for (const id of ['library', 'reader', 'finish']) $(id).hidden = id !== view;
+        $('worldHeader').hidden = view === 'reader';
+        document.body.classList.toggle('windowed-reader', view === 'reader' && readerMode !== 'line');
         window.scrollTo({ top: 0, behavior: 'instant' });
     }
     function cancelSpeech() {
@@ -327,28 +340,37 @@
         pause(); article = item; record = articleRecord(item.id);
         lines = item.scenes.flatMap((scene, sceneIndex) => scene.lines.map(line => ({ ...line, scene, sceneIndex })));
         cursor = restart || record.completed ? 0 : Math.min(record.cursor || 0, lines.length - 1);
-        $('readerTitle').textContent = `${number(item)} ${item.englishTitle}`;
-        $('readerSubtitle').textContent = `${item.title} · ${item.difficulty} · ${item.wordCount} 字`;
+        fullCursor = 0; fullOffset = 0;
+        $('reader').setAttribute('aria-label', `${item.englishTitle} · ${item.title}`);
         quizSession = null;
+        $('fullReader').replaceChildren();
+        $('fullReader').scrollTop = 0;
         $('statusNote').textContent = '';
-        showView('reader'); selectReaderMode('line');
+        selectReaderMode('line');
     }
     function selectReaderMode(mode) {
         pause(); readerMode = mode;
-        if ($('reader').hidden) showView('reader');
+        $('reader').dataset.mode = mode;
+        showView('reader');
         for (const button of document.querySelectorAll('[data-reader-mode]')) button.setAttribute('aria-pressed', String(button.dataset.readerMode === mode));
         const lineMode = mode === 'line';
         $('lifeReader').hidden = !lineMode || article.type !== 'life';
         $('knowledgeReader').hidden = !lineMode || article.type !== 'knowledge';
-        $('readerControls').hidden = !lineMode; $('articleProgress').hidden = !lineMode;
-        $('fullReader').hidden = lineMode; $('fullComplete').hidden = mode !== 'full';
+        $('readerPanes').hidden = lineMode;
+        $('fullReader').hidden = mode !== 'full';
         $('quizArea').hidden = mode !== 'quiz';
         renderReaderText();
         if (mode === 'quiz' && !quizSession) startQuiz();
     }
     function renderReaderText() {
+        closeFullWordMenu();
         if (readerMode === 'line') renderReadingLine();
-        else renderTextArticle($('fullReader'), true);
+        else if (readerMode === 'full') {
+            const fullReader = $('fullReader');
+            const scrollTop = fullReader.scrollTop;
+            renderTextArticle(fullReader, true);
+            fullReader.scrollTop = scrollTop;
+        }
     }
     function plain(text) { return text.replace(/<\/?u>|\*\*/g, ''); }
     function normalized(text) { return plain(text).toLowerCase().replace(/[^a-z0-9\s]/g, '').trim(); }
@@ -374,6 +396,44 @@
     function dictionaryWord(entry) {
         return { word: entry.單字, phonetic: entry.音標, part: entry.詞性, meaning: entry.中文, source: `${entry.sheet} · ${entry.tag}`, favoriteKey: `${entry.sheet}/${entry.tag}/${entry.單字}`, example: entry.例句, translation: entry.翻譯, note: entry.備註 };
     }
+    function getStoredCustomWords(data = readStorage('english')) {
+        if (Array.isArray(data.customWords)) return data.customWords;
+        try {
+            const legacy = JSON.parse(localStorage.getItem('customWords') || '[]');
+            return Array.isArray(legacy) ? legacy : [];
+        } catch { return []; }
+    }
+    function refreshCustomDictionary(customWords = getStoredCustomWords()) {
+        dictionary = dictionary.filter(word => word.sheet !== '自訂');
+        dictionary.push(...customWords.filter(word => word?.單字).map(word => ({ ...word, sheet: '自訂', tag: word.tag || '其他' })));
+        dictionaryIndex.clear();
+        for (const word of dictionary) {
+            const key = normalized(word.單字);
+            const entries = dictionaryIndex.get(key) || [];
+            entries.push(word);
+            dictionaryIndex.set(key, entries);
+        }
+        for (const token of document.querySelectorAll('.sentence .text-token:not(.grammar-mark)')) {
+            token.classList.toggle('dictionary-mark', Boolean(storage.showMarks && findDictionaryEntry(token.textContent)));
+        }
+    }
+    function addReadingCustomWord(word, surface) {
+        const data = JSON.parse(localStorage.getItem('english') || '{}');
+        const custom = getStoredCustomWords(data);
+        refreshCustomDictionary(custom);
+        const existing = findDictionaryEntry(word.word) || findDictionaryEntry(surface);
+        if (existing) return existing;
+        const entry = {
+            sheet: '自訂', tag: '閱讀補充', 單字: word.word || surface,
+            音標: word.phonetic || '', 詞性: word.part || '', 中文: word.meaning || '',
+            例句: word.example || '', 翻譯: word.translation || ''
+        };
+        data.customWords = [...custom, entry];
+        if (!localStorage.getItem('_storageVersion')) localStorage.setItem('customWords', JSON.stringify(data.customWords));
+        localStorage.setItem('english', JSON.stringify(data));
+        refreshCustomDictionary(data.customWords);
+        return entry;
+    }
     function sharedWordKey(word) {
         if (word.favoriteKey) return word.favoriteKey;
         const [sheet, tag] = (word.source || '').split(' · ');
@@ -381,9 +441,9 @@
     }
     function enrichWord(word) {
         const favoriteKey = sharedWordKey(word);
-        const entry = favoriteKey && dictionary.find(item => `${item.sheet}/${item.tag}/${item.單字}` === favoriteKey);
+        const entry = (favoriteKey && dictionary.find(item => `${item.sheet}/${item.tag}/${item.單字}` === favoriteKey)) || findDictionaryEntry(word.word);
         const detail = entry ? dictionaryWord(entry) : {};
-        return { ...detail, ...word, favoriteKey, dictionaryMeaning: entry?.中文 || word.dictionaryMeaning };
+        return { ...detail, ...word, favoriteKey: detail.favoriteKey || favoriteKey, source: detail.source || word.source, dictionaryMeaning: entry?.中文 || word.dictionaryMeaning };
     }
     function findDictionaryEntry(text) {
         const base = normalized(text);
@@ -460,21 +520,23 @@
         }
         render(); return marker;
     }
-    function wordToken(text, word, marked = false) {
+    function wordToken(text, word, marked = false, full = false) {
         const known = storage.showMarks && findDictionaryEntry(text);
+        const className = `text-token${marked ? ' vocab-mark' : ''}${known ? ' dictionary-mark' : ''}`;
+        if (full) return element('span', text, className);
         return button(text, async event => {
             event.stopPropagation(); pause();
             if (dictionaryReady) await dictionaryReady;
             showWord(word ? enrichWord(word) : lookupWord(text), text);
-        }, `text-token${marked ? ' vocab-mark' : ''}${known ? ' dictionary-mark' : ''}`);
+        }, className);
     }
-    function appendPlainWords(parent, text) {
+    function appendPlainWords(parent, text, full) {
         for (const part of text.split(/([A-Za-z]+(?:['’\-][A-Za-z]+)*)/)) {
             if (!part) continue;
-            parent.append(/^[A-Za-z]/.test(part) ? wordToken(part) : document.createTextNode(part));
+            parent.append(/^[A-Za-z]/.test(part) ? wordToken(part, undefined, false, full) : document.createTextNode(part));
         }
     }
-    function renderMarkedText(parent, markup, grammar) {
+    function renderMarkedText(parent, markup, grammar, full) {
         const text = plain(markup), vocabulary = [], grammarRanges = [];
         let offset = 0;
         for (const [index, part] of markup.split('**').entries()) {
@@ -496,31 +558,86 @@
             for (const range of vocabulary) {
                 const left = Math.max(start, range.start), right = Math.min(end, range.end);
                 if (left >= right) continue;
-                appendPlainWords(parent, text.slice(position, left));
-                parent.append(wordToken(text.slice(left, right), range.word, true));
+                appendPlainWords(parent, text.slice(position, left), full);
+                parent.append(wordToken(text.slice(left, right), range.word, true, full));
                 position = right;
             }
-            appendPlainWords(parent, text.slice(position, end));
+            appendPlainWords(parent, text.slice(position, end), full);
         }
         offset = 0;
         for (const range of grammarRanges) {
             appendSection(offset, range.start);
             const related = vocabulary.filter(word => word.start < range.end && word.end > range.start).map(item => item.word);
-            const target = button(text.slice(range.start, range.end), event => { event.stopPropagation(); showGrammar(grammar, related); }, 'text-token grammar-mark');
-            target.setAttribute('aria-label', `文法：${target.textContent}`);
+            const label = text.slice(range.start, range.end);
+            const openGrammar = () => showGrammar(grammar, related);
+            const target = full ? element('span', label, 'text-token grammar-mark') : button(label, event => { event.stopPropagation(); openGrammar(); }, 'text-token grammar-mark');
+            if (full) grammarActions.set(target, openGrammar);
+            else target.setAttribute('aria-label', `文法：${target.textContent}`);
             parent.append(target); offset = range.end;
         }
         appendSection(offset, text.length);
     }
-    function fillSentence(container, text) {
+    function fillSentence(container, text, fullPosition) {
         container.replaceChildren();
+        const full = fullPosition !== undefined;
         for (const part of text.split(/(<u>[\s\S]*?<\/u>)/)) {
-            if (!part.startsWith('<u>')) { renderMarkedText(container, part); continue; }
+            if (!part.startsWith('<u>')) { renderMarkedText(container, part, undefined, full); continue; }
             const content = part.slice(3, -4);
             const grammar = article.grammar.find(item => normalized(item.pattern) === normalized(content));
-            renderMarkedText(container, content, grammar);
+            renderMarkedText(container, content, grammar, full);
         }
         markReadingWords(container);
+        if (full) {
+            for (const word of container.querySelectorAll('.reading-word')) {
+                const openGrammar = grammarActions.get(word.closest('.grammar-mark'));
+                const control = button(word.textContent, event => { event.stopPropagation(); showFullWordMenu(control, fullPosition, openGrammar); }, 'reading-word');
+                control.dataset.start = word.dataset.start;
+                control.dataset.end = word.dataset.end;
+                control.setAttribute('aria-controls', 'fullWordMenu');
+                control.setAttribute('aria-expanded', 'false');
+                word.replaceWith(control);
+            }
+        }
+    }
+    function closeFullWordMenu(restoreFocus = false) {
+        const menu = $('fullWordMenu');
+        if (menu.hidden) return;
+        menu.hidden = true;
+        if (fullWordMenuAnchor) {
+            fullWordMenuAnchor.setAttribute('aria-expanded', 'false');
+            if (restoreFocus) fullWordMenuAnchor.focus({ preventScroll: true });
+        }
+        fullWordMenuAnchor = null;
+        menu.replaceChildren();
+    }
+    function showFullWordMenu(word, position, openGrammar) {
+        pause(); closeFullWordMenu();
+        fullWordMenuAnchor = word;
+        word.setAttribute('aria-expanded', 'true');
+        const menu = $('fullWordMenu'), text = word.textContent;
+        const action = (label, callback) => button(label, () => { closeFullWordMenu(true); callback(); });
+        menu.append(
+            action('翻譯', async () => {
+                if (dictionaryReady) await dictionaryReady;
+                if (readerMode === 'full' && word.isConnected && !$('reader').hidden) showWord(lookupWord(text), text);
+            }),
+            action('發音', () => speakText(text, lines[position].speaker, word)),
+            action('播放', () => {
+                fullCursor = position; fullOffset = Number(word.dataset.start);
+                playing = true; $('play').textContent = '⏸ 暫停';
+                speakFullArticle();
+            })
+        );
+        if (openGrammar) menu.append(action('文法', openGrammar));
+        menu.hidden = false;
+        const rect = word.getBoundingClientRect();
+        const margin = 8, gap = 5;
+        const left = Math.max(margin, Math.min(rect.left, window.innerWidth - menu.offsetWidth - margin));
+        const below = rect.bottom + gap;
+        const top = below + menu.offsetHeight <= window.innerHeight - margin ? below : Math.max(margin, rect.top - menu.offsetHeight - gap);
+        menu.style.left = `${left}px`;
+        menu.style.top = `${top}px`;
+        menu.firstElementChild.focus({ preventScroll: true });
     }
     function markReadingWords(container, spokenText = container.textContent) {
         const prefix = container.textContent.indexOf(spokenText);
@@ -576,8 +693,6 @@
         $('previous').disabled = cursor === 0;
         $('next').setAttribute('aria-label', cursor === lines.length - 1 ? '完成閱讀' : '下一句');
         $('next').textContent = cursor === lines.length - 1 ? '完成 ✓' : '▶';
-        $('lineProgress').textContent = `${cursor + 1} / ${lines.length}`;
-        $('readProgress').value = (cursor + 1) / lines.length * 100;
         $('play').textContent = playing ? '⏸ 暫停' : '▶ 播放';
     }
     function renderTextArticle(container, full) {
@@ -592,30 +707,29 @@
                 const wrapper = element('div', undefined, 'line');
                 if (full && article.type === 'life' && line.speaker && line.speaker !== previousSpeaker) wrapper.append(element('p', line.speaker, 'speaker'));
                 previousSpeaker = line.speaker;
-                const sentence = element('div', undefined, 'sentence'); sentence.tabIndex = 0;
-                if (!full) sentence.id = `knowledgeLine-${position}`;
-                fillSentence(sentence, line.en);
-                const listen = () => {
-                    pause();
-                    if (full) speakText(line.en, line.speaker, sentence);
-                    else { cursor = position; renderReadingLine(); speakCurrent(false); }
-                };
-                sentence.onclick = listen; sentence.onkeydown = event => { if (event.target === sentence && event.key === 'Enter') listen(); };
+                const sentence = element('div', undefined, 'sentence');
+                sentence.id = `${full ? 'fullLine' : 'knowledgeLine'}-${position}`;
+                fillSentence(sentence, line.en, full ? position : undefined);
+                if (!full) {
+                    sentence.tabIndex = 0;
+                    const listen = () => { pause(); cursor = position; renderReadingLine(); speakCurrent(false); };
+                    sentence.onclick = listen; sentence.onkeydown = event => { if (event.target === sentence && event.key === 'Enter') listen(); };
+                }
                 wrapper.append(sentence);
                 if (storage.showChinese) wrapper.append(element('div', line.zh, 'translation'));
                 container.append(wrapper);
             }
         }
     }
-    function trackSpokenWords(speech, words, token) {
+    function trackSpokenWords(speech, words, token, startOffset = 0) {
         if (!words.length) return null;
         let activeIndex = -1, timer, startedAt, hasBoundaries = false, finished = false;
         const pace = 185 / speech.rate;
         let totalWeight = 0;
         const offsets = words.map((word, index) => {
             const offset = totalWeight;
-            const end = index + 1 < words.length ? Number(words[index + 1].dataset.start) : speech.text.length;
-            const punctuation = speech.text.slice(Number(word.dataset.end), end);
+            const end = index + 1 < words.length ? Number(words[index + 1].dataset.start) - startOffset : speech.text.length;
+            const punctuation = speech.text.slice(Number(word.dataset.end) - startOffset, end);
             const pauseWeight = /[.!?]/.test(punctuation) ? .8 : /[,;:]/.test(punctuation) ? .45 : 0;
             totalWeight += .7 + Array.from(word.textContent).length * .15 + pauseWeight;
             return offset;
@@ -640,18 +754,18 @@
         };
         speech.onboundary = event => {
             if (finished || token !== speechToken || event.name === 'sentence' || !Number.isFinite(event.charIndex)) return;
-            const index = words.findIndex(word => Number(word.dataset.end) > event.charIndex);
+            const index = words.findIndex(word => Number(word.dataset.end) > event.charIndex + startOffset);
             if (index < 0) return;
             if (index > 0) { hasBoundaries = true; clearTimeout(timer); }
             highlight(index);
         };
         return () => { finished = true; clearTimeout(timer); highlight(-1); };
     }
-    function speakText(text, speaker, target, onend, language = 'en-US') {
+    function speakText(text, speaker, target, onend, language = 'en-US', startOffset = 0) {
         cancelSpeech();
         if (!window.speechSynthesis || typeof SpeechSynthesisUtterance !== 'function') { pause(); $('statusNote').textContent = '此瀏覽器目前不支援語音朗讀。'; return; }
         const token = speechToken;
-        const speech = new SpeechSynthesisUtterance(plain(text));
+        const speech = new SpeechSynthesisUtterance(plain(text).slice(startOffset));
         const chinese = language === 'zh-TW';
         const voices = speechSynthesis.getVoices().filter(voice => (chinese ? /^zh[-_]/i : /^en[-_]/i).test(voice.lang));
         const roles = article ? [...new Set(lines.map(line => line.speaker))] : [];
@@ -662,29 +776,54 @@
         speech.lang = speech.voice?.lang || language; speech.rate = storage.rate;
         speech.pitch = chinese ? 1 : [1.0, 1.12, .9][roleIndex % 3];
         utterance = speech; speechElement = target;
-        const words = Array.from(target?.querySelectorAll('.reading-word') || []);
+        const words = Array.from(target?.querySelectorAll('.reading-word') || []).filter(word => Number(word.dataset.start) >= startOffset);
         if (!words.length || target.classList.contains('sentence')) target?.classList.add('speaking');
-        clearSpeechHighlight = trackSpokenWords(speech, words, token);
-        if (article?.type === 'knowledge' && target?.classList.contains('sentence')) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        clearSpeechHighlight = trackSpokenWords(speech, words, token, startOffset);
+        if (target?.classList.contains('sentence') && (readerMode !== 'line' || article?.type === 'knowledge')) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
         speech.onend = () => { if (token !== speechToken) return; clearSpeechHighlight?.(); clearSpeechHighlight = null; target?.classList.remove('speaking'); speechElement = null; utterance = null; onend?.(); };
         speech.onerror = event => { if (token !== speechToken) return; pause(); if (event.error !== 'interrupted' && event.error !== 'canceled') $('statusNote').textContent = '朗讀暫時無法使用，請重新播放。'; };
         try { speechSynthesis.speak(speech); }
         catch { pause(); $('statusNote').textContent = '朗讀暫時無法使用，請重新播放。'; }
     }
     function speakCurrent(auto) {
+        if (readerMode !== 'line') {
+            speakFullArticle();
+            return;
+        }
         if (!lines[cursor]) return;
         $('statusNote').textContent = '';
         speakText(lines[cursor].en, lines[cursor].speaker, currentSentenceElement(), () => { if (auto && playing) advance(true); });
+    }
+    function speakFullArticle() {
+        const line = lines[fullCursor];
+        if (!line) { pause(); return; }
+        $('statusNote').textContent = '';
+        speakText(line.en, line.speaker, $(`fullLine-${fullCursor}`), () => {
+            if (!playing) return;
+            const furthest = fullCursor + 1;
+            if (furthest >= lines.length) {
+                pause(); fullCursor = 0; fullOffset = 0;
+                markReadingComplete();
+                return;
+            }
+            if (furthest > (record.furthest || 0)) { record.furthest = furthest; save(); }
+            fullCursor++; fullOffset = 0;
+            speakFullArticle();
+        }, 'en-US', fullOffset);
     }
     function advance(auto = false) {
         if (cursor === lines.length - 1) { completeReading(); return; }
         if (!auto) pause();
         cursor++; renderReadingLine(); if (playing) speakCurrent(true);
     }
-    function completeReading() {
-        pause(); const first = !record.completed;
+    function markReadingComplete() {
+        const first = !record.completed;
         record.completed = true; record.furthest = lines.length; record.cursor = 0; save();
-        $('finishMessage').textContent = first ? `${article.title} · 獲得 20 EXP` : `${article.title} · 已完成複習`;
+        return first;
+    }
+    function completeReading() {
+        pause(); const first = markReadingComplete();
+        $('finishMessage').textContent = first ? `${article.title} · 已完成閱讀` : `${article.title} · 已完成複習`;
         showView('finish');
     }
     function modal(title, content, ...actions) {
@@ -735,6 +874,21 @@
             content.append(example);
         }
         if (word.note) content.append(element('p', word.note, 'detail-note'));
+        let addButton;
+        if (!dictionaryEntry) {
+            const controls = element('div', undefined, 'controls detail-controls');
+            const feedback = element('p', '', 'detail-note');
+            feedback.setAttribute('role', 'status');
+            addButton = button('加入自訂', () => {
+                try {
+                    const entry = addReadingCustomWord(word, surface);
+                    showWord(dictionaryWord(entry), surface);
+                } catch { feedback.textContent = '儲存失敗，請再試一次。'; }
+            }, 'primary');
+            addButton.disabled = !word.meaning;
+            controls.append(addButton);
+            content.append(controls, feedback);
+        }
         modal('單字', content, translateLink(surface));
         if (!word.meaning) {
             try {
@@ -742,7 +896,15 @@
                 meaning.textContent = word.meaning;
                 const marker = wordMarker(word);
                 if (marker) setWordMarker(word, marker);
-            } catch { meaning.textContent = '目前無法顯示中文，請使用 Google 翻譯。'; }
+            } catch {
+                meaning.textContent = '目前無法顯示中文，請使用 Google 翻譯。';
+                if (addButton) {
+                    const input = element('input', undefined, 'custom-meaning');
+                    input.type = 'text'; input.placeholder = '可自行輸入中文'; input.setAttribute('aria-label', '中文');
+                    input.oninput = () => { word.meaning = input.value.trim(); };
+                    meaningRow.append(input);
+                }
+            } finally { if (addButton) addButton.disabled = false; }
         }
     }
     function grammarEntry(ref) {
@@ -792,17 +954,8 @@
         }
         modal('文法句型', content);
     }
-    function showStudyNotes() {
-        const content = element('div');
-        content.append(element('h3', '目標單字'));
-        for (const word of article.vocabulary) { const row = element('div', undefined, 'record-row'); row.append(button(`${word.word}　${word.meaning}`, () => showWord(word))); content.append(row); }
-        content.append(element('h3', '文法重點'));
-        for (const grammar of article.grammar) { const row = element('div', undefined, 'record-row'); row.append(button(grammar.pattern, () => showGrammar(grammar))); content.append(row); }
-        modal('學習重點', content);
-    }
     function showLearningRecord() {
-        const content = element('div'); const xp = xpTotal();
-        content.append(element('h3', `Lv.${Math.floor(xp / XP_PER_LEVEL) + 1} · 累計 ${xp} EXP`));
+        const content = element('div');
         const completed = Object.values(storage.articles).filter(state => state.completed).length;
         const savedWords = Object.values(storage.savedWords).filter(word => wordMarker(word));
         const perfect = Object.values(storage.articles).some(state => state.best === 100);
@@ -829,17 +982,36 @@
         modal('學習紀錄', content);
     }
     function startQuiz() {
-        quizSession = { answers: Array(article.questions.length).fill(null), finished: false };
-        const container = $('quizContent'); container.replaceChildren();
+        quizSession = { answers: Array(article.questions.length).fill(null), index: 0, finished: false };
         $('quizSummary').hidden = true; $('quizSummary').replaceChildren();
-        if (!article.questions.length) container.append(element('p', '這篇文章目前沒有測驗題目。', 'empty'));
-        for (const [index, question] of article.questions.entries()) {
+        renderQuizQuestion();
+    }
+    function renderQuizQuestion() {
+        const container = $('quizContent'); container.replaceChildren();
+        const index = quizSession.index;
+        const question = article.questions[index];
+        if (!question) container.append(element('p', '這篇文章目前沒有測驗題目。', 'empty'));
+        else {
             const card = element('section', undefined, 'panel question-card');
             card.append(element('p', `${index + 1} / ${article.questions.length}　${question.category}`, 'question-meta'), element('h3', question.question));
             const choices = element('div');
             card.append(choices); container.append(card);
             renderQuestionChoices(choices, index);
         }
+        updateQuizNavigation();
+        $('quizScroll').scrollTop = 0;
+    }
+    function updateQuizNavigation() {
+        const { answers, index } = quizSession;
+        $('quizRestart').disabled = answers.length === 0;
+        $('quizPrevious').disabled = index === 0;
+        $('quizNext').disabled = index >= answers.length - 1;
+    }
+    function moveQuizQuestion(direction) {
+        const index = quizSession.index + direction;
+        if (index < 0 || index >= quizSession.answers.length) return;
+        quizSession.index = index;
+        renderQuizQuestion();
     }
     function recordAnswer(index, answer) {
         const correct = answer === article.questions[index].correct;
@@ -859,6 +1031,8 @@
                 recordAnswer(index, optionIndex);
                 renderQuestionChoices(container, index);
                 if (!quizSession.answers.includes(null)) submitQuiz();
+                updateQuizNavigation();
+                container.querySelector('.feedback')?.scrollIntoView({ block: 'nearest' });
             }, 'quiz-option');
             choice.append(element('span', 'ABCD'[optionIndex], 'letter'), element('span', label));
             if (selected === optionIndex) choice.classList.add('selected');
@@ -880,14 +1054,10 @@
         record.last = score; record.best = Math.max(record.best ?? 0, score); record.attempts++; save();
         const summary = $('quizSummary'); summary.hidden = false;
         summary.replaceChildren(element('h2', `${score} 分`), element('p', `答對 ${right} / ${answers.length} 題　·　最高 ${record.best} 分`));
-        summary.append(button('再次測驗', () => { startQuiz(); $('quizArea').scrollIntoView({ block: 'start' }); }));
-        summary.scrollIntoView({ block: 'nearest' });
     }
 
-    for (const topic of topics) { const option = element('option', topic); $('topic').append(option); }
-    $('difficulty').onchange = renderLibrary; $('topic').onchange = renderLibrary;
     document.querySelectorAll('[data-library]').forEach(node => node.onclick = backToLibrary);
-    $('learningInfo').onclick = showLearningRecord; $('studyNotes').onclick = showStudyNotes;
+    $('learningInfo').onclick = showLearningRecord;
     $('closeDetail').onclick = () => $('detail').close(); $('detail').addEventListener('close', cancelSpeech);
     $('showChinese').checked = storage.showChinese; $('showChinese').onchange = () => { pause(); storage.showChinese = $('showChinese').checked; save(); renderReaderText(); };
     $('showMarks').checked = storage.showMarks; $('showMarks').onchange = () => { storage.showMarks = $('showMarks').checked; save(); pause(); renderReaderText(); };
@@ -899,25 +1069,35 @@
     $('englishSentence').onclick = () => { pause(); speakCurrent(false); };
     $('englishSentence').onkeydown = event => { if (event.target === $('englishSentence') && ['Enter', ' '].includes(event.key)) { event.preventDefault(); pause(); speakCurrent(false); } };
     for (const button of document.querySelectorAll('[data-reader-mode]')) button.onclick = () => selectReaderMode(button.dataset.readerMode);
-    $('fullComplete').onclick = completeReading;
+    $('quizRestart').onclick = startQuiz;
+    $('quizPrevious').onclick = () => moveQuizQuestion(-1);
+    $('quizNext').onclick = () => moveQuizQuestion(1);
+    $('fullReader').onscroll = () => {
+        closeFullWordMenu();
+        if ($('reader').hidden || readerMode !== 'full' || playing || record.completed) return;
+        const reader = $('fullReader');
+        if (reader.scrollTop > 0 && reader.scrollTop + reader.clientHeight >= reader.scrollHeight - 2) markReadingComplete();
+    };
     $('finishQuiz').onclick = () => selectReaderMode('quiz');
     $('reread').onclick = () => openArticle(article, true);
+    document.addEventListener('pointerdown', event => {
+        if (!$('fullWordMenu').contains(event.target)) closeFullWordMenu();
+    });
+    document.addEventListener('focusin', event => {
+        if (!$('fullWordMenu').contains(event.target)) closeFullWordMenu();
+    });
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !$('fullWordMenu').hidden) { event.preventDefault(); closeFullWordMenu(true); }
+    });
+    window.addEventListener('resize', () => closeFullWordMenu());
+    window.addEventListener('storage', event => {
+        if (event.key === 'english' || event.key === 'customWords' || event.key === null) refreshCustomDictionary();
+    });
     document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
     window.addEventListener('pagehide', () => { pause(); save(); });
     dictionaryReady = getJSON('json/english.json').then(data => {
         dictionary = Object.values(data).flat().filter(word => word?.單字);
-        const custom = readStorage('english').customWords;
-        if (Array.isArray(custom)) dictionary.push(...custom.filter(word => word?.單字));
-        for (const word of dictionary) {
-            const key = normalized(word.單字);
-            const entries = dictionaryIndex.get(key) || [];
-            entries.push(word);
-            dictionaryIndex.set(key, entries);
-        }
-        for (const token of document.querySelectorAll('.sentence .text-token:not(.grammar-mark)')) {
-            token.classList.toggle('dictionary-mark', Boolean(storage.showMarks && findDictionaryEntry(token.textContent)));
-        }
-    }).catch(() => {}).then(migrateSavedWords);
+    }).catch(() => {}).then(() => { refreshCustomDictionary(); migrateSavedWords(); });
     grammarReady = getJSON('json/grammar.json').then(data => { grammarData = data; }).catch(() => { grammarData = []; });
     (async () => {
         try { catalogue = await getJSON('reading/real-world-articles.json'); renderLibrary(); }
