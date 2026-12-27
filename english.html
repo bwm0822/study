@@ -3938,9 +3938,7 @@
                             sheetSubmenu.classList.add('expanded');
 
                             // 計算位置並顯示在sheetHeader的右邊
-                            const rect = sheetHeader.getBoundingClientRect();
-                            sheetSubmenu.style.top = rect.top + 'px';
-                            sheetSubmenu.style.left = (rect.right + 5) + 'px';
+                            positionSheetSubmenu(sheetSubmenu, sheetHeader);
                         };
 
                         const hideSubmenu = () => {
@@ -4020,9 +4018,7 @@
                             }
                         });
                         sheetSubmenu.classList.add('expanded');
-                        const rect = sheetHeader.getBoundingClientRect();
-                        sheetSubmenu.style.top = rect.top + 'px';
-                        sheetSubmenu.style.left = (rect.right + 5) + 'px';
+                        positionSheetSubmenu(sheetSubmenu, sheetHeader);
                     };
 
                     const hideCustomSubmenu = () => {
@@ -4434,6 +4430,17 @@
         function toggleDropdown() {
             const menu = document.getElementById('tagDropdownMenu');
             menu.classList.toggle('active');
+        }
+
+        // 將第二層選單顯示在 sheetHeader 右側，並限制在可視範圍內（放不下時往上移，仍過高則捲動）
+        function positionSheetSubmenu(submenu, header) {
+            const margin = 10;
+            const rect = header.getBoundingClientRect();
+            submenu.style.maxHeight = (window.innerHeight - margin * 2) + 'px';
+            const maxTop = window.innerHeight - submenu.offsetHeight - margin;
+            const maxLeft = window.innerWidth - submenu.offsetWidth - margin;
+            submenu.style.top = Math.max(margin, Math.min(rect.top, maxTop)) + 'px';
+            submenu.style.left = Math.max(margin, Math.min(rect.right + 5, maxLeft)) + 'px';
         }
 
         function setAnalysisDropdownOpen(open) {
@@ -4917,9 +4924,7 @@
                             sheetSubmenu.classList.toggle('expanded');
 
                             if (sheetSubmenu.classList.contains('expanded')) {
-                                const rect = sheetHeader.getBoundingClientRect();
-                                sheetSubmenu.style.top = rect.top + 'px';
-                                sheetSubmenu.style.left = (rect.right + 5) + 'px';
+                                positionSheetSubmenu(sheetSubmenu, sheetHeader);
                             }
                         }
                     };
@@ -7507,9 +7512,7 @@
 
                             // 如果打開，計算位置並顯示在sheetHeader的右邊
                             if (sheetSubmenu.classList.contains('expanded')) {
-                                const rect = sheetHeader.getBoundingClientRect();
-                                sheetSubmenu.style.top = rect.top + 'px';
-                                sheetSubmenu.style.left = (rect.right + 5) + 'px';
+                                positionSheetSubmenu(sheetSubmenu, sheetHeader);
                             }
                         }
                     };
@@ -10416,9 +10419,7 @@
                         }
                     });
                     sheetSubmenu.classList.add('expanded');
-                    const rect = sheetHeader.getBoundingClientRect();
-                    sheetSubmenu.style.top = rect.top + 'px';
-                    sheetSubmenu.style.left = (rect.right + 5) + 'px';
+                    positionSheetSubmenu(sheetSubmenu, sheetHeader);
                 };
 
                 const hideCustomSubmenu = () => {
