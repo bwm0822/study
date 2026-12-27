@@ -150,6 +150,6 @@ Studio Rules: (1) **Suitable** for **ages** 8 and above; **children** under 10 m
 - S1.3：Finished=完成；works=作品；will=將；be mailed=寄；your home=你家；in 3 weeks=於三週後；extra=另收；NT$80=新台幣 80 元；shipping fee=運費；or=或；you can=可；pick them up=自取；museum=博物館；for free=免費
 - S1.4：Group Discount=團體優惠；Sign up=報名；3 or more people=三人以上；together=一起；NT$50 off=優惠新台幣 50 元；per person=每人
 - S1.5：Studio Rules=教室規則；Suitable for=適合；ages 8 and above=8 歲以上者；children=孩童；under 10=未滿 10 歲；must=必須；be accompanied=陪同；by an adult=由成人
-- S1.6：No=禁止；food or drinks=飲食；inside=內；clay studio=陶藝教室
-- S1.7：Please=請；wear=穿上；aprons=圍裙；provided by=提供；studio=教室；clay=陶土；washes off=洗去；easily=輕易；with water=用水
-- S1.8：Arrive=抵達；15 minutes=15 分鐘；before=前；your=你的；session=課程；starts=開始
+- S1.6：2=（2）；No=禁止；food or drinks=飲食；are allowed=禁止；inside=內；clay studio=陶藝教室
+- S1.7：3=（3）；Please=請；wear=穿上；aprons=圍裙；provided by=提供；studio=教室；clay=陶土；washes off=洗去；easily=輕易；with water=用水
+- S1.8：4=（4）；Arrive=抵達；15 minutes=15 分鐘；before=前；your=你的；session=課程；starts=開始

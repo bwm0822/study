@@ -190,5 +190,5 @@ Under **suitable** conditions, mycelium-based packaging **can** **biodegrade** m
 - S1.6：Over the next five days=接下來五天；mycelium=菌絲體；grows=生長；tightly=緊密地；around=包覆；farm waste=農業廢棄物；binding=結合成；it=它；solid=堅固；lightweight=輕盈；shape=形狀
 - S1.7：Finally=最後；workers=工人；heat=加熱；and=並；dry=烘乾；molded=成形；material=材料；at a low temperature=以低溫；to stop=以阻止；mycelium=菌絲體；growing=生長；further=繼續
 - S1.8：finished=完成；packaging=包裝材料；lightweight=輕盈；can=可以；protect=保護；many=許多；products=產品
-- S1.9：Its=它的；strength=強度；and=和；water resistance=防水能力；depend on=取決於；materials=材料；how it is made=製作方式
+- S1.9：Its=它的；strength=強度；and=和；water resistance=防水能力；depend on=取決於；materials=材料；and=及；how it is made=製作方式
 - S1.10：Under=在；suitable=適當；conditions=條件；mycelium-based packaging=菌絲體包裝；biodegrade=生物分解；much more easily=更容易；than=比；many=許多；conventional=傳統；plastic foams=塑膠泡棉
