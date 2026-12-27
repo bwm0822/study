@@ -167,6 +167,9 @@ flowchart TD
 
 已收錄：[生活 001：北海道滑雪之旅](life001.md)（[圖像提示詞](assets/real-world/life001/prompts.md)）。
 
+- [生活 002：台灣便利商店的惜食運動](life002.md)（[圖像提示詞](assets/real-world/life002/prompts.md)）
+- [生活 003：綠食廚房：健康餐盒菜單與環保規則](life003.md)（[圖像提示詞](assets/real-world/life003/prompts.md)）
 - [知識 001：用蘑菇培育包裝材料](knowledge001.md)（[圖像提示詞](assets/real-world/knowledge001/prompts.md)）
 - [知識 002：將海洋垃圾變成藝術：台灣的海廢藝術家](knowledge002.md)（[圖像提示詞](assets/real-world/knowledge002/prompts.md)）
 - [知識 003：鶯歌陶瓷博物館課程時間表與規則（練習用）](knowledge003.md)（[圖像提示詞](assets/real-world/knowledge003/prompts.md)）
+- [知識 004：摩天大樓農場：在高樓內種植食物](knowledge004.md)（[圖像提示詞](assets/real-world/knowledge004/prompts.md)）

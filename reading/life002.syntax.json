@@ -1,0 +1,734 @@
+{
+  "S1.1": [
+    [
+      "Taiwan has one of the highest numbers of convenience stores per person in the world.",
+      "S + V + O（one of the + 最高級 + 複數名詞）",
+      "one of 搭配最高級及複數名詞，表示最突出的一群之一。",
+      [
+        [
+          "S",
+          "Taiwan",
+          "地名作主詞。",
+          null,
+          {
+            "zh": "台灣"
+          }
+        ],
+        [
+          "V",
+          "has",
+          "及物動詞。",
+          null,
+          {
+            "zh": "擁有"
+          }
+        ],
+        [
+          "O",
+          "one of the highest numbers of convenience stores per person in the world",
+          "受詞是 one of 最高級名詞片語。",
+          [
+            [
+              "PP",
+              "of convenience stores",
+              "限定所計算的事物。",
+              null,
+              {
+                "zh": "便利商店的",
+                "modifies": [
+                  "numbers"
+                ]
+              }
+            ],
+            [
+              "PP",
+              "per person",
+              "表示按人口計算。",
+              null,
+              {
+                "zh": "每人",
+                "modifies": [
+                  "numbers"
+                ]
+              }
+            ],
+            [
+              "PP",
+              "in the world",
+              "限定最高級的比較範圍。",
+              null,
+              {
+                "zh": "在全世界",
+                "modifies": [
+                  "the highest numbers"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "全球最高人均便利商店數量之一",
+            "objectOf": [
+              "has"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.2": [
+    [
+      "Every day, these stores sell millions of fresh rice balls, sandwiches, and lunchboxes.",
+      "M + S + V + O",
+      "millions of 修飾並列的三種食品。",
+      [
+        [
+          "M",
+          "Every day",
+          "時間副詞片語。",
+          null,
+          {
+            "zh": "每天",
+            "modifies": [
+              "sell"
+            ]
+          }
+        ],
+        [
+          "S",
+          "these stores",
+          "指前句提及的便利商店。",
+          null,
+          {
+            "zh": "這些商店"
+          }
+        ],
+        [
+          "V",
+          "sell",
+          "一般現在式及物動詞。",
+          null,
+          {
+            "zh": "販售"
+          }
+        ],
+        [
+          "O",
+          "millions of fresh rice balls, sandwiches, and lunchboxes",
+          "and 連接並列的名詞。",
+          null,
+          {
+            "zh": "數百萬個新鮮飯糰、三明治及便當",
+            "objectOf": [
+              "sell"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.3": [
+    [
+      "In the past, any food item that was not sold before its expiration time had to be thrown away, creating a huge amount of food waste.",
+      "M + S（含關係子句）+ had to be + p.p., Part",
+      "關係子句限制 food item；had to be thrown away 為情態義務與被動式；creating 表示結果。",
+      [
+        [
+          "PP",
+          "In the past",
+          "時間片語。",
+          null,
+          {
+            "zh": "過去",
+            "modifies": [
+              "had to be thrown away"
+            ]
+          }
+        ],
+        [
+          "S",
+          "any food item that was not sold before its expiration time",
+          "主詞內含關係子句。",
+          [
+            [
+              "RelCl",
+              "that was not sold before its expiration time",
+              "that 指 food item，作子句主詞。",
+              [
+                [
+                  "S",
+                  "that",
+                  "關係代名詞作主詞。",
+                  null,
+                  {
+                    "zh": "該食品"
+                  }
+                ],
+                [
+                  "V",
+                  "was not sold",
+                  "過去式被動否定。",
+                  null,
+                  {
+                    "zh": "沒有被售出"
+                  }
+                ],
+                [
+                  "PP",
+                  "before its expiration time",
+                  "表示售出的時間限制。",
+                  null,
+                  {
+                    "zh": "在到期前",
+                    "modifies": [
+                      "was not sold"
+                    ]
+                  }
+                ]
+              ],
+              {
+                "zh": "在到期前未售出的",
+                "modifies": [
+                  "food item"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "任何在到期前沒有售出的食品"
+          }
+        ],
+        [
+          "V",
+          "had to be thrown away",
+          "had to 表示過去義務，be thrown away 是被動不定詞。",
+          null,
+          {
+            "zh": "都必須被丟棄"
+          }
+        ],
+        [
+          "Part",
+          "creating a huge amount of food waste",
+          "分詞片語補充結果。",
+          [
+            [
+              "V",
+              "creating",
+              "現在分詞的動詞核心。",
+              null,
+              {
+                "zh": "造成"
+              }
+            ],
+            [
+              "O",
+              "a huge amount of food waste",
+              "creating 的受詞。",
+              null,
+              {
+                "zh": "大量食物浪費",
+                "objectOf": [
+                  "creating"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "造成大量食物浪費",
+            "modifies": [
+              "had to be thrown away"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.4": [
+    [
+      "To fight food waste, major convenience store chains in Taiwan started \"Cherish Food\" programs.",
+      "Inf（目的）+ S + V + O",
+      "to fight 表示推出方案的目的。",
+      [
+        [
+          "Inf",
+          "To fight food waste",
+          "目的不定詞。",
+          [
+            [
+              "V",
+              "fight",
+              "不定詞原形。",
+              null,
+              {
+                "zh": "對抗"
+              }
+            ],
+            [
+              "O",
+              "food waste",
+              "fight 的受詞。",
+              null,
+              {
+                "zh": "食物浪費",
+                "objectOf": [
+                  "fight"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "為了對抗食物浪費",
+            "modifies": [
+              "started"
+            ]
+          }
+        ],
+        [
+          "S",
+          "major convenience store chains in Taiwan",
+          "名詞片語作主詞。",
+          [
+            [
+              "PP",
+              "in Taiwan",
+              "限定連鎖商店的位置。",
+              null,
+              {
+                "zh": "在台灣",
+                "modifies": [
+                  "convenience store chains"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "台灣主要的連鎖便利商店"
+          }
+        ],
+        [
+          "V",
+          "started",
+          "過去式動詞。",
+          null,
+          {
+            "zh": "推出了"
+          }
+        ],
+        [
+          "O",
+          "\"Cherish Food\" programs",
+          "started 的受詞。",
+          null,
+          {
+            "zh": "「惜食」方案",
+            "objectOf": [
+              "started"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.5": [
+    [
+      "Starting around 5:00 p.m. or 8:00 p.m. each evening, store clerks put special discount stickers on fresh foods that are within a few hours of their expiration time, offering 30% to 35% off.",
+      "Part + S + V + O + PP（含 RelCl）, Part",
+      "句首分詞交代開始時間；that 子句修飾 fresh foods；offering 補充折扣。",
+      [
+        [
+          "Part",
+          "Starting around 5:00 p.m. or 8:00 p.m. each evening",
+          "分詞片語表示活動開始時間。",
+          null,
+          {
+            "zh": "每晚約下午 5 點或 8 點起",
+            "modifies": [
+              "put"
+            ]
+          }
+        ],
+        [
+          "S",
+          "store clerks",
+          "主要子句主詞。",
+          null,
+          {
+            "zh": "店員"
+          }
+        ],
+        [
+          "V",
+          "put",
+          "此處表示將貼紙放在食品上。",
+          null,
+          {
+            "zh": "貼上"
+          }
+        ],
+        [
+          "O",
+          "special discount stickers",
+          "put 的受詞。",
+          null,
+          {
+            "zh": "特殊的折扣貼紙",
+            "objectOf": [
+              "put"
+            ]
+          }
+        ],
+        [
+          "PP",
+          "on fresh foods that are within a few hours of their expiration time",
+          "說明貼紙位置。",
+          [
+            [
+              "RelCl",
+              "that are within a few hours of their expiration time",
+              "that 代替 foods，作子句主詞。",
+              [
+                [
+                  "S",
+                  "that",
+                  "關係代名詞。",
+                  null,
+                  {
+                    "zh": "那些鮮食"
+                  }
+                ],
+                [
+                  "V",
+                  "are",
+                  "be 動詞。",
+                  null,
+                  {
+                    "zh": "是"
+                  }
+                ],
+                [
+                  "C",
+                  "within a few hours of their expiration time",
+                  "介系詞片語作補語。",
+                  null,
+                  {
+                    "zh": "距離到期僅剩幾小時"
+                  }
+                ]
+              ],
+              {
+                "zh": "距離到期僅剩幾小時的",
+                "modifies": [
+                  "fresh foods"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "在距離到期僅剩幾小時的鮮食上",
+            "modifies": [
+              "put"
+            ]
+          }
+        ],
+        [
+          "Part",
+          "offering 30% to 35% off",
+          "分詞片語補充折扣幅度。",
+          [
+            [
+              "V",
+              "offering",
+              "分詞動詞核心。",
+              null,
+              {
+                "zh": "提供"
+              }
+            ],
+            [
+              "O",
+              "30% to 35% off",
+              "offering 的受詞。",
+              null,
+              {
+                "zh": "減價 30% 到 35%",
+                "objectOf": [
+                  "offering"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "提供七折到六五折優惠",
+            "modifies": [
+              "put"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.6": [
+    [
+      "Customers can even open smartphone apps to check a live map showing which nearby stores have discounted meals left.",
+      "S + can + V + O + Inf（含 Part、NounCl）",
+      "to check 表示目的；showing 修飾 map；which nearby stores 引導間接問句。",
+      [
+        [
+          "S",
+          "Customers",
+          "複數主詞。",
+          null,
+          {
+            "zh": "顧客"
+          }
+        ],
+        [
+          "V",
+          "can even open",
+          "can 後接原形動詞，even 加強語氣。",
+          null,
+          {
+            "zh": "甚至可以開啟"
+          }
+        ],
+        [
+          "O",
+          "smartphone apps",
+          "can even open 的受詞。",
+          null,
+          {
+            "zh": "手機應用程式",
+            "objectOf": [
+              "can even open"
+            ]
+          }
+        ],
+        [
+          "Inf",
+          "to check a live map showing which nearby stores have discounted meals left",
+          "目的不定詞片語。",
+          [
+            [
+              "V",
+              "check",
+              "原形動詞。",
+              null,
+              {
+                "zh": "查看"
+              }
+            ],
+            [
+              "O",
+              "a live map showing which nearby stores have discounted meals left",
+              "check 的受詞。",
+              [
+                [
+                  "Part",
+                  "showing which nearby stores have discounted meals left",
+                  "現在分詞片語修飾地圖。",
+                  [
+                    [
+                      "V",
+                      "showing",
+                      "分詞核心。",
+                      null,
+                      {
+                        "zh": "顯示"
+                      }
+                    ],
+                    [
+                      "NounCl",
+                      "which nearby stores have discounted meals left",
+                      "間接問句作 showing 的受詞。",
+                      [
+                        [
+                          "S",
+                          "which nearby stores",
+                          "疑問詞 which 修飾 stores，整組作主詞。",
+                          null,
+                          {
+                            "zh": "附近哪些商店"
+                          }
+                        ],
+                        [
+                          "V",
+                          "have",
+                          "一般現在式動詞。",
+                          null,
+                          {
+                            "zh": "有"
+                          }
+                        ],
+                        [
+                          "O",
+                          "discounted meals",
+                          "have 的受詞。",
+                          null,
+                          {
+                            "zh": "折扣餐點",
+                            "objectOf": [
+                              "have"
+                            ]
+                          }
+                        ],
+                        [
+                          "OC",
+                          "left",
+                          "受詞補語，說明餐點仍剩餘。",
+                          null,
+                          {
+                            "zh": "剩下的",
+                            "modifies": [
+                              "discounted meals"
+                            ]
+                          }
+                        ]
+                      ],
+                      {
+                        "zh": "附近哪些商店還有折扣餐點"
+                      }
+                    ]
+                  ],
+                  {
+                    "zh": "顯示附近哪些商店還有折扣餐點",
+                    "modifies": [
+                      "a live map"
+                    ]
+                  }
+                ]
+              ],
+              {
+                "zh": "顯示附近哪些商店仍有折扣餐點的即時地圖",
+                "objectOf": [
+                  "check"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "查看即時地圖，了解附近哪些商店還有折扣餐點",
+            "modifies": [
+              "can even open"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.7": [
+    [
+      "This smart idea helps students and workers save money while protecting the planet.",
+      "S + help + O + (to) V + O + while + V-ing",
+      "help 後可接受詞與原形動詞；while protecting 為省略共同主詞與 be 的時間子句。",
+      [
+        [
+          "S",
+          "This smart idea",
+          "單數主詞。",
+          null,
+          {
+            "zh": "這個聰明的點子"
+          }
+        ],
+        [
+          "V",
+          "helps",
+          "及物動詞，接受詞與原形動詞。",
+          null,
+          {
+            "zh": "幫助"
+          }
+        ],
+        [
+          "O",
+          "students and workers",
+          "helps 的受詞及後面 save 的邏輯主詞。",
+          null,
+          {
+            "zh": "學生和上班族",
+            "objectOf": [
+              "helps"
+            ]
+          }
+        ],
+        [
+          "OC",
+          "save money",
+          "原形動詞片語補充說明受詞執行的動作。",
+          [
+            [
+              "V",
+              "save",
+              "原形動詞。",
+              null,
+              {
+                "zh": "節省"
+              }
+            ],
+            [
+              "O",
+              "money",
+              "save 的受詞。",
+              null,
+              {
+                "zh": "金錢",
+                "objectOf": [
+                  "save"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "省錢",
+            "modifies": [
+              "students and workers"
+            ]
+          }
+        ],
+        [
+          "AdvCl",
+          "while protecting the planet",
+          "while 引導省略主詞與 be 的子句。",
+          [
+            [
+              "Conj",
+              "while",
+              "時間連接詞。",
+              null,
+              {
+                "zh": "同時"
+              }
+            ],
+            [
+              "V",
+              "protecting",
+              "現在分詞。",
+              null,
+              {
+                "zh": "保護"
+              }
+            ],
+            [
+              "O",
+              "the planet",
+              "protecting 的受詞。",
+              null,
+              {
+                "zh": "地球",
+                "objectOf": [
+                  "protecting"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "同時保護地球",
+            "modifies": [
+              "save money"
+            ]
+          }
+        ]
+      ]
+    ]
+  ]
+}

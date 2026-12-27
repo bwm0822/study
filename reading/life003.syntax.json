@@ -1,0 +1,400 @@
+{
+  "S1.1": [
+    [
+      "Box A (Crispy Fried Chicken Box): NT$130 ｜ Calories: 780 kcal ｜ Protein: 28g",
+      "菜單名詞片語 + 價格 + 營養資訊",
+      "菜單以名詞與數字提供資料，省略完整句子的主詞及動詞。",
+      [
+        [
+          "App",
+          "Box A (Crispy Fried Chicken Box)",
+          "餐盒代號及品名。",
+          null,
+          {
+            "zh": "A 餐盒（酥炸雞肉餐盒）"
+          }
+        ],
+        [
+          "App",
+          "NT$130",
+          "價格。",
+          null,
+          {
+            "zh": "新台幣 130 元"
+          }
+        ],
+        [
+          "App",
+          "Calories: 780 kcal",
+          "熱量資料。",
+          null,
+          {
+            "zh": "熱量：780 大卡"
+          }
+        ],
+        [
+          "App",
+          "Protein: 28g",
+          "蛋白質含量。",
+          null,
+          {
+            "zh": "蛋白質：28 克"
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.2": [
+    [
+      "Box B (Grilled Salmon & Quinoa Box): NT$150 ｜ Calories: 520 kcal ｜ Protein: 32g",
+      "菜單名詞片語 + 價格 + 營養資訊",
+      "以並列名詞及數字呈現價格與營養。",
+      [
+        [
+          "App",
+          "Box B (Grilled Salmon & Quinoa Box)",
+          "餐盒代號及品名。",
+          null,
+          {
+            "zh": "B 餐盒（烤鮭魚與藜麥餐盒）"
+          }
+        ],
+        [
+          "App",
+          "NT$150",
+          "價格。",
+          null,
+          {
+            "zh": "新台幣 150 元"
+          }
+        ],
+        [
+          "App",
+          "Calories: 520 kcal",
+          "熱量資料。",
+          null,
+          {
+            "zh": "熱量：520 大卡"
+          }
+        ],
+        [
+          "App",
+          "Protein: 32g",
+          "蛋白質含量。",
+          null,
+          {
+            "zh": "蛋白質：32 克"
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.3": [
+    [
+      "Box C (Braised Pork Rice Box): NT$120 ｜ Calories: 690 kcal ｜ Protein: 22g",
+      "菜單名詞片語 + 價格 + 營養資訊",
+      "同一菜單格式，呈現可比較的資訊。",
+      [
+        [
+          "App",
+          "Box C (Braised Pork Rice Box)",
+          "餐盒代號及品名。",
+          null,
+          {
+            "zh": "C 餐盒（滷肉飯餐盒）"
+          }
+        ],
+        [
+          "App",
+          "NT$120",
+          "價格。",
+          null,
+          {
+            "zh": "新台幣 120 元"
+          }
+        ],
+        [
+          "App",
+          "Calories: 690 kcal",
+          "熱量資料。",
+          null,
+          {
+            "zh": "熱量：690 大卡"
+          }
+        ],
+        [
+          "App",
+          "Protein: 22g",
+          "蛋白質含量。",
+          null,
+          {
+            "zh": "蛋白質：22 克"
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.4": [
+    [
+      "Box D (Veggie & Tofu Rainbow Box): NT$110 ｜ Calories: 450 kcal ｜ Protein: 18g",
+      "菜單名詞片語 + 價格 + 營養資訊",
+      "與其他餐盒同格式，呈現價格及營養資料。",
+      [
+        [
+          "App",
+          "Box D (Veggie & Tofu Rainbow Box)",
+          "餐盒代號及品名。",
+          null,
+          {
+            "zh": "D 餐盒（蔬菜豆腐彩虹餐盒）"
+          }
+        ],
+        [
+          "App",
+          "NT$110",
+          "價格。",
+          null,
+          {
+            "zh": "新台幣 110 元"
+          }
+        ],
+        [
+          "App",
+          "Calories: 450 kcal",
+          "熱量資料。",
+          null,
+          {
+            "zh": "熱量：450 大卡"
+          }
+        ],
+        [
+          "App",
+          "Protein: 18g",
+          "蛋白質含量。",
+          null,
+          {
+            "zh": "蛋白質：18 克"
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.5": [
+    [
+      "Eco Discount & Rules: (1) Bring your own reusable meal box to get NT$10 off per box!",
+      "公告標題 + 祈使句 V + O + Inf",
+      "祈使句省略主詞 you；to get 表示目的與可獲得的優惠。",
+      [
+        [
+          "App",
+          "Eco Discount & Rules",
+          "公告小標題。",
+          null,
+          {
+            "zh": "環保折扣與規則"
+          }
+        ],
+        [
+          "App",
+          "(1)",
+          "公告條目編號。",
+          null,
+          {
+            "zh": "第 1 條"
+          }
+        ],
+        [
+          "V",
+          "Bring",
+          "祈使句，省略主詞 you。",
+          null,
+          {
+            "zh": "自備"
+          }
+        ],
+        [
+          "O",
+          "your own reusable meal box",
+          "Bring 的受詞。",
+          null,
+          {
+            "zh": "自己的可重複使用餐盒",
+            "objectOf": [
+              "Bring"
+            ]
+          }
+        ],
+        [
+          "Inf",
+          "to get NT$10 off per box",
+          "表示目的。",
+          [
+            [
+              "V",
+              "get",
+              "不定詞原形。",
+              null,
+              {
+                "zh": "獲得"
+              }
+            ],
+            [
+              "O",
+              "NT$10 off per box",
+              "get 的受詞。",
+              null,
+              {
+                "zh": "每盒折抵新台幣 10 元",
+                "objectOf": [
+                  "get"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "每盒可折抵新台幣 10 元",
+            "modifies": [
+              "Bring"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.6": [
+    [
+      "(2) Free delivery is available only for orders of NT$500 or more.",
+      "S + be + C + PP",
+      "only 限定免費外送的適用訂單。",
+      [
+        [
+          "App",
+          "(2)",
+          "公告條目編號。",
+          null,
+          {
+            "zh": "第 2 條"
+          }
+        ],
+        [
+          "S",
+          "Free delivery",
+          "名詞片語作主詞。",
+          null,
+          {
+            "zh": "免費外送"
+          }
+        ],
+        [
+          "V",
+          "is",
+          "連綴動詞。",
+          null,
+          {
+            "zh": "是"
+          }
+        ],
+        [
+          "C",
+          "available",
+          "形容詞主詞補語。",
+          null,
+          {
+            "zh": "可提供的"
+          }
+        ],
+        [
+          "PP",
+          "only for orders of NT$500 or more",
+          "限制適用條件。",
+          null,
+          {
+            "zh": "只有金額達新台幣 500 元以上的訂單",
+            "modifies": [
+              "available"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.7": [
+    [
+      "(3) For group orders of 5 or more boxes, please call before 10:30 a.m.",
+      "PP + 祈使句 V + PP",
+      "please call 為禮貌祈使句，省略主詞 you。",
+      [
+        [
+          "App",
+          "(3)",
+          "公告條目編號。",
+          null,
+          {
+            "zh": "第 3 條"
+          }
+        ],
+        [
+          "PP",
+          "For group orders of 5 or more boxes",
+          "限定訂購類型。",
+          null,
+          {
+            "zh": "團體訂購 5 盒以上時",
+            "modifies": [
+              "call"
+            ]
+          }
+        ],
+        [
+          "M",
+          "please",
+          "使祈使句更有禮貌。",
+          null,
+          {
+            "zh": "請",
+            "modifies": [
+              "call"
+            ]
+          }
+        ],
+        [
+          "V",
+          "call",
+          "祈使句動詞，省略 you。",
+          null,
+          {
+            "zh": "來電"
+          }
+        ],
+        [
+          "PP",
+          "before 10:30 a.m.",
+          "表示電話訂購的截止時間。",
+          null,
+          {
+            "zh": "於上午 10:30 前",
+            "modifies": [
+              "call"
+            ]
+          }
+        ]
+      ]
+    ],
+    [
+      "(Closed on Sundays.)",
+      "省略式公告",
+      "公告省略主詞及 be 動詞，Closed 表示不營業。",
+      [
+        [
+          "App",
+          "Closed on Sundays",
+          "公告省略主詞及 be，Closed 表示不營業。",
+          null,
+          {
+            "zh": "星期日公休"
+          }
+        ]
+      ]
+    ]
+  ]
+}

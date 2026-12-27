@@ -5908,6 +5908,3559 @@
     ]
   },
   {
+    "id": "life002",
+    "type": "life",
+    "number": 2,
+    "title": "台灣便利商店的惜食運動",
+    "englishTitle": "Taiwan's \"Cherish Food\" Movement in Convenience Stores",
+    "titleAlignment": [
+      {
+        "enStart": 0,
+        "enEnd": 8,
+        "zhStart": 0,
+        "zhEnd": 2
+      },
+      {
+        "enStart": 10,
+        "enEnd": 22,
+        "zhStart": 7,
+        "zhEnd": 9
+      },
+      {
+        "enStart": 24,
+        "enEnd": 32,
+        "zhStart": 9,
+        "zhEnd": 11
+      },
+      {
+        "enStart": 33,
+        "enEnd": 54,
+        "zhStart": 2,
+        "zhEnd": 6
+      }
+    ],
+    "topic": "生活與旅遊",
+    "difficulty": "進階",
+    "wordCount": 137,
+    "cover": "reading/assets/real-world/life002/cover.png",
+    "characters": {},
+    "speakerNames": {
+      "旁白": {
+        "en": "Narrator",
+        "zh": "旁白"
+      }
+    },
+    "scenes": [
+      {
+        "title": "晚間便利商店惜食優惠",
+        "englishTitle": "Evening Food Discounts at Convenience Stores",
+        "alignment": [
+          {
+            "enStart": 0,
+            "enEnd": 7,
+            "zhStart": 0,
+            "zhEnd": 2
+          },
+          {
+            "enStart": 8,
+            "enEnd": 22,
+            "zhStart": 6,
+            "zhEnd": 10
+          },
+          {
+            "enStart": 23,
+            "enEnd": 44,
+            "zhStart": 2,
+            "zhEnd": 6
+          }
+        ],
+        "image": "reading/assets/real-world/life002/s1.png",
+        "actors": [],
+        "lines": [
+          {
+            "speaker": "旁白",
+            "en": "Taiwan has one of the highest numbers of convenience stores per person in the world.",
+            "zh": "台灣是全球人均便利商店數量最高的地區之一。",
+            "marks": [
+              {
+                "start": 0,
+                "end": 6,
+                "vocabulary": 0
+              },
+              {
+                "start": 22,
+                "end": 29,
+                "vocabulary": 1
+              },
+              {
+                "start": 41,
+                "end": 52,
+                "vocabulary": 2
+              },
+              {
+                "start": 60,
+                "end": 63,
+                "vocabulary": 3
+              },
+              {
+                "start": 64,
+                "end": 70,
+                "vocabulary": 4
+              },
+              {
+                "start": 26,
+                "end": 29,
+                "grammar": 0
+              },
+              {
+                "start": 11,
+                "end": 21,
+                "grammar": 1
+              },
+              {
+                "start": 26,
+                "end": 29,
+                "grammar": 1
+              },
+              {
+                "start": 18,
+                "end": 21,
+                "grammar": 2
+              },
+              {
+                "start": 26,
+                "end": 29,
+                "grammar": 2
+              },
+              {
+                "start": 71,
+                "end": 73,
+                "grammar": 2
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 6,
+                "zhStart": 0,
+                "zhEnd": 2
+              },
+              {
+                "enStart": 7,
+                "enEnd": 10,
+                "zhStart": 2,
+                "zhEnd": 3
+              },
+              {
+                "enStart": 11,
+                "enEnd": 17,
+                "zhStart": 18,
+                "zhEnd": 20
+              },
+              {
+                "enStart": 18,
+                "enEnd": 37,
+                "zhStart": 11,
+                "zhEnd": 15
+              },
+              {
+                "enStart": 41,
+                "enEnd": 59,
+                "zhStart": 7,
+                "zhEnd": 11
+              },
+              {
+                "enStart": 60,
+                "enEnd": 70,
+                "zhStart": 5,
+                "zhEnd": 7
+              },
+              {
+                "enStart": 71,
+                "enEnd": 83,
+                "zhStart": 3,
+                "zhEnd": 5
+              }
+            ],
+            "syntax": [
+              {
+                "text": "Taiwan has one of the highest numbers of convenience stores per person in the world.",
+                "pattern": "S + V + O（one of the + 最高級 + 複數名詞）",
+                "note": "one of 搭配最高級及複數名詞，表示最突出的一群之一。",
+                "parts": [
+                  {
+                    "role": "S",
+                    "start": 0,
+                    "end": 6,
+                    "note": "地名作主詞。",
+                    "zh": "台灣"
+                  },
+                  {
+                    "role": "V",
+                    "start": 7,
+                    "end": 10,
+                    "note": "及物動詞。",
+                    "zh": "擁有"
+                  },
+                  {
+                    "role": "O",
+                    "start": 11,
+                    "end": 83,
+                    "note": "受詞是 one of 最高級名詞片語。",
+                    "zh": "全球最高人均便利商店數量之一",
+                    "objectOf": [
+                      {
+                        "start": 7,
+                        "end": 10
+                      }
+                    ],
+                    "children": [
+                      {
+                        "role": "PP",
+                        "start": 27,
+                        "end": 48,
+                        "note": "限定所計算的事物。",
+                        "zh": "便利商店的",
+                        "modifies": [
+                          {
+                            "start": 30,
+                            "end": 37
+                          }
+                        ]
+                      },
+                      {
+                        "role": "PP",
+                        "start": 49,
+                        "end": 59,
+                        "note": "表示按人口計算。",
+                        "zh": "每人",
+                        "modifies": [
+                          {
+                            "start": 30,
+                            "end": 37
+                          }
+                        ]
+                      },
+                      {
+                        "role": "PP",
+                        "start": 60,
+                        "end": 72,
+                        "note": "限定最高級的比較範圍。",
+                        "zh": "在全世界",
+                        "modifies": [
+                          {
+                            "start": 18,
+                            "end": 37
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "speaker": "旁白",
+            "en": "Every day, these stores sell millions of fresh rice balls, sandwiches, and lunchboxes.",
+            "zh": "每天，這些商店販售數百萬個新鮮飯糰、三明治及便當。",
+            "marks": [
+              {
+                "start": 24,
+                "end": 28,
+                "vocabulary": 5
+              },
+              {
+                "start": 29,
+                "end": 37,
+                "vocabulary": 7
+              },
+              {
+                "start": 41,
+                "end": 46,
+                "vocabulary": 8
+              },
+              {
+                "start": 47,
+                "end": 51,
+                "vocabulary": 9
+              },
+              {
+                "start": 60,
+                "end": 63,
+                "grammar": 3
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 9,
+                "zhStart": 0,
+                "zhEnd": 2
+              },
+              {
+                "enStart": 11,
+                "enEnd": 23,
+                "zhStart": 3,
+                "zhEnd": 7
+              },
+              {
+                "enStart": 24,
+                "enEnd": 28,
+                "zhStart": 7,
+                "zhEnd": 9
+              },
+              {
+                "enStart": 29,
+                "enEnd": 40,
+                "zhStart": 9,
+                "zhEnd": 13
+              },
+              {
+                "enStart": 41,
+                "enEnd": 57,
+                "zhStart": 13,
+                "zhEnd": 17
+              },
+              {
+                "enStart": 59,
+                "enEnd": 69,
+                "zhStart": 18,
+                "zhEnd": 21
+              },
+              {
+                "enStart": 71,
+                "enEnd": 74,
+                "zhStart": 21,
+                "zhEnd": 22
+              },
+              {
+                "enStart": 75,
+                "enEnd": 85,
+                "zhStart": 22,
+                "zhEnd": 24
+              }
+            ],
+            "syntax": [
+              {
+                "text": "Every day, these stores sell millions of fresh rice balls, sandwiches, and lunchboxes.",
+                "pattern": "M + S + V + O",
+                "note": "millions of 修飾並列的三種食品。",
+                "parts": [
+                  {
+                    "role": "M",
+                    "start": 0,
+                    "end": 9,
+                    "note": "時間副詞片語。",
+                    "zh": "每天",
+                    "modifies": [
+                      {
+                        "start": 24,
+                        "end": 28
+                      }
+                    ]
+                  },
+                  {
+                    "role": "S",
+                    "start": 11,
+                    "end": 23,
+                    "note": "指前句提及的便利商店。",
+                    "zh": "這些商店"
+                  },
+                  {
+                    "role": "V",
+                    "start": 24,
+                    "end": 28,
+                    "note": "一般現在式及物動詞。",
+                    "zh": "販售"
+                  },
+                  {
+                    "role": "O",
+                    "start": 29,
+                    "end": 85,
+                    "note": "and 連接並列的名詞。",
+                    "zh": "數百萬個新鮮飯糰、三明治及便當",
+                    "objectOf": [
+                      {
+                        "start": 24,
+                        "end": 28
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "speaker": "旁白",
+            "en": "In the past, any food item that was not sold before its expiration time had to be thrown away, creating a huge amount of food waste.",
+            "zh": "過去，任何在到期前沒有售出的食品都必須被丟棄，造成大量食物浪費。",
+            "marks": [
+              {
+                "start": 22,
+                "end": 26,
+                "vocabulary": 10
+              },
+              {
+                "start": 40,
+                "end": 44,
+                "vocabulary": 5
+              },
+              {
+                "start": 40,
+                "end": 44,
+                "vocabulary": 6
+              },
+              {
+                "start": 56,
+                "end": 66,
+                "vocabulary": 11
+              },
+              {
+                "start": 82,
+                "end": 93,
+                "vocabulary": 12
+              },
+              {
+                "start": 95,
+                "end": 103,
+                "vocabulary": 13
+              },
+              {
+                "start": 106,
+                "end": 110,
+                "vocabulary": 14
+              },
+              {
+                "start": 111,
+                "end": 117,
+                "vocabulary": 15
+              },
+              {
+                "start": 126,
+                "end": 131,
+                "vocabulary": 16
+              },
+              {
+                "start": 27,
+                "end": 31,
+                "grammar": 4
+              },
+              {
+                "start": 32,
+                "end": 35,
+                "grammar": 5
+              },
+              {
+                "start": 40,
+                "end": 44,
+                "grammar": 5
+              },
+              {
+                "start": 32,
+                "end": 35,
+                "grammar": 6
+              },
+              {
+                "start": 36,
+                "end": 39,
+                "grammar": 6
+              },
+              {
+                "start": 40,
+                "end": 44,
+                "grammar": 6
+              },
+              {
+                "start": 32,
+                "end": 35,
+                "grammar": 7
+              },
+              {
+                "start": 72,
+                "end": 75,
+                "grammar": 7
+              },
+              {
+                "start": 72,
+                "end": 78,
+                "grammar": 8
+              },
+              {
+                "start": 72,
+                "end": 78,
+                "grammar": 9
+              },
+              {
+                "start": 79,
+                "end": 81,
+                "grammar": 9
+              },
+              {
+                "start": 82,
+                "end": 88,
+                "grammar": 9
+              },
+              {
+                "start": 100,
+                "end": 103,
+                "grammar": 10
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 11,
+                "zhStart": 0,
+                "zhEnd": 2
+              },
+              {
+                "enStart": 13,
+                "enEnd": 16,
+                "zhStart": 3,
+                "zhEnd": 5
+              },
+              {
+                "enStart": 17,
+                "enEnd": 26,
+                "zhStart": 14,
+                "zhEnd": 16
+              },
+              {
+                "enStart": 27,
+                "enEnd": 44,
+                "zhStart": 9,
+                "zhEnd": 13
+              },
+              {
+                "enStart": 45,
+                "enEnd": 71,
+                "zhStart": 5,
+                "zhEnd": 9
+              },
+              {
+                "enStart": 72,
+                "enEnd": 93,
+                "zhStart": 16,
+                "zhEnd": 22
+              },
+              {
+                "enStart": 95,
+                "enEnd": 103,
+                "zhStart": 23,
+                "zhEnd": 25
+              },
+              {
+                "enStart": 104,
+                "enEnd": 131,
+                "zhStart": 25,
+                "zhEnd": 31
+              }
+            ],
+            "syntax": [
+              {
+                "text": "In the past, any food item that was not sold before its expiration time had to be thrown away, creating a huge amount of food waste.",
+                "pattern": "M + S（含關係子句）+ had to be + p.p., Part",
+                "note": "關係子句限制 food item；had to be thrown away 為情態義務與被動式；creating 表示結果。",
+                "parts": [
+                  {
+                    "role": "PP",
+                    "start": 0,
+                    "end": 11,
+                    "note": "時間片語。",
+                    "zh": "過去",
+                    "modifies": [
+                      {
+                        "start": 72,
+                        "end": 93
+                      }
+                    ]
+                  },
+                  {
+                    "role": "S",
+                    "start": 13,
+                    "end": 71,
+                    "note": "主詞內含關係子句。",
+                    "zh": "任何在到期前沒有售出的食品",
+                    "children": [
+                      {
+                        "role": "RelCl",
+                        "start": 14,
+                        "end": 58,
+                        "note": "that 指 food item，作子句主詞。",
+                        "zh": "在到期前未售出的",
+                        "modifies": [
+                          {
+                            "start": 17,
+                            "end": 26
+                          }
+                        ],
+                        "children": [
+                          {
+                            "role": "S",
+                            "start": 0,
+                            "end": 4,
+                            "note": "關係代名詞作主詞。",
+                            "zh": "該食品"
+                          },
+                          {
+                            "role": "V",
+                            "start": 5,
+                            "end": 17,
+                            "note": "過去式被動否定。",
+                            "zh": "沒有被售出"
+                          },
+                          {
+                            "role": "PP",
+                            "start": 18,
+                            "end": 44,
+                            "note": "表示售出的時間限制。",
+                            "zh": "在到期前",
+                            "modifies": [
+                              {
+                                "start": 32,
+                                "end": 44
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "role": "V",
+                    "start": 72,
+                    "end": 93,
+                    "note": "had to 表示過去義務，be thrown away 是被動不定詞。",
+                    "zh": "都必須被丟棄"
+                  },
+                  {
+                    "role": "Part",
+                    "start": 95,
+                    "end": 131,
+                    "note": "分詞片語補充結果。",
+                    "zh": "造成大量食物浪費",
+                    "modifies": [
+                      {
+                        "start": 72,
+                        "end": 93
+                      }
+                    ],
+                    "children": [
+                      {
+                        "role": "V",
+                        "start": 0,
+                        "end": 8,
+                        "note": "現在分詞的動詞核心。",
+                        "zh": "造成"
+                      },
+                      {
+                        "role": "O",
+                        "start": 9,
+                        "end": 36,
+                        "note": "creating 的受詞。",
+                        "zh": "大量食物浪費",
+                        "objectOf": [
+                          {
+                            "start": 95,
+                            "end": 103
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "speaker": "旁白",
+            "en": "To fight food waste, major convenience store chains in Taiwan started \"Cherish Food\" programs.",
+            "zh": "為了對抗食物浪費，台灣主要的連鎖便利商店推出了「惜食」方案。",
+            "marks": [
+              {
+                "start": 14,
+                "end": 19,
+                "vocabulary": 16
+              },
+              {
+                "start": 27,
+                "end": 38,
+                "vocabulary": 2
+              },
+              {
+                "start": 45,
+                "end": 51,
+                "vocabulary": 17
+              },
+              {
+                "start": 55,
+                "end": 61,
+                "vocabulary": 0
+              },
+              {
+                "start": 62,
+                "end": 69,
+                "vocabulary": 18
+              },
+              {
+                "start": 71,
+                "end": 78,
+                "vocabulary": 19
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 8,
+                "zhStart": 0,
+                "zhEnd": 4
+              },
+              {
+                "enStart": 9,
+                "enEnd": 19,
+                "zhStart": 4,
+                "zhEnd": 8
+              },
+              {
+                "enStart": 21,
+                "enEnd": 26,
+                "zhStart": 11,
+                "zhEnd": 14
+              },
+              {
+                "enStart": 27,
+                "enEnd": 51,
+                "zhStart": 14,
+                "zhEnd": 20
+              },
+              {
+                "enStart": 52,
+                "enEnd": 61,
+                "zhStart": 9,
+                "zhEnd": 11
+              },
+              {
+                "enStart": 62,
+                "enEnd": 69,
+                "zhStart": 20,
+                "zhEnd": 23
+              },
+              {
+                "enStart": 71,
+                "enEnd": 83,
+                "zhStart": 24,
+                "zhEnd": 26
+              },
+              {
+                "enStart": 85,
+                "enEnd": 93,
+                "zhStart": 27,
+                "zhEnd": 29
+              }
+            ],
+            "syntax": [
+              {
+                "text": "To fight food waste, major convenience store chains in Taiwan started \"Cherish Food\" programs.",
+                "pattern": "Inf（目的）+ S + V + O",
+                "note": "to fight 表示推出方案的目的。",
+                "parts": [
+                  {
+                    "role": "Inf",
+                    "start": 0,
+                    "end": 19,
+                    "note": "目的不定詞。",
+                    "zh": "為了對抗食物浪費",
+                    "modifies": [
+                      {
+                        "start": 62,
+                        "end": 69
+                      }
+                    ],
+                    "children": [
+                      {
+                        "role": "V",
+                        "start": 3,
+                        "end": 8,
+                        "note": "不定詞原形。",
+                        "zh": "對抗"
+                      },
+                      {
+                        "role": "O",
+                        "start": 9,
+                        "end": 19,
+                        "note": "fight 的受詞。",
+                        "zh": "食物浪費",
+                        "objectOf": [
+                          {
+                            "start": 3,
+                            "end": 8
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "role": "S",
+                    "start": 21,
+                    "end": 61,
+                    "note": "名詞片語作主詞。",
+                    "zh": "台灣主要的連鎖便利商店",
+                    "children": [
+                      {
+                        "role": "PP",
+                        "start": 31,
+                        "end": 40,
+                        "note": "限定連鎖商店的位置。",
+                        "zh": "在台灣",
+                        "modifies": [
+                          {
+                            "start": 27,
+                            "end": 51
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "role": "V",
+                    "start": 62,
+                    "end": 69,
+                    "note": "過去式動詞。",
+                    "zh": "推出了"
+                  },
+                  {
+                    "role": "O",
+                    "start": 70,
+                    "end": 93,
+                    "note": "started 的受詞。",
+                    "zh": "「惜食」方案",
+                    "objectOf": [
+                      {
+                        "start": 62,
+                        "end": 69
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "speaker": "旁白",
+            "en": "Starting around 5:00 p.m. or 8:00 p.m. each evening, store clerks put special discount stickers on fresh foods that are within a few hours of their expiration time, offering 30% to 35% off.",
+            "zh": "每晚約下午 5 點或 8 點起，店員會在距離到期只剩幾小時的鮮食上貼上特殊的折扣貼紙，提供七折到六五折優惠。",
+            "marks": [
+              {
+                "start": 0,
+                "end": 8,
+                "vocabulary": 18
+              },
+              {
+                "start": 59,
+                "end": 65,
+                "vocabulary": 20
+              },
+              {
+                "start": 70,
+                "end": 77,
+                "vocabulary": 21
+              },
+              {
+                "start": 78,
+                "end": 86,
+                "vocabulary": 22
+              },
+              {
+                "start": 87,
+                "end": 95,
+                "vocabulary": 23
+              },
+              {
+                "start": 99,
+                "end": 104,
+                "vocabulary": 8
+              },
+              {
+                "start": 148,
+                "end": 158,
+                "vocabulary": 11
+              },
+              {
+                "start": 165,
+                "end": 173,
+                "vocabulary": 24
+              },
+              {
+                "start": 5,
+                "end": 8,
+                "grammar": 11
+              },
+              {
+                "start": 26,
+                "end": 28,
+                "grammar": 12
+              },
+              {
+                "start": 111,
+                "end": 115,
+                "grammar": 13
+              },
+              {
+                "start": 170,
+                "end": 173,
+                "grammar": 14
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 8,
+                "zhStart": 14,
+                "zhEnd": 15
+              },
+              {
+                "enStart": 9,
+                "enEnd": 20,
+                "zhStart": 2,
+                "zhEnd": 9
+              },
+              {
+                "enStart": 26,
+                "enEnd": 28,
+                "zhStart": 9,
+                "zhEnd": 10
+              },
+              {
+                "enStart": 29,
+                "enEnd": 33,
+                "zhStart": 11,
+                "zhEnd": 14
+              },
+              {
+                "enStart": 39,
+                "enEnd": 51,
+                "zhStart": 0,
+                "zhEnd": 2
+              },
+              {
+                "enStart": 53,
+                "enEnd": 65,
+                "zhStart": 16,
+                "zhEnd": 18
+              },
+              {
+                "enStart": 66,
+                "enEnd": 69,
+                "zhStart": 33,
+                "zhEnd": 35
+              },
+              {
+                "enStart": 70,
+                "enEnd": 95,
+                "zhStart": 35,
+                "zhEnd": 42
+              },
+              {
+                "enStart": 96,
+                "enEnd": 110,
+                "zhStart": 30,
+                "zhEnd": 33
+              },
+              {
+                "enStart": 111,
+                "enEnd": 138,
+                "zhStart": 24,
+                "zhEnd": 29
+              },
+              {
+                "enStart": 139,
+                "enEnd": 163,
+                "zhStart": 20,
+                "zhEnd": 24
+              },
+              {
+                "enStart": 165,
+                "enEnd": 173,
+                "zhStart": 43,
+                "zhEnd": 45
+              },
+              {
+                "enStart": 174,
+                "enEnd": 176,
+                "zhStart": 45,
+                "zhEnd": 47
+              },
+              {
+                "enStart": 181,
+                "enEnd": 183,
+                "zhStart": 48,
+                "zhEnd": 51
+              },
+              {
+                "enStart": 185,
+                "enEnd": 188,
+                "zhStart": 51,
+                "zhEnd": 53
+              }
+            ],
+            "syntax": [
+              {
+                "text": "Starting around 5:00 p.m. or 8:00 p.m. each evening, store clerks put special discount stickers on fresh foods that are within a few hours of their expiration time, offering 30% to 35% off.",
+                "pattern": "Part + S + V + O + PP（含 RelCl）, Part",
+                "note": "句首分詞交代開始時間；that 子句修飾 fresh foods；offering 補充折扣。",
+                "parts": [
+                  {
+                    "role": "Part",
+                    "start": 0,
+                    "end": 51,
+                    "note": "分詞片語表示活動開始時間。",
+                    "zh": "每晚約下午 5 點或 8 點起",
+                    "modifies": [
+                      {
+                        "start": 66,
+                        "end": 69
+                      }
+                    ]
+                  },
+                  {
+                    "role": "S",
+                    "start": 53,
+                    "end": 65,
+                    "note": "主要子句主詞。",
+                    "zh": "店員"
+                  },
+                  {
+                    "role": "V",
+                    "start": 66,
+                    "end": 69,
+                    "note": "此處表示將貼紙放在食品上。",
+                    "zh": "貼上"
+                  },
+                  {
+                    "role": "O",
+                    "start": 70,
+                    "end": 95,
+                    "note": "put 的受詞。",
+                    "zh": "特殊的折扣貼紙",
+                    "objectOf": [
+                      {
+                        "start": 66,
+                        "end": 69
+                      }
+                    ]
+                  },
+                  {
+                    "role": "PP",
+                    "start": 96,
+                    "end": 163,
+                    "note": "說明貼紙位置。",
+                    "zh": "在距離到期僅剩幾小時的鮮食上",
+                    "modifies": [
+                      {
+                        "start": 66,
+                        "end": 69
+                      }
+                    ],
+                    "children": [
+                      {
+                        "role": "RelCl",
+                        "start": 15,
+                        "end": 67,
+                        "note": "that 代替 foods，作子句主詞。",
+                        "zh": "距離到期僅剩幾小時的",
+                        "modifies": [
+                          {
+                            "start": 99,
+                            "end": 110
+                          }
+                        ],
+                        "children": [
+                          {
+                            "role": "S",
+                            "start": 0,
+                            "end": 4,
+                            "note": "關係代名詞。",
+                            "zh": "那些鮮食"
+                          },
+                          {
+                            "role": "V",
+                            "start": 5,
+                            "end": 8,
+                            "note": "be 動詞。",
+                            "zh": "是"
+                          },
+                          {
+                            "role": "C",
+                            "start": 9,
+                            "end": 52,
+                            "note": "介系詞片語作補語。",
+                            "zh": "距離到期僅剩幾小時"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "role": "Part",
+                    "start": 165,
+                    "end": 188,
+                    "note": "分詞片語補充折扣幅度。",
+                    "zh": "提供七折到六五折優惠",
+                    "modifies": [
+                      {
+                        "start": 66,
+                        "end": 69
+                      }
+                    ],
+                    "children": [
+                      {
+                        "role": "V",
+                        "start": 0,
+                        "end": 8,
+                        "note": "分詞動詞核心。",
+                        "zh": "提供"
+                      },
+                      {
+                        "role": "O",
+                        "start": 9,
+                        "end": 23,
+                        "note": "offering 的受詞。",
+                        "zh": "減價 30% 到 35%",
+                        "objectOf": [
+                          {
+                            "start": 165,
+                            "end": 173
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "speaker": "旁白",
+            "en": "Customers can even open smartphone apps to check a live map showing which nearby stores have discounted meals left.",
+            "zh": "顧客甚至可以開啟手機應用程式，查看顯示附近哪些商店還有折扣餐點的即時地圖。",
+            "marks": [
+              {
+                "start": 0,
+                "end": 9,
+                "vocabulary": 25
+              },
+              {
+                "start": 10,
+                "end": 13,
+                "vocabulary": 26
+              },
+              {
+                "start": 14,
+                "end": 18,
+                "vocabulary": 27
+              },
+              {
+                "start": 56,
+                "end": 59,
+                "vocabulary": 28
+              },
+              {
+                "start": 110,
+                "end": 114,
+                "vocabulary": 29
+              },
+              {
+                "start": 10,
+                "end": 13,
+                "grammar": 15
+              },
+              {
+                "start": 64,
+                "end": 67,
+                "grammar": 16
+              },
+              {
+                "start": 68,
+                "end": 73,
+                "grammar": 17
+              },
+              {
+                "start": 101,
+                "end": 103,
+                "grammar": 18
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 9,
+                "zhStart": 0,
+                "zhEnd": 2
+              },
+              {
+                "enStart": 10,
+                "enEnd": 18,
+                "zhStart": 2,
+                "zhEnd": 6
+              },
+              {
+                "enStart": 19,
+                "enEnd": 23,
+                "zhStart": 6,
+                "zhEnd": 8
+              },
+              {
+                "enStart": 24,
+                "enEnd": 39,
+                "zhStart": 8,
+                "zhEnd": 14
+              },
+              {
+                "enStart": 40,
+                "enEnd": 48,
+                "zhStart": 15,
+                "zhEnd": 17
+              },
+              {
+                "enStart": 49,
+                "enEnd": 59,
+                "zhStart": 32,
+                "zhEnd": 36
+              },
+              {
+                "enStart": 60,
+                "enEnd": 67,
+                "zhStart": 17,
+                "zhEnd": 19
+              },
+              {
+                "enStart": 68,
+                "enEnd": 87,
+                "zhStart": 19,
+                "zhEnd": 25
+              },
+              {
+                "enStart": 88,
+                "enEnd": 114,
+                "zhStart": 25,
+                "zhEnd": 31
+              }
+            ],
+            "syntax": [
+              {
+                "text": "Customers can even open smartphone apps to check a live map showing which nearby stores have discounted meals left.",
+                "pattern": "S + can + V + O + Inf（含 Part、NounCl）",
+                "note": "to check 表示目的；showing 修飾 map；which nearby stores 引導間接問句。",
+                "parts": [
+                  {
+                    "role": "S",
+                    "start": 0,
+                    "end": 9,
+                    "note": "複數主詞。",
+                    "zh": "顧客"
+                  },
+                  {
+                    "role": "V",
+                    "start": 10,
+                    "end": 23,
+                    "note": "can 後接原形動詞，even 加強語氣。",
+                    "zh": "甚至可以開啟"
+                  },
+                  {
+                    "role": "O",
+                    "start": 24,
+                    "end": 39,
+                    "note": "can even open 的受詞。",
+                    "zh": "手機應用程式",
+                    "objectOf": [
+                      {
+                        "start": 10,
+                        "end": 23
+                      }
+                    ]
+                  },
+                  {
+                    "role": "Inf",
+                    "start": 40,
+                    "end": 114,
+                    "note": "目的不定詞片語。",
+                    "zh": "查看即時地圖，了解附近哪些商店還有折扣餐點",
+                    "modifies": [
+                      {
+                        "start": 10,
+                        "end": 23
+                      }
+                    ],
+                    "children": [
+                      {
+                        "role": "V",
+                        "start": 3,
+                        "end": 8,
+                        "note": "原形動詞。",
+                        "zh": "查看"
+                      },
+                      {
+                        "role": "O",
+                        "start": 9,
+                        "end": 74,
+                        "note": "check 的受詞。",
+                        "zh": "顯示附近哪些商店仍有折扣餐點的即時地圖",
+                        "objectOf": [
+                          {
+                            "start": 43,
+                            "end": 48
+                          }
+                        ],
+                        "children": [
+                          {
+                            "role": "Part",
+                            "start": 11,
+                            "end": 65,
+                            "note": "現在分詞片語修飾地圖。",
+                            "zh": "顯示附近哪些商店還有折扣餐點",
+                            "modifies": [
+                              {
+                                "start": 49,
+                                "end": 59
+                              }
+                            ],
+                            "children": [
+                              {
+                                "role": "V",
+                                "start": 0,
+                                "end": 7,
+                                "note": "分詞核心。",
+                                "zh": "顯示"
+                              },
+                              {
+                                "role": "NounCl",
+                                "start": 8,
+                                "end": 54,
+                                "note": "間接問句作 showing 的受詞。",
+                                "zh": "附近哪些商店還有折扣餐點",
+                                "children": [
+                                  {
+                                    "role": "S",
+                                    "start": 0,
+                                    "end": 19,
+                                    "note": "疑問詞 which 修飾 stores，整組作主詞。",
+                                    "zh": "附近哪些商店"
+                                  },
+                                  {
+                                    "role": "V",
+                                    "start": 20,
+                                    "end": 24,
+                                    "note": "一般現在式動詞。",
+                                    "zh": "有"
+                                  },
+                                  {
+                                    "role": "O",
+                                    "start": 25,
+                                    "end": 41,
+                                    "note": "have 的受詞。",
+                                    "zh": "折扣餐點",
+                                    "objectOf": [
+                                      {
+                                        "start": 88,
+                                        "end": 92
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "role": "OC",
+                                    "start": 42,
+                                    "end": 46,
+                                    "note": "受詞補語，說明餐點仍剩餘。",
+                                    "zh": "剩下的",
+                                    "modifies": [
+                                      {
+                                        "start": 93,
+                                        "end": 109
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "speaker": "旁白",
+            "en": "This smart idea helps students and workers save money while protecting the planet.",
+            "zh": "這個聰明的點子幫助學生和上班族省錢，同時保護地球。",
+            "marks": [
+              {
+                "start": 11,
+                "end": 15,
+                "vocabulary": 30
+              },
+              {
+                "start": 60,
+                "end": 70,
+                "vocabulary": 31
+              },
+              {
+                "start": 75,
+                "end": 81,
+                "vocabulary": 32
+              },
+              {
+                "start": 16,
+                "end": 21,
+                "grammar": 19
+              },
+              {
+                "start": 31,
+                "end": 34,
+                "grammar": 20
+              },
+              {
+                "start": 54,
+                "end": 59,
+                "grammar": 21
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 15,
+                "zhStart": 0,
+                "zhEnd": 7
+              },
+              {
+                "enStart": 16,
+                "enEnd": 21,
+                "zhStart": 7,
+                "zhEnd": 9
+              },
+              {
+                "enStart": 22,
+                "enEnd": 30,
+                "zhStart": 9,
+                "zhEnd": 11
+              },
+              {
+                "enStart": 31,
+                "enEnd": 34,
+                "zhStart": 11,
+                "zhEnd": 12
+              },
+              {
+                "enStart": 35,
+                "enEnd": 42,
+                "zhStart": 12,
+                "zhEnd": 15
+              },
+              {
+                "enStart": 43,
+                "enEnd": 53,
+                "zhStart": 15,
+                "zhEnd": 17
+              },
+              {
+                "enStart": 54,
+                "enEnd": 59,
+                "zhStart": 18,
+                "zhEnd": 20
+              },
+              {
+                "enStart": 60,
+                "enEnd": 70,
+                "zhStart": 20,
+                "zhEnd": 22
+              },
+              {
+                "enStart": 71,
+                "enEnd": 81,
+                "zhStart": 22,
+                "zhEnd": 24
+              }
+            ],
+            "syntax": [
+              {
+                "text": "This smart idea helps students and workers save money while protecting the planet.",
+                "pattern": "S + help + O + (to) V + O + while + V-ing",
+                "note": "help 後可接受詞與原形動詞；while protecting 為省略共同主詞與 be 的時間子句。",
+                "parts": [
+                  {
+                    "role": "S",
+                    "start": 0,
+                    "end": 15,
+                    "note": "單數主詞。",
+                    "zh": "這個聰明的點子"
+                  },
+                  {
+                    "role": "V",
+                    "start": 16,
+                    "end": 21,
+                    "note": "及物動詞，接受詞與原形動詞。",
+                    "zh": "幫助"
+                  },
+                  {
+                    "role": "O",
+                    "start": 22,
+                    "end": 42,
+                    "note": "helps 的受詞及後面 save 的邏輯主詞。",
+                    "zh": "學生和上班族",
+                    "objectOf": [
+                      {
+                        "start": 16,
+                        "end": 21
+                      }
+                    ]
+                  },
+                  {
+                    "role": "OC",
+                    "start": 43,
+                    "end": 53,
+                    "note": "原形動詞片語補充說明受詞執行的動作。",
+                    "zh": "省錢",
+                    "modifies": [
+                      {
+                        "start": 22,
+                        "end": 42
+                      }
+                    ],
+                    "children": [
+                      {
+                        "role": "V",
+                        "start": 0,
+                        "end": 4,
+                        "note": "原形動詞。",
+                        "zh": "節省"
+                      },
+                      {
+                        "role": "O",
+                        "start": 5,
+                        "end": 10,
+                        "note": "save 的受詞。",
+                        "zh": "金錢",
+                        "objectOf": [
+                          {
+                            "start": 43,
+                            "end": 47
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "role": "AdvCl",
+                    "start": 54,
+                    "end": 81,
+                    "note": "while 引導省略主詞與 be 的子句。",
+                    "zh": "同時保護地球",
+                    "modifies": [
+                      {
+                        "start": 43,
+                        "end": 53
+                      }
+                    ],
+                    "children": [
+                      {
+                        "role": "Conj",
+                        "start": 0,
+                        "end": 5,
+                        "note": "時間連接詞。",
+                        "zh": "同時"
+                      },
+                      {
+                        "role": "V",
+                        "start": 6,
+                        "end": 16,
+                        "note": "現在分詞。",
+                        "zh": "保護"
+                      },
+                      {
+                        "role": "O",
+                        "start": 17,
+                        "end": 27,
+                        "note": "protecting 的受詞。",
+                        "zh": "地球",
+                        "objectOf": [
+                          {
+                            "start": 60,
+                            "end": 70
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "Taiwan",
+        "phonetic": "[ˈtaɪˈwɑn]",
+        "part": "n.",
+        "meaning": "台灣",
+        "source": "家-進階文法 · U15-1",
+        "forms": [
+          "Taiwan"
+        ]
+      },
+      {
+        "word": "high",
+        "phonetic": "[haɪ]",
+        "part": "adj.",
+        "meaning": "高的",
+        "source": "家-進階文法 · U17",
+        "forms": [
+          "highest"
+        ]
+      },
+      {
+        "word": "convenience",
+        "phonetic": "[kən'vinjəns]",
+        "part": "n.",
+        "meaning": "便利；方便（本文用於 convenience store）",
+        "source": "私測單 · Test 2",
+        "forms": [
+          "convenience"
+        ]
+      },
+      {
+        "word": "per",
+        "phonetic": "[pɚ]",
+        "part": "prep.",
+        "meaning": "每一",
+        "source": "家-GEPT · U7",
+        "forms": [
+          "per"
+        ]
+      },
+      {
+        "word": "person",
+        "phonetic": "[ˋpɝsən]",
+        "part": "n.",
+        "meaning": "人（people 為複數）",
+        "source": "英-文法進階篇 · U8",
+        "forms": [
+          "person"
+        ]
+      },
+      {
+        "word": "sell",
+        "phonetic": "[sɛl]",
+        "part": "v.",
+        "meaning": "賣",
+        "source": "補充-1 · 動詞-2",
+        "forms": [
+          "sell",
+          "sold"
+        ]
+      },
+      {
+        "word": "sold",
+        "phonetic": "[soʊld]",
+        "part": "v.",
+        "meaning": "賣(過去分詞)",
+        "source": "補充-1 · 動詞-2",
+        "forms": [
+          "sold"
+        ]
+      },
+      {
+        "word": "million",
+        "phonetic": "[ˋmɪljən]",
+        "part": "n.",
+        "meaning": "百萬",
+        "source": "英-文法進階篇 · U6",
+        "forms": [
+          "millions"
+        ]
+      },
+      {
+        "word": "fresh",
+        "phonetic": "[frɛʃ]",
+        "part": "adj.",
+        "meaning": "新鮮的",
+        "source": "家-GEPT · U8",
+        "forms": [
+          "fresh"
+        ]
+      },
+      {
+        "word": "rice",
+        "phonetic": "[raɪs]",
+        "part": "n.",
+        "meaning": "米飯",
+        "source": "補充-2 · 食物",
+        "forms": [
+          "rice"
+        ]
+      },
+      {
+        "word": "item",
+        "phonetic": "['aɪtəm]",
+        "part": "n.",
+        "meaning": "品項",
+        "source": "全民英檢-補充1 · U3",
+        "forms": [
+          "item"
+        ]
+      },
+      {
+        "word": "expiration",
+        "phonetic": "[,ɛkspə'reʃən]",
+        "part": "n.",
+        "meaning": "到期；截止",
+        "source": "私測單 · Test 2",
+        "forms": [
+          "expiration"
+        ]
+      },
+      {
+        "word": "throw away",
+        "phonetic": "[θro ə'we]",
+        "part": "ph.",
+        "meaning": "丟棄；扔掉",
+        "source": "私測單 · Test 2 片語",
+        "forms": [
+          "thrown away"
+        ]
+      },
+      {
+        "word": "create",
+        "phonetic": "[krɪ'et]",
+        "part": "v.",
+        "meaning": "創造；造成",
+        "source": "全民英檢-補充1 · U12",
+        "forms": [
+          "creating"
+        ]
+      },
+      {
+        "word": "huge",
+        "phonetic": "[hjudʒ]",
+        "part": "adj.",
+        "meaning": "雄偉的；巨大的",
+        "source": "家-GEPT · U5",
+        "forms": [
+          "huge"
+        ]
+      },
+      {
+        "word": "amount",
+        "phonetic": "[ə'maʊnt]",
+        "part": "n.",
+        "meaning": "(不可數名詞)數量",
+        "source": "全民英檢-補充1 · U10",
+        "forms": [
+          "amount"
+        ]
+      },
+      {
+        "word": "waste",
+        "phonetic": "[west]",
+        "part": "v.",
+        "meaning": "浪費；廢棄物",
+        "source": "英-全民英檢(上) · U2",
+        "forms": [
+          "waste"
+        ]
+      },
+      {
+        "word": "chain",
+        "phonetic": "[tʃen]",
+        "part": "n.",
+        "meaning": "連鎖店；鏈條",
+        "source": "私測單 · Test 2",
+        "forms": [
+          "chains"
+        ]
+      },
+      {
+        "word": "start",
+        "phonetic": "[stɑrt]",
+        "part": "v.",
+        "meaning": "開始、著手",
+        "source": "英-文法進階篇 · U5",
+        "forms": [
+          "started",
+          "Starting"
+        ]
+      },
+      {
+        "word": "cherish",
+        "phonetic": "['tʃɛrɪʃ]",
+        "part": "v.",
+        "meaning": "珍惜；愛護",
+        "source": "私測單 · Test 2",
+        "forms": [
+          "Cherish"
+        ]
+      },
+      {
+        "word": "clerk",
+        "phonetic": "[klɝk]",
+        "part": "n.",
+        "meaning": "職員",
+        "source": "家-GEPT · U9",
+        "forms": [
+          "clerks"
+        ]
+      },
+      {
+        "word": "special",
+        "phonetic": "[ˈspɛʃəl]",
+        "part": "adj.",
+        "meaning": "特別的",
+        "source": "家-GEPT · U6",
+        "forms": [
+          "special"
+        ]
+      },
+      {
+        "word": "discount",
+        "phonetic": "['dɪs,kaʊnt]",
+        "part": "n.",
+        "meaning": "折扣",
+        "source": "私測單 · Test 1",
+        "forms": [
+          "discount"
+        ]
+      },
+      {
+        "word": "sticker",
+        "phonetic": "['stɪkɚ]",
+        "part": "n.",
+        "meaning": "貼紙",
+        "source": "私測單 · Test 2",
+        "forms": [
+          "stickers"
+        ]
+      },
+      {
+        "word": "offer",
+        "phonetic": "['ɔfɚ]",
+        "part": "v.",
+        "meaning": "提供",
+        "source": "全民英檢-補充1 · U7",
+        "forms": [
+          "offering"
+        ]
+      },
+      {
+        "word": "customer",
+        "phonetic": "[ˈkʌstəmɚ]",
+        "part": "n.",
+        "meaning": "顧客",
+        "source": "家-GEPT · U7",
+        "forms": [
+          "Customers"
+        ]
+      },
+      {
+        "word": "can",
+        "phonetic": "[kæn]",
+        "part": "v.",
+        "meaning": "能；可以",
+        "source": "家-進階文法 · U15",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "word": "even",
+        "phonetic": "[ˈivən]",
+        "part": "adv.",
+        "meaning": "甚至",
+        "source": "家-GEPT · U7",
+        "forms": [
+          "even"
+        ]
+      },
+      {
+        "word": "map",
+        "phonetic": "[mæp]",
+        "part": "n.",
+        "meaning": "地圖",
+        "source": "全民英檢-補充1 · U7",
+        "forms": [
+          "map"
+        ]
+      },
+      {
+        "word": "leave",
+        "phonetic": "[liv]",
+        "part": "v.",
+        "meaning": "留下；剩下",
+        "source": "家-GEPT · U1",
+        "forms": [
+          "left"
+        ]
+      },
+      {
+        "word": "idea",
+        "phonetic": "[aɪˋdiə]",
+        "part": "n.",
+        "meaning": "意見、想法",
+        "source": "英-文法進階篇 · U11",
+        "forms": [
+          "idea"
+        ]
+      },
+      {
+        "word": "protect",
+        "phonetic": "[prəˈtɛkt]",
+        "part": "v.",
+        "meaning": "防護",
+        "source": "英-全民英檢(上) · U6",
+        "forms": [
+          "protecting"
+        ]
+      },
+      {
+        "word": "planet",
+        "phonetic": "['plænɪt]",
+        "part": "n.",
+        "meaning": "星球",
+        "source": "全民英檢-補充1 · U2",
+        "forms": [
+          "planet"
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "pattern": "highest numbers",
+        "topic": "比較級與最高級",
+        "explanation": "形容詞 high 加 est 形成最高級。",
+        "ref": "g03-er-est",
+        "highlights": [
+          "high[est]"
+        ],
+        "location": "S1.1"
+      },
+      {
+        "pattern": "one of the highest numbers",
+        "topic": "比較級與最高級",
+        "explanation": "表示數量最高的群體之一。",
+        "ref": "g03-one-of-the-superlative",
+        "highlights": [
+          "one of the",
+          "high[est]"
+        ],
+        "location": "S1.1"
+      },
+      {
+        "pattern": "the highest numbers of convenience stores per person in the world",
+        "topic": "比較級與最高級",
+        "explanation": "最高級搭配 in the world，限定比較範圍。",
+        "ref": "g03-superlative-in",
+        "highlights": [
+          "the",
+          "high[est]",
+          "in"
+        ],
+        "location": "S1.1"
+      },
+      {
+        "pattern": "sandwiches, and lunchboxes",
+        "topic": "連接詞",
+        "explanation": "並列三種鮮食。",
+        "ref": "g01-and",
+        "highlights": [
+          "and"
+        ],
+        "location": "S1.2"
+      },
+      {
+        "pattern": "item that was not sold",
+        "topic": "關係代名詞",
+        "explanation": "關係代名詞 that 作關係子句主詞。",
+        "ref": "g08-that",
+        "highlights": [
+          "that"
+        ],
+        "location": "S1.3"
+      },
+      {
+        "pattern": "was not sold",
+        "topic": "被動態與助動詞",
+        "explanation": "過去式被動語態。",
+        "ref": "g06-passive-past",
+        "highlights": [
+          "was",
+          "sold"
+        ],
+        "location": "S1.3"
+      },
+      {
+        "pattern": "was not sold",
+        "topic": "被動態與助動詞",
+        "explanation": "be 動詞後加入 not 形成被動否定。",
+        "ref": "g06-passive-negative",
+        "highlights": [
+          "was",
+          "not",
+          "sold"
+        ],
+        "location": "S1.3"
+      },
+      {
+        "pattern": "In the past, any food item that was not sold before its expiration time had",
+        "topic": "現在完成式",
+        "explanation": "明示過去時間，句中使用過去式。",
+        "ref": "g05-past-time",
+        "highlights": [
+          "was",
+          "had"
+        ],
+        "location": "S1.3"
+      },
+      {
+        "pattern": "had to be thrown away",
+        "topic": "被動態與助動詞",
+        "explanation": "had to 表示過去必須做的事。",
+        "ref": "g06-have-to",
+        "highlights": [
+          "had to"
+        ],
+        "location": "S1.3"
+      },
+      {
+        "pattern": "had to be thrown away",
+        "topic": "被動態與助動詞",
+        "explanation": "義務助動結構後的被動不定詞。",
+        "ref": "g06-passive-modal",
+        "highlights": [
+          "had to",
+          "be",
+          "thrown"
+        ],
+        "location": "S1.3"
+      },
+      {
+        "pattern": "creating a huge amount of food waste",
+        "topic": "分詞",
+        "explanation": "現在分詞片語補充結果。",
+        "ref": "g04-participle-clause",
+        "highlights": [
+          "creat[ing]"
+        ],
+        "location": "S1.3"
+      },
+      {
+        "pattern": "Starting around",
+        "topic": "分詞",
+        "explanation": "分詞片語置於句首，表示開始時間。",
+        "ref": "g04-participle-clause",
+        "highlights": [
+          "Start[ing]"
+        ],
+        "location": "S1.5"
+      },
+      {
+        "pattern": "p.m. or 8:00 p.m.",
+        "topic": "連接詞",
+        "explanation": "連接兩個時間選項。",
+        "ref": "g01-or",
+        "highlights": [
+          "or"
+        ],
+        "location": "S1.5"
+      },
+      {
+        "pattern": "foods that are within",
+        "topic": "關係代名詞",
+        "explanation": "關係代名詞 that 修飾 foods 並作子句主詞。",
+        "ref": "g08-that",
+        "highlights": [
+          "that"
+        ],
+        "location": "S1.5"
+      },
+      {
+        "pattern": "offering 30% to 35% off",
+        "topic": "分詞",
+        "explanation": "分詞片語補充折扣結果。",
+        "ref": "g04-participle-clause",
+        "highlights": [
+          "offer[ing]"
+        ],
+        "location": "S1.5"
+      },
+      {
+        "pattern": "can even open",
+        "topic": "被動態與助動詞",
+        "explanation": "can 後接原形動詞 open。",
+        "ref": "g06-can",
+        "highlights": [
+          "can"
+        ],
+        "location": "S1.6"
+      },
+      {
+        "pattern": "map showing which nearby stores",
+        "topic": "分詞",
+        "explanation": "現在分詞片語修飾 map。",
+        "ref": "g04-noun-ving",
+        "highlights": [
+          "show[ing]"
+        ],
+        "location": "S1.6"
+      },
+      {
+        "pattern": "which nearby stores have",
+        "topic": "間接問句與反身代名詞",
+        "explanation": "疑問詞 which 修飾 stores，整組作間接問句主詞。",
+        "ref": "g11-wh-subject",
+        "highlights": [
+          "which"
+        ],
+        "location": "S1.6"
+      },
+      {
+        "pattern": "discounted meals",
+        "topic": "分詞",
+        "explanation": "過去分詞修飾已打折的餐點。",
+        "ref": "g04-pp-noun",
+        "highlights": [
+          "discount[ed]"
+        ],
+        "location": "S1.6"
+      },
+      {
+        "pattern": "helps students and workers save",
+        "topic": "特殊的動詞",
+        "explanation": "help + 人 + 原形動詞表示幫助某人做事。",
+        "ref": "g09-help",
+        "highlights": [
+          "helps"
+        ],
+        "location": "S1.7"
+      },
+      {
+        "pattern": "students and workers",
+        "topic": "連接詞",
+        "explanation": "連接兩個受詞。",
+        "ref": "g01-and",
+        "highlights": [
+          "and"
+        ],
+        "location": "S1.7"
+      },
+      {
+        "pattern": "while protecting the planet",
+        "topic": "連接詞",
+        "explanation": "表示兩個同時發生的動作。",
+        "ref": "g01-while",
+        "highlights": [
+          "while"
+        ],
+        "location": "S1.7"
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why do many convenience stores in Taiwan put special discount stickers on food in the evening?",
+        "options": [
+          "Because the food was just cooked five minutes ago.",
+          "To encourage shoppers to buy food before it goes bad and becomes waste.",
+          "Because convenience stores are closed after eight o'clock at night.",
+          "To help customers save money on morning breakfast sets."
+        ],
+        "correct": 1,
+        "category": "閱讀理解",
+        "explanation": "原卷第 40 題。晚間貼折扣貼紙是為了鼓勵顧客在食品到期前購買，減少食物浪費。"
+      },
+      {
+        "question": "According to the passage, how can smartphone users help reduce food waste in Taiwan?",
+        "options": [
+          "By ordering more delivery meals late at night.",
+          "By checking store apps to find nearby discounted food items.",
+          "By taking photos of their dinner and sharing them online.",
+          "By asking store clerks to throw away old lunchboxes early."
+        ],
+        "correct": 1,
+        "category": "閱讀理解",
+        "explanation": "原卷第 41 題。手機 app 的地圖可查找附近仍有折扣餐點的商店。"
+      },
+      {
+        "question": "According to the passage, who is practicing the \"Cherish Food\" (惜食) habit in daily life?",
+        "options": [
+          "Kevin, who always buys three lunchboxes at once and throws half away.",
+          "Bella, who checks the store app at 7:30 p.m. and buys a 30%-off rice ball for dinner.",
+          "Ryan, who refuses to eat any food unless it is freshly made that hour.",
+          "Chloe, who never checks expiration dates when shopping at supermarkets."
+        ],
+        "correct": 1,
+        "category": "閱讀理解",
+        "explanation": "原卷第 42 題。Bella 利用 app 購買折扣飯糰，符合惜食精神。"
+      },
+      {
+        "question": "What does \"expiration time\" mean in the passage?",
+        "options": [
+          "The time a store first opens.",
+          "The time a meal was cooked.",
+          "The time after which a food item is no longer valid for sale or use.",
+          "The time when a discount begins."
+        ],
+        "correct": 2,
+        "category": "單字（補充）",
+        "explanation": "expiration time 指有效期限到期的時間，文中折扣是在到期前推出。"
+      },
+      {
+        "question": "This smart idea helps students and workers _____ money.",
+        "options": [
+          "saving",
+          "saved",
+          "saves",
+          "save"
+        ],
+        "correct": 3,
+        "category": "文法（補充）",
+        "explanation": "help + 人 + (to) V，因此使用原形動詞 save。"
+      }
+    ]
+  },
+  {
+    "id": "life003",
+    "type": "life",
+    "number": 3,
+    "title": "綠食廚房：健康餐盒菜單與環保規則",
+    "englishTitle": "Green Bite Kitchen — Healthy Lunchbox Menu & Eco Rules",
+    "titleAlignment": [
+      {
+        "enStart": 0,
+        "enEnd": 18,
+        "zhStart": 0,
+        "zhEnd": 4
+      },
+      {
+        "enStart": 21,
+        "enEnd": 28,
+        "zhStart": 5,
+        "zhEnd": 7
+      },
+      {
+        "enStart": 29,
+        "enEnd": 42,
+        "zhStart": 7,
+        "zhEnd": 11
+      },
+      {
+        "enStart": 45,
+        "enEnd": 54,
+        "zhStart": 12,
+        "zhEnd": 16
+      }
+    ],
+    "topic": "健康與運動",
+    "difficulty": "進階",
+    "wordCount": 101,
+    "cover": "reading/assets/real-world/life003/cover.png",
+    "characters": {},
+    "speakerNames": {
+      "旁白": {
+        "en": "Narrator",
+        "zh": "旁白"
+      }
+    },
+    "scenes": [
+      {
+        "title": "餐盒菜單與訂購須知",
+        "englishTitle": "Lunchbox Menu and Order Rules",
+        "alignment": [
+          {
+            "enStart": 0,
+            "enEnd": 13,
+            "zhStart": 0,
+            "zhEnd": 4
+          },
+          {
+            "enStart": 14,
+            "enEnd": 17,
+            "zhStart": 4,
+            "zhEnd": 5
+          },
+          {
+            "enStart": 18,
+            "enEnd": 29,
+            "zhStart": 5,
+            "zhEnd": 9
+          }
+        ],
+        "image": "reading/assets/real-world/life003/s1.png",
+        "actors": [],
+        "lines": [
+          {
+            "speaker": "旁白",
+            "en": "Box A (Crispy Fried Chicken Box): NT$130 ｜ Calories: 780 kcal ｜ Protein: 28g",
+            "zh": "A 餐盒（酥炸雞肉餐盒）：新台幣 130 元｜熱量：780 大卡｜蛋白質：28 克",
+            "marks": [
+              {
+                "start": 20,
+                "end": 27,
+                "vocabulary": 0
+              },
+              {
+                "start": 43,
+                "end": 51,
+                "vocabulary": 1
+              },
+              {
+                "start": 64,
+                "end": 71,
+                "vocabulary": 2
+              },
+              {
+                "start": 17,
+                "end": 19,
+                "grammar": 0
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 5,
+                "zhStart": 0,
+                "zhEnd": 4
+              },
+              {
+                "enStart": 7,
+                "enEnd": 31,
+                "zhStart": 5,
+                "zhEnd": 11
+              },
+              {
+                "enStart": 34,
+                "enEnd": 36,
+                "zhStart": 13,
+                "zhEnd": 16
+              },
+              {
+                "enStart": 37,
+                "enEnd": 40,
+                "zhStart": 17,
+                "zhEnd": 20
+              },
+              {
+                "enStart": 43,
+                "enEnd": 51,
+                "zhStart": 23,
+                "zhEnd": 25
+              },
+              {
+                "enStart": 53,
+                "enEnd": 56,
+                "zhStart": 26,
+                "zhEnd": 29
+              },
+              {
+                "enStart": 57,
+                "enEnd": 61,
+                "zhStart": 30,
+                "zhEnd": 32
+              },
+              {
+                "enStart": 64,
+                "enEnd": 71,
+                "zhStart": 33,
+                "zhEnd": 36
+              },
+              {
+                "enStart": 73,
+                "enEnd": 76,
+                "zhStart": 37,
+                "zhEnd": 41
+              }
+            ],
+            "syntax": [
+              {
+                "text": "Box A (Crispy Fried Chicken Box): NT$130 ｜ Calories: 780 kcal ｜ Protein: 28g",
+                "pattern": "菜單名詞片語 + 價格 + 營養資訊",
+                "note": "菜單以名詞與數字提供資料，省略完整句子的主詞及動詞。",
+                "parts": [
+                  {
+                    "role": "App",
+                    "start": 0,
+                    "end": 32,
+                    "note": "餐盒代號及品名。",
+                    "zh": "A 餐盒（酥炸雞肉餐盒）"
+                  },
+                  {
+                    "role": "App",
+                    "start": 34,
+                    "end": 40,
+                    "note": "價格。",
+                    "zh": "新台幣 130 元"
+                  },
+                  {
+                    "role": "App",
+                    "start": 43,
+                    "end": 61,
+                    "note": "熱量資料。",
+                    "zh": "熱量：780 大卡"
+                  },
+                  {
+                    "role": "App",
+                    "start": 64,
+                    "end": 76,
+                    "note": "蛋白質含量。",
+                    "zh": "蛋白質：28 克"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "speaker": "旁白",
+            "en": "Box B (Grilled Salmon & Quinoa Box): NT$150 ｜ Calories: 520 kcal ｜ Protein: 32g",
+            "zh": "B 餐盒（烤鮭魚與藜麥餐盒）：新台幣 150 元｜熱量：520 大卡｜蛋白質：32 克",
+            "marks": [
+              {
+                "start": 46,
+                "end": 54,
+                "vocabulary": 1
+              },
+              {
+                "start": 67,
+                "end": 74,
+                "vocabulary": 2
+              },
+              {
+                "start": 12,
+                "end": 14,
+                "grammar": 1
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 5,
+                "zhStart": 0,
+                "zhEnd": 4
+              },
+              {
+                "enStart": 7,
+                "enEnd": 21,
+                "zhStart": 5,
+                "zhEnd": 8
+              },
+              {
+                "enStart": 24,
+                "enEnd": 34,
+                "zhStart": 9,
+                "zhEnd": 13
+              },
+              {
+                "enStart": 37,
+                "enEnd": 39,
+                "zhStart": 15,
+                "zhEnd": 18
+              },
+              {
+                "enStart": 40,
+                "enEnd": 43,
+                "zhStart": 19,
+                "zhEnd": 22
+              },
+              {
+                "enStart": 46,
+                "enEnd": 54,
+                "zhStart": 25,
+                "zhEnd": 27
+              },
+              {
+                "enStart": 56,
+                "enEnd": 59,
+                "zhStart": 28,
+                "zhEnd": 31
+              },
+              {
+                "enStart": 60,
+                "enEnd": 64,
+                "zhStart": 32,
+                "zhEnd": 34
+              },
+              {
+                "enStart": 67,
+                "enEnd": 74,
+                "zhStart": 35,
+                "zhEnd": 38
+              },
+              {
+                "enStart": 76,
+                "enEnd": 79,
+                "zhStart": 39,
+                "zhEnd": 43
+              }
+            ],
+            "syntax": [
+              {
+                "text": "Box B (Grilled Salmon & Quinoa Box): NT$150 ｜ Calories: 520 kcal ｜ Protein: 32g",
+                "pattern": "菜單名詞片語 + 價格 + 營養資訊",
+                "note": "以並列名詞及數字呈現價格與營養。",
+                "parts": [
+                  {
+                    "role": "App",
+                    "start": 0,
+                    "end": 35,
+                    "note": "餐盒代號及品名。",
+                    "zh": "B 餐盒（烤鮭魚與藜麥餐盒）"
+                  },
+                  {
+                    "role": "App",
+                    "start": 37,
+                    "end": 43,
+                    "note": "價格。",
+                    "zh": "新台幣 150 元"
+                  },
+                  {
+                    "role": "App",
+                    "start": 46,
+                    "end": 64,
+                    "note": "熱量資料。",
+                    "zh": "熱量：520 大卡"
+                  },
+                  {
+                    "role": "App",
+                    "start": 67,
+                    "end": 79,
+                    "note": "蛋白質含量。",
+                    "zh": "蛋白質：32 克"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "speaker": "旁白",
+            "en": "Box C (Braised Pork Rice Box): NT$120 ｜ Calories: 690 kcal ｜ Protein: 22g",
+            "zh": "C 餐盒（滷肉飯餐盒）：新台幣 120 元｜熱量：690 大卡｜蛋白質：22 克",
+            "marks": [
+              {
+                "start": 15,
+                "end": 19,
+                "vocabulary": 3
+              },
+              {
+                "start": 20,
+                "end": 24,
+                "vocabulary": 4
+              },
+              {
+                "start": 40,
+                "end": 48,
+                "vocabulary": 1
+              },
+              {
+                "start": 61,
+                "end": 68,
+                "vocabulary": 2
+              },
+              {
+                "start": 12,
+                "end": 14,
+                "grammar": 2
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 5,
+                "zhStart": 0,
+                "zhEnd": 4
+              },
+              {
+                "enStart": 7,
+                "enEnd": 28,
+                "zhStart": 5,
+                "zhEnd": 10
+              },
+              {
+                "enStart": 31,
+                "enEnd": 33,
+                "zhStart": 12,
+                "zhEnd": 15
+              },
+              {
+                "enStart": 34,
+                "enEnd": 37,
+                "zhStart": 16,
+                "zhEnd": 19
+              },
+              {
+                "enStart": 40,
+                "enEnd": 48,
+                "zhStart": 22,
+                "zhEnd": 24
+              },
+              {
+                "enStart": 50,
+                "enEnd": 53,
+                "zhStart": 25,
+                "zhEnd": 28
+              },
+              {
+                "enStart": 54,
+                "enEnd": 58,
+                "zhStart": 29,
+                "zhEnd": 31
+              },
+              {
+                "enStart": 61,
+                "enEnd": 68,
+                "zhStart": 32,
+                "zhEnd": 35
+              },
+              {
+                "enStart": 70,
+                "enEnd": 73,
+                "zhStart": 36,
+                "zhEnd": 40
+              }
+            ],
+            "syntax": [
+              {
+                "text": "Box C (Braised Pork Rice Box): NT$120 ｜ Calories: 690 kcal ｜ Protein: 22g",
+                "pattern": "菜單名詞片語 + 價格 + 營養資訊",
+                "note": "同一菜單格式，呈現可比較的資訊。",
+                "parts": [
+                  {
+                    "role": "App",
+                    "start": 0,
+                    "end": 29,
+                    "note": "餐盒代號及品名。",
+                    "zh": "C 餐盒（滷肉飯餐盒）"
+                  },
+                  {
+                    "role": "App",
+                    "start": 31,
+                    "end": 37,
+                    "note": "價格。",
+                    "zh": "新台幣 120 元"
+                  },
+                  {
+                    "role": "App",
+                    "start": 40,
+                    "end": 58,
+                    "note": "熱量資料。",
+                    "zh": "熱量：690 大卡"
+                  },
+                  {
+                    "role": "App",
+                    "start": 61,
+                    "end": 73,
+                    "note": "蛋白質含量。",
+                    "zh": "蛋白質：22 克"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "speaker": "旁白",
+            "en": "Box D (Veggie & Tofu Rainbow Box): NT$110 ｜ Calories: 450 kcal ｜ Protein: 18g",
+            "zh": "D 餐盒（蔬菜豆腐彩虹餐盒）：新台幣 110 元｜熱量：450 大卡｜蛋白質：18 克",
+            "marks": [
+              {
+                "start": 44,
+                "end": 52,
+                "vocabulary": 1
+              },
+              {
+                "start": 65,
+                "end": 72,
+                "vocabulary": 2
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 5,
+                "zhStart": 0,
+                "zhEnd": 4
+              },
+              {
+                "enStart": 7,
+                "enEnd": 13,
+                "zhStart": 5,
+                "zhEnd": 7
+              },
+              {
+                "enStart": 16,
+                "enEnd": 20,
+                "zhStart": 7,
+                "zhEnd": 9
+              },
+              {
+                "enStart": 21,
+                "enEnd": 32,
+                "zhStart": 9,
+                "zhEnd": 13
+              },
+              {
+                "enStart": 35,
+                "enEnd": 37,
+                "zhStart": 15,
+                "zhEnd": 18
+              },
+              {
+                "enStart": 38,
+                "enEnd": 41,
+                "zhStart": 19,
+                "zhEnd": 22
+              },
+              {
+                "enStart": 44,
+                "enEnd": 52,
+                "zhStart": 25,
+                "zhEnd": 27
+              },
+              {
+                "enStart": 54,
+                "enEnd": 57,
+                "zhStart": 28,
+                "zhEnd": 31
+              },
+              {
+                "enStart": 58,
+                "enEnd": 62,
+                "zhStart": 32,
+                "zhEnd": 34
+              },
+              {
+                "enStart": 65,
+                "enEnd": 72,
+                "zhStart": 35,
+                "zhEnd": 38
+              },
+              {
+                "enStart": 74,
+                "enEnd": 77,
+                "zhStart": 39,
+                "zhEnd": 43
+              }
+            ],
+            "syntax": [
+              {
+                "text": "Box D (Veggie & Tofu Rainbow Box): NT$110 ｜ Calories: 450 kcal ｜ Protein: 18g",
+                "pattern": "菜單名詞片語 + 價格 + 營養資訊",
+                "note": "與其他餐盒同格式，呈現價格及營養資料。",
+                "parts": [
+                  {
+                    "role": "App",
+                    "start": 0,
+                    "end": 33,
+                    "note": "餐盒代號及品名。",
+                    "zh": "D 餐盒（蔬菜豆腐彩虹餐盒）"
+                  },
+                  {
+                    "role": "App",
+                    "start": 35,
+                    "end": 41,
+                    "note": "價格。",
+                    "zh": "新台幣 110 元"
+                  },
+                  {
+                    "role": "App",
+                    "start": 44,
+                    "end": 62,
+                    "note": "熱量資料。",
+                    "zh": "熱量：450 大卡"
+                  },
+                  {
+                    "role": "App",
+                    "start": 65,
+                    "end": 77,
+                    "note": "蛋白質含量。",
+                    "zh": "蛋白質：18 克"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "speaker": "旁白",
+            "en": "Eco Discount & Rules: (1) Bring your own reusable meal box to get NT$10 off per box!",
+            "zh": "環保折扣與規則：（1）帶上自己可重複使用的餐盒，每盒可折抵新台幣 10 元！",
+            "marks": [
+              {
+                "start": 4,
+                "end": 12,
+                "vocabulary": 5
+              },
+              {
+                "start": 26,
+                "end": 31,
+                "vocabulary": 6
+              },
+              {
+                "start": 37,
+                "end": 40,
+                "vocabulary": 7
+              },
+              {
+                "start": 41,
+                "end": 49,
+                "vocabulary": 8
+              },
+              {
+                "start": 62,
+                "end": 65,
+                "vocabulary": 9
+              },
+              {
+                "start": 76,
+                "end": 79,
+                "vocabulary": 10
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 12,
+                "zhStart": 0,
+                "zhEnd": 4
+              },
+              {
+                "enStart": 15,
+                "enEnd": 20,
+                "zhStart": 5,
+                "zhEnd": 7
+              },
+              {
+                "enStart": 26,
+                "enEnd": 31,
+                "zhStart": 11,
+                "zhEnd": 13
+              },
+              {
+                "enStart": 32,
+                "enEnd": 40,
+                "zhStart": 13,
+                "zhEnd": 15
+              },
+              {
+                "enStart": 41,
+                "enEnd": 58,
+                "zhStart": 15,
+                "zhEnd": 23
+              },
+              {
+                "enStart": 59,
+                "enEnd": 65,
+                "zhStart": 26,
+                "zhEnd": 29
+              },
+              {
+                "enStart": 66,
+                "enEnd": 68,
+                "zhStart": 29,
+                "zhEnd": 32
+              },
+              {
+                "enStart": 69,
+                "enEnd": 71,
+                "zhStart": 33,
+                "zhEnd": 35
+              },
+              {
+                "enStart": 76,
+                "enEnd": 83,
+                "zhStart": 24,
+                "zhEnd": 26
+              }
+            ],
+            "syntax": [
+              {
+                "text": "Eco Discount & Rules: (1) Bring your own reusable meal box to get NT$10 off per box!",
+                "pattern": "公告標題 + 祈使句 V + O + Inf",
+                "note": "祈使句省略主詞 you；to get 表示目的與可獲得的優惠。",
+                "parts": [
+                  {
+                    "role": "App",
+                    "start": 0,
+                    "end": 20,
+                    "note": "公告小標題。",
+                    "zh": "環保折扣與規則"
+                  },
+                  {
+                    "role": "App",
+                    "start": 22,
+                    "end": 25,
+                    "note": "公告條目編號。",
+                    "zh": "第 1 條"
+                  },
+                  {
+                    "role": "V",
+                    "start": 26,
+                    "end": 31,
+                    "note": "祈使句，省略主詞 you。",
+                    "zh": "自備"
+                  },
+                  {
+                    "role": "O",
+                    "start": 32,
+                    "end": 58,
+                    "note": "Bring 的受詞。",
+                    "zh": "自己的可重複使用餐盒",
+                    "objectOf": [
+                      {
+                        "start": 26,
+                        "end": 31
+                      }
+                    ]
+                  },
+                  {
+                    "role": "Inf",
+                    "start": 59,
+                    "end": 83,
+                    "note": "表示目的。",
+                    "zh": "每盒可折抵新台幣 10 元",
+                    "modifies": [
+                      {
+                        "start": 26,
+                        "end": 31
+                      }
+                    ],
+                    "children": [
+                      {
+                        "role": "V",
+                        "start": 3,
+                        "end": 6,
+                        "note": "不定詞原形。",
+                        "zh": "獲得"
+                      },
+                      {
+                        "role": "O",
+                        "start": 7,
+                        "end": 24,
+                        "note": "get 的受詞。",
+                        "zh": "每盒折抵新台幣 10 元",
+                        "objectOf": [
+                          {
+                            "start": 62,
+                            "end": 65
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "speaker": "旁白",
+            "en": "(2) Free delivery is available only for orders of NT$500 or more.",
+            "zh": "（2）只有金額達新台幣 500 元以上的訂單才提供免費外送。",
+            "marks": [
+              {
+                "start": 9,
+                "end": 17,
+                "vocabulary": 11
+              },
+              {
+                "start": 21,
+                "end": 30,
+                "vocabulary": 12
+              },
+              {
+                "start": 40,
+                "end": 46,
+                "vocabulary": 13
+              },
+              {
+                "start": 57,
+                "end": 59,
+                "grammar": 3
+              },
+              {
+                "start": 60,
+                "end": 64,
+                "grammar": 4
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 4,
+                "enEnd": 17,
+                "zhStart": 25,
+                "zhEnd": 29
+              },
+              {
+                "enStart": 18,
+                "enEnd": 30,
+                "zhStart": 23,
+                "zhEnd": 25
+              },
+              {
+                "enStart": 31,
+                "enEnd": 35,
+                "zhStart": 3,
+                "zhEnd": 5
+              },
+              {
+                "enStart": 36,
+                "enEnd": 46,
+                "zhStart": 20,
+                "zhEnd": 22
+              },
+              {
+                "enStart": 50,
+                "enEnd": 52,
+                "zhStart": 8,
+                "zhEnd": 11
+              },
+              {
+                "enStart": 53,
+                "enEnd": 56,
+                "zhStart": 12,
+                "zhEnd": 15
+              },
+              {
+                "enStart": 57,
+                "enEnd": 64,
+                "zhStart": 17,
+                "zhEnd": 19
+              }
+            ],
+            "syntax": [
+              {
+                "text": "(2) Free delivery is available only for orders of NT$500 or more.",
+                "pattern": "S + be + C + PP",
+                "note": "only 限定免費外送的適用訂單。",
+                "parts": [
+                  {
+                    "role": "App",
+                    "start": 0,
+                    "end": 3,
+                    "note": "公告條目編號。",
+                    "zh": "第 2 條"
+                  },
+                  {
+                    "role": "S",
+                    "start": 4,
+                    "end": 17,
+                    "note": "名詞片語作主詞。",
+                    "zh": "免費外送"
+                  },
+                  {
+                    "role": "V",
+                    "start": 18,
+                    "end": 20,
+                    "note": "連綴動詞。",
+                    "zh": "是"
+                  },
+                  {
+                    "role": "C",
+                    "start": 21,
+                    "end": 30,
+                    "note": "形容詞主詞補語。",
+                    "zh": "可提供的"
+                  },
+                  {
+                    "role": "PP",
+                    "start": 31,
+                    "end": 64,
+                    "note": "限制適用條件。",
+                    "zh": "只有金額達新台幣 500 元以上的訂單",
+                    "modifies": [
+                      {
+                        "start": 21,
+                        "end": 30
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "speaker": "旁白",
+            "en": "(3) For group orders of 5 or more boxes, please call before 10:30 a.m. (Closed on Sundays.)",
+            "zh": "（3）團體訂購 5 盒以上時，請於上午 10:30 前來電。（星期日公休。）",
+            "marks": [
+              {
+                "start": 14,
+                "end": 20,
+                "vocabulary": 13
+              },
+              {
+                "start": 48,
+                "end": 52,
+                "vocabulary": 14
+              },
+              {
+                "start": 82,
+                "end": 89,
+                "vocabulary": 15
+              },
+              {
+                "start": 26,
+                "end": 28,
+                "grammar": 5
+              },
+              {
+                "start": 29,
+                "end": 33,
+                "grammar": 6
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 4,
+                "enEnd": 20,
+                "zhStart": 3,
+                "zhEnd": 7
+              },
+              {
+                "enStart": 24,
+                "enEnd": 25,
+                "zhStart": 8,
+                "zhEnd": 9
+              },
+              {
+                "enStart": 26,
+                "enEnd": 33,
+                "zhStart": 11,
+                "zhEnd": 13
+              },
+              {
+                "enStart": 34,
+                "enEnd": 39,
+                "zhStart": 10,
+                "zhEnd": 11
+              },
+              {
+                "enStart": 41,
+                "enEnd": 47,
+                "zhStart": 15,
+                "zhEnd": 16
+              },
+              {
+                "enStart": 48,
+                "enEnd": 52,
+                "zhStart": 27,
+                "zhEnd": 29
+              },
+              {
+                "enStart": 53,
+                "enEnd": 59,
+                "zhStart": 26,
+                "zhEnd": 27
+              },
+              {
+                "enStart": 60,
+                "enEnd": 65,
+                "zhStart": 20,
+                "zhEnd": 25
+              },
+              {
+                "enStart": 66,
+                "enEnd": 69,
+                "zhStart": 17,
+                "zhEnd": 19
+              },
+              {
+                "enStart": 72,
+                "enEnd": 78,
+                "zhStart": 34,
+                "zhEnd": 36
+              },
+              {
+                "enStart": 79,
+                "enEnd": 89,
+                "zhStart": 31,
+                "zhEnd": 34
+              }
+            ],
+            "syntax": [
+              {
+                "text": "(3) For group orders of 5 or more boxes, please call before 10:30 a.m.",
+                "pattern": "PP + 祈使句 V + PP",
+                "note": "please call 為禮貌祈使句，省略主詞 you。",
+                "parts": [
+                  {
+                    "role": "App",
+                    "start": 0,
+                    "end": 3,
+                    "note": "公告條目編號。",
+                    "zh": "第 3 條"
+                  },
+                  {
+                    "role": "PP",
+                    "start": 4,
+                    "end": 39,
+                    "note": "限定訂購類型。",
+                    "zh": "團體訂購 5 盒以上時",
+                    "modifies": [
+                      {
+                        "start": 48,
+                        "end": 52
+                      }
+                    ]
+                  },
+                  {
+                    "role": "M",
+                    "start": 41,
+                    "end": 47,
+                    "note": "使祈使句更有禮貌。",
+                    "zh": "請",
+                    "modifies": [
+                      {
+                        "start": 48,
+                        "end": 52
+                      }
+                    ]
+                  },
+                  {
+                    "role": "V",
+                    "start": 48,
+                    "end": 52,
+                    "note": "祈使句動詞，省略 you。",
+                    "zh": "來電"
+                  },
+                  {
+                    "role": "PP",
+                    "start": 53,
+                    "end": 70,
+                    "note": "表示電話訂購的截止時間。",
+                    "zh": "於上午 10:30 前",
+                    "modifies": [
+                      {
+                        "start": 48,
+                        "end": 52
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "(Closed on Sundays.)",
+                "pattern": "省略式公告",
+                "note": "公告省略主詞及 be 動詞，Closed 表示不營業。",
+                "parts": [
+                  {
+                    "role": "App",
+                    "start": 1,
+                    "end": 18,
+                    "note": "公告省略主詞及 be，Closed 表示不營業。",
+                    "zh": "星期日公休"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "chicken",
+        "phonetic": "[ˈtʃɪkɪn]",
+        "part": "n.",
+        "meaning": "雞；雞肉",
+        "source": "補充-1 · 動物-陸生動物",
+        "forms": [
+          "Chicken"
+        ]
+      },
+      {
+        "word": "calorie",
+        "phonetic": "['kælərɪ]",
+        "part": "n.",
+        "meaning": "卡路里；熱量",
+        "source": "私測單 · Test 2",
+        "forms": [
+          "Calories"
+        ]
+      },
+      {
+        "word": "protein",
+        "phonetic": "['pro,tin]",
+        "part": "n.",
+        "meaning": "蛋白質",
+        "source": "私測單 · Test 2",
+        "forms": [
+          "Protein"
+        ]
+      },
+      {
+        "word": "pork",
+        "phonetic": "[pɔrk]",
+        "part": "n.",
+        "meaning": "豬肉",
+        "source": "家-GEPT · U2",
+        "forms": [
+          "Pork"
+        ]
+      },
+      {
+        "word": "rice",
+        "phonetic": "[raɪs]",
+        "part": "n.",
+        "meaning": "米飯",
+        "source": "補充-2 · 食物",
+        "forms": [
+          "Rice"
+        ]
+      },
+      {
+        "word": "discount",
+        "phonetic": "['dɪs,kaʊnt]",
+        "part": "n.",
+        "meaning": "折扣",
+        "source": "私測單 · Test 1",
+        "forms": [
+          "Discount"
+        ]
+      },
+      {
+        "word": "bring",
+        "phonetic": "[brɪŋ]",
+        "part": "v.",
+        "meaning": "帶來",
+        "source": "補充-1 · 動詞-1",
+        "forms": [
+          "Bring"
+        ]
+      },
+      {
+        "word": "own",
+        "phonetic": "[on]",
+        "part": "pron.",
+        "meaning": "自己的",
+        "source": "家-GEPT · U8",
+        "forms": [
+          "own"
+        ]
+      },
+      {
+        "word": "reusable",
+        "phonetic": "[ri'juzəbəl]",
+        "part": "adj.",
+        "meaning": "可重複使用的",
+        "source": "私測單 · Test 1",
+        "forms": [
+          "reusable"
+        ]
+      },
+      {
+        "word": "get",
+        "phonetic": "[gɛt]",
+        "part": "v.",
+        "meaning": "得到/拿到",
+        "source": "補充-1 · 動詞-2",
+        "forms": [
+          "get"
+        ]
+      },
+      {
+        "word": "per",
+        "phonetic": "[pɚ]",
+        "part": "prep.",
+        "meaning": "每一",
+        "source": "家-GEPT · U7",
+        "forms": [
+          "per"
+        ]
+      },
+      {
+        "word": "delivery",
+        "phonetic": "[dɪ'lɪvərɪ]",
+        "part": "n.",
+        "meaning": "外送；遞送",
+        "source": "私測單 · Test 2",
+        "forms": [
+          "delivery"
+        ]
+      },
+      {
+        "word": "available",
+        "phonetic": "[ə'veləb!]",
+        "part": "a.",
+        "meaning": "可用的；可提供的",
+        "source": "全民英檢-補充1 · U2",
+        "forms": [
+          "available"
+        ]
+      },
+      {
+        "word": "order",
+        "phonetic": "['ɔrdɚ]",
+        "part": "n./v.",
+        "meaning": "訂單；點餐",
+        "source": "私測單 · Test 2",
+        "forms": [
+          "orders"
+        ]
+      },
+      {
+        "word": "call",
+        "phonetic": "[kɔl]",
+        "part": "v.",
+        "meaning": "打電話；來電",
+        "source": "家-GEPT · U6",
+        "forms": [
+          "call"
+        ]
+      },
+      {
+        "word": "Sunday",
+        "phonetic": "[ˈsʌnde]",
+        "part": "n.",
+        "meaning": "星期日",
+        "source": "補充-2 · 日期",
+        "forms": [
+          "Sundays"
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "pattern": "Fried Chicken",
+        "topic": "分詞",
+        "explanation": "過去分詞修飾雞肉，表示已經油炸。",
+        "ref": "g04-pp-noun",
+        "highlights": [
+          "Fri[ed]"
+        ],
+        "location": "S1.1"
+      },
+      {
+        "pattern": "Grilled Salmon",
+        "topic": "分詞",
+        "explanation": "過去分詞形容烤過的鮭魚。",
+        "ref": "g04-pp-noun",
+        "highlights": [
+          "Grill[ed]"
+        ],
+        "location": "S1.2"
+      },
+      {
+        "pattern": "Braised Pork",
+        "topic": "分詞",
+        "explanation": "過去分詞形容滷製的豬肉。",
+        "ref": "g04-pp-noun",
+        "highlights": [
+          "Brais[ed]"
+        ],
+        "location": "S1.3"
+      },
+      {
+        "pattern": "NT$500 or more",
+        "topic": "連接詞",
+        "explanation": "or more 表示指定金額或更高。",
+        "ref": "g01-or",
+        "highlights": [
+          "or"
+        ],
+        "location": "S1.6"
+      },
+      {
+        "pattern": "or more",
+        "topic": "比較級與最高級",
+        "explanation": "more 表示更多，包含所標金額。",
+        "ref": "g03-many-much-more-most",
+        "highlights": [
+          "more"
+        ],
+        "location": "S1.6"
+      },
+      {
+        "pattern": "5 or more boxes",
+        "topic": "連接詞",
+        "explanation": "or more 表示指定數量或更多。",
+        "ref": "g01-or",
+        "highlights": [
+          "or"
+        ],
+        "location": "S1.7"
+      },
+      {
+        "pattern": "or more boxes",
+        "topic": "比較級與最高級",
+        "explanation": "more 是 many 的比較級。",
+        "ref": "g03-many-much-more-most",
+        "highlights": [
+          "more"
+        ],
+        "location": "S1.7"
+      }
+    ],
+    "questions": [
+      {
+        "question": "Based on the poster, which meal box gives you the MOST protein (蛋白質) and the LOWEST calories?",
+        "options": [
+          "Box A: Crispy Fried Chicken Box",
+          "Box B: Grilled Salmon & Quinoa Box",
+          "Box C: Braised Pork Rice Box",
+          "Box D: Veggie & Tofu Rainbow Box"
+        ],
+        "correct": 1,
+        "category": "閱讀理解",
+        "explanation": "原卷第 43 題。原題兩條件無法同時達成：B 蛋白質最高（32g），D 熱量最低（450 kcal）。暫以可能的命題答案 B 計分。"
+      },
+      {
+        "question": "Jason and his classmate want to order two \"Box B\" meals for lunch on Wednesday. If they bring their own reusable meal boxes to the shop, how much do they pay in total?",
+        "options": [
+          "NT$300",
+          "NT$280",
+          "NT$270",
+          "NT$260"
+        ],
+        "correct": 1,
+        "category": "閱讀理解",
+        "explanation": "原卷第 44 題。B 餐盒原價 150 元，每盒自備容器折抵 10 元，兩盒共 (150 − 10) × 2 = 280 元。"
+      },
+      {
+        "question": "Below are a student's notes about the Green Bite Kitchen poster. Which option best fits in [ X ]? [1. Healthy Choices: High protein & fresh veggies] → [2. Eco Discount: Bring your own box] → [3. Order Rule: [ X ]]",
+        "options": [
+          "Free delivery for all orders under NT$200.",
+          "Call before 10:30 a.m. for group orders of five or more boxes.",
+          "Bring a plastic bag to get an extra NT$20 discount.",
+          "Open every day from Monday morning to Sunday night."
+        ],
+        "correct": 1,
+        "category": "閱讀理解",
+        "explanation": "原卷第 45 題。5 盒以上團體訂購必須在上午 10:30 前來電。"
+      },
+      {
+        "question": "What does \"reusable\" mean in the poster?",
+        "options": [
+          "Able to be used again.",
+          "Made only for one meal.",
+          "Too expensive to buy.",
+          "Always made of paper."
+        ],
+        "correct": 0,
+        "category": "單字（補充）",
+        "explanation": "reusable 由 re-（再次）及 usable（可使用的）構成，意為可重複使用。"
+      },
+      {
+        "question": "Free delivery is available for orders _____ NT$500 or more.",
+        "options": [
+          "at",
+          "by",
+          "of",
+          "from"
+        ],
+        "correct": 2,
+        "category": "文法（補充）",
+        "explanation": "原文 orders of NT$500 or more，of 引出訂單金額。"
+      }
+    ]
+  },
+  {
     "id": "knowledge001",
     "type": "knowledge",
     "number": 1,
@@ -13747,6 +17300,2566 @@
         "correct": 3,
         "category": "文法（補充）",
         "explanation": "孩童是被陪同的人。助動詞 must 後接 be + 過去分詞 accompanied，構成被動語態。"
+      }
+    ]
+  },
+  {
+    "id": "knowledge004",
+    "type": "knowledge",
+    "number": 4,
+    "title": "摩天大樓農場：在高樓內種植食物",
+    "englishTitle": "Skyscraper Farms: Growing Food Inside Tall Buildings",
+    "titleAlignment": [
+      {
+        "enStart": 0,
+        "enEnd": 16,
+        "zhStart": 0,
+        "zhEnd": 6
+      },
+      {
+        "enStart": 18,
+        "enEnd": 25,
+        "zhStart": 11,
+        "zhEnd": 13
+      },
+      {
+        "enStart": 26,
+        "enEnd": 30,
+        "zhStart": 13,
+        "zhEnd": 15
+      },
+      {
+        "enStart": 31,
+        "enEnd": 52,
+        "zhStart": 7,
+        "zhEnd": 11
+      }
+    ],
+    "topic": "科技與環境",
+    "difficulty": "進階",
+    "wordCount": 135,
+    "cover": "reading/assets/real-world/knowledge004/cover.png",
+    "characters": {},
+    "speakerNames": {
+      "旁白": {
+        "en": "Narrator",
+        "zh": "旁白"
+      }
+    },
+    "scenes": [
+      {
+        "title": "都市垂直農場",
+        "englishTitle": "Urban Vertical Farms",
+        "alignment": [
+          {
+            "enStart": 0,
+            "enEnd": 5,
+            "zhStart": 0,
+            "zhEnd": 2
+          },
+          {
+            "enStart": 6,
+            "enEnd": 20,
+            "zhStart": 2,
+            "zhEnd": 6
+          }
+        ],
+        "image": "reading/assets/real-world/knowledge004/s1.png",
+        "actors": [],
+        "lines": [
+          {
+            "speaker": "旁白",
+            "en": "As more people move into crowded cities, finding enough farmland to feed everyone becomes a big challenge.",
+            "zh": "隨著越來越多人搬進擁擠的城市，尋找足夠的農地來養活每個人，成為一大挑戰。",
+            "marks": [
+              {
+                "start": 8,
+                "end": 14,
+                "vocabulary": 0
+              },
+              {
+                "start": 15,
+                "end": 19,
+                "vocabulary": 1
+              },
+              {
+                "start": 20,
+                "end": 24,
+                "vocabulary": 2
+              },
+              {
+                "start": 25,
+                "end": 32,
+                "vocabulary": 3
+              },
+              {
+                "start": 33,
+                "end": 39,
+                "vocabulary": 4
+              },
+              {
+                "start": 41,
+                "end": 48,
+                "vocabulary": 5
+              },
+              {
+                "start": 49,
+                "end": 55,
+                "vocabulary": 6
+              },
+              {
+                "start": 56,
+                "end": 64,
+                "vocabulary": 7
+              },
+              {
+                "start": 68,
+                "end": 72,
+                "vocabulary": 8
+              },
+              {
+                "start": 82,
+                "end": 89,
+                "vocabulary": 9
+              },
+              {
+                "start": 96,
+                "end": 105,
+                "vocabulary": 10
+              },
+              {
+                "start": 3,
+                "end": 7,
+                "grammar": 0
+              },
+              {
+                "start": 45,
+                "end": 48,
+                "grammar": 1
+              },
+              {
+                "start": 65,
+                "end": 67,
+                "grammar": 2
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 2,
+                "zhStart": 0,
+                "zhEnd": 2
+              },
+              {
+                "enStart": 3,
+                "enEnd": 14,
+                "zhStart": 2,
+                "zhEnd": 7
+              },
+              {
+                "enStart": 15,
+                "enEnd": 24,
+                "zhStart": 7,
+                "zhEnd": 9
+              },
+              {
+                "enStart": 25,
+                "enEnd": 39,
+                "zhStart": 9,
+                "zhEnd": 14
+              },
+              {
+                "enStart": 41,
+                "enEnd": 48,
+                "zhStart": 15,
+                "zhEnd": 17
+              },
+              {
+                "enStart": 49,
+                "enEnd": 64,
+                "zhStart": 17,
+                "zhEnd": 22
+              },
+              {
+                "enStart": 65,
+                "enEnd": 81,
+                "zhStart": 22,
+                "zhEnd": 28
+              },
+              {
+                "enStart": 82,
+                "enEnd": 89,
+                "zhStart": 29,
+                "zhEnd": 31
+              },
+              {
+                "enStart": 90,
+                "enEnd": 105,
+                "zhStart": 31,
+                "zhEnd": 35
+              }
+            ],
+            "syntax": [
+              {
+                "text": "As more people move into crowded cities, finding enough farmland to feed everyone becomes a big challenge.",
+                "pattern": "As + S + V, Ger（S）+ V + C",
+                "note": "as 引導表示情況隨時間發展的副詞子句；動名詞片語作主詞。",
+                "parts": [
+                  {
+                    "role": "AdvCl",
+                    "start": 0,
+                    "end": 39,
+                    "note": "描述主要情況發展的背景。",
+                    "zh": "隨著越來越多人搬進擁擠的城市",
+                    "children": [
+                      {
+                        "role": "Conj",
+                        "start": 0,
+                        "end": 2,
+                        "note": "從屬連接詞。",
+                        "zh": "隨著"
+                      },
+                      {
+                        "role": "S",
+                        "start": 3,
+                        "end": 14,
+                        "note": "比較級修飾複數名詞。",
+                        "zh": "越來越多人"
+                      },
+                      {
+                        "role": "V",
+                        "start": 15,
+                        "end": 19,
+                        "note": "不及物動詞。",
+                        "zh": "搬遷"
+                      },
+                      {
+                        "role": "PP",
+                        "start": 20,
+                        "end": 39,
+                        "note": "表示搬遷方向。",
+                        "zh": "進入擁擠的城市",
+                        "modifies": [
+                          {
+                            "start": 15,
+                            "end": 19
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "role": "S",
+                    "start": 41,
+                    "end": 81,
+                    "note": "動名詞片語作主詞。",
+                    "zh": "尋找足夠的農地來養活每個人",
+                    "children": [
+                      {
+                        "role": "Ger",
+                        "start": 0,
+                        "end": 7,
+                        "note": "動名詞作主詞的核心。",
+                        "zh": "尋找"
+                      },
+                      {
+                        "role": "O",
+                        "start": 8,
+                        "end": 23,
+                        "note": "finding 的受詞。",
+                        "zh": "足夠的農地",
+                        "objectOf": [
+                          {
+                            "start": 41,
+                            "end": 48
+                          }
+                        ]
+                      },
+                      {
+                        "role": "Inf",
+                        "start": 24,
+                        "end": 40,
+                        "note": "說明農地的用途。",
+                        "zh": "來養活每個人",
+                        "modifies": [
+                          {
+                            "start": 49,
+                            "end": 64
+                          }
+                        ],
+                        "children": [
+                          {
+                            "role": "V",
+                            "start": 3,
+                            "end": 7,
+                            "note": "不定詞中的原形動詞。",
+                            "zh": "養活"
+                          },
+                          {
+                            "role": "O",
+                            "start": 8,
+                            "end": 16,
+                            "note": "feed 的受詞。",
+                            "zh": "每個人",
+                            "objectOf": [
+                              {
+                                "start": 68,
+                                "end": 72
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "role": "V",
+                    "start": 82,
+                    "end": 89,
+                    "note": "單數主詞搭配連綴動詞。",
+                    "zh": "成為"
+                  },
+                  {
+                    "role": "C",
+                    "start": 90,
+                    "end": 105,
+                    "note": "主詞補語。",
+                    "zh": "一大挑戰"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "speaker": "旁白",
+            "en": "To solve this problem, scientists and architects have created \"vertical farms.\"",
+            "zh": "為了解決這個問題，科學家和建築師已經創造了「垂直農場」。",
+            "marks": [
+              {
+                "start": 3,
+                "end": 8,
+                "vocabulary": 11
+              },
+              {
+                "start": 14,
+                "end": 21,
+                "vocabulary": 12
+              },
+              {
+                "start": 23,
+                "end": 33,
+                "vocabulary": 13
+              },
+              {
+                "start": 38,
+                "end": 48,
+                "vocabulary": 14
+              },
+              {
+                "start": 54,
+                "end": 61,
+                "vocabulary": 15
+              },
+              {
+                "start": 63,
+                "end": 71,
+                "vocabulary": 16
+              },
+              {
+                "start": 34,
+                "end": 37,
+                "grammar": 3
+              },
+              {
+                "start": 49,
+                "end": 53,
+                "grammar": 4
+              },
+              {
+                "start": 59,
+                "end": 61,
+                "grammar": 4
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 8,
+                "zhStart": 0,
+                "zhEnd": 4
+              },
+              {
+                "enStart": 9,
+                "enEnd": 21,
+                "zhStart": 4,
+                "zhEnd": 8
+              },
+              {
+                "enStart": 23,
+                "enEnd": 33,
+                "zhStart": 9,
+                "zhEnd": 12
+              },
+              {
+                "enStart": 34,
+                "enEnd": 37,
+                "zhStart": 12,
+                "zhEnd": 13
+              },
+              {
+                "enStart": 38,
+                "enEnd": 48,
+                "zhStart": 13,
+                "zhEnd": 16
+              },
+              {
+                "enStart": 49,
+                "enEnd": 61,
+                "zhStart": 16,
+                "zhEnd": 21
+              },
+              {
+                "enStart": 63,
+                "enEnd": 77,
+                "zhStart": 22,
+                "zhEnd": 26
+              }
+            ],
+            "syntax": [
+              {
+                "text": "To solve this problem, scientists and architects have created \"vertical farms.\"",
+                "pattern": "Inf（目的）+ S + have + p.p. + O",
+                "note": "句首不定詞表示目的；現在完成式表示已經完成的研發成果。",
+                "parts": [
+                  {
+                    "role": "Inf",
+                    "start": 0,
+                    "end": 21,
+                    "note": "目的不定詞片語。",
+                    "zh": "為了解決這個問題",
+                    "modifies": [
+                      {
+                        "start": 49,
+                        "end": 61
+                      }
+                    ],
+                    "children": [
+                      {
+                        "role": "V",
+                        "start": 3,
+                        "end": 8,
+                        "note": "不定詞的核心動詞。",
+                        "zh": "解決"
+                      },
+                      {
+                        "role": "O",
+                        "start": 9,
+                        "end": 21,
+                        "note": "solve 的受詞。",
+                        "zh": "這個問題",
+                        "objectOf": [
+                          {
+                            "start": 3,
+                            "end": 8
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "role": "S",
+                    "start": 23,
+                    "end": 48,
+                    "note": "and 連接兩個並列主詞。",
+                    "zh": "科學家和建築師"
+                  },
+                  {
+                    "role": "V",
+                    "start": 49,
+                    "end": 61,
+                    "note": "現在完成式。",
+                    "zh": "已經創造了"
+                  },
+                  {
+                    "role": "O",
+                    "start": 63,
+                    "end": 77,
+                    "note": "have created 的受詞。",
+                    "zh": "垂直農場",
+                    "objectOf": [
+                      {
+                        "start": 49,
+                        "end": 61
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "speaker": "旁白",
+            "en": "Instead of planting crops across wide fields in the countryside, vertical farms grow vegetables in tall stacked layers inside city buildings, almost like books on giant shelves.",
+            "zh": "垂直農場不在鄉間廣闊的田地裡種植作物，而是在都市建築物內高高堆疊的層架上栽種蔬菜，就像巨型書架上的書一樣。",
+            "marks": [
+              {
+                "start": 0,
+                "end": 10,
+                "vocabulary": 17
+              },
+              {
+                "start": 11,
+                "end": 19,
+                "vocabulary": 18
+              },
+              {
+                "start": 20,
+                "end": 25,
+                "vocabulary": 19
+              },
+              {
+                "start": 38,
+                "end": 44,
+                "vocabulary": 20
+              },
+              {
+                "start": 65,
+                "end": 73,
+                "vocabulary": 16
+              },
+              {
+                "start": 80,
+                "end": 84,
+                "vocabulary": 21
+              },
+              {
+                "start": 85,
+                "end": 95,
+                "vocabulary": 22
+              },
+              {
+                "start": 104,
+                "end": 111,
+                "vocabulary": 23
+              },
+              {
+                "start": 126,
+                "end": 130,
+                "vocabulary": 4
+              },
+              {
+                "start": 131,
+                "end": 140,
+                "vocabulary": 24
+              },
+              {
+                "start": 142,
+                "end": 148,
+                "vocabulary": 25
+              },
+              {
+                "start": 149,
+                "end": 153,
+                "vocabulary": 26
+              },
+              {
+                "start": 163,
+                "end": 168,
+                "vocabulary": 27
+              },
+              {
+                "start": 169,
+                "end": 176,
+                "vocabulary": 28
+              },
+              {
+                "start": 0,
+                "end": 10,
+                "grammar": 5
+              },
+              {
+                "start": 16,
+                "end": 19,
+                "grammar": 5
+              },
+              {
+                "start": 109,
+                "end": 111,
+                "grammar": 6
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 10,
+                "zhStart": 4,
+                "zhEnd": 5
+              },
+              {
+                "enStart": 11,
+                "enEnd": 25,
+                "zhStart": 14,
+                "zhEnd": 18
+              },
+              {
+                "enStart": 26,
+                "enEnd": 44,
+                "zhStart": 8,
+                "zhEnd": 14
+              },
+              {
+                "enStart": 45,
+                "enEnd": 63,
+                "zhStart": 6,
+                "zhEnd": 8
+              },
+              {
+                "enStart": 65,
+                "enEnd": 79,
+                "zhStart": 0,
+                "zhEnd": 4
+              },
+              {
+                "enStart": 80,
+                "enEnd": 95,
+                "zhStart": 36,
+                "zhEnd": 40
+              },
+              {
+                "enStart": 96,
+                "enEnd": 118,
+                "zhStart": 28,
+                "zhEnd": 36
+              },
+              {
+                "enStart": 119,
+                "enEnd": 140,
+                "zhStart": 22,
+                "zhEnd": 28
+              },
+              {
+                "enStart": 142,
+                "enEnd": 153,
+                "zhStart": 41,
+                "zhEnd": 43
+              },
+              {
+                "enStart": 154,
+                "enEnd": 159,
+                "zhStart": 45,
+                "zhEnd": 46
+              },
+              {
+                "enStart": 160,
+                "enEnd": 176,
+                "zhStart": 43,
+                "zhEnd": 48
+              }
+            ],
+            "syntax": [
+              {
+                "text": "Instead of planting crops across wide fields in the countryside, vertical farms grow vegetables in tall stacked layers inside city buildings, almost like books on giant shelves.",
+                "pattern": "PP（instead of + V-ing）+ S + V + O + PP",
+                "note": "instead of 後接動名詞；結尾用書架上的書比喻立體栽種。",
+                "parts": [
+                  {
+                    "role": "PP",
+                    "start": 0,
+                    "end": 63,
+                    "note": "instead of 引出被取代的作法。",
+                    "zh": "不在鄉間廣闊的田地裡種植作物",
+                    "modifies": [
+                      {
+                        "start": 80,
+                        "end": 84
+                      }
+                    ],
+                    "children": [
+                      {
+                        "role": "Ger",
+                        "start": 11,
+                        "end": 25,
+                        "note": "介系詞後的動名詞片語。",
+                        "zh": "種植作物",
+                        "children": [
+                          {
+                            "role": "V",
+                            "start": 0,
+                            "end": 8,
+                            "note": "動名詞的動詞核心。",
+                            "zh": "種植"
+                          },
+                          {
+                            "role": "O",
+                            "start": 9,
+                            "end": 14,
+                            "note": "planting 的受詞。",
+                            "zh": "作物",
+                            "objectOf": [
+                              {
+                                "start": 11,
+                                "end": 19
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "role": "PP",
+                        "start": 26,
+                        "end": 44,
+                        "note": "修飾種植動作。",
+                        "zh": "遍布廣闊田地",
+                        "modifies": [
+                          {
+                            "start": 11,
+                            "end": 19
+                          }
+                        ]
+                      },
+                      {
+                        "role": "PP",
+                        "start": 45,
+                        "end": 63,
+                        "note": "限定田地的位置。",
+                        "zh": "在鄉間",
+                        "modifies": [
+                          {
+                            "start": 33,
+                            "end": 44
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "role": "S",
+                    "start": 65,
+                    "end": 79,
+                    "note": "主要子句主詞。",
+                    "zh": "垂直農場"
+                  },
+                  {
+                    "role": "V",
+                    "start": 80,
+                    "end": 84,
+                    "note": "及物動詞。",
+                    "zh": "栽種"
+                  },
+                  {
+                    "role": "O",
+                    "start": 85,
+                    "end": 95,
+                    "note": "grow 的受詞。",
+                    "zh": "蔬菜",
+                    "objectOf": [
+                      {
+                        "start": 80,
+                        "end": 84
+                      }
+                    ]
+                  },
+                  {
+                    "role": "PP",
+                    "start": 96,
+                    "end": 118,
+                    "note": "說明種植方式及位置。",
+                    "zh": "在高高堆疊的層架上",
+                    "modifies": [
+                      {
+                        "start": 80,
+                        "end": 84
+                      }
+                    ]
+                  },
+                  {
+                    "role": "PP",
+                    "start": 119,
+                    "end": 140,
+                    "note": "表示層架的位置。",
+                    "zh": "在都市建築物內",
+                    "modifies": [
+                      {
+                        "start": 99,
+                        "end": 118
+                      }
+                    ]
+                  },
+                  {
+                    "role": "PP",
+                    "start": 142,
+                    "end": 176,
+                    "note": "以介系詞 like 作比喻。",
+                    "zh": "幾乎就像巨型書架上的書",
+                    "modifies": [
+                      {
+                        "start": 80,
+                        "end": 84
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "speaker": "旁白",
+            "en": "Inside these indoor farms, plants do not grow in soil.",
+            "zh": "在這些室內農場裡，植物並不生長在土壤中。",
+            "marks": [
+              {
+                "start": 13,
+                "end": 19,
+                "vocabulary": 29
+              },
+              {
+                "start": 41,
+                "end": 45,
+                "vocabulary": 21
+              },
+              {
+                "start": 49,
+                "end": 53,
+                "vocabulary": 30
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 6,
+                "zhStart": 0,
+                "zhEnd": 1
+              },
+              {
+                "enStart": 7,
+                "enEnd": 25,
+                "zhStart": 1,
+                "zhEnd": 8
+              },
+              {
+                "enStart": 27,
+                "enEnd": 33,
+                "zhStart": 9,
+                "zhEnd": 11
+              },
+              {
+                "enStart": 34,
+                "enEnd": 45,
+                "zhStart": 11,
+                "zhEnd": 15
+              },
+              {
+                "enStart": 46,
+                "enEnd": 53,
+                "zhStart": 15,
+                "zhEnd": 19
+              }
+            ],
+            "syntax": [
+              {
+                "text": "Inside these indoor farms, plants do not grow in soil.",
+                "pattern": "PP + S + do not + V + PP",
+                "note": "do not 加原形動詞構成一般現在式否定句。",
+                "parts": [
+                  {
+                    "role": "PP",
+                    "start": 0,
+                    "end": 25,
+                    "note": "句首地點片語。",
+                    "zh": "在這些室內農場裡",
+                    "modifies": [
+                      {
+                        "start": 34,
+                        "end": 45
+                      }
+                    ]
+                  },
+                  {
+                    "role": "S",
+                    "start": 27,
+                    "end": 33,
+                    "note": "複數主詞。",
+                    "zh": "植物"
+                  },
+                  {
+                    "role": "V",
+                    "start": 34,
+                    "end": 45,
+                    "note": "一般現在式否定。",
+                    "zh": "並不生長"
+                  },
+                  {
+                    "role": "PP",
+                    "start": 46,
+                    "end": 53,
+                    "note": "表示生長的介質與地點。",
+                    "zh": "在土壤中",
+                    "modifies": [
+                      {
+                        "start": 34,
+                        "end": 45
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "speaker": "旁白",
+            "en": "Instead, their roots sit in water filled with rich nutrients, and special LED lights give them the exact light they need.",
+            "zh": "相反地，它們的根浸在富含營養的水中，特殊的 LED 燈則提供它們所需的精確光照。",
+            "marks": [
+              {
+                "start": 15,
+                "end": 20,
+                "vocabulary": 31
+              },
+              {
+                "start": 51,
+                "end": 60,
+                "vocabulary": 32
+              },
+              {
+                "start": 66,
+                "end": 73,
+                "vocabulary": 33
+              },
+              {
+                "start": 85,
+                "end": 89,
+                "vocabulary": 34
+              },
+              {
+                "start": 99,
+                "end": 104,
+                "vocabulary": 35
+              },
+              {
+                "start": 38,
+                "end": 40,
+                "grammar": 7
+              },
+              {
+                "start": 62,
+                "end": 65,
+                "grammar": 8
+              },
+              {
+                "start": 85,
+                "end": 89,
+                "grammar": 9
+              },
+              {
+                "start": 111,
+                "end": 120,
+                "grammar": 10
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 7,
+                "zhStart": 0,
+                "zhEnd": 3
+              },
+              {
+                "enStart": 9,
+                "enEnd": 20,
+                "zhStart": 4,
+                "zhEnd": 8
+              },
+              {
+                "enStart": 21,
+                "enEnd": 24,
+                "zhStart": 8,
+                "zhEnd": 10
+              },
+              {
+                "enStart": 25,
+                "enEnd": 33,
+                "zhStart": 15,
+                "zhEnd": 17
+              },
+              {
+                "enStart": 34,
+                "enEnd": 60,
+                "zhStart": 10,
+                "zhEnd": 14
+              },
+              {
+                "enStart": 66,
+                "enEnd": 84,
+                "zhStart": 18,
+                "zhEnd": 27
+              },
+              {
+                "enStart": 85,
+                "enEnd": 89,
+                "zhStart": 28,
+                "zhEnd": 30
+              },
+              {
+                "enStart": 90,
+                "enEnd": 94,
+                "zhStart": 30,
+                "zhEnd": 32
+              },
+              {
+                "enStart": 95,
+                "enEnd": 110,
+                "zhStart": 35,
+                "zhEnd": 39
+              },
+              {
+                "enStart": 111,
+                "enEnd": 120,
+                "zhStart": 32,
+                "zhEnd": 35
+              }
+            ],
+            "syntax": [
+              {
+                "text": "Instead, their roots sit in water filled with rich nutrients, and special LED lights give them the exact light they need.",
+                "pattern": "M + S + V + PP, and + S + V + IO + DO",
+                "note": "and 連接兩個完整子句；filled with 修飾 water；they need 是省略關係代名詞的關係子句。",
+                "parts": [
+                  {
+                    "role": "M",
+                    "start": 0,
+                    "end": 7,
+                    "note": "轉折副詞，改述實際栽種方法。",
+                    "zh": "相反地"
+                  },
+                  {
+                    "role": "Main",
+                    "start": 9,
+                    "end": 60,
+                    "note": "第一個主要子句。",
+                    "zh": "它們的根浸在富含營養的水中",
+                    "children": [
+                      {
+                        "role": "S",
+                        "start": 0,
+                        "end": 11,
+                        "note": "複數主詞。",
+                        "zh": "它們的根"
+                      },
+                      {
+                        "role": "V",
+                        "start": 12,
+                        "end": 15,
+                        "note": "此處描述根部所在狀態。",
+                        "zh": "浸著"
+                      },
+                      {
+                        "role": "PP",
+                        "start": 16,
+                        "end": 51,
+                        "note": "地點及介質片語。",
+                        "zh": "在富含營養的水中",
+                        "modifies": [
+                          {
+                            "start": 21,
+                            "end": 24
+                          }
+                        ],
+                        "children": [
+                          {
+                            "role": "Part",
+                            "start": 9,
+                            "end": 35,
+                            "note": "過去分詞片語修飾 water。",
+                            "zh": "富含營養",
+                            "modifies": [
+                              {
+                                "start": 28,
+                                "end": 33
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "role": "Conj",
+                    "start": 62,
+                    "end": 65,
+                    "note": "對等連接詞。",
+                    "zh": "而且"
+                  },
+                  {
+                    "role": "Main",
+                    "start": 66,
+                    "end": 120,
+                    "note": "第二個主要子句。",
+                    "zh": "特殊 LED 燈提供它們所需的精確光照",
+                    "children": [
+                      {
+                        "role": "S",
+                        "start": 0,
+                        "end": 18,
+                        "note": "複數主詞。",
+                        "zh": "特殊的 LED 燈"
+                      },
+                      {
+                        "role": "V",
+                        "start": 19,
+                        "end": 23,
+                        "note": "雙受詞動詞。",
+                        "zh": "提供"
+                      },
+                      {
+                        "role": "IO",
+                        "start": 24,
+                        "end": 28,
+                        "note": "接受光照的對象。",
+                        "zh": "它們",
+                        "objectOf": [
+                          {
+                            "start": 85,
+                            "end": 89
+                          }
+                        ]
+                      },
+                      {
+                        "role": "DO",
+                        "start": 29,
+                        "end": 54,
+                        "note": "被提供的事物。",
+                        "zh": "它們所需的精確光照",
+                        "objectOf": [
+                          {
+                            "start": 85,
+                            "end": 89
+                          }
+                        ],
+                        "children": [
+                          {
+                            "role": "RelCl",
+                            "start": 16,
+                            "end": 25,
+                            "note": "省略作 need 受詞的 that/which。",
+                            "zh": "它們所需的",
+                            "modifies": [
+                              {
+                                "start": 95,
+                                "end": 110
+                              }
+                            ],
+                            "children": [
+                              {
+                                "role": "S",
+                                "start": 0,
+                                "end": 4,
+                                "note": "關係子句的主詞。",
+                                "zh": "它們"
+                              },
+                              {
+                                "role": "V",
+                                "start": 5,
+                                "end": 9,
+                                "note": "關係子句動詞。",
+                                "zh": "需要"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "speaker": "旁白",
+            "en": "Because the water is collected, cleaned, and reused in a closed system, vertical farms use up to 90% less water than regular outdoor farms.",
+            "zh": "因為水在封閉系統中被收集、清潔並重複使用，垂直農場最多可比一般戶外農場少用 90% 的水。",
+            "marks": [
+              {
+                "start": 0,
+                "end": 7,
+                "vocabulary": 36
+              },
+              {
+                "start": 64,
+                "end": 70,
+                "vocabulary": 37
+              },
+              {
+                "start": 72,
+                "end": 80,
+                "vocabulary": 16
+              },
+              {
+                "start": 91,
+                "end": 96,
+                "vocabulary": 38
+              },
+              {
+                "start": 112,
+                "end": 116,
+                "vocabulary": 39
+              },
+              {
+                "start": 117,
+                "end": 124,
+                "vocabulary": 40
+              },
+              {
+                "start": 0,
+                "end": 7,
+                "grammar": 11
+              },
+              {
+                "start": 18,
+                "end": 20,
+                "grammar": 12
+              },
+              {
+                "start": 28,
+                "end": 30,
+                "grammar": 12
+              },
+              {
+                "start": 37,
+                "end": 39,
+                "grammar": 12
+              },
+              {
+                "start": 49,
+                "end": 51,
+                "grammar": 12
+              },
+              {
+                "start": 41,
+                "end": 44,
+                "grammar": 13
+              },
+              {
+                "start": 61,
+                "end": 63,
+                "grammar": 14
+              },
+              {
+                "start": 101,
+                "end": 105,
+                "grammar": 15
+              },
+              {
+                "start": 101,
+                "end": 105,
+                "grammar": 16
+              },
+              {
+                "start": 112,
+                "end": 116,
+                "grammar": 16
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 7,
+                "zhStart": 0,
+                "zhEnd": 2
+              },
+              {
+                "enStart": 8,
+                "enEnd": 17,
+                "zhStart": 2,
+                "zhEnd": 3
+              },
+              {
+                "enStart": 18,
+                "enEnd": 30,
+                "zhStart": 9,
+                "zhEnd": 12
+              },
+              {
+                "enStart": 32,
+                "enEnd": 39,
+                "zhStart": 13,
+                "zhEnd": 15
+              },
+              {
+                "enStart": 41,
+                "enEnd": 44,
+                "zhStart": 15,
+                "zhEnd": 16
+              },
+              {
+                "enStart": 45,
+                "enEnd": 51,
+                "zhStart": 16,
+                "zhEnd": 20
+              },
+              {
+                "enStart": 52,
+                "enEnd": 70,
+                "zhStart": 3,
+                "zhEnd": 9
+              },
+              {
+                "enStart": 72,
+                "enEnd": 86,
+                "zhStart": 21,
+                "zhEnd": 25
+              },
+              {
+                "enStart": 87,
+                "enEnd": 90,
+                "zhStart": 19,
+                "zhEnd": 20
+              },
+              {
+                "enStart": 91,
+                "enEnd": 96,
+                "zhStart": 25,
+                "zhEnd": 27
+              },
+              {
+                "enStart": 97,
+                "enEnd": 99,
+                "zhStart": 38,
+                "zhEnd": 40
+              },
+              {
+                "enStart": 101,
+                "enEnd": 111,
+                "zhStart": 35,
+                "zhEnd": 37
+              },
+              {
+                "enStart": 112,
+                "enEnd": 116,
+                "zhStart": 28,
+                "zhEnd": 29
+              },
+              {
+                "enStart": 117,
+                "enEnd": 138,
+                "zhStart": 29,
+                "zhEnd": 35
+              }
+            ],
+            "syntax": [
+              {
+                "text": "Because the water is collected, cleaned, and reused in a closed system, vertical farms use up to 90% less water than regular outdoor farms.",
+                "pattern": "Because + S + be + p.p., S + V + comparative + than",
+                "note": "because 引導原因子句；三個過去分詞共用 is；less water than 表示用水量比較。",
+                "parts": [
+                  {
+                    "role": "AdvCl",
+                    "start": 0,
+                    "end": 70,
+                    "note": "原因副詞子句。",
+                    "zh": "因為水在封閉系統中被收集、清潔並重複使用",
+                    "children": [
+                      {
+                        "role": "Conj",
+                        "start": 0,
+                        "end": 7,
+                        "note": "原因連接詞。",
+                        "zh": "因為"
+                      },
+                      {
+                        "role": "S",
+                        "start": 8,
+                        "end": 17,
+                        "note": "被動語態主詞。",
+                        "zh": "水"
+                      },
+                      {
+                        "role": "V",
+                        "start": 18,
+                        "end": 51,
+                        "note": "三個過去分詞共用 is。",
+                        "zh": "被收集、清潔並重複使用"
+                      },
+                      {
+                        "role": "PP",
+                        "start": 52,
+                        "end": 70,
+                        "note": "說明處理環境。",
+                        "zh": "在封閉系統中",
+                        "modifies": [
+                          {
+                            "start": 18,
+                            "end": 51
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "role": "S",
+                    "start": 72,
+                    "end": 86,
+                    "note": "主要子句主詞。",
+                    "zh": "垂直農場"
+                  },
+                  {
+                    "role": "V",
+                    "start": 87,
+                    "end": 90,
+                    "note": "及物動詞。",
+                    "zh": "使用"
+                  },
+                  {
+                    "role": "O",
+                    "start": 91,
+                    "end": 138,
+                    "note": "比較用水量的名詞片語。",
+                    "zh": "最多比一般戶外農場少 90% 的水",
+                    "objectOf": [
+                      {
+                        "start": 87,
+                        "end": 90
+                      }
+                    ],
+                    "children": [
+                      {
+                        "role": "M",
+                        "start": 0,
+                        "end": 9,
+                        "note": "表示程度上限。",
+                        "zh": "最多 90%",
+                        "modifies": [
+                          {
+                            "start": 101,
+                            "end": 111
+                          }
+                        ]
+                      },
+                      {
+                        "role": "Compare",
+                        "start": 21,
+                        "end": 47,
+                        "note": "比較對象，省略 use。",
+                        "zh": "比一般戶外農場",
+                        "modifies": [
+                          {
+                            "start": 101,
+                            "end": 111
+                          }
+                        ],
+                        "children": [
+                          {
+                            "role": "Conj",
+                            "start": 0,
+                            "end": 4,
+                            "note": "引出比較對象。",
+                            "zh": "比"
+                          },
+                          {
+                            "role": "S",
+                            "start": 5,
+                            "end": 26,
+                            "note": "省略動詞 use 的比較子句主詞。",
+                            "zh": "一般戶外農場"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "speaker": "旁白",
+            "en": "Moreover, typhoons, droughts, or insects cannot hurt the crops, so farmers can enjoy fresh harvests all year round right in the middle of the city.",
+            "zh": "此外，颱風、乾旱或昆蟲無法傷害作物，因此農夫全年都能直接在市中心享有新鮮收成。",
+            "marks": [
+              {
+                "start": 10,
+                "end": 18,
+                "vocabulary": 41
+              },
+              {
+                "start": 20,
+                "end": 28,
+                "vocabulary": 42
+              },
+              {
+                "start": 41,
+                "end": 47,
+                "vocabulary": 45
+              },
+              {
+                "start": 48,
+                "end": 52,
+                "vocabulary": 43
+              },
+              {
+                "start": 57,
+                "end": 62,
+                "vocabulary": 19
+              },
+              {
+                "start": 67,
+                "end": 74,
+                "vocabulary": 44
+              },
+              {
+                "start": 75,
+                "end": 78,
+                "vocabulary": 45
+              },
+              {
+                "start": 79,
+                "end": 84,
+                "vocabulary": 46
+              },
+              {
+                "start": 85,
+                "end": 90,
+                "vocabulary": 47
+              },
+              {
+                "start": 91,
+                "end": 99,
+                "vocabulary": 48
+              },
+              {
+                "start": 100,
+                "end": 114,
+                "vocabulary": 49
+              },
+              {
+                "start": 142,
+                "end": 146,
+                "vocabulary": 4
+              },
+              {
+                "start": 30,
+                "end": 32,
+                "grammar": 17
+              },
+              {
+                "start": 41,
+                "end": 47,
+                "grammar": 18
+              },
+              {
+                "start": 64,
+                "end": 66,
+                "grammar": 19
+              },
+              {
+                "start": 75,
+                "end": 78,
+                "grammar": 20
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 8,
+                "zhStart": 0,
+                "zhEnd": 2
+              },
+              {
+                "enStart": 10,
+                "enEnd": 18,
+                "zhStart": 3,
+                "zhEnd": 5
+              },
+              {
+                "enStart": 20,
+                "enEnd": 28,
+                "zhStart": 6,
+                "zhEnd": 8
+              },
+              {
+                "enStart": 30,
+                "enEnd": 32,
+                "zhStart": 8,
+                "zhEnd": 9
+              },
+              {
+                "enStart": 33,
+                "enEnd": 40,
+                "zhStart": 9,
+                "zhEnd": 11
+              },
+              {
+                "enStart": 41,
+                "enEnd": 52,
+                "zhStart": 11,
+                "zhEnd": 15
+              },
+              {
+                "enStart": 53,
+                "enEnd": 62,
+                "zhStart": 15,
+                "zhEnd": 17
+              },
+              {
+                "enStart": 64,
+                "enEnd": 66,
+                "zhStart": 18,
+                "zhEnd": 20
+              },
+              {
+                "enStart": 67,
+                "enEnd": 74,
+                "zhStart": 20,
+                "zhEnd": 22
+              },
+              {
+                "enStart": 75,
+                "enEnd": 78,
+                "zhStart": 25,
+                "zhEnd": 26
+              },
+              {
+                "enStart": 79,
+                "enEnd": 84,
+                "zhStart": 32,
+                "zhEnd": 34
+              },
+              {
+                "enStart": 85,
+                "enEnd": 99,
+                "zhStart": 34,
+                "zhEnd": 38
+              },
+              {
+                "enStart": 100,
+                "enEnd": 114,
+                "zhStart": 22,
+                "zhEnd": 24
+              },
+              {
+                "enStart": 115,
+                "enEnd": 146,
+                "zhStart": 26,
+                "zhEnd": 32
+              }
+            ],
+            "syntax": [
+              {
+                "text": "Moreover, typhoons, droughts, or insects cannot hurt the crops, so farmers can enjoy fresh harvests all year round right in the middle of the city.",
+                "pattern": "M + S + cannot + V + O, so + S + can + V + O",
+                "note": "so 連接原因與結果；can/cannot 後接原形動詞。",
+                "parts": [
+                  {
+                    "role": "M",
+                    "start": 0,
+                    "end": 8,
+                    "note": "補充前句之外的另一項優點。",
+                    "zh": "此外"
+                  },
+                  {
+                    "role": "Main",
+                    "start": 10,
+                    "end": 62,
+                    "note": "表示防護優勢。",
+                    "zh": "颱風、乾旱或昆蟲無法傷害作物",
+                    "children": [
+                      {
+                        "role": "S",
+                        "start": 0,
+                        "end": 30,
+                        "note": "並列複數主詞。",
+                        "zh": "颱風、乾旱或昆蟲"
+                      },
+                      {
+                        "role": "V",
+                        "start": 31,
+                        "end": 42,
+                        "note": "情態助動詞否定。",
+                        "zh": "無法傷害"
+                      },
+                      {
+                        "role": "O",
+                        "start": 43,
+                        "end": 52,
+                        "note": "cannot hurt 的受詞。",
+                        "zh": "作物",
+                        "objectOf": [
+                          {
+                            "start": 41,
+                            "end": 52
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "role": "Conj",
+                    "start": 64,
+                    "end": 66,
+                    "note": "結果連接詞。",
+                    "zh": "因此"
+                  },
+                  {
+                    "role": "Main",
+                    "start": 67,
+                    "end": 146,
+                    "note": "結果子句。",
+                    "zh": "農夫全年都能直接在市中心享有新鮮收成",
+                    "children": [
+                      {
+                        "role": "S",
+                        "start": 0,
+                        "end": 7,
+                        "note": "複數主詞。",
+                        "zh": "農夫"
+                      },
+                      {
+                        "role": "V",
+                        "start": 8,
+                        "end": 17,
+                        "note": "can 加原形動詞。",
+                        "zh": "能享有"
+                      },
+                      {
+                        "role": "O",
+                        "start": 18,
+                        "end": 32,
+                        "note": "can enjoy 的受詞。",
+                        "zh": "新鮮收成",
+                        "objectOf": [
+                          {
+                            "start": 75,
+                            "end": 84
+                          }
+                        ]
+                      },
+                      {
+                        "role": "M",
+                        "start": 33,
+                        "end": 47,
+                        "note": "時間副詞片語。",
+                        "zh": "全年",
+                        "modifies": [
+                          {
+                            "start": 75,
+                            "end": 84
+                          }
+                        ]
+                      },
+                      {
+                        "role": "PP",
+                        "start": 48,
+                        "end": 79,
+                        "note": "加強地點的副詞片語。",
+                        "zh": "直接在市中心",
+                        "modifies": [
+                          {
+                            "start": 75,
+                            "end": 84
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "person",
+        "phonetic": "[ˋpɝsən]",
+        "part": "n.",
+        "meaning": "人（people 為複數）",
+        "source": "英-文法進階篇 · U8",
+        "forms": [
+          "people"
+        ]
+      },
+      {
+        "word": "move",
+        "phonetic": "[muv]",
+        "part": "v.",
+        "meaning": "移動；搬遷",
+        "source": "英-全民英檢(上) · U7",
+        "forms": [
+          "move"
+        ]
+      },
+      {
+        "word": "into",
+        "phonetic": "[ˈɪntu]",
+        "part": "prep.",
+        "meaning": "進入…裡面",
+        "source": "家-進階文法 · U12",
+        "forms": [
+          "into"
+        ]
+      },
+      {
+        "word": "crowded",
+        "phonetic": "[ˋkraʊdɪd]",
+        "part": "adj.",
+        "meaning": "人潮擁擠的",
+        "source": "英-文法進階篇 · U1",
+        "forms": [
+          "crowded"
+        ]
+      },
+      {
+        "word": "city",
+        "phonetic": "[ˈsɪtɪ]",
+        "part": "n.",
+        "meaning": "城市",
+        "source": "家-進階文法 · U16",
+        "forms": [
+          "cities",
+          "city"
+        ]
+      },
+      {
+        "word": "find",
+        "phonetic": "[faɪnd]",
+        "part": "v.",
+        "meaning": "找到；尋找",
+        "source": "英-文法進階篇 · U10",
+        "forms": [
+          "finding"
+        ]
+      },
+      {
+        "word": "enough",
+        "phonetic": "[ɪˈnʌf]",
+        "part": "adj.",
+        "meaning": "足夠的",
+        "source": "家-GEPT · U9",
+        "forms": [
+          "enough"
+        ]
+      },
+      {
+        "word": "farmland",
+        "phonetic": "['fɑrm,lænd]",
+        "part": "n.",
+        "meaning": "農地；耕地",
+        "source": "私測單 · Test 2",
+        "forms": [
+          "farmland"
+        ]
+      },
+      {
+        "word": "feed",
+        "phonetic": "[fid]",
+        "part": "v.",
+        "meaning": "餵養；養活",
+        "source": "英-全民英檢(上) · U3",
+        "forms": [
+          "feed"
+        ]
+      },
+      {
+        "word": "become",
+        "phonetic": "[bɪˈkʌm]",
+        "part": "v.",
+        "meaning": "變成",
+        "source": "補充-1 · 動詞-1",
+        "forms": [
+          "becomes"
+        ]
+      },
+      {
+        "word": "challenge",
+        "phonetic": "['tʃælɪndʒ]",
+        "part": "n./v.",
+        "meaning": "挑戰",
+        "source": "私測單 · Test 2",
+        "forms": [
+          "challenge"
+        ]
+      },
+      {
+        "word": "solve",
+        "phonetic": "[sɑlv]",
+        "part": "v.",
+        "meaning": "解決",
+        "source": "英-全民英檢(上) · U3",
+        "forms": [
+          "solve"
+        ]
+      },
+      {
+        "word": "problem",
+        "phonetic": "[ˈprɑbləm]",
+        "part": "n.",
+        "meaning": "問題",
+        "source": "家-進階文法 · U15",
+        "forms": [
+          "problem"
+        ]
+      },
+      {
+        "word": "scientist",
+        "phonetic": "['saɪəntɪst]",
+        "part": "n.",
+        "meaning": "科學家",
+        "source": "全民英檢-補充1 · U2",
+        "forms": [
+          "scientists"
+        ]
+      },
+      {
+        "word": "architect",
+        "phonetic": "[ˈɑrkəˏtɛkt]",
+        "part": "n.",
+        "meaning": "建築師",
+        "source": "家-GEPT · U1",
+        "forms": [
+          "architects"
+        ]
+      },
+      {
+        "word": "create",
+        "phonetic": "[krɪ'et]",
+        "part": "v.",
+        "meaning": "創造；造成",
+        "source": "全民英檢-補充1 · U12",
+        "forms": [
+          "created"
+        ]
+      },
+      {
+        "word": "vertical",
+        "phonetic": "['vɝtɪkəl]",
+        "part": "adj.",
+        "meaning": "垂直的",
+        "source": "私測單 · Test 2",
+        "forms": [
+          "vertical"
+        ]
+      },
+      {
+        "word": "Instead of",
+        "phonetic": "[ɪnˈstɛd ʌv]",
+        "part": "ph.",
+        "meaning": "而非",
+        "source": "英-全民英檢(上) · U9",
+        "forms": [
+          "instead of"
+        ]
+      },
+      {
+        "word": "plant",
+        "phonetic": "[plænt]",
+        "part": "v.",
+        "meaning": "種植",
+        "source": "英-文法進階篇 · U8",
+        "forms": [
+          "planting"
+        ]
+      },
+      {
+        "word": "crop",
+        "phonetic": "[krɑp]",
+        "part": "n.",
+        "meaning": "農作物；莊稼",
+        "source": "私測單 · Test 2",
+        "forms": [
+          "crops"
+        ]
+      },
+      {
+        "word": "field",
+        "phonetic": "[fild]",
+        "part": "n.",
+        "meaning": "田地",
+        "source": "英-文法進階篇 · U5",
+        "forms": [
+          "fields"
+        ]
+      },
+      {
+        "word": "grow",
+        "phonetic": "[groʊ]",
+        "part": "v.",
+        "meaning": "成長/種植",
+        "source": "補充-1 · 動詞-2",
+        "forms": [
+          "grow"
+        ]
+      },
+      {
+        "word": "vegetable",
+        "phonetic": "[ˈvɛdʒtəbəl]",
+        "part": "n.",
+        "meaning": "蔬菜",
+        "source": "補充-2 · 食物",
+        "forms": [
+          "vegetables"
+        ]
+      },
+      {
+        "word": "stacked",
+        "phonetic": "[stækt]",
+        "part": "adj.",
+        "meaning": "堆疊的",
+        "source": "私測單 · Test 2",
+        "forms": [
+          "stacked"
+        ]
+      },
+      {
+        "word": "building",
+        "phonetic": "[ˈbɪldɪŋ]",
+        "part": "n.",
+        "meaning": "大樓",
+        "source": "英-全民英檢(上) · U6",
+        "forms": [
+          "buildings"
+        ]
+      },
+      {
+        "word": "almost",
+        "phonetic": "[ˈɔlˌmost]",
+        "part": "adv.",
+        "meaning": "幾乎",
+        "source": "家-GEPT · U6",
+        "forms": [
+          "almost"
+        ]
+      },
+      {
+        "word": "like",
+        "phonetic": "[laɪk]",
+        "part": "prep.",
+        "meaning": "像是；如同",
+        "source": "家-GEPT · U1",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "word": "giant",
+        "phonetic": "[ˈdʒaɪənt]",
+        "part": "adj.",
+        "meaning": "巨大的",
+        "source": "英-全民英檢(上) · U7",
+        "forms": [
+          "giant"
+        ]
+      },
+      {
+        "word": "shelf",
+        "phonetic": "[ʃɛlf]",
+        "part": "n.",
+        "meaning": "架子",
+        "source": "家-GEPT · U8",
+        "forms": [
+          "shelves"
+        ]
+      },
+      {
+        "word": "indoor",
+        "phonetic": "['ɪn,dɔr]",
+        "part": "adj.",
+        "meaning": "室內的",
+        "source": "私測單 · Test 2",
+        "forms": [
+          "indoor"
+        ]
+      },
+      {
+        "word": "soil",
+        "phonetic": "[sɔɪl]",
+        "part": "n.",
+        "meaning": "土壤；泥土",
+        "source": "私測單 · Test 1",
+        "forms": [
+          "soil"
+        ]
+      },
+      {
+        "word": "root",
+        "phonetic": "[rut]",
+        "part": "n.",
+        "meaning": "根",
+        "source": "長春藤U7-U10 · U8",
+        "forms": [
+          "roots"
+        ]
+      },
+      {
+        "word": "nutrient",
+        "phonetic": "['nutrɪənt]",
+        "part": "n.",
+        "meaning": "營養素；養分",
+        "source": "私測單 · Test 2",
+        "forms": [
+          "nutrients"
+        ]
+      },
+      {
+        "word": "special",
+        "phonetic": "[ˈspɛʃəl]",
+        "part": "adj.",
+        "meaning": "特別的",
+        "source": "家-GEPT · U6",
+        "forms": [
+          "special"
+        ]
+      },
+      {
+        "word": "give",
+        "phonetic": "[gɪv]",
+        "part": "v.",
+        "meaning": "給予；提供",
+        "source": "補充-1 · 動詞-2",
+        "forms": [
+          "give"
+        ]
+      },
+      {
+        "word": "exact",
+        "phonetic": "[ɪɡ'zækt]",
+        "part": "a.",
+        "meaning": "確切的；精確的",
+        "source": "長春藤U7-U10 · U10",
+        "forms": [
+          "exact"
+        ]
+      },
+      {
+        "word": "because",
+        "phonetic": "[bɪˈkɔz]",
+        "part": "conj.",
+        "meaning": "因為",
+        "source": "家-進階文法 · U14",
+        "forms": [
+          "because"
+        ]
+      },
+      {
+        "word": "system",
+        "phonetic": "['sɪstəm]",
+        "part": "n.",
+        "meaning": "系統",
+        "source": "全民英檢-補充1 · U10",
+        "forms": [
+          "system"
+        ]
+      },
+      {
+        "word": "up to",
+        "phonetic": "[ʌp tə]",
+        "part": "ph.",
+        "meaning": "多達；最多（不超過）",
+        "source": "私測單 · Test 3 片語",
+        "forms": [
+          "up to"
+        ]
+      },
+      {
+        "word": "than",
+        "phonetic": "[ðæn]",
+        "part": "conj.",
+        "meaning": "比；比起",
+        "source": "家-進階文法 · U17",
+        "forms": [
+          "than"
+        ]
+      },
+      {
+        "word": "regular",
+        "phonetic": "['rɛɡjəlɚ]",
+        "part": "adj.",
+        "meaning": "一般的",
+        "source": "私測單 · Test 1",
+        "forms": [
+          "regular"
+        ]
+      },
+      {
+        "word": "typhoon",
+        "phonetic": "[taɪ'fun]",
+        "part": "n.",
+        "meaning": "颱風",
+        "source": "私測單 · Test 1",
+        "forms": [
+          "typhoons"
+        ]
+      },
+      {
+        "word": "drought",
+        "phonetic": "[draʊt]",
+        "part": "n.",
+        "meaning": "乾旱",
+        "source": "私測單 · Test 2",
+        "forms": [
+          "droughts"
+        ]
+      },
+      {
+        "word": "hurt",
+        "phonetic": "[hɝt]",
+        "part": "v.",
+        "meaning": "傷害",
+        "source": "英-文法進階篇 · U4",
+        "forms": [
+          "hurt"
+        ]
+      },
+      {
+        "word": "farmer",
+        "phonetic": "[ˈfɑrmɚ]",
+        "part": "n.",
+        "meaning": "農夫",
+        "source": "英-全民英檢(上) · U4",
+        "forms": [
+          "farmers"
+        ]
+      },
+      {
+        "word": "can",
+        "phonetic": "[kæn]",
+        "part": "v.",
+        "meaning": "能；可以",
+        "source": "家-進階文法 · U15",
+        "forms": [
+          "can",
+          "cannot"
+        ]
+      },
+      {
+        "word": "enjoy",
+        "phonetic": "[ɪnˋdʒɔɪ]",
+        "part": "v.",
+        "meaning": "享受…的樂趣",
+        "source": "英-文法進階篇 · U11",
+        "forms": [
+          "enjoy"
+        ]
+      },
+      {
+        "word": "fresh",
+        "phonetic": "[frɛʃ]",
+        "part": "adj.",
+        "meaning": "新鮮的",
+        "source": "家-GEPT · U8",
+        "forms": [
+          "fresh"
+        ]
+      },
+      {
+        "word": "harvest",
+        "phonetic": "['hɑrvəst]",
+        "part": "n./v.",
+        "meaning": "收成；收割",
+        "source": "私測單 · Test 2",
+        "forms": [
+          "harvests"
+        ]
+      },
+      {
+        "word": "all year round",
+        "phonetic": "[ɔl jɪr raʊnd]",
+        "part": "ph.",
+        "meaning": "全年；一整年",
+        "source": "私測單 · Test 2 片語",
+        "forms": [
+          "all year round"
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "pattern": "more people",
+        "topic": "比較級與最高級",
+        "explanation": "many 的比較級 more 修飾複數名詞 people。",
+        "ref": "g03-many-much-more-most",
+        "highlights": [
+          "more"
+        ],
+        "location": "S1.1"
+      },
+      {
+        "pattern": "finding enough farmland to feed everyone",
+        "topic": "不定詞與動名詞",
+        "explanation": "動名詞片語作主詞，表示尋找農地這件事。",
+        "ref": "g02-subject",
+        "highlights": [
+          "find[ing]"
+        ],
+        "location": "S1.1"
+      },
+      {
+        "pattern": "farmland to feed everyone",
+        "topic": "不定詞與動名詞",
+        "explanation": "不定詞修飾 farmland，表示用途。",
+        "ref": "g02-noun-to-v",
+        "highlights": [
+          "to"
+        ],
+        "location": "S1.1"
+      },
+      {
+        "pattern": "scientists and architects",
+        "topic": "連接詞",
+        "explanation": "連接兩個並列主詞。",
+        "ref": "g01-and",
+        "highlights": [
+          "and"
+        ],
+        "location": "S1.2"
+      },
+      {
+        "pattern": "have created",
+        "topic": "現在完成式",
+        "explanation": "現在完成式，說明已發展出的成果。",
+        "ref": "g05-have-pp",
+        "highlights": [
+          "have",
+          "creat[ed]"
+        ],
+        "location": "S1.2"
+      },
+      {
+        "pattern": "Instead of planting",
+        "topic": "不定詞與動名詞",
+        "explanation": "instead of 後接動名詞。",
+        "ref": "g02-prep-ving",
+        "highlights": [
+          "Instead of",
+          "plant[ing]"
+        ],
+        "location": "S1.3"
+      },
+      {
+        "pattern": "stacked layers",
+        "topic": "分詞",
+        "explanation": "過去分詞修飾層架。",
+        "ref": "g04-pp-noun",
+        "highlights": [
+          "stack[ed]"
+        ],
+        "location": "S1.3"
+      },
+      {
+        "pattern": "water filled with rich nutrients",
+        "topic": "分詞",
+        "explanation": "過去分詞片語修飾水。",
+        "ref": "g04-noun-pp",
+        "highlights": [
+          "fill[ed]"
+        ],
+        "location": "S1.5"
+      },
+      {
+        "pattern": "nutrients, and special LED lights",
+        "topic": "連接詞",
+        "explanation": "連接兩個主要子句。",
+        "ref": "g01-and",
+        "highlights": [
+          "and"
+        ],
+        "location": "S1.5"
+      },
+      {
+        "pattern": "give them the exact light",
+        "topic": "特殊的動詞",
+        "explanation": "give 接間接受詞 them 及直接受詞 the exact light。",
+        "ref": "g09-give-person-thing",
+        "highlights": [
+          "give"
+        ],
+        "location": "S1.5"
+      },
+      {
+        "pattern": "light they need",
+        "topic": "關係代名詞",
+        "explanation": "關係子句省略作受詞的 that 或 which。",
+        "ref": "g08-omit-object",
+        "highlights": [
+          "they need"
+        ],
+        "location": "S1.5"
+      },
+      {
+        "pattern": "Because the water is collected",
+        "topic": "連接詞",
+        "explanation": "引導原因副詞子句。",
+        "ref": "g01-because",
+        "highlights": [
+          "Because"
+        ],
+        "location": "S1.6"
+      },
+      {
+        "pattern": "is collected, cleaned, and reused",
+        "topic": "被動態與助動詞",
+        "explanation": "三個過去分詞共用 is，構成現在式被動語態。",
+        "ref": "g06-passive-present",
+        "highlights": [
+          "is",
+          "collect[ed]",
+          "clean[ed]",
+          "reus[ed]"
+        ],
+        "location": "S1.6"
+      },
+      {
+        "pattern": "cleaned, and reused",
+        "topic": "連接詞",
+        "explanation": "連接並列的被動動作。",
+        "ref": "g01-and",
+        "highlights": [
+          "and"
+        ],
+        "location": "S1.6"
+      },
+      {
+        "pattern": "closed system",
+        "topic": "分詞",
+        "explanation": "過去分詞形容封閉的系統。",
+        "ref": "g04-pp-noun",
+        "highlights": [
+          "clos[ed]"
+        ],
+        "location": "S1.6"
+      },
+      {
+        "pattern": "less water",
+        "topic": "比較級與最高級",
+        "explanation": "little 的比較級 less，修飾不可數名詞 water。",
+        "ref": "g03-little-less-least",
+        "highlights": [
+          "less"
+        ],
+        "location": "S1.6"
+      },
+      {
+        "pattern": "less water than regular outdoor farms",
+        "topic": "比較級與最高級",
+        "explanation": "比較垂直農場與一般戶外農場的用水量。",
+        "ref": "g03-comparative-than",
+        "highlights": [
+          "less",
+          "than"
+        ],
+        "location": "S1.6"
+      },
+      {
+        "pattern": "droughts, or insects",
+        "topic": "連接詞",
+        "explanation": "連接並列事物。",
+        "ref": "g01-or",
+        "highlights": [
+          "or"
+        ],
+        "location": "S1.7"
+      },
+      {
+        "pattern": "cannot hurt",
+        "topic": "被動態與助動詞",
+        "explanation": "can 的否定式後接原形動詞。",
+        "ref": "g06-can",
+        "highlights": [
+          "cannot"
+        ],
+        "location": "S1.7"
+      },
+      {
+        "pattern": "crops, so farmers",
+        "topic": "連接詞",
+        "explanation": "so 連接前因後果。",
+        "ref": "g01-so",
+        "highlights": [
+          "so"
+        ],
+        "location": "S1.7"
+      },
+      {
+        "pattern": "can enjoy",
+        "topic": "被動態與助動詞",
+        "explanation": "can 後接原形動詞。",
+        "ref": "g06-can",
+        "highlights": [
+          "can"
+        ],
+        "location": "S1.7"
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is this passage mainly about?",
+        "options": [
+          "Why traditional farms in the countryside are closing down.",
+          "How indoor vertical farms grow fresh food inside tall city buildings.",
+          "How to build a tall apartment building with glass windows.",
+          "Which vegetables taste the sweetest in winter."
+        ],
+        "correct": 1,
+        "category": "閱讀理解",
+        "explanation": "原卷第 36 題。全文介紹都市中的垂直農場、栽種方法與節水等優點。"
+      },
+      {
+        "question": "Why do vertical farms use up to 90% less water than regular outdoor farms?",
+        "options": [
+          "Because indoor plants do not need any water to grow.",
+          "Because special LED lights stop the water from drying up in the sun.",
+          "Because the water is collected, cleaned, and reused in a closed system.",
+          "Because farmers only water the plants once a month."
+        ],
+        "correct": 2,
+        "category": "閱讀理解",
+        "explanation": "原卷第 37 題。第二段明確指出水在封閉系統中收集、清潔並循環使用。"
+      },
+      {
+        "question": "Which of the following is NOT true about vertical farms?",
+        "options": [
+          "They can grow crops all year round regardless of bad weather.",
+          "They use special LED lights instead of natural sunlight.",
+          "They need very little harmful bug spray because they are indoors.",
+          "They are usually built far away from cities in deep mountains."
+        ],
+        "correct": 3,
+        "category": "閱讀理解",
+        "explanation": "原卷第 38 題。文中強調垂直農場位於城市內，因此 D 錯誤；C 是由室內環境隔絕害蟲推論。"
+      },
+      {
+        "question": "Which word is closest in meaning to \"harvests\" in the second paragraph?",
+        "options": [
+          "Times when ripe crops are gathered from plants.",
+          "Expensive machines used to clean dirty water.",
+          "Tall shelves made of heavy wood and steel.",
+          "Harmful insects that eat green leaves."
+        ],
+        "correct": 0,
+        "category": "單字",
+        "explanation": "原卷第 39 題。harvests 可指收成或收穫的時節，A 最接近。"
+      },
+      {
+        "question": "Instead of _____ crops across wide fields, vertical farms grow vegetables in stacked layers.",
+        "options": [
+          "plant",
+          "planting",
+          "planted",
+          "to plant"
+        ],
+        "correct": 1,
+        "category": "文法（補充）",
+        "explanation": "instead of 是介系詞片語，接動名詞 planting。"
+      },
+      {
+        "question": "The water is collected, cleaned, and _____ in a closed system.",
+        "options": [
+          "reuse",
+          "reusing",
+          "reused",
+          "reuses"
+        ],
+        "correct": 2,
+        "category": "文法（補充）",
+        "explanation": "三個過去分詞 collected、cleaned、reused 共用被動助動詞 is。"
       }
     ]
   }

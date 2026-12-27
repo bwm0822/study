@@ -1,0 +1,837 @@
+{
+  "S1.1": [
+    [
+      "As more people move into crowded cities, finding enough farmland to feed everyone becomes a big challenge.",
+      "As + S + V, Ger（S）+ V + C",
+      "as 引導表示情況隨時間發展的副詞子句；動名詞片語作主詞。",
+      [
+        [
+          "AdvCl",
+          "As more people move into crowded cities",
+          "描述主要情況發展的背景。",
+          [
+            [
+              "Conj",
+              "As",
+              "從屬連接詞。",
+              null,
+              {
+                "zh": "隨著"
+              }
+            ],
+            [
+              "S",
+              "more people",
+              "比較級修飾複數名詞。",
+              null,
+              {
+                "zh": "越來越多人"
+              }
+            ],
+            [
+              "V",
+              "move",
+              "不及物動詞。",
+              null,
+              {
+                "zh": "搬遷"
+              }
+            ],
+            [
+              "PP",
+              "into crowded cities",
+              "表示搬遷方向。",
+              null,
+              {
+                "zh": "進入擁擠的城市",
+                "modifies": [
+                  "move"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "隨著越來越多人搬進擁擠的城市"
+          }
+        ],
+        [
+          "S",
+          "finding enough farmland to feed everyone",
+          "動名詞片語作主詞。",
+          [
+            [
+              "Ger",
+              "finding",
+              "動名詞作主詞的核心。",
+              null,
+              {
+                "zh": "尋找"
+              }
+            ],
+            [
+              "O",
+              "enough farmland",
+              "finding 的受詞。",
+              null,
+              {
+                "zh": "足夠的農地",
+                "objectOf": [
+                  "finding"
+                ]
+              }
+            ],
+            [
+              "Inf",
+              "to feed everyone",
+              "說明農地的用途。",
+              [
+                [
+                  "V",
+                  "feed",
+                  "不定詞中的原形動詞。",
+                  null,
+                  {
+                    "zh": "養活"
+                  }
+                ],
+                [
+                  "O",
+                  "everyone",
+                  "feed 的受詞。",
+                  null,
+                  {
+                    "zh": "每個人",
+                    "objectOf": [
+                      "feed"
+                    ]
+                  }
+                ]
+              ],
+              {
+                "zh": "來養活每個人",
+                "modifies": [
+                  "enough farmland"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "尋找足夠的農地來養活每個人"
+          }
+        ],
+        [
+          "V",
+          "becomes",
+          "單數主詞搭配連綴動詞。",
+          null,
+          {
+            "zh": "成為"
+          }
+        ],
+        [
+          "C",
+          "a big challenge",
+          "主詞補語。",
+          null,
+          {
+            "zh": "一大挑戰"
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.2": [
+    [
+      "To solve this problem, scientists and architects have created \"vertical farms.\"",
+      "Inf（目的）+ S + have + p.p. + O",
+      "句首不定詞表示目的；現在完成式表示已經完成的研發成果。",
+      [
+        [
+          "Inf",
+          "To solve this problem",
+          "目的不定詞片語。",
+          [
+            [
+              "V",
+              "solve",
+              "不定詞的核心動詞。",
+              null,
+              {
+                "zh": "解決"
+              }
+            ],
+            [
+              "O",
+              "this problem",
+              "solve 的受詞。",
+              null,
+              {
+                "zh": "這個問題",
+                "objectOf": [
+                  "solve"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "為了解決這個問題",
+            "modifies": [
+              "have created"
+            ]
+          }
+        ],
+        [
+          "S",
+          "scientists and architects",
+          "and 連接兩個並列主詞。",
+          null,
+          {
+            "zh": "科學家和建築師"
+          }
+        ],
+        [
+          "V",
+          "have created",
+          "現在完成式。",
+          null,
+          {
+            "zh": "已經創造了"
+          }
+        ],
+        [
+          "O",
+          "vertical farms",
+          "have created 的受詞。",
+          null,
+          {
+            "zh": "垂直農場",
+            "objectOf": [
+              "have created"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.3": [
+    [
+      "Instead of planting crops across wide fields in the countryside, vertical farms grow vegetables in tall stacked layers inside city buildings, almost like books on giant shelves.",
+      "PP（instead of + V-ing）+ S + V + O + PP",
+      "instead of 後接動名詞；結尾用書架上的書比喻立體栽種。",
+      [
+        [
+          "PP",
+          "Instead of planting crops across wide fields in the countryside",
+          "instead of 引出被取代的作法。",
+          [
+            [
+              "Ger",
+              "planting crops",
+              "介系詞後的動名詞片語。",
+              [
+                [
+                  "V",
+                  "planting",
+                  "動名詞的動詞核心。",
+                  null,
+                  {
+                    "zh": "種植"
+                  }
+                ],
+                [
+                  "O",
+                  "crops",
+                  "planting 的受詞。",
+                  null,
+                  {
+                    "zh": "作物",
+                    "objectOf": [
+                      "planting"
+                    ]
+                  }
+                ]
+              ],
+              {
+                "zh": "種植作物"
+              }
+            ],
+            [
+              "PP",
+              "across wide fields",
+              "修飾種植動作。",
+              null,
+              {
+                "zh": "遍布廣闊田地",
+                "modifies": [
+                  "planting"
+                ]
+              }
+            ],
+            [
+              "PP",
+              "in the countryside",
+              "限定田地的位置。",
+              null,
+              {
+                "zh": "在鄉間",
+                "modifies": [
+                  "wide fields"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "不在鄉間廣闊的田地裡種植作物",
+            "modifies": [
+              "grow"
+            ]
+          }
+        ],
+        [
+          "S",
+          "vertical farms",
+          "主要子句主詞。",
+          null,
+          {
+            "zh": "垂直農場"
+          }
+        ],
+        [
+          "V",
+          "grow",
+          "及物動詞。",
+          null,
+          {
+            "zh": "栽種"
+          }
+        ],
+        [
+          "O",
+          "vegetables",
+          "grow 的受詞。",
+          null,
+          {
+            "zh": "蔬菜",
+            "objectOf": [
+              "grow"
+            ]
+          }
+        ],
+        [
+          "PP",
+          "in tall stacked layers",
+          "說明種植方式及位置。",
+          null,
+          {
+            "zh": "在高高堆疊的層架上",
+            "modifies": [
+              "grow"
+            ]
+          }
+        ],
+        [
+          "PP",
+          "inside city buildings",
+          "表示層架的位置。",
+          null,
+          {
+            "zh": "在都市建築物內",
+            "modifies": [
+              "tall stacked layers"
+            ]
+          }
+        ],
+        [
+          "PP",
+          "almost like books on giant shelves",
+          "以介系詞 like 作比喻。",
+          null,
+          {
+            "zh": "幾乎就像巨型書架上的書",
+            "modifies": [
+              "grow"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.4": [
+    [
+      "Inside these indoor farms, plants do not grow in soil.",
+      "PP + S + do not + V + PP",
+      "do not 加原形動詞構成一般現在式否定句。",
+      [
+        [
+          "PP",
+          "Inside these indoor farms",
+          "句首地點片語。",
+          null,
+          {
+            "zh": "在這些室內農場裡",
+            "modifies": [
+              "do not grow"
+            ]
+          }
+        ],
+        [
+          "S",
+          "plants",
+          "複數主詞。",
+          null,
+          {
+            "zh": "植物"
+          }
+        ],
+        [
+          "V",
+          "do not grow",
+          "一般現在式否定。",
+          null,
+          {
+            "zh": "並不生長"
+          }
+        ],
+        [
+          "PP",
+          "in soil",
+          "表示生長的介質與地點。",
+          null,
+          {
+            "zh": "在土壤中",
+            "modifies": [
+              "do not grow"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.5": [
+    [
+      "Instead, their roots sit in water filled with rich nutrients, and special LED lights give them the exact light they need.",
+      "M + S + V + PP, and + S + V + IO + DO",
+      "and 連接兩個完整子句；filled with 修飾 water；they need 是省略關係代名詞的關係子句。",
+      [
+        [
+          "M",
+          "Instead",
+          "轉折副詞，改述實際栽種方法。",
+          null,
+          {
+            "zh": "相反地"
+          }
+        ],
+        [
+          "Main",
+          "their roots sit in water filled with rich nutrients",
+          "第一個主要子句。",
+          [
+            [
+              "S",
+              "their roots",
+              "複數主詞。",
+              null,
+              {
+                "zh": "它們的根"
+              }
+            ],
+            [
+              "V",
+              "sit",
+              "此處描述根部所在狀態。",
+              null,
+              {
+                "zh": "浸著"
+              }
+            ],
+            [
+              "PP",
+              "in water filled with rich nutrients",
+              "地點及介質片語。",
+              [
+                [
+                  "Part",
+                  "filled with rich nutrients",
+                  "過去分詞片語修飾 water。",
+                  null,
+                  {
+                    "zh": "富含營養",
+                    "modifies": [
+                      "water"
+                    ]
+                  }
+                ]
+              ],
+              {
+                "zh": "在富含營養的水中",
+                "modifies": [
+                  "sit"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "它們的根浸在富含營養的水中"
+          }
+        ],
+        [
+          "Conj",
+          "and",
+          "對等連接詞。",
+          null,
+          {
+            "zh": "而且"
+          }
+        ],
+        [
+          "Main",
+          "special LED lights give them the exact light they need",
+          "第二個主要子句。",
+          [
+            [
+              "S",
+              "special LED lights",
+              "複數主詞。",
+              null,
+              {
+                "zh": "特殊的 LED 燈"
+              }
+            ],
+            [
+              "V",
+              "give",
+              "雙受詞動詞。",
+              null,
+              {
+                "zh": "提供"
+              }
+            ],
+            [
+              "IO",
+              "them",
+              "接受光照的對象。",
+              null,
+              {
+                "zh": "它們",
+                "objectOf": [
+                  "give"
+                ]
+              }
+            ],
+            [
+              "DO",
+              "the exact light they need",
+              "被提供的事物。",
+              [
+                [
+                  "RelCl",
+                  "they need",
+                  "省略作 need 受詞的 that/which。",
+                  [
+                    [
+                      "S",
+                      "they",
+                      "關係子句的主詞。",
+                      null,
+                      {
+                        "zh": "它們"
+                      }
+                    ],
+                    [
+                      "V",
+                      "need",
+                      "關係子句動詞。",
+                      null,
+                      {
+                        "zh": "需要"
+                      }
+                    ]
+                  ],
+                  {
+                    "zh": "它們所需的",
+                    "modifies": [
+                      "the exact light"
+                    ]
+                  }
+                ]
+              ],
+              {
+                "zh": "它們所需的精確光照",
+                "objectOf": [
+                  "give"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "特殊 LED 燈提供它們所需的精確光照"
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.6": [
+    [
+      "Because the water is collected, cleaned, and reused in a closed system, vertical farms use up to 90% less water than regular outdoor farms.",
+      "Because + S + be + p.p., S + V + comparative + than",
+      "because 引導原因子句；三個過去分詞共用 is；less water than 表示用水量比較。",
+      [
+        [
+          "AdvCl",
+          "Because the water is collected, cleaned, and reused in a closed system",
+          "原因副詞子句。",
+          [
+            [
+              "Conj",
+              "Because",
+              "原因連接詞。",
+              null,
+              {
+                "zh": "因為"
+              }
+            ],
+            [
+              "S",
+              "the water",
+              "被動語態主詞。",
+              null,
+              {
+                "zh": "水"
+              }
+            ],
+            [
+              "V",
+              "is collected, cleaned, and reused",
+              "三個過去分詞共用 is。",
+              null,
+              {
+                "zh": "被收集、清潔並重複使用"
+              }
+            ],
+            [
+              "PP",
+              "in a closed system",
+              "說明處理環境。",
+              null,
+              {
+                "zh": "在封閉系統中",
+                "modifies": [
+                  "is collected, cleaned, and reused"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "因為水在封閉系統中被收集、清潔並重複使用"
+          }
+        ],
+        [
+          "S",
+          "vertical farms",
+          "主要子句主詞。",
+          null,
+          {
+            "zh": "垂直農場"
+          }
+        ],
+        [
+          "V",
+          "use",
+          "及物動詞。",
+          null,
+          {
+            "zh": "使用"
+          }
+        ],
+        [
+          "O",
+          "up to 90% less water than regular outdoor farms",
+          "比較用水量的名詞片語。",
+          [
+            [
+              "M",
+              "up to 90%",
+              "表示程度上限。",
+              null,
+              {
+                "zh": "最多 90%",
+                "modifies": [
+                  "less water"
+                ]
+              }
+            ],
+            [
+              "Compare",
+              "than regular outdoor farms",
+              "比較對象，省略 use。",
+              [
+                [
+                  "Conj",
+                  "than",
+                  "引出比較對象。",
+                  null,
+                  {
+                    "zh": "比"
+                  }
+                ],
+                [
+                  "S",
+                  "regular outdoor farms",
+                  "省略動詞 use 的比較子句主詞。",
+                  null,
+                  {
+                    "zh": "一般戶外農場"
+                  }
+                ]
+              ],
+              {
+                "zh": "比一般戶外農場",
+                "modifies": [
+                  "less water"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "最多比一般戶外農場少 90% 的水",
+            "objectOf": [
+              "use"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.7": [
+    [
+      "Moreover, typhoons, droughts, or insects cannot hurt the crops, so farmers can enjoy fresh harvests all year round right in the middle of the city.",
+      "M + S + cannot + V + O, so + S + can + V + O",
+      "so 連接原因與結果；can/cannot 後接原形動詞。",
+      [
+        [
+          "M",
+          "Moreover",
+          "補充前句之外的另一項優點。",
+          null,
+          {
+            "zh": "此外"
+          }
+        ],
+        [
+          "Main",
+          "typhoons, droughts, or insects cannot hurt the crops",
+          "表示防護優勢。",
+          [
+            [
+              "S",
+              "typhoons, droughts, or insects",
+              "並列複數主詞。",
+              null,
+              {
+                "zh": "颱風、乾旱或昆蟲"
+              }
+            ],
+            [
+              "V",
+              "cannot hurt",
+              "情態助動詞否定。",
+              null,
+              {
+                "zh": "無法傷害"
+              }
+            ],
+            [
+              "O",
+              "the crops",
+              "cannot hurt 的受詞。",
+              null,
+              {
+                "zh": "作物",
+                "objectOf": [
+                  "cannot hurt"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "颱風、乾旱或昆蟲無法傷害作物"
+          }
+        ],
+        [
+          "Conj",
+          "so",
+          "結果連接詞。",
+          null,
+          {
+            "zh": "因此"
+          }
+        ],
+        [
+          "Main",
+          "farmers can enjoy fresh harvests all year round right in the middle of the city",
+          "結果子句。",
+          [
+            [
+              "S",
+              "farmers",
+              "複數主詞。",
+              null,
+              {
+                "zh": "農夫"
+              }
+            ],
+            [
+              "V",
+              "can enjoy",
+              "can 加原形動詞。",
+              null,
+              {
+                "zh": "能享有"
+              }
+            ],
+            [
+              "O",
+              "fresh harvests",
+              "can enjoy 的受詞。",
+              null,
+              {
+                "zh": "新鮮收成",
+                "objectOf": [
+                  "can enjoy"
+                ]
+              }
+            ],
+            [
+              "M",
+              "all year round",
+              "時間副詞片語。",
+              null,
+              {
+                "zh": "全年",
+                "modifies": [
+                  "can enjoy"
+                ]
+              }
+            ],
+            [
+              "PP",
+              "right in the middle of the city",
+              "加強地點的副詞片語。",
+              null,
+              {
+                "zh": "直接在市中心",
+                "modifies": [
+                  "can enjoy"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "農夫全年都能直接在市中心享有新鮮收成"
+          }
+        ]
+      ]
+    ]
+  ]
+}
