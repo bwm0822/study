@@ -1,0 +1,478 @@
+{
+  "S1.1": [
+    [
+      "Taiwan is an island surrounded by beautiful blue oceans, yet strong ocean currents often wash tons of plastic bottles, lost fishing nets, and broken buoys onto its beaches.",
+      "S + V + C + yet + S + V + O",
+      "yet 連接對照的子句；surrounded by... 修飾 island。",
+      [
+        [
+          "Main",
+          "Taiwan is an island surrounded by beautiful blue oceans",
+          "說明台灣的地理環境。",
+          [
+            [
+              "S",
+              "Taiwan",
+              "台灣。"
+            ],
+            [
+              "V",
+              "is",
+              "連綴動詞。"
+            ],
+            [
+              "C",
+              "an island surrounded by beautiful blue oceans",
+              "補語說明台灣是島嶼。",
+              [
+                [
+                  "Part",
+                  "surrounded by beautiful blue oceans",
+                  "過去分詞片語修飾 island。"
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "Conj",
+          "yet",
+          "然而，連接語意相反的子句。"
+        ],
+        [
+          "Main",
+          "strong ocean currents often wash tons of plastic bottles, lost fishing nets, and broken buoys onto its beaches",
+          "洋流把垃圾沖上海岸。",
+          [
+            [
+              "S",
+              "strong ocean currents",
+              "強勁洋流，複數主詞。"
+            ],
+            [
+              "M",
+              "often",
+              "頻率副詞。"
+            ],
+            [
+              "V",
+              "wash",
+              "沖刷、沖走。"
+            ],
+            [
+              "O",
+              "tons of plastic bottles, lost fishing nets, and broken buoys",
+              "洋流沖刷的垃圾。"
+            ],
+            [
+              "PP",
+              "onto its beaches",
+              "移動方向。"
+            ]
+          ]
+        ]
+      ]
+    ]
+  ],
+  "S1.2": [
+    [
+      "While thousands of volunteers join beach cleanups every year, a group of creative artists in Taiwan decided to go one step further: turning ocean trash into eye-catching artworks.",
+      "對照副詞子句 + S + V + 不定詞 + 同位語",
+      "while 對比志工淨灘與藝術家的進一步行動。冒號後補充具體做法。",
+      [
+        [
+          "AdvCl",
+          "While thousands of volunteers join beach cleanups every year",
+          "描述每年淨灘的情況。",
+          [
+            [
+              "Conj",
+              "While",
+              "表示對照。"
+            ],
+            [
+              "S",
+              "thousands of volunteers",
+              "數千名志工。"
+            ],
+            [
+              "V",
+              "join",
+              "參加。"
+            ],
+            [
+              "O",
+              "beach cleanups",
+              "淨灘活動。"
+            ],
+            [
+              "M",
+              "every year",
+              "頻率時間。"
+            ]
+          ]
+        ],
+        [
+          "S",
+          "a group of creative artists in Taiwan",
+          "台灣的一群藝術家。"
+        ],
+        [
+          "V",
+          "decided",
+          "過去式。"
+        ],
+        [
+          "Inf",
+          "to go one step further",
+          "decide 後接不定詞。"
+        ],
+        [
+          "App",
+          "turning ocean trash into eye-catching artworks",
+          "動名詞片語，解釋更進一步的行動。",
+          [
+            [
+              "Ger",
+              "turning ocean trash into eye-catching artworks",
+              "turn A into B，將 A 變成 B。"
+            ]
+          ]
+        ]
+      ]
+    ]
+  ],
+  "S1.3": [
+    [
+      "After collecting plastic waste from beaches in Penghu, Keelung, and Taitung, these artists wash and sort the pieces by color and size without painting them because the discarded plastic already comes in many bright colors.",
+      "時間片語 + S + 並列 V + O + 原因子句",
+      "after 和 without 後接動名詞；because 說明為何不用上色。",
+      [
+        [
+          "PP",
+          "After collecting plastic waste from beaches in Penghu, Keelung, and Taitung",
+          "時間介系詞片語。",
+          [
+            [
+              "Ger",
+              "collecting plastic waste from beaches in Penghu, Keelung, and Taitung",
+              "collecting 作 after 的受詞。"
+            ]
+          ]
+        ],
+        [
+          "S",
+          "these artists",
+          "這些藝術家。"
+        ],
+        [
+          "V",
+          "wash",
+          "清洗。"
+        ],
+        [
+          "Conj",
+          "and",
+          "並列動詞。"
+        ],
+        [
+          "V",
+          "sort",
+          "分類。"
+        ],
+        [
+          "O",
+          "the pieces",
+          "撿到的塑膠碎片。"
+        ],
+        [
+          "PP",
+          "by color and size",
+          "分類依據。"
+        ],
+        [
+          "PP",
+          "without painting them",
+          "without 後接動名詞片語。",
+          [
+            [
+              "Ger",
+              "painting them",
+              "為碎片上色。"
+            ]
+          ]
+        ],
+        [
+          "AdvCl",
+          "because the discarded plastic already comes in many bright colors",
+          "原因副詞子句。",
+          [
+            [
+              "Conj",
+              "because",
+              "因為。"
+            ],
+            [
+              "S",
+              "the discarded plastic",
+              "廢棄塑膠。"
+            ],
+            [
+              "M",
+              "already",
+              "已經、本來就。"
+            ],
+            [
+              "V",
+              "comes",
+              "存在，有某種形式。"
+            ],
+            [
+              "PP",
+              "in many bright colors",
+              "形容原有顏色。"
+            ]
+          ]
+        ]
+      ]
+    ]
+  ],
+  "S1.4": [
+    [
+      "They then piece the bottle caps, old flip-flops, and fishing ropes together to create giant sea turtles, whales, and tropical fish.",
+      "S + V + O + 目的不定詞",
+      "piece A together 表示拼接 A；to create 說明目的。",
+      [
+        [
+          "S",
+          "They",
+          "代指藝術家。"
+        ],
+        [
+          "M",
+          "then",
+          "接著。"
+        ],
+        [
+          "V",
+          "piece",
+          "拼接。"
+        ],
+        [
+          "O",
+          "the bottle caps, old flip-flops, and fishing ropes",
+          "創作原料。"
+        ],
+        [
+          "M",
+          "together",
+          "與 piece 構成可分離片語動詞。"
+        ],
+        [
+          "Inf",
+          "to create giant sea turtles, whales, and tropical fish",
+          "目的不定詞片語。",
+          [
+            [
+              "V",
+              "to create",
+              "創造。"
+            ],
+            [
+              "O",
+              "giant sea turtles, whales, and tropical fish",
+              "作品所呈現的海洋動物。"
+            ]
+          ]
+        ]
+      ]
+    ]
+  ],
+  "S1.5": [
+    [
+      "Displayed at train stations, schools, and coastal museums across Taiwan, these sculptures surprise visitors who first think they are colorful paintings—until they step closer and see the everyday plastic trash!",
+      "分詞片語 + S + V + O（含關係子句）+ 時間子句",
+      "Displayed at... 是被動意義的分詞片語；who 修飾 visitors，until 表示直到走近才改變認知。",
+      [
+        [
+          "Part",
+          "Displayed at train stations, schools, and coastal museums across Taiwan",
+          "過去分詞片語，說明雕塑的展出地點。",
+          [
+            [
+              "PP",
+              "at train stations, schools, and coastal museums across Taiwan",
+              "展出的場所。"
+            ]
+          ]
+        ],
+        [
+          "S",
+          "these sculptures",
+          "這些雕塑。"
+        ],
+        [
+          "V",
+          "surprise",
+          "使驚訝。"
+        ],
+        [
+          "O",
+          "visitors who first think they are colorful paintings",
+          "感到驚訝的遊客。",
+          [
+            [
+              "RelCl",
+              "who first think they are colorful paintings",
+              "關係子句修飾 visitors。",
+              [
+                [
+                  "S",
+                  "who",
+                  "關係代名詞，當主詞。"
+                ],
+                [
+                  "M",
+                  "first",
+                  "起初。"
+                ],
+                [
+                  "V",
+                  "think",
+                  "以為。"
+                ],
+                [
+                  "NounCl",
+                  "they are colorful paintings",
+                  "think 的受詞子句，省略 that。",
+                  [
+                    [
+                      "S",
+                      "they",
+                      "代指雕塑。"
+                    ],
+                    [
+                      "V",
+                      "are",
+                      "連綴動詞。"
+                    ],
+                    [
+                      "C",
+                      "colorful paintings",
+                      "誤以為是彩色畫作。"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "AdvCl",
+          "until they step closer and see the everyday plastic trash",
+          "時間副詞子句，說明認知持續到何時。",
+          [
+            [
+              "Conj",
+              "until",
+              "直到。"
+            ],
+            [
+              "S",
+              "they",
+              "代指遊客。"
+            ],
+            [
+              "V",
+              "step",
+              "走。"
+            ],
+            [
+              "M",
+              "closer",
+              "更近，副詞比較級。"
+            ],
+            [
+              "Conj",
+              "and",
+              "並列動作。"
+            ],
+            [
+              "V",
+              "see",
+              "看見。"
+            ],
+            [
+              "O",
+              "the everyday plastic trash",
+              "日常塑膠垃圾。"
+            ]
+          ]
+        ]
+      ]
+    ]
+  ],
+  "S1.6": [
+    [
+      "Through their art, these creators hope to remind people to reduce single-use plastic in daily life.",
+      "S + V + 不定詞（含 O + 不定詞）",
+      "hope to V 表示希望做某事；remind 人 to V 表示提醒某人去做。",
+      [
+        [
+          "PP",
+          "Through their art",
+          "表示方式、媒介。"
+        ],
+        [
+          "S",
+          "these creators",
+          "這些創作者。"
+        ],
+        [
+          "V",
+          "hope",
+          "希望。"
+        ],
+        [
+          "Inf",
+          "to remind people to reduce single-use plastic in daily life",
+          "hope 的不定詞受詞。",
+          [
+            [
+              "V",
+              "to remind",
+              "提醒。"
+            ],
+            [
+              "O",
+              "people",
+              "被提醒的人。"
+            ],
+            [
+              "Inf",
+              "to reduce single-use plastic in daily life",
+              "受詞後的不定詞，說明提醒的內容。",
+              [
+                [
+                  "V",
+                  "to reduce",
+                  "減少。"
+                ],
+                [
+                  "O",
+                  "single-use plastic",
+                  "一次性塑膠。"
+                ],
+                [
+                  "PP",
+                  "in daily life",
+                  "日常生活中。"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  ]
+}

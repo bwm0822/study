@@ -5269,5 +5269,7010 @@
         "explanation": "Tony 在媽媽的鼓勵下持續練習，逐漸克服對滑雪的恐懼並成功滑下初學者坡道。"
       }
     ]
+  },
+  {
+    "id": "knowledge001",
+    "type": "knowledge",
+    "number": 1,
+    "title": "用蘑菇培育包裝材料",
+    "englishTitle": "Growing Packaging Out of Mushrooms!",
+    "titleAlignment": [
+      {
+        "enStart": 0,
+        "enEnd": 7,
+        "zhStart": 3,
+        "zhEnd": 5
+      },
+      {
+        "enStart": 8,
+        "enEnd": 17,
+        "zhStart": 5,
+        "zhEnd": 9
+      },
+      {
+        "enStart": 25,
+        "enEnd": 34,
+        "zhStart": 1,
+        "zhEnd": 3
+      }
+    ],
+    "topic": "科技與環境",
+    "difficulty": "進階",
+    "wordCount": 181,
+    "cover": "reading/assets/real-world/knowledge001/cover.png",
+    "characters": {},
+    "speakerNames": {
+      "旁白": {
+        "en": "Narrator",
+        "zh": "旁白"
+      }
+    },
+    "scenes": [
+      {
+        "title": "環保包裝的製作過程",
+        "englishTitle": "Making Eco-friendly Packaging",
+        "alignment": [
+          {
+            "enStart": 0,
+            "enEnd": 6,
+            "zhStart": 5,
+            "zhEnd": 9
+          },
+          {
+            "enStart": 7,
+            "enEnd": 19,
+            "zhStart": 0,
+            "zhEnd": 2
+          },
+          {
+            "enStart": 20,
+            "enEnd": 29,
+            "zhStart": 2,
+            "zhEnd": 4
+          }
+        ],
+        "image": "reading/assets/real-world/knowledge001/s1.png",
+        "actors": [],
+        "lines": [
+          {
+            "speaker": "旁白",
+            "en": "Every day, millions of online packages arrive at people's doors wrapped in white plastic foam.",
+            "zh": "每天，數百萬件網購包裹用白色保麗龍包裝，送達人們的家門口。",
+            "marks": [
+              {
+                "start": 11,
+                "end": 19,
+                "vocabulary": 0
+              },
+              {
+                "start": 30,
+                "end": 38,
+                "vocabulary": 1
+              },
+              {
+                "start": 39,
+                "end": 45,
+                "vocabulary": 2
+              },
+              {
+                "start": 64,
+                "end": 71,
+                "vocabulary": 3
+              },
+              {
+                "start": 75,
+                "end": 80,
+                "vocabulary": 4
+              },
+              {
+                "start": 68,
+                "end": 71,
+                "grammar": 0
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 9,
+                "zhStart": 0,
+                "zhEnd": 2
+              },
+              {
+                "enStart": 11,
+                "enEnd": 22,
+                "zhStart": 3,
+                "zhEnd": 7
+              },
+              {
+                "enStart": 23,
+                "enEnd": 29,
+                "zhStart": 7,
+                "zhEnd": 9
+              },
+              {
+                "enStart": 30,
+                "enEnd": 38,
+                "zhStart": 9,
+                "zhEnd": 11
+              },
+              {
+                "enStart": 39,
+                "enEnd": 48,
+                "zhStart": 20,
+                "zhEnd": 22
+              },
+              {
+                "enStart": 49,
+                "enEnd": 57,
+                "zhStart": 22,
+                "zhEnd": 25
+              },
+              {
+                "enStart": 58,
+                "enEnd": 63,
+                "zhStart": 25,
+                "zhEnd": 28
+              },
+              {
+                "enStart": 64,
+                "enEnd": 74,
+                "zhStart": 17,
+                "zhEnd": 19
+              },
+              {
+                "enStart": 75,
+                "enEnd": 80,
+                "zhStart": 12,
+                "zhEnd": 14
+              },
+              {
+                "enStart": 81,
+                "enEnd": 93,
+                "zhStart": 14,
+                "zhEnd": 17
+              }
+            ],
+            "syntax": [
+              {
+                "text": "Every day, millions of online packages arrive at people's doors wrapped in white plastic foam.",
+                "pattern": "S + V（時間、地點與狀態）",
+                "note": "arrive 是不及物動詞；過去分詞描述包裹抵達時被包好的狀態。",
+                "parts": [
+                  {
+                    "role": "M",
+                    "start": 0,
+                    "end": 9,
+                    "note": "頻率時間片語。"
+                  },
+                  {
+                    "role": "S",
+                    "start": 11,
+                    "end": 38,
+                    "note": "大量網購包裹，複數主詞。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 39,
+                    "end": 45,
+                    "note": "抵達，不及物動詞。"
+                  },
+                  {
+                    "role": "M",
+                    "start": 46,
+                    "end": 63,
+                    "note": "地點介系詞片語。"
+                  },
+                  {
+                    "role": "Part",
+                    "start": 64,
+                    "end": 93,
+                    "note": "過去分詞片語，描述包裹的狀態。",
+                    "children": [
+                      {
+                        "role": "PP",
+                        "start": 8,
+                        "end": 29,
+                        "note": "in 引出包裝材料。"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "speaker": "旁白",
+            "en": "While plastic foam protects fragile items like TVs and glass cups, it creates a huge problem for our planet because it cannot break down naturally and pollutes oceans for hundreds of years.",
+            "zh": "雖然保麗龍能保護電視和玻璃杯等易碎物品，但它為我們的地球帶來巨大的問題，因為它無法自然分解，且會污染海洋數百年。",
+            "marks": [
+              {
+                "start": 19,
+                "end": 27,
+                "vocabulary": 5
+              },
+              {
+                "start": 28,
+                "end": 35,
+                "vocabulary": 6
+              },
+              {
+                "start": 36,
+                "end": 41,
+                "vocabulary": 7
+              },
+              {
+                "start": 42,
+                "end": 46,
+                "vocabulary": 8
+              },
+              {
+                "start": 55,
+                "end": 60,
+                "vocabulary": 9
+              },
+              {
+                "start": 70,
+                "end": 77,
+                "vocabulary": 10
+              },
+              {
+                "start": 80,
+                "end": 84,
+                "vocabulary": 11
+              },
+              {
+                "start": 85,
+                "end": 92,
+                "vocabulary": 12
+              },
+              {
+                "start": 101,
+                "end": 107,
+                "vocabulary": 13
+              },
+              {
+                "start": 108,
+                "end": 115,
+                "vocabulary": 14
+              },
+              {
+                "start": 119,
+                "end": 125,
+                "vocabulary": 40
+              },
+              {
+                "start": 126,
+                "end": 136,
+                "vocabulary": 15
+              },
+              {
+                "start": 137,
+                "end": 146,
+                "vocabulary": 16
+              },
+              {
+                "start": 151,
+                "end": 159,
+                "vocabulary": 17
+              },
+              {
+                "start": 0,
+                "end": 5,
+                "grammar": 1
+              },
+              {
+                "start": 51,
+                "end": 54,
+                "grammar": 2
+              },
+              {
+                "start": 108,
+                "end": 115,
+                "grammar": 3
+              },
+              {
+                "start": 119,
+                "end": 125,
+                "grammar": 4
+              },
+              {
+                "start": 147,
+                "end": 150,
+                "grammar": 5
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 5,
+                "zhStart": 0,
+                "zhEnd": 2
+              },
+              {
+                "enStart": 6,
+                "enEnd": 18,
+                "zhStart": 2,
+                "zhEnd": 5
+              },
+              {
+                "enStart": 19,
+                "enEnd": 27,
+                "zhStart": 6,
+                "zhEnd": 8
+              },
+              {
+                "enStart": 28,
+                "enEnd": 35,
+                "zhStart": 15,
+                "zhEnd": 17
+              },
+              {
+                "enStart": 36,
+                "enEnd": 41,
+                "zhStart": 17,
+                "zhEnd": 19
+              },
+              {
+                "enStart": 42,
+                "enEnd": 46,
+                "zhStart": 14,
+                "zhEnd": 15
+              },
+              {
+                "enStart": 47,
+                "enEnd": 50,
+                "zhStart": 8,
+                "zhEnd": 10
+              },
+              {
+                "enStart": 51,
+                "enEnd": 54,
+                "zhStart": 10,
+                "zhEnd": 11
+              },
+              {
+                "enStart": 55,
+                "enEnd": 65,
+                "zhStart": 11,
+                "zhEnd": 14
+              },
+              {
+                "enStart": 67,
+                "enEnd": 69,
+                "zhStart": 21,
+                "zhEnd": 22
+              },
+              {
+                "enStart": 70,
+                "enEnd": 77,
+                "zhStart": 28,
+                "zhEnd": 30
+              },
+              {
+                "enStart": 78,
+                "enEnd": 84,
+                "zhStart": 30,
+                "zhEnd": 32
+              },
+              {
+                "enStart": 85,
+                "enEnd": 92,
+                "zhStart": 33,
+                "zhEnd": 35
+              },
+              {
+                "enStart": 93,
+                "enEnd": 96,
+                "zhStart": 22,
+                "zhEnd": 23
+              },
+              {
+                "enStart": 97,
+                "enEnd": 107,
+                "zhStart": 23,
+                "zhEnd": 28
+              },
+              {
+                "enStart": 108,
+                "enEnd": 115,
+                "zhStart": 36,
+                "zhEnd": 38
+              },
+              {
+                "enStart": 116,
+                "enEnd": 118,
+                "zhStart": 38,
+                "zhEnd": 39
+              },
+              {
+                "enStart": 119,
+                "enEnd": 125,
+                "zhStart": 39,
+                "zhEnd": 41
+              },
+              {
+                "enStart": 126,
+                "enEnd": 136,
+                "zhStart": 43,
+                "zhEnd": 45
+              },
+              {
+                "enStart": 137,
+                "enEnd": 146,
+                "zhStart": 41,
+                "zhEnd": 43
+              },
+              {
+                "enStart": 147,
+                "enEnd": 150,
+                "zhStart": 46,
+                "zhEnd": 47
+              },
+              {
+                "enStart": 151,
+                "enEnd": 159,
+                "zhStart": 48,
+                "zhEnd": 50
+              },
+              {
+                "enStart": 160,
+                "enEnd": 166,
+                "zhStart": 50,
+                "zhEnd": 52
+              },
+              {
+                "enStart": 167,
+                "enEnd": 188,
+                "zhStart": 52,
+                "zhEnd": 55
+              }
+            ],
+            "syntax": [
+              {
+                "text": "While plastic foam protects fragile items like TVs and glass cups, it creates a huge problem for our planet because it cannot break down naturally and pollutes oceans for hundreds of years.",
+                "pattern": "讓步副詞子句 + S + V + O + 原因副詞子句",
+                "note": "while 引出對照；because 解釋保麗龍造成問題的原因。",
+                "parts": [
+                  {
+                    "role": "AdvCl",
+                    "start": 0,
+                    "end": 65,
+                    "note": "讓步與對照子句。",
+                    "children": [
+                      {
+                        "role": "Conj",
+                        "start": 0,
+                        "end": 5,
+                        "note": "雖然，表示對照。"
+                      },
+                      {
+                        "role": "S",
+                        "start": 6,
+                        "end": 18,
+                        "note": "保麗龍。"
+                      },
+                      {
+                        "role": "V",
+                        "start": 19,
+                        "end": 27,
+                        "note": "保護，第三人稱單數。"
+                      },
+                      {
+                        "role": "O",
+                        "start": 28,
+                        "end": 65,
+                        "note": "保護的物品。",
+                        "children": [
+                          {
+                            "role": "PP",
+                            "start": 14,
+                            "end": 37,
+                            "note": "like 表示例如，修飾 fragile items。"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "role": "Main",
+                    "start": 67,
+                    "end": 107,
+                    "note": "主要子句，說明環境問題。",
+                    "children": [
+                      {
+                        "role": "S",
+                        "start": 0,
+                        "end": 2,
+                        "note": "代指 plastic foam。"
+                      },
+                      {
+                        "role": "V",
+                        "start": 3,
+                        "end": 10,
+                        "note": "造成。"
+                      },
+                      {
+                        "role": "O",
+                        "start": 11,
+                        "end": 25,
+                        "note": "造成的問題。"
+                      },
+                      {
+                        "role": "M",
+                        "start": 26,
+                        "end": 40,
+                        "note": "for 引出受到影響的地球。"
+                      }
+                    ]
+                  },
+                  {
+                    "role": "AdvCl",
+                    "start": 108,
+                    "end": 188,
+                    "note": "原因子句，包含兩個並列的述語。",
+                    "children": [
+                      {
+                        "role": "Conj",
+                        "start": 0,
+                        "end": 7,
+                        "note": "因為。"
+                      },
+                      {
+                        "role": "S",
+                        "start": 8,
+                        "end": 10,
+                        "note": "代指保麗龍。"
+                      },
+                      {
+                        "role": "V",
+                        "start": 11,
+                        "end": 28,
+                        "note": "cannot 加片語動詞 break down，表示不能分解。"
+                      },
+                      {
+                        "role": "M",
+                        "start": 29,
+                        "end": 38,
+                        "note": "自然地。"
+                      },
+                      {
+                        "role": "Conj",
+                        "start": 39,
+                        "end": 42,
+                        "note": "並列兩個述語。"
+                      },
+                      {
+                        "role": "V",
+                        "start": 43,
+                        "end": 51,
+                        "note": "污染。"
+                      },
+                      {
+                        "role": "O",
+                        "start": 52,
+                        "end": 58,
+                        "note": "海洋。"
+                      },
+                      {
+                        "role": "M",
+                        "start": 59,
+                        "end": 80,
+                        "note": "持續時間。"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "speaker": "旁白",
+            "en": "To replace plastic foam, scientists and designers have created an amazing new material made from mycelium—the underground network of tiny fungal threads!",
+            "zh": "為了取代保麗龍，科學家和設計師開發出一種令人驚豔的新材料，以菌絲體製成。菌絲體是由微小真菌菌絲構成的地下網絡！",
+            "marks": [
+              {
+                "start": 3,
+                "end": 10,
+                "vocabulary": 18
+              },
+              {
+                "start": 25,
+                "end": 35,
+                "vocabulary": 19
+              },
+              {
+                "start": 40,
+                "end": 49,
+                "vocabulary": 20
+              },
+              {
+                "start": 55,
+                "end": 62,
+                "vocabulary": 10
+              },
+              {
+                "start": 78,
+                "end": 86,
+                "vocabulary": 21
+              },
+              {
+                "start": 92,
+                "end": 96,
+                "vocabulary": 22
+              },
+              {
+                "start": 138,
+                "end": 144,
+                "vocabulary": 23
+              },
+              {
+                "start": 145,
+                "end": 152,
+                "vocabulary": 24
+              },
+              {
+                "start": 36,
+                "end": 39,
+                "grammar": 6
+              },
+              {
+                "start": 50,
+                "end": 54,
+                "grammar": 7
+              },
+              {
+                "start": 60,
+                "end": 62,
+                "grammar": 7
+              },
+              {
+                "start": 70,
+                "end": 73,
+                "grammar": 8
+              },
+              {
+                "start": 87,
+                "end": 91,
+                "grammar": 9
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 10,
+                "zhStart": 0,
+                "zhEnd": 4
+              },
+              {
+                "enStart": 11,
+                "enEnd": 23,
+                "zhStart": 4,
+                "zhEnd": 7
+              },
+              {
+                "enStart": 25,
+                "enEnd": 35,
+                "zhStart": 8,
+                "zhEnd": 11
+              },
+              {
+                "enStart": 36,
+                "enEnd": 39,
+                "zhStart": 11,
+                "zhEnd": 12
+              },
+              {
+                "enStart": 40,
+                "enEnd": 49,
+                "zhStart": 12,
+                "zhEnd": 15
+              },
+              {
+                "enStart": 50,
+                "enEnd": 62,
+                "zhStart": 15,
+                "zhEnd": 18
+              },
+              {
+                "enStart": 66,
+                "enEnd": 73,
+                "zhStart": 20,
+                "zhEnd": 24
+              },
+              {
+                "enStart": 74,
+                "enEnd": 77,
+                "zhStart": 25,
+                "zhEnd": 26
+              },
+              {
+                "enStart": 78,
+                "enEnd": 86,
+                "zhStart": 26,
+                "zhEnd": 28
+              },
+              {
+                "enStart": 87,
+                "enEnd": 96,
+                "zhStart": 33,
+                "zhEnd": 35
+              },
+              {
+                "enStart": 97,
+                "enEnd": 105,
+                "zhStart": 30,
+                "zhEnd": 33
+              },
+              {
+                "enStart": 110,
+                "enEnd": 121,
+                "zhStart": 50,
+                "zhEnd": 52
+              },
+              {
+                "enStart": 122,
+                "enEnd": 129,
+                "zhStart": 52,
+                "zhEnd": 54
+              },
+              {
+                "enStart": 133,
+                "enEnd": 137,
+                "zhStart": 41,
+                "zhEnd": 43
+              },
+              {
+                "enStart": 138,
+                "enEnd": 144,
+                "zhStart": 43,
+                "zhEnd": 45
+              },
+              {
+                "enStart": 145,
+                "enEnd": 152,
+                "zhStart": 30,
+                "zhEnd": 32
+              }
+            ],
+            "syntax": [
+              {
+                "text": "To replace plastic foam, scientists and designers have created an amazing new material made from mycelium—the underground network of tiny fungal threads!",
+                "pattern": "目的不定詞 + S + V + O + 同位語",
+                "note": "現在完成式 have created 描述已完成的研發成果，破折號後解釋 mycelium。",
+                "parts": [
+                  {
+                    "role": "Inf",
+                    "start": 0,
+                    "end": 23,
+                    "note": "目的不定詞片語。"
+                  },
+                  {
+                    "role": "S",
+                    "start": 25,
+                    "end": 49,
+                    "note": "兩組並列主詞。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 50,
+                    "end": 62,
+                    "note": "現在完成式。"
+                  },
+                  {
+                    "role": "O",
+                    "start": 63,
+                    "end": 105,
+                    "note": "研發的材料。",
+                    "children": [
+                      {
+                        "role": "Part",
+                        "start": 24,
+                        "end": 42,
+                        "note": "過去分詞修飾 material，說明原料。"
+                      }
+                    ]
+                  },
+                  {
+                    "role": "App",
+                    "start": 106,
+                    "end": 152,
+                    "note": "同位語，解釋 mycelium。",
+                    "children": [
+                      {
+                        "role": "PP",
+                        "start": 24,
+                        "end": 46,
+                        "note": "說明網絡由微小菌絲構成。"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "speaker": "旁白",
+            "en": "First, workers mix clean farm waste, such as corn husks and wood chips, with mushroom mycelium.",
+            "zh": "首先，工人將玉米外殼和木屑等乾淨的農業廢棄物與蘑菇菌絲體混合。",
+            "marks": [
+              {
+                "start": 30,
+                "end": 35,
+                "vocabulary": 25
+              },
+              {
+                "start": 45,
+                "end": 49,
+                "vocabulary": 26
+              },
+              {
+                "start": 56,
+                "end": 59,
+                "grammar": 10
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 5,
+                "zhStart": 0,
+                "zhEnd": 2
+              },
+              {
+                "enStart": 7,
+                "enEnd": 14,
+                "zhStart": 3,
+                "zhEnd": 5
+              },
+              {
+                "enStart": 15,
+                "enEnd": 18,
+                "zhStart": 28,
+                "zhEnd": 30
+              },
+              {
+                "enStart": 19,
+                "enEnd": 24,
+                "zhStart": 14,
+                "zhEnd": 16
+              },
+              {
+                "enStart": 25,
+                "enEnd": 35,
+                "zhStart": 17,
+                "zhEnd": 22
+              },
+              {
+                "enStart": 37,
+                "enEnd": 44,
+                "zhStart": 13,
+                "zhEnd": 14
+              },
+              {
+                "enStart": 45,
+                "enEnd": 55,
+                "zhStart": 6,
+                "zhEnd": 10
+              },
+              {
+                "enStart": 56,
+                "enEnd": 59,
+                "zhStart": 10,
+                "zhEnd": 11
+              },
+              {
+                "enStart": 60,
+                "enEnd": 70,
+                "zhStart": 11,
+                "zhEnd": 13
+              },
+              {
+                "enStart": 72,
+                "enEnd": 76,
+                "zhStart": 22,
+                "zhEnd": 23
+              },
+              {
+                "enStart": 77,
+                "enEnd": 85,
+                "zhStart": 23,
+                "zhEnd": 25
+              },
+              {
+                "enStart": 86,
+                "enEnd": 94,
+                "zhStart": 25,
+                "zhEnd": 28
+              }
+            ],
+            "syntax": [
+              {
+                "text": "First, workers mix clean farm waste, such as corn husks and wood chips, with mushroom mycelium.",
+                "pattern": "S + V + O + with 介系詞片語",
+                "note": "mix A with B 表示將 A 和 B 混合；such as 帶出農業廢棄物的例子。",
+                "parts": [
+                  {
+                    "role": "M",
+                    "start": 0,
+                    "end": 5,
+                    "note": "順序副詞。"
+                  },
+                  {
+                    "role": "S",
+                    "start": 7,
+                    "end": 14,
+                    "note": "工人。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 15,
+                    "end": 18,
+                    "note": "混合。"
+                  },
+                  {
+                    "role": "O",
+                    "start": 19,
+                    "end": 70,
+                    "note": "混合的第一項材料。",
+                    "children": [
+                      {
+                        "role": "PP",
+                        "start": 18,
+                        "end": 51,
+                        "note": "舉例說明農業廢棄物。"
+                      }
+                    ]
+                  },
+                  {
+                    "role": "PP",
+                    "start": 72,
+                    "end": 94,
+                    "note": "混合的第二項材料。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "speaker": "旁白",
+            "en": "Next, they press this mixture into molds of different shapes, like cup holders or phone boxes.",
+            "zh": "接著，他們把這種混合物壓入不同形狀的模具，例如杯架或手機盒。",
+            "marks": [
+              {
+                "start": 22,
+                "end": 29,
+                "vocabulary": 27
+              },
+              {
+                "start": 30,
+                "end": 34,
+                "vocabulary": 28
+              },
+              {
+                "start": 44,
+                "end": 53,
+                "vocabulary": 29
+              },
+              {
+                "start": 62,
+                "end": 66,
+                "vocabulary": 8
+              },
+              {
+                "start": 79,
+                "end": 81,
+                "grammar": 11
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 4,
+                "zhStart": 0,
+                "zhEnd": 2
+              },
+              {
+                "enStart": 6,
+                "enEnd": 10,
+                "zhStart": 3,
+                "zhEnd": 5
+              },
+              {
+                "enStart": 11,
+                "enEnd": 16,
+                "zhStart": 11,
+                "zhEnd": 13
+              },
+              {
+                "enStart": 17,
+                "enEnd": 21,
+                "zhStart": 6,
+                "zhEnd": 8
+              },
+              {
+                "enStart": 22,
+                "enEnd": 29,
+                "zhStart": 8,
+                "zhEnd": 11
+              },
+              {
+                "enStart": 35,
+                "enEnd": 40,
+                "zhStart": 18,
+                "zhEnd": 20
+              },
+              {
+                "enStart": 44,
+                "enEnd": 53,
+                "zhStart": 13,
+                "zhEnd": 15
+              },
+              {
+                "enStart": 54,
+                "enEnd": 60,
+                "zhStart": 15,
+                "zhEnd": 17
+              },
+              {
+                "enStart": 62,
+                "enEnd": 66,
+                "zhStart": 21,
+                "zhEnd": 23
+              },
+              {
+                "enStart": 67,
+                "enEnd": 78,
+                "zhStart": 23,
+                "zhEnd": 25
+              },
+              {
+                "enStart": 79,
+                "enEnd": 81,
+                "zhStart": 25,
+                "zhEnd": 26
+              },
+              {
+                "enStart": 82,
+                "enEnd": 93,
+                "zhStart": 26,
+                "zhEnd": 29
+              }
+            ],
+            "syntax": [
+              {
+                "text": "Next, they press this mixture into molds of different shapes, like cup holders or phone boxes.",
+                "pattern": "S + V + O + into 介系詞片語",
+                "note": "press A into B 表示將 A 壓入 B。",
+                "parts": [
+                  {
+                    "role": "M",
+                    "start": 0,
+                    "end": 4,
+                    "note": "順序副詞。"
+                  },
+                  {
+                    "role": "S",
+                    "start": 6,
+                    "end": 10,
+                    "note": "代指工人。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 11,
+                    "end": 16,
+                    "note": "壓入。"
+                  },
+                  {
+                    "role": "O",
+                    "start": 17,
+                    "end": 29,
+                    "note": "這種混合物。"
+                  },
+                  {
+                    "role": "PP",
+                    "start": 30,
+                    "end": 60,
+                    "note": "方向及容器。",
+                    "children": [
+                      {
+                        "role": "PP",
+                        "start": 11,
+                        "end": 30,
+                        "note": "說明模具的形狀。"
+                      }
+                    ]
+                  },
+                  {
+                    "role": "PP",
+                    "start": 62,
+                    "end": 93,
+                    "note": "例示容器的造型。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "speaker": "旁白",
+            "en": "Over the next five days, the mycelium grows tightly around the farm waste, binding it into a solid, lightweight shape.",
+            "zh": "接下來五天，菌絲體緊密地包覆農業廢棄物生長，將它結合成堅固、輕盈的形狀。",
+            "marks": [
+              {
+                "start": 38,
+                "end": 43,
+                "vocabulary": 30
+              },
+              {
+                "start": 52,
+                "end": 58,
+                "vocabulary": 31
+              },
+              {
+                "start": 68,
+                "end": 73,
+                "vocabulary": 25
+              },
+              {
+                "start": 75,
+                "end": 82,
+                "vocabulary": 32
+              },
+              {
+                "start": 86,
+                "end": 90,
+                "vocabulary": 28
+              },
+              {
+                "start": 100,
+                "end": 111,
+                "vocabulary": 33
+              },
+              {
+                "start": 79,
+                "end": 82,
+                "grammar": 12
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 23,
+                "zhStart": 0,
+                "zhEnd": 5
+              },
+              {
+                "enStart": 29,
+                "enEnd": 37,
+                "zhStart": 6,
+                "zhEnd": 9
+              },
+              {
+                "enStart": 38,
+                "enEnd": 43,
+                "zhStart": 19,
+                "zhEnd": 21
+              },
+              {
+                "enStart": 44,
+                "enEnd": 51,
+                "zhStart": 9,
+                "zhEnd": 12
+              },
+              {
+                "enStart": 52,
+                "enEnd": 58,
+                "zhStart": 12,
+                "zhEnd": 14
+              },
+              {
+                "enStart": 63,
+                "enEnd": 73,
+                "zhStart": 14,
+                "zhEnd": 19
+              },
+              {
+                "enStart": 75,
+                "enEnd": 82,
+                "zhStart": 24,
+                "zhEnd": 27
+              },
+              {
+                "enStart": 83,
+                "enEnd": 85,
+                "zhStart": 23,
+                "zhEnd": 24
+              },
+              {
+                "enStart": 93,
+                "enEnd": 98,
+                "zhStart": 27,
+                "zhEnd": 29
+              },
+              {
+                "enStart": 100,
+                "enEnd": 111,
+                "zhStart": 30,
+                "zhEnd": 32
+              },
+              {
+                "enStart": 112,
+                "enEnd": 117,
+                "zhStart": 33,
+                "zhEnd": 35
+              }
+            ],
+            "syntax": [
+              {
+                "text": "Over the next five days, the mycelium grows tightly around the farm waste, binding it into a solid, lightweight shape.",
+                "pattern": "S + V（時間、方式）+ 分詞片語",
+                "note": "binding 是補充結果的現在分詞片語，其隱含主詞是 mycelium。",
+                "parts": [
+                  {
+                    "role": "M",
+                    "start": 0,
+                    "end": 23,
+                    "note": "時間範圍。"
+                  },
+                  {
+                    "role": "S",
+                    "start": 25,
+                    "end": 37,
+                    "note": "菌絲體。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 38,
+                    "end": 43,
+                    "note": "生長。"
+                  },
+                  {
+                    "role": "M",
+                    "start": 44,
+                    "end": 51,
+                    "note": "方式副詞，緊密地。"
+                  },
+                  {
+                    "role": "PP",
+                    "start": 52,
+                    "end": 73,
+                    "note": "生長的周圍。"
+                  },
+                  {
+                    "role": "Part",
+                    "start": 75,
+                    "end": 117,
+                    "note": "描述菌絲體結合材料的結果。",
+                    "children": [
+                      {
+                        "role": "V",
+                        "start": 0,
+                        "end": 7,
+                        "note": "現在分詞，表示結合。"
+                      },
+                      {
+                        "role": "O",
+                        "start": 8,
+                        "end": 10,
+                        "note": "代指農業廢棄物。"
+                      },
+                      {
+                        "role": "PP",
+                        "start": 11,
+                        "end": 42,
+                        "note": "描述成形結果。"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "speaker": "旁白",
+            "en": "Finally, the workers heat and dry the molded material at a low temperature to stop the mycelium from growing further.",
+            "zh": "最後，工人以低溫加熱並烘乾成形的材料，以阻止菌絲體繼續生長。",
+            "marks": [
+              {
+                "start": 0,
+                "end": 7,
+                "vocabulary": 34
+              },
+              {
+                "start": 30,
+                "end": 33,
+                "vocabulary": 35
+              },
+              {
+                "start": 38,
+                "end": 44,
+                "vocabulary": 36
+              },
+              {
+                "start": 45,
+                "end": 53,
+                "vocabulary": 21
+              },
+              {
+                "start": 59,
+                "end": 62,
+                "vocabulary": 37
+              },
+              {
+                "start": 63,
+                "end": 74,
+                "vocabulary": 38
+              },
+              {
+                "start": 101,
+                "end": 108,
+                "vocabulary": 30
+              },
+              {
+                "start": 26,
+                "end": 29,
+                "grammar": 13
+              },
+              {
+                "start": 42,
+                "end": 44,
+                "grammar": 14
+              },
+              {
+                "start": 96,
+                "end": 100,
+                "grammar": 15
+              },
+              {
+                "start": 105,
+                "end": 108,
+                "grammar": 15
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 7,
+                "zhStart": 0,
+                "zhEnd": 2
+              },
+              {
+                "enStart": 13,
+                "enEnd": 20,
+                "zhStart": 3,
+                "zhEnd": 5
+              },
+              {
+                "enStart": 21,
+                "enEnd": 25,
+                "zhStart": 8,
+                "zhEnd": 10
+              },
+              {
+                "enStart": 26,
+                "enEnd": 29,
+                "zhStart": 10,
+                "zhEnd": 11
+              },
+              {
+                "enStart": 30,
+                "enEnd": 33,
+                "zhStart": 11,
+                "zhEnd": 13
+              },
+              {
+                "enStart": 38,
+                "enEnd": 44,
+                "zhStart": 13,
+                "zhEnd": 15
+              },
+              {
+                "enStart": 45,
+                "enEnd": 53,
+                "zhStart": 16,
+                "zhEnd": 18
+              },
+              {
+                "enStart": 54,
+                "enEnd": 74,
+                "zhStart": 5,
+                "zhEnd": 8
+              },
+              {
+                "enStart": 75,
+                "enEnd": 82,
+                "zhStart": 19,
+                "zhEnd": 22
+              },
+              {
+                "enStart": 87,
+                "enEnd": 95,
+                "zhStart": 22,
+                "zhEnd": 25
+              },
+              {
+                "enStart": 101,
+                "enEnd": 108,
+                "zhStart": 27,
+                "zhEnd": 29
+              },
+              {
+                "enStart": 109,
+                "enEnd": 116,
+                "zhStart": 25,
+                "zhEnd": 27
+              }
+            ],
+            "syntax": [
+              {
+                "text": "Finally, the workers heat and dry the molded material at a low temperature to stop the mycelium from growing further.",
+                "pattern": "S + 並列 V + O + 目的不定詞",
+                "note": "heat 和 dry 共用受詞；stop A from V-ing 表示阻止 A 做某事。",
+                "parts": [
+                  {
+                    "role": "M",
+                    "start": 0,
+                    "end": 7,
+                    "note": "順序副詞。"
+                  },
+                  {
+                    "role": "S",
+                    "start": 9,
+                    "end": 20,
+                    "note": "工人。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 21,
+                    "end": 25,
+                    "note": "加熱。"
+                  },
+                  {
+                    "role": "Conj",
+                    "start": 26,
+                    "end": 29,
+                    "note": "連接並列動詞。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 30,
+                    "end": 33,
+                    "note": "烘乾。"
+                  },
+                  {
+                    "role": "O",
+                    "start": 34,
+                    "end": 53,
+                    "note": "成形的材料。"
+                  },
+                  {
+                    "role": "PP",
+                    "start": 54,
+                    "end": 74,
+                    "note": "操作溫度。"
+                  },
+                  {
+                    "role": "Inf",
+                    "start": 75,
+                    "end": 116,
+                    "note": "說明加熱烘乾的目的。",
+                    "children": [
+                      {
+                        "role": "V",
+                        "start": 0,
+                        "end": 7,
+                        "note": "不定詞。"
+                      },
+                      {
+                        "role": "O",
+                        "start": 8,
+                        "end": 20,
+                        "note": "被阻止的菌絲體。"
+                      },
+                      {
+                        "role": "PP",
+                        "start": 21,
+                        "end": 41,
+                        "note": "from 後接動名詞片語，描述被阻止的行為。"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "speaker": "旁白",
+            "en": "The finished packaging is lightweight and can protect many products.",
+            "zh": "完成的包裝材料很輕盈，可以保護許多產品。",
+            "marks": [
+              {
+                "start": 4,
+                "end": 12,
+                "vocabulary": 39
+              },
+              {
+                "start": 26,
+                "end": 37,
+                "vocabulary": 33
+              },
+              {
+                "start": 42,
+                "end": 45,
+                "vocabulary": 40
+              },
+              {
+                "start": 46,
+                "end": 53,
+                "vocabulary": 5
+              },
+              {
+                "start": 59,
+                "end": 67,
+                "vocabulary": 41
+              },
+              {
+                "start": 10,
+                "end": 12,
+                "grammar": 16
+              },
+              {
+                "start": 38,
+                "end": 41,
+                "grammar": 17
+              },
+              {
+                "start": 42,
+                "end": 45,
+                "grammar": 18
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 4,
+                "enEnd": 12,
+                "zhStart": 0,
+                "zhEnd": 2
+              },
+              {
+                "enStart": 13,
+                "enEnd": 22,
+                "zhStart": 3,
+                "zhEnd": 7
+              },
+              {
+                "enStart": 26,
+                "enEnd": 37,
+                "zhStart": 8,
+                "zhEnd": 10
+              },
+              {
+                "enStart": 42,
+                "enEnd": 45,
+                "zhStart": 11,
+                "zhEnd": 13
+              },
+              {
+                "enStart": 46,
+                "enEnd": 53,
+                "zhStart": 13,
+                "zhEnd": 15
+              },
+              {
+                "enStart": 54,
+                "enEnd": 58,
+                "zhStart": 15,
+                "zhEnd": 17
+              },
+              {
+                "enStart": 59,
+                "enEnd": 67,
+                "zhStart": 17,
+                "zhEnd": 19
+              }
+            ],
+            "syntax": [
+              {
+                "text": "The finished packaging is lightweight and can protect many products.",
+                "pattern": "S + V + C + and + V + O",
+                "note": "同一主詞有兩個並列述語：描述特性及保護產品的能力。",
+                "parts": [
+                  {
+                    "role": "S",
+                    "start": 0,
+                    "end": 22,
+                    "note": "完成的包裝材料。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 23,
+                    "end": 25,
+                    "note": "連綴動詞。"
+                  },
+                  {
+                    "role": "C",
+                    "start": 26,
+                    "end": 37,
+                    "note": "輕盈，形容包裝。"
+                  },
+                  {
+                    "role": "Conj",
+                    "start": 38,
+                    "end": 41,
+                    "note": "連接兩個述語。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 42,
+                    "end": 53,
+                    "note": "情態助動詞加原形動詞。"
+                  },
+                  {
+                    "role": "O",
+                    "start": 54,
+                    "end": 67,
+                    "note": "受到保護的產品。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "speaker": "旁白",
+            "en": "Its strength and water resistance depend on the materials and how it is made.",
+            "zh": "它的強度和防水能力取決於所用的材料及製作方式。",
+            "marks": [
+              {
+                "start": 34,
+                "end": 43,
+                "vocabulary": 42
+              },
+              {
+                "start": 48,
+                "end": 57,
+                "vocabulary": 21
+              },
+              {
+                "start": 13,
+                "end": 16,
+                "grammar": 19
+              },
+              {
+                "start": 58,
+                "end": 61,
+                "grammar": 20
+              },
+              {
+                "start": 62,
+                "end": 65,
+                "grammar": 21
+              },
+              {
+                "start": 69,
+                "end": 71,
+                "grammar": 22
+              },
+              {
+                "start": 72,
+                "end": 76,
+                "grammar": 22
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 3,
+                "zhStart": 0,
+                "zhEnd": 2
+              },
+              {
+                "enStart": 4,
+                "enEnd": 12,
+                "zhStart": 2,
+                "zhEnd": 4
+              },
+              {
+                "enStart": 13,
+                "enEnd": 16,
+                "zhStart": 4,
+                "zhEnd": 5
+              },
+              {
+                "enStart": 17,
+                "enEnd": 33,
+                "zhStart": 5,
+                "zhEnd": 9
+              },
+              {
+                "enStart": 34,
+                "enEnd": 43,
+                "zhStart": 9,
+                "zhEnd": 12
+              },
+              {
+                "enStart": 48,
+                "enEnd": 57,
+                "zhStart": 15,
+                "zhEnd": 17
+              },
+              {
+                "enStart": 62,
+                "enEnd": 76,
+                "zhStart": 18,
+                "zhEnd": 22
+              }
+            ],
+            "syntax": [
+              {
+                "text": "Its strength and water resistance depend on the materials and how it is made.",
+                "pattern": "S + V + on 介系詞片語（含名詞子句）",
+                "note": "depend on 表示取決於；how it is made 是名詞子句，與 the materials 並列。",
+                "parts": [
+                  {
+                    "role": "S",
+                    "start": 0,
+                    "end": 33,
+                    "note": "兩項並列的包裝特性。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 34,
+                    "end": 40,
+                    "note": "取決於，複數主詞用原形。"
+                  },
+                  {
+                    "role": "PP",
+                    "start": 41,
+                    "end": 76,
+                    "note": "引出所依賴的材料與做法。",
+                    "children": [
+                      {
+                        "role": "O",
+                        "start": 3,
+                        "end": 16,
+                        "note": "介系詞 on 的第一項受詞。"
+                      },
+                      {
+                        "role": "Conj",
+                        "start": 17,
+                        "end": 20,
+                        "note": "連接兩項受詞。"
+                      },
+                      {
+                        "role": "NounCl",
+                        "start": 21,
+                        "end": 35,
+                        "note": "疑問詞 how 引導名詞子句。",
+                        "children": [
+                          {
+                            "role": "M",
+                            "start": 0,
+                            "end": 3,
+                            "note": "製造的方式。"
+                          },
+                          {
+                            "role": "S",
+                            "start": 4,
+                            "end": 6,
+                            "note": "代指包裝。"
+                          },
+                          {
+                            "role": "V",
+                            "start": 7,
+                            "end": 14,
+                            "note": "現在式被動語態。"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "speaker": "旁白",
+            "en": "Under suitable conditions, mycelium-based packaging can biodegrade much more easily than many conventional plastic foams!",
+            "zh": "在適當條件下，菌絲體包裝比許多傳統塑膠泡棉更容易進行生物分解！",
+            "marks": [
+              {
+                "start": 6,
+                "end": 14,
+                "vocabulary": 43
+              },
+              {
+                "start": 52,
+                "end": 55,
+                "vocabulary": 40
+              },
+              {
+                "start": 56,
+                "end": 66,
+                "vocabulary": 44
+              },
+              {
+                "start": 84,
+                "end": 88,
+                "vocabulary": 45
+              },
+              {
+                "start": 94,
+                "end": 106,
+                "vocabulary": 46
+              },
+              {
+                "start": 52,
+                "end": 55,
+                "grammar": 23
+              },
+              {
+                "start": 72,
+                "end": 76,
+                "grammar": 24
+              },
+              {
+                "start": 67,
+                "end": 71,
+                "grammar": 25
+              },
+              {
+                "start": 72,
+                "end": 76,
+                "grammar": 25
+              },
+              {
+                "start": 72,
+                "end": 76,
+                "grammar": 26
+              },
+              {
+                "start": 84,
+                "end": 88,
+                "grammar": 26
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 5,
+                "zhStart": 0,
+                "zhEnd": 1
+              },
+              {
+                "enStart": 6,
+                "enEnd": 14,
+                "zhStart": 1,
+                "zhEnd": 3
+              },
+              {
+                "enStart": 15,
+                "enEnd": 25,
+                "zhStart": 3,
+                "zhEnd": 5
+              },
+              {
+                "enStart": 27,
+                "enEnd": 51,
+                "zhStart": 7,
+                "zhEnd": 12
+              },
+              {
+                "enStart": 56,
+                "enEnd": 66,
+                "zhStart": 26,
+                "zhEnd": 30
+              },
+              {
+                "enStart": 67,
+                "enEnd": 83,
+                "zhStart": 21,
+                "zhEnd": 24
+              },
+              {
+                "enStart": 84,
+                "enEnd": 88,
+                "zhStart": 12,
+                "zhEnd": 13
+              },
+              {
+                "enStart": 89,
+                "enEnd": 93,
+                "zhStart": 13,
+                "zhEnd": 15
+              },
+              {
+                "enStart": 94,
+                "enEnd": 106,
+                "zhStart": 15,
+                "zhEnd": 17
+              },
+              {
+                "enStart": 107,
+                "enEnd": 120,
+                "zhStart": 17,
+                "zhEnd": 21
+              }
+            ],
+            "syntax": [
+              {
+                "text": "Under suitable conditions, mycelium-based packaging can biodegrade much more easily than many conventional plastic foams!",
+                "pattern": "條件介系詞片語 + S + V + 比較片語",
+                "note": "can 表示可分解；much 修飾副詞比較級 more easily，than 引出比較對象。",
+                "parts": [
+                  {
+                    "role": "PP",
+                    "start": 0,
+                    "end": 25,
+                    "note": "說明分解的條件。"
+                  },
+                  {
+                    "role": "S",
+                    "start": 27,
+                    "end": 51,
+                    "note": "菌絲體包裝。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 52,
+                    "end": 66,
+                    "note": "情態助動詞 can 加原形動詞。"
+                  },
+                  {
+                    "role": "M",
+                    "start": 67,
+                    "end": 83,
+                    "note": "副詞比較級，much 加強程度。"
+                  },
+                  {
+                    "role": "Compare",
+                    "start": 84,
+                    "end": 120,
+                    "note": "比較對象，省略重複的動詞。",
+                    "children": [
+                      {
+                        "role": "Conj",
+                        "start": 0,
+                        "end": 4,
+                        "note": "比。"
+                      },
+                      {
+                        "role": "S",
+                        "start": 5,
+                        "end": 36,
+                        "note": "比較的傳統泡棉。"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "million",
+        "phonetic": "[ˋmɪljən]",
+        "part": "n.",
+        "meaning": "百萬",
+        "source": "英-文法進階篇 · U6",
+        "forms": [
+          "millions"
+        ]
+      },
+      {
+        "word": "package",
+        "phonetic": "['pækɪdʒ]",
+        "part": "n.",
+        "meaning": "包裹",
+        "source": "全民英檢-補充1 · U8",
+        "forms": [
+          "packages"
+        ]
+      },
+      {
+        "word": "arrive",
+        "phonetic": "[əˈraɪv]",
+        "part": "v.",
+        "meaning": "到達",
+        "source": "家-進階文法 · U12-14",
+        "forms": [
+          "arrive"
+        ]
+      },
+      {
+        "word": "wrap",
+        "phonetic": "[ræp]",
+        "part": "v./n.",
+        "meaning": "包裹",
+        "source": "私測單 · Test 4",
+        "forms": [
+          "wrapped"
+        ]
+      },
+      {
+        "word": "white",
+        "phonetic": "[waɪt]",
+        "part": "adj.",
+        "meaning": "白色的",
+        "source": "補充-1 · 顏色",
+        "forms": [
+          "white"
+        ]
+      },
+      {
+        "word": "protect",
+        "phonetic": "[prəˈtɛkt]",
+        "part": "v.",
+        "meaning": "保護",
+        "source": "英-全民英檢(上) · U6",
+        "forms": [
+          "protects",
+          "protect"
+        ]
+      },
+      {
+        "word": "fragile",
+        "phonetic": "['frædʒəl]",
+        "part": "adj.",
+        "meaning": "易碎的；脆弱的",
+        "source": "私測單 · Test 4",
+        "forms": [
+          "fragile"
+        ]
+      },
+      {
+        "word": "item",
+        "phonetic": "['aɪtəm]",
+        "part": "n.",
+        "meaning": "物品",
+        "source": "全民英檢-補充1 · U3",
+        "forms": [
+          "items"
+        ]
+      },
+      {
+        "word": "like",
+        "phonetic": "[laɪk]",
+        "part": "prep.",
+        "meaning": "像是；如同",
+        "source": "家-GEPT · U1",
+        "forms": [
+          "like"
+        ]
+      },
+      {
+        "word": "glass",
+        "phonetic": "[glæs]",
+        "part": "n.",
+        "meaning": "玻璃",
+        "source": "英-全民英檢(上) · U9",
+        "forms": [
+          "glass"
+        ]
+      },
+      {
+        "word": "create",
+        "phonetic": "[krɪ'et]",
+        "part": "v.",
+        "meaning": "造成；開發出",
+        "source": "全民英檢-補充1 · U12",
+        "forms": [
+          "creates",
+          "created"
+        ]
+      },
+      {
+        "word": "huge",
+        "phonetic": "[hjudʒ]",
+        "part": "adj.",
+        "meaning": "巨大的",
+        "source": "家-GEPT · U5",
+        "forms": [
+          "huge"
+        ]
+      },
+      {
+        "word": "problem",
+        "phonetic": "[ˈprɑbləm]",
+        "part": "n.",
+        "meaning": "問題",
+        "source": "家-進階文法 · U15",
+        "forms": [
+          "problem"
+        ]
+      },
+      {
+        "word": "planet",
+        "phonetic": "['plænɪt]",
+        "part": "n.",
+        "meaning": "星球（本文指地球）",
+        "source": "全民英檢-補充1 · U2",
+        "forms": [
+          "planet"
+        ]
+      },
+      {
+        "word": "because",
+        "phonetic": "[bɪˈkɔz]",
+        "part": "conj.",
+        "meaning": "因為",
+        "source": "家-進階文法 · U14",
+        "forms": [
+          "because"
+        ]
+      },
+      {
+        "word": "break down",
+        "phonetic": "[brek daʊn]",
+        "part": "ph.",
+        "meaning": "分解",
+        "source": "私測單 · Test 4 片語",
+        "forms": [
+          "break down"
+        ]
+      },
+      {
+        "word": "naturally",
+        "phonetic": "[ˋnætʃərəlɪ]",
+        "part": "adv.",
+        "meaning": "自然地",
+        "source": "英-文法進階篇 · U6",
+        "forms": [
+          "naturally"
+        ]
+      },
+      {
+        "word": "pollute",
+        "phonetic": "[pəˈlut]",
+        "part": "v.",
+        "meaning": "污染",
+        "source": "英-全民英檢(上) · U9",
+        "forms": [
+          "pollutes"
+        ]
+      },
+      {
+        "word": "replace",
+        "phonetic": "[rɪ'ples]",
+        "part": "v.",
+        "meaning": "取代；替換",
+        "source": "私測單 · Test 4",
+        "forms": [
+          "replace"
+        ]
+      },
+      {
+        "word": "scientist",
+        "phonetic": "['saɪəntɪst]",
+        "part": "n.",
+        "meaning": "科學家",
+        "source": "全民英檢-補充1 · U2",
+        "forms": [
+          "scientists"
+        ]
+      },
+      {
+        "word": "designer",
+        "phonetic": "[dɪˈzaɪnɚ]",
+        "part": "n.",
+        "meaning": "設計師",
+        "source": "家-GEPT · U2",
+        "forms": [
+          "designers"
+        ]
+      },
+      {
+        "word": "material",
+        "phonetic": "[mə'tɪrɪəl]",
+        "part": "n.",
+        "meaning": "材料；物質",
+        "source": "私測單 · Test 1",
+        "forms": [
+          "material",
+          "materials"
+        ]
+      },
+      {
+        "word": "from",
+        "phonetic": "[frʌm]",
+        "part": "prep.",
+        "meaning": "從…",
+        "source": "家-進階文法 · U12",
+        "forms": [
+          "from"
+        ]
+      },
+      {
+        "word": "fungal",
+        "phonetic": "['fʌŋɡəl]",
+        "part": "adj.",
+        "meaning": "真菌的",
+        "source": "私測單 · Test 4",
+        "forms": [
+          "fungal"
+        ]
+      },
+      {
+        "word": "thread",
+        "phonetic": "[θrɛd]",
+        "part": "n.",
+        "meaning": "絲線（本文指菌絲）",
+        "source": "私測單 · Test 4",
+        "forms": [
+          "threads"
+        ]
+      },
+      {
+        "word": "waste",
+        "phonetic": "[west]",
+        "part": "n./v.",
+        "meaning": "廢棄物",
+        "source": "私測單 · Test 2",
+        "forms": [
+          "waste"
+        ]
+      },
+      {
+        "word": "corn",
+        "phonetic": "[kɔrn]",
+        "part": "n.",
+        "meaning": "玉米",
+        "source": "補充-2 · 蔬果",
+        "forms": [
+          "corn"
+        ]
+      },
+      {
+        "word": "mixture",
+        "phonetic": "['mɪkstʃɚ]",
+        "part": "n.",
+        "meaning": "混合物",
+        "source": "私測單 · Test 4",
+        "forms": [
+          "mixture"
+        ]
+      },
+      {
+        "word": "into",
+        "phonetic": "[ˈɪntu]",
+        "part": "prep.",
+        "meaning": "進入…裡面",
+        "source": "家-進階文法 · U12",
+        "forms": [
+          "into"
+        ]
+      },
+      {
+        "word": "different",
+        "phonetic": "[ˈdɪfrənt]",
+        "part": "adj.",
+        "meaning": "不同的",
+        "source": "家-GEPT · U4",
+        "forms": [
+          "different"
+        ]
+      },
+      {
+        "word": "grow",
+        "phonetic": "[groʊ]",
+        "part": "v.",
+        "meaning": "生長",
+        "source": "補充-1 · 動詞-2",
+        "forms": [
+          "grows",
+          "growing"
+        ]
+      },
+      {
+        "word": "around",
+        "phonetic": "[əˈraʊnd]",
+        "part": "prep.",
+        "meaning": "在…周圍、繞著",
+        "source": "家-進階文法 · U12",
+        "forms": [
+          "around"
+        ]
+      },
+      {
+        "word": "bind",
+        "phonetic": "[baɪnd]",
+        "part": "v.",
+        "meaning": "捆綁；結合",
+        "source": "私測單 · Test 4",
+        "forms": [
+          "binding"
+        ]
+      },
+      {
+        "word": "lightweight",
+        "phonetic": "['laɪt,wet]",
+        "part": "adj.",
+        "meaning": "輕量的",
+        "source": "私測單 · Test 4",
+        "forms": [
+          "lightweight"
+        ]
+      },
+      {
+        "word": "finally",
+        "phonetic": "['faɪnəlɪ]",
+        "part": "adv.",
+        "meaning": "最後",
+        "source": "全民英檢-補充1 · U2",
+        "forms": [
+          "finally"
+        ]
+      },
+      {
+        "word": "dry",
+        "phonetic": "[draɪ]",
+        "part": "v.",
+        "meaning": "弄乾",
+        "source": "英-全民英檢(上) · U1",
+        "forms": [
+          "dry"
+        ]
+      },
+      {
+        "word": "molded",
+        "phonetic": "['moldɪd]",
+        "part": "adj.",
+        "meaning": "成形的",
+        "source": "私測單 · Test 4",
+        "forms": [
+          "molded"
+        ]
+      },
+      {
+        "word": "low",
+        "phonetic": "[lo]",
+        "part": "adj.",
+        "meaning": "低的",
+        "source": "家-進階文法 · U17",
+        "forms": [
+          "low"
+        ]
+      },
+      {
+        "word": "temperature",
+        "phonetic": "['tɛmprətʃɚ]",
+        "part": "n.",
+        "meaning": "溫度",
+        "source": "全民英檢-補充1 · U12",
+        "forms": [
+          "temperature"
+        ]
+      },
+      {
+        "word": "finish",
+        "phonetic": "[ˈfɪnɪʃ]",
+        "part": "v.",
+        "meaning": "完成",
+        "source": "家-GEPT · U3",
+        "forms": [
+          "finished"
+        ]
+      },
+      {
+        "word": "can",
+        "phonetic": "[kæn]",
+        "part": "v.",
+        "meaning": "能；可以（cannot 表示無法）",
+        "source": "家-進階文法 · U15",
+        "forms": [
+          "can",
+          "cannot"
+        ]
+      },
+      {
+        "word": "product",
+        "phonetic": "['prɑdəkt]",
+        "part": "n.",
+        "meaning": "產品",
+        "source": "全民英檢-補充1 · U7",
+        "forms": [
+          "products"
+        ]
+      },
+      {
+        "word": "depend on",
+        "phonetic": "[dɪ'pɛnd ɑn]",
+        "part": "ph.",
+        "meaning": "取決於；視……而定",
+        "source": "私測單 · Test 4 片語",
+        "forms": [
+          "depend on"
+        ]
+      },
+      {
+        "word": "suitable",
+        "phonetic": "['sutəb!]",
+        "part": "adj.",
+        "meaning": "適合的",
+        "source": "私測單 · Test 4",
+        "forms": [
+          "suitable"
+        ]
+      },
+      {
+        "word": "biodegrade",
+        "phonetic": "[,baɪodɪ'ɡred]",
+        "part": "v.",
+        "meaning": "生物分解",
+        "source": "私測單 · Test 4",
+        "forms": [
+          "biodegrade"
+        ]
+      },
+      {
+        "word": "than",
+        "phonetic": "[ðæn]",
+        "part": "conj.",
+        "meaning": "比；比起",
+        "source": "家-進階文法 · U17",
+        "forms": [
+          "than"
+        ]
+      },
+      {
+        "word": "conventional",
+        "phonetic": "[kən'vɛnʃənəl]",
+        "part": "adj.",
+        "meaning": "傳統的；常規的",
+        "source": "私測單 · Test 4",
+        "forms": [
+          "conventional"
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "pattern": "packages arrive at people's doors wrapped in white plastic foam",
+        "topic": "分詞",
+        "explanation": "過去分詞片語補充說明包裹抵達時被包裝的狀態。",
+        "ref": "g04-noun-pp",
+        "highlights": [
+          "wrap[ped]"
+        ],
+        "location": "S1.1"
+      },
+      {
+        "pattern": "While plastic foam protects",
+        "topic": "連接詞",
+        "explanation": "while 引出與主要子句相對的情況。",
+        "ref": "g01-while",
+        "highlights": [
+          "While"
+        ],
+        "location": "S1.2"
+      },
+      {
+        "pattern": "TVs and glass cups",
+        "topic": "連接詞",
+        "explanation": "連接兩項物品。",
+        "ref": "g01-and",
+        "highlights": [
+          "and"
+        ],
+        "location": "S1.2"
+      },
+      {
+        "pattern": "because it cannot break down",
+        "topic": "連接詞",
+        "explanation": "引出環境問題的原因。",
+        "ref": "g01-because",
+        "highlights": [
+          "because"
+        ],
+        "location": "S1.2"
+      },
+      {
+        "pattern": "cannot break down",
+        "topic": "被動態與助動詞",
+        "explanation": "can 的否定式，後接原形動詞。",
+        "ref": "g06-can",
+        "highlights": [
+          "cannot"
+        ],
+        "location": "S1.2"
+      },
+      {
+        "pattern": "break down naturally and pollutes",
+        "topic": "連接詞",
+        "explanation": "連接兩項原因。",
+        "ref": "g01-and",
+        "highlights": [
+          "and"
+        ],
+        "location": "S1.2"
+      },
+      {
+        "pattern": "scientists and designers",
+        "topic": "連接詞",
+        "explanation": "連接兩種職業。",
+        "ref": "g01-and",
+        "highlights": [
+          "and"
+        ],
+        "location": "S1.3"
+      },
+      {
+        "pattern": "have created",
+        "topic": "現在完成式",
+        "explanation": "現在完成式，表示已研發出的成果。",
+        "ref": "g05-have-pp",
+        "highlights": [
+          "have",
+          "creat[ed]"
+        ],
+        "location": "S1.3"
+      },
+      {
+        "pattern": "amazing new material",
+        "topic": "分詞",
+        "explanation": "現在分詞形容材料令人驚豔。",
+        "ref": "g04-ving-noun",
+        "highlights": [
+          "amaz[ing]"
+        ],
+        "location": "S1.3"
+      },
+      {
+        "pattern": "material made from mycelium",
+        "topic": "分詞",
+        "explanation": "過去分詞片語修飾材料。",
+        "ref": "g04-noun-pp",
+        "highlights": [
+          "made"
+        ],
+        "location": "S1.3"
+      },
+      {
+        "pattern": "corn husks and wood chips",
+        "topic": "連接詞",
+        "explanation": "連接玉米外殼與木屑。",
+        "ref": "g01-and",
+        "highlights": [
+          "and"
+        ],
+        "location": "S1.4"
+      },
+      {
+        "pattern": "cup holders or phone boxes",
+        "topic": "連接詞",
+        "explanation": "連接兩種模具的例子。",
+        "ref": "g01-or",
+        "highlights": [
+          "or"
+        ],
+        "location": "S1.5"
+      },
+      {
+        "pattern": "binding it into a solid, lightweight shape",
+        "topic": "分詞",
+        "explanation": "現在分詞片語補充菌絲體生長造成的結果。",
+        "ref": "g04-participle-clause",
+        "highlights": [
+          "bind[ing]"
+        ],
+        "location": "S1.6"
+      },
+      {
+        "pattern": "heat and dry",
+        "topic": "連接詞",
+        "explanation": "連接加熱和烘乾兩個動作。",
+        "ref": "g01-and",
+        "highlights": [
+          "and"
+        ],
+        "location": "S1.7"
+      },
+      {
+        "pattern": "molded material",
+        "topic": "分詞",
+        "explanation": "過去分詞修飾已成形的材料。",
+        "ref": "g04-pp-noun",
+        "highlights": [
+          "mold[ed]"
+        ],
+        "location": "S1.7"
+      },
+      {
+        "pattern": "from growing further",
+        "topic": "不定詞與動名詞",
+        "explanation": "介系詞 from 後接動名詞。",
+        "ref": "g02-prep-ving",
+        "highlights": [
+          "from",
+          "grow[ing]"
+        ],
+        "location": "S1.7"
+      },
+      {
+        "pattern": "finished packaging",
+        "topic": "分詞",
+        "explanation": "過去分詞修飾已完成的包裝。",
+        "ref": "g04-pp-noun",
+        "highlights": [
+          "finish[ed]"
+        ],
+        "location": "S1.8"
+      },
+      {
+        "pattern": "lightweight and can protect",
+        "topic": "連接詞",
+        "explanation": "連接包裝的特點與功能。",
+        "ref": "g01-and",
+        "highlights": [
+          "and"
+        ],
+        "location": "S1.8"
+      },
+      {
+        "pattern": "can protect",
+        "topic": "被動態與助動詞",
+        "explanation": "助動詞 can 後接原形動詞。",
+        "ref": "g06-can",
+        "highlights": [
+          "can"
+        ],
+        "location": "S1.8"
+      },
+      {
+        "pattern": "strength and water resistance",
+        "topic": "連接詞",
+        "explanation": "連接兩項性能。",
+        "ref": "g01-and",
+        "highlights": [
+          "and"
+        ],
+        "location": "S1.9"
+      },
+      {
+        "pattern": "materials and how it is made",
+        "topic": "連接詞",
+        "explanation": "並列材料與製作方式。",
+        "ref": "g01-and",
+        "highlights": [
+          "and"
+        ],
+        "location": "S1.9"
+      },
+      {
+        "pattern": "how it is made",
+        "topic": "間接問句與反身代名詞",
+        "explanation": "how 引導名詞子句，說明製造方式。",
+        "ref": "g11-wh-verb",
+        "highlights": [
+          "how"
+        ],
+        "location": "S1.9"
+      },
+      {
+        "pattern": "it is made",
+        "topic": "被動態與助動詞",
+        "explanation": "現在式被動語態，is 加過去分詞 made。",
+        "ref": "g06-passive-present",
+        "highlights": [
+          "is",
+          "made"
+        ],
+        "location": "S1.9"
+      },
+      {
+        "pattern": "can biodegrade",
+        "topic": "被動態與助動詞",
+        "explanation": "助動詞 can 後接原形動詞。",
+        "ref": "g06-can",
+        "highlights": [
+          "can"
+        ],
+        "location": "S1.10"
+      },
+      {
+        "pattern": "more easily",
+        "topic": "比較級與最高級",
+        "explanation": "多音節副詞用 more 形成比較級。",
+        "ref": "g03-more-most",
+        "highlights": [
+          "more"
+        ],
+        "location": "S1.10"
+      },
+      {
+        "pattern": "much more easily",
+        "topic": "比較級與最高級",
+        "explanation": "much 加強比較程度。",
+        "ref": "g03-much-comparative",
+        "highlights": [
+          "much",
+          "more"
+        ],
+        "location": "S1.10"
+      },
+      {
+        "pattern": "more easily than many conventional plastic foams",
+        "topic": "比較級與最高級",
+        "explanation": "比較級搭配 than 比較分解的容易程度。",
+        "ref": "g03-comparative-than",
+        "highlights": [
+          "more",
+          "than"
+        ],
+        "location": "S1.10"
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is this passage mainly about?",
+        "options": [
+          "Why farmers should grow more corn and mushrooms for food.",
+          "How fungal mycelium is used to make eco-friendly packaging.",
+          "How to recycle plastic foam into strong glass cups.",
+          "Why online shopping is becoming more expensive every year."
+        ],
+        "correct": 1,
+        "category": "閱讀理解",
+        "explanation": "原卷第 36 題。全文說明如何使用菌絲體製造環保包裝，包括材料、步驟與優點。"
+      },
+      {
+        "question": "In which order do workers make mushroom packaging? a. Heat and dry the molded material at a low temperature to stop growth. b. Mix farm waste with mushroom mycelium. c. Press the mixture into shaped molds and let it grow for five days.",
+        "options": [
+          "a → b → c",
+          "b → a → c",
+          "b → c → a",
+          "c → b → a"
+        ],
+        "correct": 2,
+        "category": "閱讀理解",
+        "explanation": "原卷第 37 題。先混合農業廢棄物和菌絲體（b），再壓入模具並培育五天（c），最後低溫加熱烘乾（a）。"
+      },
+      {
+        "question": "Why do workers heat and dry the molded material at the final step?",
+        "options": [
+          "To make the packaging smell like delicious mushroom soup.",
+          "To melt the plastic foam inside the mold.",
+          "To help the packaging break down in a few seconds.",
+          "To stop the mycelium from continuing to grow."
+        ],
+        "correct": 3,
+        "category": "閱讀理解",
+        "explanation": "原卷第 38 題。文中指出加熱和烘乾是為了阻止菌絲體繼續生長。"
+      },
+      {
+        "question": "Which word is closest in meaning to \"fragile\" in the first paragraph?",
+        "options": [
+          "Easily broken or damaged.",
+          "Very heavy and made of iron.",
+          "Cheap and easy to throw away.",
+          "Safe for ocean animals to eat."
+        ],
+        "correct": 0,
+        "category": "單字",
+        "explanation": "原卷第 39 題。fragile 意為易碎的，電視與玻璃杯都是容易損壞的物品。"
+      },
+      {
+        "question": "To stop the mycelium from _____ further, workers heat and dry the material.",
+        "options": [
+          "grow",
+          "grew",
+          "growing",
+          "to grow"
+        ],
+        "correct": 2,
+        "category": "文法（補充）",
+        "explanation": "stop + 人或物 + from + V-ing 表示阻止某人或某物做某事。介系詞 from 後接動名詞 growing。"
+      }
+    ]
+  },
+  {
+    "id": "knowledge002",
+    "type": "knowledge",
+    "number": 2,
+    "title": "將海洋垃圾變成藝術：台灣的海廢藝術家",
+    "englishTitle": "Turning Ocean Trash into Art: Taiwan's \"Sea Waste\" Artists",
+    "titleAlignment": [
+      {
+        "enStart": 0,
+        "enEnd": 7,
+        "zhStart": 5,
+        "zhEnd": 7
+      },
+      {
+        "enStart": 8,
+        "enEnd": 19,
+        "zhStart": 1,
+        "zhEnd": 5
+      },
+      {
+        "enStart": 25,
+        "enEnd": 28,
+        "zhStart": 7,
+        "zhEnd": 9
+      },
+      {
+        "enStart": 30,
+        "enEnd": 38,
+        "zhStart": 10,
+        "zhEnd": 13
+      },
+      {
+        "enStart": 40,
+        "enEnd": 49,
+        "zhStart": 13,
+        "zhEnd": 15
+      },
+      {
+        "enStart": 51,
+        "enEnd": 58,
+        "zhStart": 15,
+        "zhEnd": 18
+      }
+    ],
+    "topic": "科技與環境",
+    "difficulty": "進階",
+    "wordCount": 159,
+    "cover": "reading/assets/real-world/knowledge002/cover.png",
+    "characters": {},
+    "speakerNames": {
+      "旁白": {
+        "en": "Narrator",
+        "zh": "旁白"
+      }
+    },
+    "scenes": [
+      {
+        "title": "台灣的海廢藝術家",
+        "englishTitle": "Taiwan's Sea Waste Artists",
+        "alignment": [
+          {
+            "enStart": 0,
+            "enEnd": 8,
+            "zhStart": 0,
+            "zhEnd": 3
+          },
+          {
+            "enStart": 9,
+            "enEnd": 18,
+            "zhStart": 3,
+            "zhEnd": 5
+          },
+          {
+            "enStart": 19,
+            "enEnd": 26,
+            "zhStart": 5,
+            "zhEnd": 8
+          }
+        ],
+        "image": "reading/assets/real-world/knowledge002/s1.png",
+        "actors": [],
+        "lines": [
+          {
+            "speaker": "旁白",
+            "en": "Taiwan is an island surrounded by beautiful blue oceans, yet strong ocean currents often wash tons of plastic bottles, lost fishing nets, and broken buoys onto its beaches.",
+            "zh": "台灣是一座被美麗藍色海洋環繞的島嶼，然而強勁的洋流經常將大量塑膠瓶、遺失的漁網和破損的浮標沖上它的海灘。",
+            "marks": [
+              {
+                "start": 0,
+                "end": 6,
+                "vocabulary": 0
+              },
+              {
+                "start": 34,
+                "end": 43,
+                "vocabulary": 1
+              },
+              {
+                "start": 44,
+                "end": 48,
+                "vocabulary": 2
+              },
+              {
+                "start": 74,
+                "end": 82,
+                "vocabulary": 3
+              },
+              {
+                "start": 83,
+                "end": 88,
+                "vocabulary": 4
+              },
+              {
+                "start": 119,
+                "end": 123,
+                "vocabulary": 5
+              },
+              {
+                "start": 142,
+                "end": 148,
+                "vocabulary": 6
+              },
+              {
+                "start": 164,
+                "end": 171,
+                "vocabulary": 7
+              },
+              {
+                "start": 28,
+                "end": 30,
+                "grammar": 0
+              },
+              {
+                "start": 119,
+                "end": 123,
+                "grammar": 1
+              },
+              {
+                "start": 142,
+                "end": 148,
+                "grammar": 2
+              },
+              {
+                "start": 138,
+                "end": 141,
+                "grammar": 3
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 6,
+                "zhStart": 0,
+                "zhEnd": 2
+              },
+              {
+                "enStart": 7,
+                "enEnd": 9,
+                "zhStart": 2,
+                "zhEnd": 3
+              },
+              {
+                "enStart": 10,
+                "enEnd": 19,
+                "zhStart": 15,
+                "zhEnd": 17
+              },
+              {
+                "enStart": 20,
+                "enEnd": 30,
+                "zhStart": 12,
+                "zhEnd": 14
+              },
+              {
+                "enStart": 34,
+                "enEnd": 43,
+                "zhStart": 6,
+                "zhEnd": 8
+              },
+              {
+                "enStart": 44,
+                "enEnd": 48,
+                "zhStart": 8,
+                "zhEnd": 10
+              },
+              {
+                "enStart": 49,
+                "enEnd": 55,
+                "zhStart": 10,
+                "zhEnd": 12
+              },
+              {
+                "enStart": 57,
+                "enEnd": 60,
+                "zhStart": 18,
+                "zhEnd": 20
+              },
+              {
+                "enStart": 61,
+                "enEnd": 67,
+                "zhStart": 20,
+                "zhEnd": 22
+              },
+              {
+                "enStart": 68,
+                "enEnd": 82,
+                "zhStart": 23,
+                "zhEnd": 25
+              },
+              {
+                "enStart": 83,
+                "enEnd": 88,
+                "zhStart": 25,
+                "zhEnd": 27
+              },
+              {
+                "enStart": 89,
+                "enEnd": 93,
+                "zhStart": 45,
+                "zhEnd": 47
+              },
+              {
+                "enStart": 94,
+                "enEnd": 101,
+                "zhStart": 28,
+                "zhEnd": 30
+              },
+              {
+                "enStart": 102,
+                "enEnd": 117,
+                "zhStart": 30,
+                "zhEnd": 33
+              },
+              {
+                "enStart": 119,
+                "enEnd": 123,
+                "zhStart": 34,
+                "zhEnd": 36
+              },
+              {
+                "enStart": 124,
+                "enEnd": 136,
+                "zhStart": 37,
+                "zhEnd": 39
+              },
+              {
+                "enStart": 138,
+                "enEnd": 141,
+                "zhStart": 39,
+                "zhEnd": 40
+              },
+              {
+                "enStart": 142,
+                "enEnd": 148,
+                "zhStart": 40,
+                "zhEnd": 42
+              },
+              {
+                "enStart": 149,
+                "enEnd": 154,
+                "zhStart": 43,
+                "zhEnd": 45
+              },
+              {
+                "enStart": 160,
+                "enEnd": 163,
+                "zhStart": 47,
+                "zhEnd": 49
+              },
+              {
+                "enStart": 164,
+                "enEnd": 171,
+                "zhStart": 49,
+                "zhEnd": 51
+              }
+            ],
+            "syntax": [
+              {
+                "text": "Taiwan is an island surrounded by beautiful blue oceans, yet strong ocean currents often wash tons of plastic bottles, lost fishing nets, and broken buoys onto its beaches.",
+                "pattern": "S + V + C + yet + S + V + O",
+                "note": "yet 連接對照的子句；surrounded by... 修飾 island。",
+                "parts": [
+                  {
+                    "role": "Main",
+                    "start": 0,
+                    "end": 55,
+                    "note": "說明台灣的地理環境。",
+                    "children": [
+                      {
+                        "role": "S",
+                        "start": 0,
+                        "end": 6,
+                        "note": "台灣。"
+                      },
+                      {
+                        "role": "V",
+                        "start": 7,
+                        "end": 9,
+                        "note": "連綴動詞。"
+                      },
+                      {
+                        "role": "C",
+                        "start": 10,
+                        "end": 55,
+                        "note": "補語說明台灣是島嶼。",
+                        "children": [
+                          {
+                            "role": "Part",
+                            "start": 10,
+                            "end": 45,
+                            "note": "過去分詞片語修飾 island。"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "role": "Conj",
+                    "start": 57,
+                    "end": 60,
+                    "note": "然而，連接語意相反的子句。"
+                  },
+                  {
+                    "role": "Main",
+                    "start": 61,
+                    "end": 171,
+                    "note": "洋流把垃圾沖上海岸。",
+                    "children": [
+                      {
+                        "role": "S",
+                        "start": 0,
+                        "end": 21,
+                        "note": "強勁洋流，複數主詞。"
+                      },
+                      {
+                        "role": "M",
+                        "start": 22,
+                        "end": 27,
+                        "note": "頻率副詞。"
+                      },
+                      {
+                        "role": "V",
+                        "start": 28,
+                        "end": 32,
+                        "note": "沖刷、沖走。"
+                      },
+                      {
+                        "role": "O",
+                        "start": 33,
+                        "end": 93,
+                        "note": "洋流沖刷的垃圾。"
+                      },
+                      {
+                        "role": "PP",
+                        "start": 94,
+                        "end": 110,
+                        "note": "移動方向。"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "speaker": "旁白",
+            "en": "While thousands of volunteers join beach cleanups every year, a group of creative artists in Taiwan decided to go one step further: turning ocean trash into eye-catching artworks.",
+            "zh": "每年有數千名志工參與淨灘活動，台灣的一群創意藝術家則決定更進一步，把海洋垃圾變成引人注目的藝術品。",
+            "marks": [
+              {
+                "start": 6,
+                "end": 18,
+                "vocabulary": 8
+              },
+              {
+                "start": 19,
+                "end": 29,
+                "vocabulary": 9
+              },
+              {
+                "start": 30,
+                "end": 34,
+                "vocabulary": 10
+              },
+              {
+                "start": 35,
+                "end": 40,
+                "vocabulary": 7
+              },
+              {
+                "start": 82,
+                "end": 89,
+                "vocabulary": 11
+              },
+              {
+                "start": 93,
+                "end": 99,
+                "vocabulary": 0
+              },
+              {
+                "start": 100,
+                "end": 107,
+                "vocabulary": 12
+              },
+              {
+                "start": 111,
+                "end": 130,
+                "vocabulary": 13
+              },
+              {
+                "start": 132,
+                "end": 156,
+                "vocabulary": 14
+              },
+              {
+                "start": 146,
+                "end": 151,
+                "vocabulary": 15
+              },
+              {
+                "start": 152,
+                "end": 156,
+                "vocabulary": 16
+              },
+              {
+                "start": 0,
+                "end": 5,
+                "grammar": 4
+              },
+              {
+                "start": 100,
+                "end": 107,
+                "grammar": 5
+              },
+              {
+                "start": 108,
+                "end": 110,
+                "grammar": 5
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 5,
+                "zhStart": 25,
+                "zhEnd": 26
+              },
+              {
+                "enStart": 6,
+                "enEnd": 18,
+                "zhStart": 3,
+                "zhEnd": 6
+              },
+              {
+                "enStart": 19,
+                "enEnd": 29,
+                "zhStart": 6,
+                "zhEnd": 8
+              },
+              {
+                "enStart": 30,
+                "enEnd": 34,
+                "zhStart": 8,
+                "zhEnd": 10
+              },
+              {
+                "enStart": 35,
+                "enEnd": 49,
+                "zhStart": 10,
+                "zhEnd": 14
+              },
+              {
+                "enStart": 50,
+                "enEnd": 60,
+                "zhStart": 0,
+                "zhEnd": 2
+              },
+              {
+                "enStart": 62,
+                "enEnd": 72,
+                "zhStart": 18,
+                "zhEnd": 20
+              },
+              {
+                "enStart": 73,
+                "enEnd": 81,
+                "zhStart": 20,
+                "zhEnd": 22
+              },
+              {
+                "enStart": 82,
+                "enEnd": 89,
+                "zhStart": 22,
+                "zhEnd": 25
+              },
+              {
+                "enStart": 90,
+                "enEnd": 99,
+                "zhStart": 15,
+                "zhEnd": 17
+              },
+              {
+                "enStart": 100,
+                "enEnd": 107,
+                "zhStart": 26,
+                "zhEnd": 28
+              },
+              {
+                "enStart": 111,
+                "enEnd": 130,
+                "zhStart": 28,
+                "zhEnd": 32
+              },
+              {
+                "enStart": 132,
+                "enEnd": 139,
+                "zhStart": 38,
+                "zhEnd": 40
+              },
+              {
+                "enStart": 140,
+                "enEnd": 151,
+                "zhStart": 34,
+                "zhEnd": 38
+              },
+              {
+                "enStart": 157,
+                "enEnd": 169,
+                "zhStart": 40,
+                "zhEnd": 44
+              },
+              {
+                "enStart": 170,
+                "enEnd": 178,
+                "zhStart": 45,
+                "zhEnd": 48
+              }
+            ],
+            "syntax": [
+              {
+                "text": "While thousands of volunteers join beach cleanups every year, a group of creative artists in Taiwan decided to go one step further: turning ocean trash into eye-catching artworks.",
+                "pattern": "對照副詞子句 + S + V + 不定詞 + 同位語",
+                "note": "while 對比志工淨灘與藝術家的進一步行動。冒號後補充具體做法。",
+                "parts": [
+                  {
+                    "role": "AdvCl",
+                    "start": 0,
+                    "end": 60,
+                    "note": "描述每年淨灘的情況。",
+                    "children": [
+                      {
+                        "role": "Conj",
+                        "start": 0,
+                        "end": 5,
+                        "note": "表示對照。"
+                      },
+                      {
+                        "role": "S",
+                        "start": 6,
+                        "end": 29,
+                        "note": "數千名志工。"
+                      },
+                      {
+                        "role": "V",
+                        "start": 30,
+                        "end": 34,
+                        "note": "參加。"
+                      },
+                      {
+                        "role": "O",
+                        "start": 35,
+                        "end": 49,
+                        "note": "淨灘活動。"
+                      },
+                      {
+                        "role": "M",
+                        "start": 50,
+                        "end": 60,
+                        "note": "頻率時間。"
+                      }
+                    ]
+                  },
+                  {
+                    "role": "S",
+                    "start": 62,
+                    "end": 99,
+                    "note": "台灣的一群藝術家。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 100,
+                    "end": 107,
+                    "note": "過去式。"
+                  },
+                  {
+                    "role": "Inf",
+                    "start": 108,
+                    "end": 130,
+                    "note": "decide 後接不定詞。"
+                  },
+                  {
+                    "role": "App",
+                    "start": 132,
+                    "end": 178,
+                    "note": "動名詞片語，解釋更進一步的行動。",
+                    "children": [
+                      {
+                        "role": "Ger",
+                        "start": 0,
+                        "end": 46,
+                        "note": "turn A into B，將 A 變成 B。"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "speaker": "旁白",
+            "en": "After collecting plastic waste from beaches in Penghu, Keelung, and Taitung, these artists wash and sort the pieces by color and size without painting them because the discarded plastic already comes in many bright colors.",
+            "zh": "從澎湖、基隆和台東的海灘收集塑膠廢棄物後，這些藝術家清洗碎片，按顏色和大小分類，無須上色，因為廢棄塑膠本來就有許多鮮豔的色彩。",
+            "marks": [
+              {
+                "start": 25,
+                "end": 30,
+                "vocabulary": 17
+              },
+              {
+                "start": 31,
+                "end": 35,
+                "vocabulary": 18
+              },
+              {
+                "start": 36,
+                "end": 43,
+                "vocabulary": 7
+              },
+              {
+                "start": 83,
+                "end": 90,
+                "vocabulary": 11
+              },
+              {
+                "start": 129,
+                "end": 133,
+                "vocabulary": 19
+              },
+              {
+                "start": 134,
+                "end": 141,
+                "vocabulary": 20
+              },
+              {
+                "start": 156,
+                "end": 163,
+                "vocabulary": 21
+              },
+              {
+                "start": 168,
+                "end": 177,
+                "vocabulary": 22
+              },
+              {
+                "start": 186,
+                "end": 193,
+                "vocabulary": 23
+              },
+              {
+                "start": 0,
+                "end": 5,
+                "grammar": 6
+              },
+              {
+                "start": 13,
+                "end": 16,
+                "grammar": 6
+              },
+              {
+                "start": 64,
+                "end": 67,
+                "grammar": 7
+              },
+              {
+                "start": 96,
+                "end": 99,
+                "grammar": 8
+              },
+              {
+                "start": 125,
+                "end": 128,
+                "grammar": 9
+              },
+              {
+                "start": 134,
+                "end": 141,
+                "grammar": 10
+              },
+              {
+                "start": 147,
+                "end": 150,
+                "grammar": 10
+              },
+              {
+                "start": 156,
+                "end": 163,
+                "grammar": 11
+              },
+              {
+                "start": 175,
+                "end": 177,
+                "grammar": 12
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 16,
+                "zhStart": 12,
+                "zhEnd": 14
+              },
+              {
+                "enStart": 17,
+                "enEnd": 30,
+                "zhStart": 14,
+                "zhEnd": 19
+              },
+              {
+                "enStart": 31,
+                "enEnd": 43,
+                "zhStart": 10,
+                "zhEnd": 12
+              },
+              {
+                "enStart": 47,
+                "enEnd": 53,
+                "zhStart": 1,
+                "zhEnd": 3
+              },
+              {
+                "enStart": 55,
+                "enEnd": 62,
+                "zhStart": 4,
+                "zhEnd": 6
+              },
+              {
+                "enStart": 64,
+                "enEnd": 67,
+                "zhStart": 6,
+                "zhEnd": 7
+              },
+              {
+                "enStart": 68,
+                "enEnd": 75,
+                "zhStart": 7,
+                "zhEnd": 9
+              },
+              {
+                "enStart": 77,
+                "enEnd": 82,
+                "zhStart": 21,
+                "zhEnd": 23
+              },
+              {
+                "enStart": 83,
+                "enEnd": 90,
+                "zhStart": 23,
+                "zhEnd": 26
+              },
+              {
+                "enStart": 91,
+                "enEnd": 95,
+                "zhStart": 26,
+                "zhEnd": 28
+              },
+              {
+                "enStart": 100,
+                "enEnd": 104,
+                "zhStart": 37,
+                "zhEnd": 39
+              },
+              {
+                "enStart": 109,
+                "enEnd": 115,
+                "zhStart": 28,
+                "zhEnd": 30
+              },
+              {
+                "enStart": 116,
+                "enEnd": 118,
+                "zhStart": 31,
+                "zhEnd": 32
+              },
+              {
+                "enStart": 119,
+                "enEnd": 124,
+                "zhStart": 32,
+                "zhEnd": 34
+              },
+              {
+                "enStart": 125,
+                "enEnd": 128,
+                "zhStart": 34,
+                "zhEnd": 35
+              },
+              {
+                "enStart": 129,
+                "enEnd": 133,
+                "zhStart": 35,
+                "zhEnd": 37
+              },
+              {
+                "enStart": 134,
+                "enEnd": 155,
+                "zhStart": 40,
+                "zhEnd": 44
+              },
+              {
+                "enStart": 156,
+                "enEnd": 163,
+                "zhStart": 45,
+                "zhEnd": 47
+              },
+              {
+                "enStart": 168,
+                "enEnd": 177,
+                "zhStart": 16,
+                "zhEnd": 18
+              },
+              {
+                "enStart": 178,
+                "enEnd": 185,
+                "zhStart": 14,
+                "zhEnd": 16
+              },
+              {
+                "enStart": 186,
+                "enEnd": 193,
+                "zhStart": 51,
+                "zhEnd": 54
+              },
+              {
+                "enStart": 194,
+                "enEnd": 202,
+                "zhStart": 54,
+                "zhEnd": 55
+              },
+              {
+                "enStart": 203,
+                "enEnd": 207,
+                "zhStart": 55,
+                "zhEnd": 57
+              },
+              {
+                "enStart": 208,
+                "enEnd": 214,
+                "zhStart": 57,
+                "zhEnd": 59
+              },
+              {
+                "enStart": 215,
+                "enEnd": 221,
+                "zhStart": 60,
+                "zhEnd": 62
+              }
+            ],
+            "syntax": [
+              {
+                "text": "After collecting plastic waste from beaches in Penghu, Keelung, and Taitung, these artists wash and sort the pieces by color and size without painting them because the discarded plastic already comes in many bright colors.",
+                "pattern": "時間片語 + S + 並列 V + O + 原因子句",
+                "note": "after 和 without 後接動名詞；because 說明為何不用上色。",
+                "parts": [
+                  {
+                    "role": "PP",
+                    "start": 0,
+                    "end": 75,
+                    "note": "時間介系詞片語。",
+                    "children": [
+                      {
+                        "role": "Ger",
+                        "start": 6,
+                        "end": 75,
+                        "note": "collecting 作 after 的受詞。"
+                      }
+                    ]
+                  },
+                  {
+                    "role": "S",
+                    "start": 77,
+                    "end": 90,
+                    "note": "這些藝術家。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 91,
+                    "end": 95,
+                    "note": "清洗。"
+                  },
+                  {
+                    "role": "Conj",
+                    "start": 96,
+                    "end": 99,
+                    "note": "並列動詞。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 100,
+                    "end": 104,
+                    "note": "分類。"
+                  },
+                  {
+                    "role": "O",
+                    "start": 105,
+                    "end": 115,
+                    "note": "撿到的塑膠碎片。"
+                  },
+                  {
+                    "role": "PP",
+                    "start": 116,
+                    "end": 133,
+                    "note": "分類依據。"
+                  },
+                  {
+                    "role": "PP",
+                    "start": 134,
+                    "end": 155,
+                    "note": "without 後接動名詞片語。",
+                    "children": [
+                      {
+                        "role": "Ger",
+                        "start": 8,
+                        "end": 21,
+                        "note": "為碎片上色。"
+                      }
+                    ]
+                  },
+                  {
+                    "role": "AdvCl",
+                    "start": 156,
+                    "end": 221,
+                    "note": "原因副詞子句。",
+                    "children": [
+                      {
+                        "role": "Conj",
+                        "start": 0,
+                        "end": 7,
+                        "note": "因為。"
+                      },
+                      {
+                        "role": "S",
+                        "start": 8,
+                        "end": 29,
+                        "note": "廢棄塑膠。"
+                      },
+                      {
+                        "role": "M",
+                        "start": 30,
+                        "end": 37,
+                        "note": "已經、本來就。"
+                      },
+                      {
+                        "role": "V",
+                        "start": 38,
+                        "end": 43,
+                        "note": "存在，有某種形式。"
+                      },
+                      {
+                        "role": "PP",
+                        "start": 44,
+                        "end": 65,
+                        "note": "形容原有顏色。"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "speaker": "旁白",
+            "en": "They then piece the bottle caps, old flip-flops, and fishing ropes together to create giant sea turtles, whales, and tropical fish.",
+            "zh": "接著，他們將瓶蓋、舊夾腳拖和漁繩拼接在一起，創作出巨大的海龜、鯨魚和熱帶魚。",
+            "marks": [
+              {
+                "start": 37,
+                "end": 47,
+                "vocabulary": 24
+              },
+              {
+                "start": 79,
+                "end": 85,
+                "vocabulary": 25
+              },
+              {
+                "start": 86,
+                "end": 91,
+                "vocabulary": 26
+              },
+              {
+                "start": 92,
+                "end": 103,
+                "vocabulary": 27
+              },
+              {
+                "start": 105,
+                "end": 111,
+                "vocabulary": 28
+              },
+              {
+                "start": 126,
+                "end": 130,
+                "vocabulary": 29
+              },
+              {
+                "start": 49,
+                "end": 52,
+                "grammar": 13
+              },
+              {
+                "start": 113,
+                "end": 116,
+                "grammar": 14
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 4,
+                "zhStart": 3,
+                "zhEnd": 5
+              },
+              {
+                "enStart": 5,
+                "enEnd": 9,
+                "zhStart": 0,
+                "zhEnd": 2
+              },
+              {
+                "enStart": 10,
+                "enEnd": 15,
+                "zhStart": 16,
+                "zhEnd": 18
+              },
+              {
+                "enStart": 20,
+                "enEnd": 31,
+                "zhStart": 6,
+                "zhEnd": 8
+              },
+              {
+                "enStart": 33,
+                "enEnd": 36,
+                "zhStart": 9,
+                "zhEnd": 10
+              },
+              {
+                "enStart": 37,
+                "enEnd": 47,
+                "zhStart": 10,
+                "zhEnd": 13
+              },
+              {
+                "enStart": 49,
+                "enEnd": 52,
+                "zhStart": 13,
+                "zhEnd": 14
+              },
+              {
+                "enStart": 53,
+                "enEnd": 66,
+                "zhStart": 14,
+                "zhEnd": 16
+              },
+              {
+                "enStart": 67,
+                "enEnd": 75,
+                "zhStart": 18,
+                "zhEnd": 21
+              },
+              {
+                "enStart": 76,
+                "enEnd": 85,
+                "zhStart": 22,
+                "zhEnd": 25
+              },
+              {
+                "enStart": 86,
+                "enEnd": 91,
+                "zhStart": 25,
+                "zhEnd": 27
+              },
+              {
+                "enStart": 92,
+                "enEnd": 103,
+                "zhStart": 28,
+                "zhEnd": 30
+              },
+              {
+                "enStart": 105,
+                "enEnd": 111,
+                "zhStart": 31,
+                "zhEnd": 33
+              },
+              {
+                "enStart": 113,
+                "enEnd": 116,
+                "zhStart": 33,
+                "zhEnd": 34
+              },
+              {
+                "enStart": 117,
+                "enEnd": 130,
+                "zhStart": 34,
+                "zhEnd": 37
+              }
+            ],
+            "syntax": [
+              {
+                "text": "They then piece the bottle caps, old flip-flops, and fishing ropes together to create giant sea turtles, whales, and tropical fish.",
+                "pattern": "S + V + O + 目的不定詞",
+                "note": "piece A together 表示拼接 A；to create 說明目的。",
+                "parts": [
+                  {
+                    "role": "S",
+                    "start": 0,
+                    "end": 4,
+                    "note": "代指藝術家。"
+                  },
+                  {
+                    "role": "M",
+                    "start": 5,
+                    "end": 9,
+                    "note": "接著。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 10,
+                    "end": 15,
+                    "note": "拼接。"
+                  },
+                  {
+                    "role": "O",
+                    "start": 16,
+                    "end": 66,
+                    "note": "創作原料。"
+                  },
+                  {
+                    "role": "M",
+                    "start": 67,
+                    "end": 75,
+                    "note": "與 piece 構成可分離片語動詞。"
+                  },
+                  {
+                    "role": "Inf",
+                    "start": 76,
+                    "end": 130,
+                    "note": "目的不定詞片語。",
+                    "children": [
+                      {
+                        "role": "V",
+                        "start": 0,
+                        "end": 9,
+                        "note": "創造。"
+                      },
+                      {
+                        "role": "O",
+                        "start": 10,
+                        "end": 54,
+                        "note": "作品所呈現的海洋動物。"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "speaker": "旁白",
+            "en": "Displayed at train stations, schools, and coastal museums across Taiwan, these sculptures surprise visitors who first think they are colorful paintings—until they step closer and see the everyday plastic trash!",
+            "zh": "這些雕塑在全台各地的火車站、學校和海岸博物館展出，讓遊客大吃一驚。他們起初以為是色彩繽紛的畫作，直到走近才看見日常的塑膠垃圾！",
+            "marks": [
+              {
+                "start": 0,
+                "end": 9,
+                "vocabulary": 30
+              },
+              {
+                "start": 13,
+                "end": 18,
+                "vocabulary": 31
+              },
+              {
+                "start": 29,
+                "end": 36,
+                "vocabulary": 32
+              },
+              {
+                "start": 42,
+                "end": 49,
+                "vocabulary": 33
+              },
+              {
+                "start": 50,
+                "end": 57,
+                "vocabulary": 34
+              },
+              {
+                "start": 65,
+                "end": 71,
+                "vocabulary": 0
+              },
+              {
+                "start": 79,
+                "end": 89,
+                "vocabulary": 35
+              },
+              {
+                "start": 90,
+                "end": 98,
+                "vocabulary": 36
+              },
+              {
+                "start": 118,
+                "end": 123,
+                "vocabulary": 37
+              },
+              {
+                "start": 133,
+                "end": 141,
+                "vocabulary": 38
+              },
+              {
+                "start": 179,
+                "end": 182,
+                "vocabulary": 39
+              },
+              {
+                "start": 204,
+                "end": 209,
+                "vocabulary": 15
+              },
+              {
+                "start": 7,
+                "end": 9,
+                "grammar": 15
+              },
+              {
+                "start": 38,
+                "end": 41,
+                "grammar": 16
+              },
+              {
+                "start": 108,
+                "end": 111,
+                "grammar": 17
+              },
+              {
+                "start": 152,
+                "end": 157,
+                "grammar": 18
+              },
+              {
+                "start": 173,
+                "end": 174,
+                "grammar": 19
+              },
+              {
+                "start": 175,
+                "end": 178,
+                "grammar": 20
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 9,
+                "zhStart": 22,
+                "zhEnd": 24
+              },
+              {
+                "enStart": 13,
+                "enEnd": 27,
+                "zhStart": 10,
+                "zhEnd": 13
+              },
+              {
+                "enStart": 29,
+                "enEnd": 36,
+                "zhStart": 14,
+                "zhEnd": 16
+              },
+              {
+                "enStart": 38,
+                "enEnd": 41,
+                "zhStart": 16,
+                "zhEnd": 17
+              },
+              {
+                "enStart": 42,
+                "enEnd": 57,
+                "zhStart": 17,
+                "zhEnd": 22
+              },
+              {
+                "enStart": 58,
+                "enEnd": 71,
+                "zhStart": 5,
+                "zhEnd": 9
+              },
+              {
+                "enStart": 73,
+                "enEnd": 78,
+                "zhStart": 0,
+                "zhEnd": 2
+              },
+              {
+                "enStart": 79,
+                "enEnd": 89,
+                "zhStart": 2,
+                "zhEnd": 4
+              },
+              {
+                "enStart": 90,
+                "enEnd": 98,
+                "zhStart": 28,
+                "zhEnd": 32
+              },
+              {
+                "enStart": 99,
+                "enEnd": 107,
+                "zhStart": 26,
+                "zhEnd": 28
+              },
+              {
+                "enStart": 108,
+                "enEnd": 111,
+                "zhStart": 33,
+                "zhEnd": 35
+              },
+              {
+                "enStart": 112,
+                "enEnd": 117,
+                "zhStart": 35,
+                "zhEnd": 37
+              },
+              {
+                "enStart": 118,
+                "enEnd": 123,
+                "zhStart": 37,
+                "zhEnd": 39
+              },
+              {
+                "enStart": 133,
+                "enEnd": 141,
+                "zhStart": 40,
+                "zhEnd": 44
+              },
+              {
+                "enStart": 142,
+                "enEnd": 151,
+                "zhStart": 45,
+                "zhEnd": 47
+              },
+              {
+                "enStart": 152,
+                "enEnd": 157,
+                "zhStart": 48,
+                "zhEnd": 50
+              },
+              {
+                "enStart": 158,
+                "enEnd": 174,
+                "zhStart": 50,
+                "zhEnd": 52
+              },
+              {
+                "enStart": 179,
+                "enEnd": 182,
+                "zhStart": 53,
+                "zhEnd": 55
+              },
+              {
+                "enStart": 187,
+                "enEnd": 195,
+                "zhStart": 55,
+                "zhEnd": 57
+              },
+              {
+                "enStart": 196,
+                "enEnd": 209,
+                "zhStart": 58,
+                "zhEnd": 62
+              }
+            ],
+            "syntax": [
+              {
+                "text": "Displayed at train stations, schools, and coastal museums across Taiwan, these sculptures surprise visitors who first think they are colorful paintings—until they step closer and see the everyday plastic trash!",
+                "pattern": "分詞片語 + S + V + O（含關係子句）+ 時間子句",
+                "note": "Displayed at... 是被動意義的分詞片語；who 修飾 visitors，until 表示直到走近才改變認知。",
+                "parts": [
+                  {
+                    "role": "Part",
+                    "start": 0,
+                    "end": 71,
+                    "note": "過去分詞片語，說明雕塑的展出地點。",
+                    "children": [
+                      {
+                        "role": "PP",
+                        "start": 10,
+                        "end": 71,
+                        "note": "展出的場所。"
+                      }
+                    ]
+                  },
+                  {
+                    "role": "S",
+                    "start": 73,
+                    "end": 89,
+                    "note": "這些雕塑。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 90,
+                    "end": 98,
+                    "note": "使驚訝。"
+                  },
+                  {
+                    "role": "O",
+                    "start": 99,
+                    "end": 151,
+                    "note": "感到驚訝的遊客。",
+                    "children": [
+                      {
+                        "role": "RelCl",
+                        "start": 9,
+                        "end": 52,
+                        "note": "關係子句修飾 visitors。",
+                        "children": [
+                          {
+                            "role": "S",
+                            "start": 0,
+                            "end": 3,
+                            "note": "關係代名詞，當主詞。"
+                          },
+                          {
+                            "role": "M",
+                            "start": 4,
+                            "end": 9,
+                            "note": "起初。"
+                          },
+                          {
+                            "role": "V",
+                            "start": 10,
+                            "end": 15,
+                            "note": "以為。"
+                          },
+                          {
+                            "role": "NounCl",
+                            "start": 16,
+                            "end": 43,
+                            "note": "think 的受詞子句，省略 that。",
+                            "children": [
+                              {
+                                "role": "S",
+                                "start": 0,
+                                "end": 4,
+                                "note": "代指雕塑。"
+                              },
+                              {
+                                "role": "V",
+                                "start": 5,
+                                "end": 8,
+                                "note": "連綴動詞。"
+                              },
+                              {
+                                "role": "C",
+                                "start": 9,
+                                "end": 27,
+                                "note": "誤以為是彩色畫作。"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "role": "AdvCl",
+                    "start": 152,
+                    "end": 209,
+                    "note": "時間副詞子句，說明認知持續到何時。",
+                    "children": [
+                      {
+                        "role": "Conj",
+                        "start": 0,
+                        "end": 5,
+                        "note": "直到。"
+                      },
+                      {
+                        "role": "S",
+                        "start": 6,
+                        "end": 10,
+                        "note": "代指遊客。"
+                      },
+                      {
+                        "role": "V",
+                        "start": 11,
+                        "end": 15,
+                        "note": "走。"
+                      },
+                      {
+                        "role": "M",
+                        "start": 16,
+                        "end": 22,
+                        "note": "更近，副詞比較級。"
+                      },
+                      {
+                        "role": "Conj",
+                        "start": 23,
+                        "end": 26,
+                        "note": "並列動作。"
+                      },
+                      {
+                        "role": "V",
+                        "start": 27,
+                        "end": 30,
+                        "note": "看見。"
+                      },
+                      {
+                        "role": "O",
+                        "start": 31,
+                        "end": 57,
+                        "note": "日常塑膠垃圾。"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "speaker": "旁白",
+            "en": "Through their art, these creators hope to remind people to reduce single-use plastic in daily life.",
+            "zh": "透過藝術作品，這些創作者希望提醒人們在日常生活中減少使用一次性塑膠製品。",
+            "marks": [
+              {
+                "start": 42,
+                "end": 48,
+                "vocabulary": 40
+              },
+              {
+                "start": 66,
+                "end": 76,
+                "vocabulary": 41
+              },
+              {
+                "start": 34,
+                "end": 38,
+                "grammar": 21
+              },
+              {
+                "start": 39,
+                "end": 41,
+                "grammar": 21
+              },
+              {
+                "start": 42,
+                "end": 48,
+                "grammar": 22
+              },
+              {
+                "start": 56,
+                "end": 58,
+                "grammar": 22
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 7,
+                "zhStart": 0,
+                "zhEnd": 2
+              },
+              {
+                "enStart": 8,
+                "enEnd": 17,
+                "zhStart": 2,
+                "zhEnd": 6
+              },
+              {
+                "enStart": 19,
+                "enEnd": 24,
+                "zhStart": 7,
+                "zhEnd": 9
+              },
+              {
+                "enStart": 25,
+                "enEnd": 33,
+                "zhStart": 9,
+                "zhEnd": 12
+              },
+              {
+                "enStart": 34,
+                "enEnd": 38,
+                "zhStart": 12,
+                "zhEnd": 14
+              },
+              {
+                "enStart": 42,
+                "enEnd": 48,
+                "zhStart": 14,
+                "zhEnd": 16
+              },
+              {
+                "enStart": 49,
+                "enEnd": 55,
+                "zhStart": 16,
+                "zhEnd": 18
+              },
+              {
+                "enStart": 59,
+                "enEnd": 65,
+                "zhStart": 24,
+                "zhEnd": 28
+              },
+              {
+                "enStart": 66,
+                "enEnd": 84,
+                "zhStart": 28,
+                "zhEnd": 35
+              },
+              {
+                "enStart": 85,
+                "enEnd": 98,
+                "zhStart": 18,
+                "zhEnd": 24
+              }
+            ],
+            "syntax": [
+              {
+                "text": "Through their art, these creators hope to remind people to reduce single-use plastic in daily life.",
+                "pattern": "S + V + 不定詞（含 O + 不定詞）",
+                "note": "hope to V 表示希望做某事；remind 人 to V 表示提醒某人去做。",
+                "parts": [
+                  {
+                    "role": "PP",
+                    "start": 0,
+                    "end": 17,
+                    "note": "表示方式、媒介。"
+                  },
+                  {
+                    "role": "S",
+                    "start": 19,
+                    "end": 33,
+                    "note": "這些創作者。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 34,
+                    "end": 38,
+                    "note": "希望。"
+                  },
+                  {
+                    "role": "Inf",
+                    "start": 39,
+                    "end": 98,
+                    "note": "hope 的不定詞受詞。",
+                    "children": [
+                      {
+                        "role": "V",
+                        "start": 0,
+                        "end": 9,
+                        "note": "提醒。"
+                      },
+                      {
+                        "role": "O",
+                        "start": 10,
+                        "end": 16,
+                        "note": "被提醒的人。"
+                      },
+                      {
+                        "role": "Inf",
+                        "start": 17,
+                        "end": 59,
+                        "note": "受詞後的不定詞，說明提醒的內容。",
+                        "children": [
+                          {
+                            "role": "V",
+                            "start": 0,
+                            "end": 9,
+                            "note": "減少。"
+                          },
+                          {
+                            "role": "O",
+                            "start": 10,
+                            "end": 28,
+                            "note": "一次性塑膠。"
+                          },
+                          {
+                            "role": "PP",
+                            "start": 29,
+                            "end": 42,
+                            "note": "日常生活中。"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "Taiwan",
+        "phonetic": "[ˈtaɪˈwɑn]",
+        "part": "n.",
+        "meaning": "台灣",
+        "source": "家-進階文法 · U15-1",
+        "forms": [
+          "Taiwan"
+        ]
+      },
+      {
+        "word": "beautiful",
+        "phonetic": "[ˈbjutəfəl]",
+        "part": "adj.",
+        "meaning": "美麗的",
+        "source": "英-全民英檢(上) · U6",
+        "forms": [
+          "beautiful"
+        ]
+      },
+      {
+        "word": "blue",
+        "phonetic": "[blu]",
+        "part": "adj.",
+        "meaning": "藍色的",
+        "source": "補充-1 · 顏色",
+        "forms": [
+          "blue"
+        ]
+      },
+      {
+        "word": "current",
+        "phonetic": "['kɝənt]",
+        "part": "n./adj.",
+        "meaning": "水流；洋流",
+        "source": "私測單 · Test 4",
+        "forms": [
+          "currents"
+        ]
+      },
+      {
+        "word": "often",
+        "phonetic": "[ˈɔfən]",
+        "part": "adv.",
+        "meaning": "常常",
+        "source": "家-進階文法 · U13",
+        "forms": [
+          "often"
+        ]
+      },
+      {
+        "word": "lose",
+        "phonetic": "[luz]",
+        "part": "v.",
+        "meaning": "遺失（lost 為過去分詞）",
+        "source": "英-文法進階篇 · U10",
+        "forms": [
+          "lost"
+        ]
+      },
+      {
+        "word": "broken",
+        "phonetic": "[ˈbrokən]",
+        "part": "adj.",
+        "meaning": "壞掉的",
+        "source": "家-GEPT · U2",
+        "forms": [
+          "broken"
+        ]
+      },
+      {
+        "word": "beach",
+        "phonetic": "[bitʃ]",
+        "part": "n.",
+        "meaning": "海灘",
+        "source": "家-GEPT · U4",
+        "forms": [
+          "beach",
+          "beaches"
+        ]
+      },
+      {
+        "word": "thousands of",
+        "phonetic": "[ˈθaʊzəndz əv]",
+        "part": "adv.",
+        "meaning": "數以千計",
+        "source": "家-GEPT · U5",
+        "forms": [
+          "thousands of"
+        ]
+      },
+      {
+        "word": "volunteer",
+        "phonetic": "[ˏvɑlənˋtɪr]",
+        "part": "n./v.",
+        "meaning": "志工",
+        "source": "英-文法進階篇 · U2",
+        "forms": [
+          "volunteers"
+        ]
+      },
+      {
+        "word": "join",
+        "phonetic": "[dʒɔɪn]",
+        "part": "v.",
+        "meaning": "參與；加入",
+        "source": "家-GEPT · U1",
+        "forms": [
+          "join"
+        ]
+      },
+      {
+        "word": "artist",
+        "phonetic": "['ɑrtɪst]",
+        "part": "n.",
+        "meaning": "藝術家",
+        "source": "全民英檢-補充1 · U1",
+        "forms": [
+          "artists"
+        ]
+      },
+      {
+        "word": "decide",
+        "phonetic": "[dɪˋsaɪd]",
+        "part": "v.",
+        "meaning": "決定",
+        "source": "英-文法進階篇 · U1",
+        "forms": [
+          "decided"
+        ]
+      },
+      {
+        "word": "go one step further",
+        "phonetic": "[ɡo wʌn stɛp 'fɝðɚ]",
+        "part": "ph.",
+        "meaning": "更進一步（採取行動）",
+        "source": "私測單 · Test 4 片語",
+        "forms": [
+          "go one step further"
+        ]
+      },
+      {
+        "word": "turn into",
+        "phonetic": "[tɝn 'ɪntu]",
+        "part": "ph.",
+        "meaning": "把某物變成另一種事物",
+        "source": "私測單 · Test 2 片語",
+        "forms": [
+          "turning ocean trash into"
+        ]
+      },
+      {
+        "word": "trash",
+        "phonetic": "[træʃ]",
+        "part": "n.",
+        "meaning": "垃圾",
+        "source": "英-全民英檢(上) · U9",
+        "forms": [
+          "trash"
+        ]
+      },
+      {
+        "word": "into",
+        "phonetic": "[ˈɪntu]",
+        "part": "prep.",
+        "meaning": "進入…裡面",
+        "source": "家-進階文法 · U12",
+        "forms": [
+          "into"
+        ]
+      },
+      {
+        "word": "waste",
+        "phonetic": "[west]",
+        "part": "n./v.",
+        "meaning": "廢棄物",
+        "source": "私測單 · Test 2",
+        "forms": [
+          "waste"
+        ]
+      },
+      {
+        "word": "from",
+        "phonetic": "[frʌm]",
+        "part": "prep.",
+        "meaning": "從…",
+        "source": "家-進階文法 · U12",
+        "forms": [
+          "from"
+        ]
+      },
+      {
+        "word": "size",
+        "phonetic": "[saɪz]",
+        "part": "n.",
+        "meaning": "尺寸",
+        "source": "英-文法進階篇 · U3",
+        "forms": [
+          "size"
+        ]
+      },
+      {
+        "word": "without",
+        "phonetic": "[wɪˈðaʊt]",
+        "part": "prep.",
+        "meaning": "沒有",
+        "source": "家-GEPT · U6",
+        "forms": [
+          "without"
+        ]
+      },
+      {
+        "word": "because",
+        "phonetic": "[bɪˈkɔz]",
+        "part": "conj.",
+        "meaning": "因為",
+        "source": "家-進階文法 · U14",
+        "forms": [
+          "because"
+        ]
+      },
+      {
+        "word": "discarded",
+        "phonetic": "[dɪs'kɑrdɪd]",
+        "part": "adj.",
+        "meaning": "被丟棄的",
+        "source": "私測單 · Test 4",
+        "forms": [
+          "discarded"
+        ]
+      },
+      {
+        "word": "already",
+        "phonetic": "[ɔlˈrɛdi]",
+        "part": "adv.",
+        "meaning": "已經",
+        "source": "家-GEPT · U7",
+        "forms": [
+          "already"
+        ]
+      },
+      {
+        "word": "flip-flop",
+        "phonetic": "['flɪp,flɑp]",
+        "part": "n.",
+        "meaning": "夾腳拖鞋",
+        "source": "私測單 · Test 4",
+        "forms": [
+          "flip-flops"
+        ]
+      },
+      {
+        "word": "create",
+        "phonetic": "[krɪ'et]",
+        "part": "v.",
+        "meaning": "創造",
+        "source": "全民英檢-補充1 · U12",
+        "forms": [
+          "create"
+        ]
+      },
+      {
+        "word": "giant",
+        "phonetic": "[ˈdʒaɪənt]",
+        "part": "adj.",
+        "meaning": "巨大的",
+        "source": "英-全民英檢(上) · U7",
+        "forms": [
+          "giant"
+        ]
+      },
+      {
+        "word": "sea turtle",
+        "phonetic": "[si ˈtɝtəl]",
+        "part": "n.",
+        "meaning": "海龜",
+        "source": "補充-1 · 動物-海洋生物",
+        "forms": [
+          "sea turtles"
+        ]
+      },
+      {
+        "word": "whale",
+        "phonetic": "[weɪl]",
+        "part": "n.",
+        "meaning": "鯨魚",
+        "source": "補充-1 · 動物-海洋生物",
+        "forms": [
+          "whales"
+        ]
+      },
+      {
+        "word": "fish",
+        "phonetic": "[fɪʃ]",
+        "part": "n.",
+        "meaning": "魚",
+        "source": "補充-1 · 動物-海洋生物",
+        "forms": [
+          "fish"
+        ]
+      },
+      {
+        "word": "display",
+        "phonetic": "[dɪ'sple]",
+        "part": "v./n.",
+        "meaning": "展出",
+        "source": "私測單 · Test 4",
+        "forms": [
+          "displayed"
+        ]
+      },
+      {
+        "word": "train",
+        "phonetic": "[tren]",
+        "part": "n.",
+        "meaning": "火車",
+        "source": "補充-1 · 交通工具",
+        "forms": [
+          "train"
+        ]
+      },
+      {
+        "word": "school",
+        "phonetic": "[skul]",
+        "part": "n.",
+        "meaning": "學校",
+        "source": "補充-1 · 建築物",
+        "forms": [
+          "schools"
+        ]
+      },
+      {
+        "word": "coastal",
+        "phonetic": "['kostəl]",
+        "part": "adj.",
+        "meaning": "沿海的；海岸的",
+        "source": "私測單 · Test 4",
+        "forms": [
+          "coastal"
+        ]
+      },
+      {
+        "word": "museum",
+        "phonetic": "[mjuˈziəm]",
+        "part": "n.",
+        "meaning": "博物館",
+        "source": "家-進階文法 · U12-14",
+        "forms": [
+          "museums"
+        ]
+      },
+      {
+        "word": "sculpture",
+        "phonetic": "['skʌlptʃɚ]",
+        "part": "n.",
+        "meaning": "雕塑品；雕刻",
+        "source": "私測單 · Test 4",
+        "forms": [
+          "sculptures"
+        ]
+      },
+      {
+        "word": "surprise",
+        "phonetic": "[sɚˈpraɪz]",
+        "part": "v.",
+        "meaning": "使驚訝",
+        "source": "英-全民英檢(上) · U8",
+        "forms": [
+          "surprise"
+        ]
+      },
+      {
+        "word": "think",
+        "phonetic": "[θɪŋk]",
+        "part": "v.",
+        "meaning": "覺得、相信",
+        "source": "英-文法進階篇 · U11",
+        "forms": [
+          "think"
+        ]
+      },
+      {
+        "word": "colorful",
+        "phonetic": "[ˈkʌlɚfəl]",
+        "part": "adj",
+        "meaning": "色彩鮮豔的",
+        "source": "家-進階文法 · U18",
+        "forms": [
+          "colorful"
+        ]
+      },
+      {
+        "word": "see",
+        "phonetic": "[si]",
+        "part": "v.",
+        "meaning": "看",
+        "source": "補充-1 · 動詞-2",
+        "forms": [
+          "see"
+        ]
+      },
+      {
+        "word": "remind",
+        "phonetic": "[rɪˈmaɪnd]",
+        "part": "v.",
+        "meaning": "提醒",
+        "source": "英-全民英檢(上) · U8",
+        "forms": [
+          "remind"
+        ]
+      },
+      {
+        "word": "single-use",
+        "phonetic": "['sɪŋɡəl 'jus]",
+        "part": "adj.",
+        "meaning": "一次性的",
+        "source": "私測單 · Test 4",
+        "forms": [
+          "single-use"
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "pattern": "island surrounded by beautiful blue oceans",
+        "topic": "分詞",
+        "explanation": "過去分詞片語修飾 island。",
+        "ref": "g04-noun-pp",
+        "highlights": [
+          "surround[ed]"
+        ],
+        "location": "S1.1"
+      },
+      {
+        "pattern": "lost fishing nets",
+        "topic": "分詞",
+        "explanation": "過去分詞修飾遺失的漁網。",
+        "ref": "g04-pp-noun",
+        "highlights": [
+          "lost"
+        ],
+        "location": "S1.1"
+      },
+      {
+        "pattern": "broken buoys",
+        "topic": "分詞",
+        "explanation": "過去分詞修飾破損的浮標。",
+        "ref": "g04-pp-noun",
+        "highlights": [
+          "broken"
+        ],
+        "location": "S1.1"
+      },
+      {
+        "pattern": "fishing nets, and broken buoys",
+        "topic": "連接詞",
+        "explanation": "連接所列的海洋垃圾。",
+        "ref": "g01-and",
+        "highlights": [
+          "and"
+        ],
+        "location": "S1.1"
+      },
+      {
+        "pattern": "While thousands of volunteers join",
+        "topic": "連接詞",
+        "explanation": "while 表示對照兩種行動。",
+        "ref": "g01-while",
+        "highlights": [
+          "While"
+        ],
+        "location": "S1.2"
+      },
+      {
+        "pattern": "decided to go",
+        "topic": "不定詞與動名詞",
+        "explanation": "decide 後接不定詞。",
+        "ref": "g02-plan-hope-decide",
+        "highlights": [
+          "decided",
+          "to"
+        ],
+        "location": "S1.2"
+      },
+      {
+        "pattern": "After collecting plastic waste",
+        "topic": "不定詞與動名詞",
+        "explanation": "介系詞 after 後接動名詞。",
+        "ref": "g02-prep-ving",
+        "highlights": [
+          "After",
+          "collect[ing]"
+        ],
+        "location": "S1.3"
+      },
+      {
+        "pattern": "Keelung, and Taitung",
+        "topic": "連接詞",
+        "explanation": "連接三個地名的最後一項。",
+        "ref": "g01-and",
+        "highlights": [
+          "and"
+        ],
+        "location": "S1.3"
+      },
+      {
+        "pattern": "wash and sort",
+        "topic": "連接詞",
+        "explanation": "連接兩個動作。",
+        "ref": "g01-and",
+        "highlights": [
+          "and"
+        ],
+        "location": "S1.3"
+      },
+      {
+        "pattern": "color and size",
+        "topic": "連接詞",
+        "explanation": "連接顏色與大小。",
+        "ref": "g01-and",
+        "highlights": [
+          "and"
+        ],
+        "location": "S1.3"
+      },
+      {
+        "pattern": "without painting them",
+        "topic": "不定詞與動名詞",
+        "explanation": "介系詞 without 後接動名詞。",
+        "ref": "g02-prep-ving",
+        "highlights": [
+          "without",
+          "paint[ing]"
+        ],
+        "location": "S1.3"
+      },
+      {
+        "pattern": "because the discarded plastic",
+        "topic": "連接詞",
+        "explanation": "引出藝術家不必上色的原因。",
+        "ref": "g01-because",
+        "highlights": [
+          "because"
+        ],
+        "location": "S1.3"
+      },
+      {
+        "pattern": "discarded plastic",
+        "topic": "分詞",
+        "explanation": "過去分詞修飾被丟棄的塑膠。",
+        "ref": "g04-pp-noun",
+        "highlights": [
+          "discard[ed]"
+        ],
+        "location": "S1.3"
+      },
+      {
+        "pattern": "flip-flops, and fishing ropes",
+        "topic": "連接詞",
+        "explanation": "連接三項原料。",
+        "ref": "g01-and",
+        "highlights": [
+          "and"
+        ],
+        "location": "S1.4"
+      },
+      {
+        "pattern": "whales, and tropical fish",
+        "topic": "連接詞",
+        "explanation": "連接創作的三種海洋生物。",
+        "ref": "g01-and",
+        "highlights": [
+          "and"
+        ],
+        "location": "S1.4"
+      },
+      {
+        "pattern": "Displayed at train stations, schools, and coastal museums across Taiwan",
+        "topic": "分詞",
+        "explanation": "過去分詞片語說明雕塑展出的地點。",
+        "ref": "g04-participle-clause",
+        "highlights": [
+          "Display[ed]"
+        ],
+        "location": "S1.5"
+      },
+      {
+        "pattern": "schools, and coastal museums",
+        "topic": "連接詞",
+        "explanation": "連接所列展出地點。",
+        "ref": "g01-and",
+        "highlights": [
+          "and"
+        ],
+        "location": "S1.5"
+      },
+      {
+        "pattern": "visitors who first think",
+        "topic": "關係代名詞",
+        "explanation": "who 引導關係子句，代替 visitors 當主詞。",
+        "ref": "g08-who-subject",
+        "highlights": [
+          "who"
+        ],
+        "location": "S1.5"
+      },
+      {
+        "pattern": "until they step closer",
+        "topic": "連接詞",
+        "explanation": "until 引出改變認知的時間點。",
+        "ref": "g01-until",
+        "highlights": [
+          "until"
+        ],
+        "location": "S1.5"
+      },
+      {
+        "pattern": "step closer",
+        "topic": "比較級與最高級",
+        "explanation": "close 字尾加 r，成為比較級。",
+        "ref": "g03-e-r-st",
+        "highlights": [
+          "close[r]"
+        ],
+        "location": "S1.5"
+      },
+      {
+        "pattern": "step closer and see",
+        "topic": "連接詞",
+        "explanation": "連接走近與看見兩個動作。",
+        "ref": "g01-and",
+        "highlights": [
+          "and"
+        ],
+        "location": "S1.5"
+      },
+      {
+        "pattern": "hope to remind",
+        "topic": "不定詞與動名詞",
+        "explanation": "hope 後接不定詞。",
+        "ref": "g02-plan-hope-decide",
+        "highlights": [
+          "hope",
+          "to"
+        ],
+        "location": "S1.6"
+      },
+      {
+        "pattern": "remind people to reduce",
+        "topic": "不定詞與動名詞",
+        "explanation": "remind + 人 + to V 表示提醒某人做某事。",
+        "ref": "g02-ask-tell-want-to-v",
+        "highlights": [
+          "remind",
+          "to"
+        ],
+        "location": "S1.6"
+      }
+    ],
+    "questions": [
+      {
+        "question": "Why don't the artists paint the plastic pieces they collect from Taiwan's beaches?",
+        "options": [
+          "Because they do not have enough money to buy paint.",
+          "Because paint makes the plastic sculptures too heavy to move.",
+          "Because the discarded plastic already comes in many bright colors.",
+          "Because visitors are not allowed to look closely at the sculptures."
+        ],
+        "correct": 2,
+        "category": "閱讀理解",
+        "explanation": "原卷第 40 題。廢棄塑膠本身已有許多鮮豔的顏色，因此藝術家不必另外上色。"
+      },
+      {
+        "question": "According to the passage, what happens when visitors step closer to the artworks?",
+        "options": [
+          "They find out the artworks are actually made of everyday ocean trash.",
+          "They can buy the plastic bottle caps and flip-flops as souvenirs.",
+          "They see famous artists painting pictures of whales on the wall.",
+          "They are asked to wash the dirty fishing nets on the beach."
+        ],
+        "correct": 0,
+        "category": "閱讀理解",
+        "explanation": "原卷第 41 題。遊客走近才發現原以為是繪畫的作品，其實由日常海洋垃圾構成。"
+      },
+      {
+        "question": "According to the passage, which student's action BEST supports the message of Taiwan's sea-waste artists?",
+        "options": [
+          "Kevin, who throws his empty plastic drink bottle into the sea after swimming in Penghu.",
+          "Maya, who brings her own reusable cup and shopping bag to cut down on daily plastic waste.",
+          "Leo, who buys ten pairs of cheap plastic flip-flops every summer and throws them away.",
+          "Chloe, who thinks beach cleanups are useless because ocean currents bring more trash."
+        ],
+        "correct": 1,
+        "category": "閱讀理解",
+        "explanation": "原卷第 42 題。Maya 自備可重複使用的杯子和購物袋，能減少一次性塑膠廢棄物。"
+      },
+      {
+        "question": "What does \"discarded\" mean in the passage?",
+        "options": [
+          "Thrown away.",
+          "Made by hand.",
+          "Carefully painted.",
+          "Newly bought."
+        ],
+        "correct": 0,
+        "category": "單字（補充）",
+        "explanation": "discarded 是 discard 的過去分詞，在這裡指已被丟棄的塑膠。"
+      },
+      {
+        "question": "These artists hope _____ people to reduce single-use plastic.",
+        "options": [
+          "reminding",
+          "reminded",
+          "remind",
+          "to remind"
+        ],
+        "correct": 3,
+        "category": "文法（補充）",
+        "explanation": "hope 後接 to + 原形動詞，表示希望做某事。"
+      }
+    ]
+  },
+  {
+    "id": "knowledge003",
+    "type": "knowledge",
+    "number": 3,
+    "title": "鶯歌陶瓷博物館課程時間表與規則（練習用）",
+    "englishTitle": "Yingge Ceramics Museum — Sample Schedule & Rules (For Practice)",
+    "titleAlignment": [
+      {
+        "enStart": 0,
+        "enEnd": 6,
+        "zhStart": 0,
+        "zhEnd": 2
+      },
+      {
+        "enStart": 7,
+        "enEnd": 22,
+        "zhStart": 2,
+        "zhEnd": 7
+      },
+      {
+        "enStart": 32,
+        "enEnd": 40,
+        "zhStart": 7,
+        "zhEnd": 12
+      },
+      {
+        "enStart": 43,
+        "enEnd": 48,
+        "zhStart": 13,
+        "zhEnd": 15
+      },
+      {
+        "enStart": 50,
+        "enEnd": 62,
+        "zhStart": 16,
+        "zhEnd": 19
+      }
+    ],
+    "topic": "歷史與文化",
+    "difficulty": "進階",
+    "wordCount": 143,
+    "cover": "reading/assets/real-world/knowledge003/cover.png",
+    "characters": {},
+    "speakerNames": {
+      "旁白": {
+        "en": "Narrator",
+        "zh": "旁白"
+      }
+    },
+    "scenes": [
+      {
+        "title": "陶藝工作坊資訊",
+        "englishTitle": "Pottery Workshop Information",
+        "alignment": [
+          {
+            "enStart": 0,
+            "enEnd": 7,
+            "zhStart": 0,
+            "zhEnd": 2
+          },
+          {
+            "enStart": 8,
+            "enEnd": 16,
+            "zhStart": 2,
+            "zhEnd": 5
+          },
+          {
+            "enStart": 17,
+            "enEnd": 28,
+            "zhStart": 5,
+            "zhEnd": 7
+          }
+        ],
+        "image": "reading/assets/real-world/knowledge003/s1.png",
+        "actors": [],
+        "lines": [
+          {
+            "speaker": "旁白",
+            "en": "Workshop Sessions (90 minutes each): Session 1: 10:00 a.m. (Hand-building Clay Cup) ｜ Session 2: 1:30 p.m. (Painted Ceramic Plate) ｜ Session 3: 3:30 p.m. (Animal Clay Sculpture) (Sunday only)",
+            "zh": "工作坊場次（每場 90 分鐘）：第 1 場上午 10:00（手捏陶杯）｜第 2 場下午 1:30（陶瓷盤彩繪）｜第 3 場下午 3:30（動物陶塑）（僅星期日）。",
+            "marks": [
+              {
+                "start": 9,
+                "end": 17,
+                "vocabulary": 0
+              },
+              {
+                "start": 37,
+                "end": 44,
+                "vocabulary": 0
+              },
+              {
+                "start": 86,
+                "end": 93,
+                "vocabulary": 0
+              },
+              {
+                "start": 116,
+                "end": 123,
+                "vocabulary": 1
+              },
+              {
+                "start": 124,
+                "end": 129,
+                "vocabulary": 2
+              },
+              {
+                "start": 133,
+                "end": 140,
+                "vocabulary": 0
+              },
+              {
+                "start": 155,
+                "end": 161,
+                "vocabulary": 3
+              },
+              {
+                "start": 167,
+                "end": 176,
+                "vocabulary": 4
+              },
+              {
+                "start": 179,
+                "end": 185,
+                "vocabulary": 5
+              },
+              {
+                "start": 113,
+                "end": 115,
+                "grammar": 0
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 8,
+                "zhStart": 0,
+                "zhEnd": 3
+              },
+              {
+                "enStart": 9,
+                "enEnd": 17,
+                "zhStart": 3,
+                "zhEnd": 5
+              },
+              {
+                "enStart": 19,
+                "enEnd": 29,
+                "zhStart": 9,
+                "zhEnd": 14
+              },
+              {
+                "enStart": 30,
+                "enEnd": 34,
+                "zhStart": 6,
+                "zhEnd": 8
+              },
+              {
+                "enStart": 37,
+                "enEnd": 46,
+                "zhStart": 16,
+                "zhEnd": 21
+              },
+              {
+                "enStart": 48,
+                "enEnd": 53,
+                "zhStart": 24,
+                "zhEnd": 29
+              },
+              {
+                "enStart": 54,
+                "enEnd": 57,
+                "zhStart": 21,
+                "zhEnd": 23
+              },
+              {
+                "enStart": 60,
+                "enEnd": 73,
+                "zhStart": 30,
+                "zhEnd": 32
+              },
+              {
+                "enStart": 74,
+                "enEnd": 82,
+                "zhStart": 32,
+                "zhEnd": 34
+              },
+              {
+                "enStart": 86,
+                "enEnd": 95,
+                "zhStart": 36,
+                "zhEnd": 41
+              },
+              {
+                "enStart": 97,
+                "enEnd": 101,
+                "zhStart": 44,
+                "zhEnd": 48
+              },
+              {
+                "enStart": 102,
+                "enEnd": 105,
+                "zhStart": 41,
+                "zhEnd": 43
+              },
+              {
+                "enStart": 108,
+                "enEnd": 115,
+                "zhStart": 52,
+                "zhEnd": 54
+              },
+              {
+                "enStart": 116,
+                "enEnd": 129,
+                "zhStart": 49,
+                "zhEnd": 52
+              },
+              {
+                "enStart": 133,
+                "enEnd": 142,
+                "zhStart": 56,
+                "zhEnd": 61
+              },
+              {
+                "enStart": 144,
+                "enEnd": 148,
+                "zhStart": 64,
+                "zhEnd": 68
+              },
+              {
+                "enStart": 149,
+                "enEnd": 152,
+                "zhStart": 61,
+                "zhEnd": 63
+              },
+              {
+                "enStart": 155,
+                "enEnd": 161,
+                "zhStart": 69,
+                "zhEnd": 71
+              },
+              {
+                "enStart": 162,
+                "enEnd": 176,
+                "zhStart": 71,
+                "zhEnd": 73
+              },
+              {
+                "enStart": 179,
+                "enEnd": 190,
+                "zhStart": 75,
+                "zhEnd": 79
+              }
+            ],
+            "syntax": [
+              {
+                "text": "Workshop Sessions (90 minutes each): Session 1: 10:00 a.m. (Hand-building Clay Cup) ｜ Session 2: 1:30 p.m. (Painted Ceramic Plate) ｜ Session 3: 3:30 p.m. (Animal Clay Sculpture) (Sunday only)",
+                "pattern": "公告標題與並列場次資訊",
+                "note": "公告採名詞片語及時間標示，列出三個場次、各場活動及開放日期。",
+                "parts": [
+                  {
+                    "role": "App",
+                    "start": 0,
+                    "end": 35,
+                    "note": "名詞片語標題，括號說明每場長度。"
+                  },
+                  {
+                    "role": "App",
+                    "start": 37,
+                    "end": 83,
+                    "note": "第 1 場，上午時間及活動。"
+                  },
+                  {
+                    "role": "App",
+                    "start": 86,
+                    "end": 130,
+                    "note": "第 2 場，下午時間及活動。"
+                  },
+                  {
+                    "role": "App",
+                    "start": 133,
+                    "end": 191,
+                    "note": "第 3 場，括號限制星期日才開放。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "speaker": "旁白",
+            "en": "Fee & Firing Service: NT$350/person (includes clay, tools, and kiln firing).",
+            "zh": "費用與窯燒服務：每人新台幣 350 元（包含陶土、工具和窯燒）。",
+            "marks": [
+              {
+                "start": 29,
+                "end": 35,
+                "vocabulary": 6
+              },
+              {
+                "start": 63,
+                "end": 67,
+                "vocabulary": 7
+              },
+              {
+                "start": 59,
+                "end": 62,
+                "grammar": 1
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 3,
+                "zhStart": 0,
+                "zhEnd": 2
+              },
+              {
+                "enStart": 6,
+                "enEnd": 20,
+                "zhStart": 3,
+                "zhEnd": 7
+              },
+              {
+                "enStart": 22,
+                "enEnd": 28,
+                "zhStart": 10,
+                "zhEnd": 19
+              },
+              {
+                "enStart": 29,
+                "enEnd": 35,
+                "zhStart": 8,
+                "zhEnd": 10
+              },
+              {
+                "enStart": 37,
+                "enEnd": 45,
+                "zhStart": 20,
+                "zhEnd": 22
+              },
+              {
+                "enStart": 46,
+                "enEnd": 50,
+                "zhStart": 22,
+                "zhEnd": 24
+              },
+              {
+                "enStart": 52,
+                "enEnd": 57,
+                "zhStart": 25,
+                "zhEnd": 27
+              },
+              {
+                "enStart": 59,
+                "enEnd": 62,
+                "zhStart": 27,
+                "zhEnd": 28
+              },
+              {
+                "enStart": 63,
+                "enEnd": 74,
+                "zhStart": 3,
+                "zhEnd": 5
+              }
+            ],
+            "syntax": [
+              {
+                "text": "Fee & Firing Service: NT$350/person (includes clay, tools, and kiln firing).",
+                "pattern": "公告標題 + 費用（省略主詞的補充說明）",
+                "note": "費用公告中 NT$350/person 表示每人費用；includes 的主詞可理解為該費用。",
+                "parts": [
+                  {
+                    "role": "App",
+                    "start": 0,
+                    "end": 20,
+                    "note": "公告標題，費用與窯燒服務。"
+                  },
+                  {
+                    "role": "App",
+                    "start": 22,
+                    "end": 35,
+                    "note": "每人 350 元，斜線表示每。"
+                  },
+                  {
+                    "role": "App",
+                    "start": 37,
+                    "end": 74,
+                    "note": "括號補充包含的項目。",
+                    "children": [
+                      {
+                        "role": "V",
+                        "start": 0,
+                        "end": 8,
+                        "note": "包含，主詞為前述費用。"
+                      },
+                      {
+                        "role": "O",
+                        "start": 9,
+                        "end": 37,
+                        "note": "三項包含的材料或服務。"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "speaker": "旁白",
+            "en": "Finished works will be mailed to your home in 3 weeks for an extra NT$80 shipping fee, or you can pick them up at the museum for free.",
+            "zh": "完成的作品將於三週後寄到你家，另收新台幣 80 元運費，或可在博物館免費自取。",
+            "marks": [
+              {
+                "start": 0,
+                "end": 8,
+                "vocabulary": 8
+              },
+              {
+                "start": 23,
+                "end": 29,
+                "vocabulary": 9
+              },
+              {
+                "start": 61,
+                "end": 66,
+                "vocabulary": 10
+              },
+              {
+                "start": 73,
+                "end": 81,
+                "vocabulary": 11
+              },
+              {
+                "start": 94,
+                "end": 97,
+                "vocabulary": 12
+              },
+              {
+                "start": 98,
+                "end": 110,
+                "vocabulary": 13
+              },
+              {
+                "start": 118,
+                "end": 124,
+                "vocabulary": 14
+              },
+              {
+                "start": 125,
+                "end": 133,
+                "vocabulary": 15
+              },
+              {
+                "start": 6,
+                "end": 8,
+                "grammar": 2
+              },
+              {
+                "start": 15,
+                "end": 22,
+                "grammar": 3
+              },
+              {
+                "start": 27,
+                "end": 29,
+                "grammar": 3
+              },
+              {
+                "start": 87,
+                "end": 89,
+                "grammar": 4
+              },
+              {
+                "start": 94,
+                "end": 97,
+                "grammar": 5
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 8,
+                "zhStart": 0,
+                "zhEnd": 2
+              },
+              {
+                "enStart": 9,
+                "enEnd": 14,
+                "zhStart": 3,
+                "zhEnd": 5
+              },
+              {
+                "enStart": 15,
+                "enEnd": 19,
+                "zhStart": 5,
+                "zhEnd": 6
+              },
+              {
+                "enStart": 20,
+                "enEnd": 29,
+                "zhStart": 10,
+                "zhEnd": 11
+              },
+              {
+                "enStart": 33,
+                "enEnd": 42,
+                "zhStart": 12,
+                "zhEnd": 14
+              },
+              {
+                "enStart": 43,
+                "enEnd": 53,
+                "zhStart": 6,
+                "zhEnd": 10
+              },
+              {
+                "enStart": 61,
+                "enEnd": 66,
+                "zhStart": 15,
+                "zhEnd": 17
+              },
+              {
+                "enStart": 67,
+                "enEnd": 72,
+                "zhStart": 17,
+                "zhEnd": 25
+              },
+              {
+                "enStart": 73,
+                "enEnd": 85,
+                "zhStart": 25,
+                "zhEnd": 27
+              },
+              {
+                "enStart": 87,
+                "enEnd": 89,
+                "zhStart": 28,
+                "zhEnd": 29
+              },
+              {
+                "enStart": 90,
+                "enEnd": 97,
+                "zhStart": 29,
+                "zhEnd": 30
+              },
+              {
+                "enStart": 98,
+                "enEnd": 110,
+                "zhStart": 36,
+                "zhEnd": 38
+              },
+              {
+                "enStart": 118,
+                "enEnd": 124,
+                "zhStart": 31,
+                "zhEnd": 34
+              },
+              {
+                "enStart": 125,
+                "enEnd": 133,
+                "zhStart": 34,
+                "zhEnd": 36
+              }
+            ],
+            "syntax": [
+              {
+                "text": "Finished works will be mailed to your home in 3 weeks for an extra NT$80 shipping fee, or you can pick them up at the museum for free.",
+                "pattern": "S + 未來被動 V + 地點與時間 + or + S + V + O",
+                "note": "will be mailed 是未來被動語態；or 連接郵寄及免費自取的選擇。",
+                "parts": [
+                  {
+                    "role": "Main",
+                    "start": 0,
+                    "end": 85,
+                    "note": "說明郵寄服務。",
+                    "children": [
+                      {
+                        "role": "S",
+                        "start": 0,
+                        "end": 14,
+                        "note": "完成的作品。"
+                      },
+                      {
+                        "role": "V",
+                        "start": 15,
+                        "end": 29,
+                        "note": "未來式被動語態。"
+                      },
+                      {
+                        "role": "PP",
+                        "start": 30,
+                        "end": 42,
+                        "note": "郵寄的目的地。"
+                      },
+                      {
+                        "role": "PP",
+                        "start": 43,
+                        "end": 53,
+                        "note": "三週後。"
+                      },
+                      {
+                        "role": "PP",
+                        "start": 54,
+                        "end": 85,
+                        "note": "額外郵寄費用。"
+                      }
+                    ]
+                  },
+                  {
+                    "role": "Conj",
+                    "start": 87,
+                    "end": 89,
+                    "note": "表示二選一。"
+                  },
+                  {
+                    "role": "Main",
+                    "start": 90,
+                    "end": 133,
+                    "note": "說明另一種選擇。",
+                    "children": [
+                      {
+                        "role": "S",
+                        "start": 0,
+                        "end": 3,
+                        "note": "參與者。"
+                      },
+                      {
+                        "role": "V",
+                        "start": 4,
+                        "end": 12,
+                        "note": "助動詞加片語動詞 pick up 的前半部。"
+                      },
+                      {
+                        "role": "O",
+                        "start": 13,
+                        "end": 17,
+                        "note": "代指完成的作品。"
+                      },
+                      {
+                        "role": "M",
+                        "start": 18,
+                        "end": 20,
+                        "note": "片語動詞 pick up 的副詞小品詞。"
+                      },
+                      {
+                        "role": "PP",
+                        "start": 21,
+                        "end": 34,
+                        "note": "領取地點。"
+                      },
+                      {
+                        "role": "PP",
+                        "start": 35,
+                        "end": 43,
+                        "note": "免費。"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "speaker": "旁白",
+            "en": "Group Discount: Sign up with 3 or more people together to get NT$50 off per person!",
+            "zh": "團體優惠：三人以上一起報名，每人優惠新台幣 50 元！",
+            "marks": [
+              {
+                "start": 6,
+                "end": 14,
+                "vocabulary": 16
+              },
+              {
+                "start": 16,
+                "end": 23,
+                "vocabulary": 17
+              },
+              {
+                "start": 58,
+                "end": 61,
+                "vocabulary": 18
+              },
+              {
+                "start": 72,
+                "end": 75,
+                "vocabulary": 19
+              },
+              {
+                "start": 76,
+                "end": 82,
+                "vocabulary": 6
+              },
+              {
+                "start": 31,
+                "end": 33,
+                "grammar": 6
+              },
+              {
+                "start": 34,
+                "end": 38,
+                "grammar": 7
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 14,
+                "zhStart": 0,
+                "zhEnd": 4
+              },
+              {
+                "enStart": 16,
+                "enEnd": 23,
+                "zhStart": 11,
+                "zhEnd": 13
+              },
+              {
+                "enStart": 29,
+                "enEnd": 45,
+                "zhStart": 5,
+                "zhEnd": 9
+              },
+              {
+                "enStart": 46,
+                "enEnd": 54,
+                "zhStart": 9,
+                "zhEnd": 11
+              },
+              {
+                "enStart": 62,
+                "enEnd": 71,
+                "zhStart": 16,
+                "zhEnd": 26
+              },
+              {
+                "enStart": 72,
+                "enEnd": 82,
+                "zhStart": 14,
+                "zhEnd": 16
+              }
+            ],
+            "syntax": [
+              {
+                "text": "Group Discount: Sign up with 3 or more people together to get NT$50 off per person!",
+                "pattern": "公告標題 + 祈使句 + 目的不定詞",
+                "note": "祈使句省略主詞 you，sign up 表示報名；to get 引出團體優惠。",
+                "parts": [
+                  {
+                    "role": "App",
+                    "start": 0,
+                    "end": 14,
+                    "note": "團體優惠，公告標題。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 16,
+                    "end": 23,
+                    "note": "原形動詞，祈使句。"
+                  },
+                  {
+                    "role": "PP",
+                    "start": 24,
+                    "end": 45,
+                    "note": "團體報名的人數。"
+                  },
+                  {
+                    "role": "M",
+                    "start": 46,
+                    "end": 54,
+                    "note": "一起。"
+                  },
+                  {
+                    "role": "Inf",
+                    "start": 55,
+                    "end": 82,
+                    "note": "目的不定詞，說明每人折扣。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "speaker": "旁白",
+            "en": "Studio Rules: (1) Suitable for ages 8 and above; children under 10 must be accompanied by an adult.",
+            "zh": "教室規則：（1）適合 8 歲以上者；未滿 10 歲的孩童必須由成人陪同。",
+            "marks": [
+              {
+                "start": 18,
+                "end": 26,
+                "vocabulary": 20
+              },
+              {
+                "start": 31,
+                "end": 35,
+                "vocabulary": 21
+              },
+              {
+                "start": 49,
+                "end": 57,
+                "vocabulary": 22
+              },
+              {
+                "start": 93,
+                "end": 98,
+                "vocabulary": 23
+              },
+              {
+                "start": 38,
+                "end": 41,
+                "grammar": 8
+              },
+              {
+                "start": 67,
+                "end": 71,
+                "grammar": 9
+              },
+              {
+                "start": 67,
+                "end": 74,
+                "grammar": 10
+              },
+              {
+                "start": 84,
+                "end": 86,
+                "grammar": 10
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 0,
+                "enEnd": 12,
+                "zhStart": 0,
+                "zhEnd": 4
+              },
+              {
+                "enStart": 18,
+                "enEnd": 30,
+                "zhStart": 8,
+                "zhEnd": 10
+              },
+              {
+                "enStart": 31,
+                "enEnd": 47,
+                "zhStart": 11,
+                "zhEnd": 17
+              },
+              {
+                "enStart": 49,
+                "enEnd": 57,
+                "zhStart": 26,
+                "zhEnd": 28
+              },
+              {
+                "enStart": 58,
+                "enEnd": 66,
+                "zhStart": 18,
+                "zhEnd": 25
+              },
+              {
+                "enStart": 67,
+                "enEnd": 71,
+                "zhStart": 28,
+                "zhEnd": 30
+              },
+              {
+                "enStart": 72,
+                "enEnd": 86,
+                "zhStart": 33,
+                "zhEnd": 35
+              },
+              {
+                "enStart": 87,
+                "enEnd": 98,
+                "zhStart": 30,
+                "zhEnd": 33
+              }
+            ],
+            "syntax": [
+              {
+                "text": "Studio Rules: (1) Suitable for ages 8 and above; children under 10 must be accompanied by an adult.",
+                "pattern": "公告標題 + 省略式說明 + S + 助動詞被動 V",
+                "note": "第一個片語省略課程為主詞及 be 動詞；第二分句表示未滿 10 歲的限制。",
+                "parts": [
+                  {
+                    "role": "App",
+                    "start": 0,
+                    "end": 17,
+                    "note": "教室規則與項次。"
+                  },
+                  {
+                    "role": "C",
+                    "start": 18,
+                    "end": 47,
+                    "note": "省略 This workshop is，說明適合的年齡。"
+                  },
+                  {
+                    "role": "S",
+                    "start": 49,
+                    "end": 66,
+                    "note": "未滿十歲的孩童。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 67,
+                    "end": 86,
+                    "note": "must + be + 過去分詞，必須被陪同。"
+                  },
+                  {
+                    "role": "PP",
+                    "start": 87,
+                    "end": 98,
+                    "note": "被動語態中陪同者。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "speaker": "旁白",
+            "en": "(2) No food or drinks are allowed inside the clay studio.",
+            "zh": "（2）陶藝教室內禁止飲食。",
+            "marks": [
+              {
+                "start": 26,
+                "end": 33,
+                "vocabulary": 24
+              },
+              {
+                "start": 12,
+                "end": 14,
+                "grammar": 11
+              },
+              {
+                "start": 22,
+                "end": 25,
+                "grammar": 12
+              },
+              {
+                "start": 31,
+                "end": 33,
+                "grammar": 12
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 4,
+                "enEnd": 6,
+                "zhStart": 8,
+                "zhEnd": 10
+              },
+              {
+                "enStart": 7,
+                "enEnd": 21,
+                "zhStart": 10,
+                "zhEnd": 12
+              },
+              {
+                "enStart": 34,
+                "enEnd": 40,
+                "zhStart": 7,
+                "zhEnd": 8
+              },
+              {
+                "enStart": 45,
+                "enEnd": 56,
+                "zhStart": 3,
+                "zhEnd": 7
+              }
+            ],
+            "syntax": [
+              {
+                "text": "(2) No food or drinks are allowed inside the clay studio.",
+                "pattern": "S + 被動 V + 地點",
+                "note": "no 直接限定主詞；are allowed 為現在式被動語態。",
+                "parts": [
+                  {
+                    "role": "App",
+                    "start": 0,
+                    "end": 3,
+                    "note": "規則項次。"
+                  },
+                  {
+                    "role": "S",
+                    "start": 4,
+                    "end": 21,
+                    "note": "否定的並列主詞。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 22,
+                    "end": 33,
+                    "note": "現在式被動語態，表示允許。"
+                  },
+                  {
+                    "role": "PP",
+                    "start": 34,
+                    "end": 56,
+                    "note": "陶藝教室內。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "speaker": "旁白",
+            "en": "(3) Please wear aprons provided by the studio; clay washes off easily with water.",
+            "zh": "（3）請穿上教室提供的圍裙；陶土可輕易用水洗去。",
+            "marks": [
+              {
+                "start": 16,
+                "end": 22,
+                "vocabulary": 25
+              },
+              {
+                "start": 29,
+                "end": 31,
+                "grammar": 13
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 4,
+                "enEnd": 10,
+                "zhStart": 3,
+                "zhEnd": 4
+              },
+              {
+                "enStart": 11,
+                "enEnd": 15,
+                "zhStart": 4,
+                "zhEnd": 6
+              },
+              {
+                "enStart": 16,
+                "enEnd": 22,
+                "zhStart": 11,
+                "zhEnd": 13
+              },
+              {
+                "enStart": 23,
+                "enEnd": 34,
+                "zhStart": 8,
+                "zhEnd": 10
+              },
+              {
+                "enStart": 39,
+                "enEnd": 45,
+                "zhStart": 6,
+                "zhEnd": 8
+              },
+              {
+                "enStart": 47,
+                "enEnd": 51,
+                "zhStart": 14,
+                "zhEnd": 16
+              },
+              {
+                "enStart": 52,
+                "enEnd": 62,
+                "zhStart": 21,
+                "zhEnd": 23
+              },
+              {
+                "enStart": 63,
+                "enEnd": 69,
+                "zhStart": 17,
+                "zhEnd": 19
+              },
+              {
+                "enStart": 70,
+                "enEnd": 80,
+                "zhStart": 19,
+                "zhEnd": 21
+              }
+            ],
+            "syntax": [
+              {
+                "text": "(3) Please wear aprons provided by the studio; clay washes off easily with water.",
+                "pattern": "祈使句 + S + V + 方式",
+                "note": "第一分句省略主詞 you，第二分句解釋陶土可輕易洗去。",
+                "parts": [
+                  {
+                    "role": "App",
+                    "start": 0,
+                    "end": 3,
+                    "note": "規則項次。"
+                  },
+                  {
+                    "role": "M",
+                    "start": 4,
+                    "end": 10,
+                    "note": "禮貌用語。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 11,
+                    "end": 15,
+                    "note": "祈使句的原形動詞。"
+                  },
+                  {
+                    "role": "O",
+                    "start": 16,
+                    "end": 45,
+                    "note": "穿著的圍裙。",
+                    "children": [
+                      {
+                        "role": "Part",
+                        "start": 7,
+                        "end": 29,
+                        "note": "過去分詞片語修飾 aprons。"
+                      }
+                    ]
+                  },
+                  {
+                    "role": "Main",
+                    "start": 47,
+                    "end": 80,
+                    "note": "說明容易清洗的性質。",
+                    "children": [
+                      {
+                        "role": "S",
+                        "start": 0,
+                        "end": 4,
+                        "note": "陶土。"
+                      },
+                      {
+                        "role": "V",
+                        "start": 5,
+                        "end": 15,
+                        "note": "洗掉，中間語態描述物品容易被清洗的特性。"
+                      },
+                      {
+                        "role": "M",
+                        "start": 16,
+                        "end": 22,
+                        "note": "容易地。"
+                      },
+                      {
+                        "role": "PP",
+                        "start": 23,
+                        "end": 33,
+                        "note": "清洗所用的水。"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "speaker": "旁白",
+            "en": "(4) Arrive 15 minutes before your session starts.",
+            "zh": "（4）請在你的課程開始前 15 分鐘抵達。",
+            "marks": [
+              {
+                "start": 4,
+                "end": 10,
+                "vocabulary": 26
+              },
+              {
+                "start": 34,
+                "end": 41,
+                "vocabulary": 0
+              },
+              {
+                "start": 42,
+                "end": 48,
+                "vocabulary": 27
+              },
+              {
+                "start": 22,
+                "end": 28,
+                "grammar": 14
+              }
+            ],
+            "alignment": [
+              {
+                "enStart": 4,
+                "enEnd": 10,
+                "zhStart": 18,
+                "zhEnd": 20
+              },
+              {
+                "enStart": 11,
+                "enEnd": 21,
+                "zhStart": 13,
+                "zhEnd": 18
+              },
+              {
+                "enStart": 22,
+                "enEnd": 28,
+                "zhStart": 11,
+                "zhEnd": 12
+              },
+              {
+                "enStart": 29,
+                "enEnd": 33,
+                "zhStart": 5,
+                "zhEnd": 7
+              },
+              {
+                "enStart": 34,
+                "enEnd": 41,
+                "zhStart": 7,
+                "zhEnd": 9
+              },
+              {
+                "enStart": 42,
+                "enEnd": 48,
+                "zhStart": 9,
+                "zhEnd": 11
+              }
+            ],
+            "syntax": [
+              {
+                "text": "(4) Arrive 15 minutes before your session starts.",
+                "pattern": "祈使句 + 時間片語與時間子句",
+                "note": "arrive 是祈使句的原形動詞；before 引出課程開始時間。",
+                "parts": [
+                  {
+                    "role": "App",
+                    "start": 0,
+                    "end": 3,
+                    "note": "規則項次。"
+                  },
+                  {
+                    "role": "V",
+                    "start": 4,
+                    "end": 10,
+                    "note": "祈使句，省略主詞 you。"
+                  },
+                  {
+                    "role": "M",
+                    "start": 11,
+                    "end": 21,
+                    "note": "時間長度。"
+                  },
+                  {
+                    "role": "AdvCl",
+                    "start": 22,
+                    "end": 48,
+                    "note": "時間副詞子句。",
+                    "children": [
+                      {
+                        "role": "Conj",
+                        "start": 0,
+                        "end": 6,
+                        "note": "在……之前。"
+                      },
+                      {
+                        "role": "S",
+                        "start": 7,
+                        "end": 19,
+                        "note": "你的場次。"
+                      },
+                      {
+                        "role": "V",
+                        "start": 20,
+                        "end": 26,
+                        "note": "第三人稱單數現在式。"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "vocabulary": [
+      {
+        "word": "session",
+        "phonetic": "['sɛʃən]",
+        "part": "n.",
+        "meaning": "場次；課程時段",
+        "source": "私測單 · Test 4",
+        "forms": [
+          "sessions",
+          "session"
+        ]
+      },
+      {
+        "word": "ceramic",
+        "phonetic": "[sə'ræmɪk]",
+        "part": "adj./n.",
+        "meaning": "陶瓷的；陶瓷器",
+        "source": "私測單 · Test 4",
+        "forms": [
+          "ceramic"
+        ]
+      },
+      {
+        "word": "plate",
+        "phonetic": "[plet]",
+        "part": "n.",
+        "meaning": "盤子",
+        "source": "英-全民英檢(上) · U1",
+        "forms": [
+          "plate"
+        ]
+      },
+      {
+        "word": "animal",
+        "phonetic": "[ˈænɪməl]",
+        "part": "n.",
+        "meaning": "動物",
+        "source": "補充-1 · 動物-陸生動物",
+        "forms": [
+          "animal"
+        ]
+      },
+      {
+        "word": "sculpture",
+        "phonetic": "['skʌlptʃɚ]",
+        "part": "n.",
+        "meaning": "雕塑品；雕刻",
+        "source": "私測單 · Test 4",
+        "forms": [
+          "sculpture"
+        ]
+      },
+      {
+        "word": "Sunday",
+        "phonetic": "[ˈsʌnde]",
+        "part": "n.",
+        "meaning": "星期日",
+        "source": "補充-2 · 日期",
+        "forms": [
+          "Sunday"
+        ]
+      },
+      {
+        "word": "person",
+        "phonetic": "[ˋpɝsən]",
+        "part": "n.",
+        "meaning": "人（單數）",
+        "source": "英-文法進階篇 · U8",
+        "forms": [
+          "person"
+        ]
+      },
+      {
+        "word": "kiln",
+        "phonetic": "[kɪln]",
+        "part": "n.",
+        "meaning": "窯；烤窯",
+        "source": "私測單 · Test 4",
+        "forms": [
+          "kiln"
+        ]
+      },
+      {
+        "word": "finish",
+        "phonetic": "[ˈfɪnɪʃ]",
+        "part": "v.",
+        "meaning": "完成",
+        "source": "家-GEPT · U3",
+        "forms": [
+          "Finished"
+        ]
+      },
+      {
+        "word": "mail",
+        "phonetic": "[mel]",
+        "part": "v.",
+        "meaning": "郵寄",
+        "source": "英-文法進階篇 · U4",
+        "forms": [
+          "mailed"
+        ]
+      },
+      {
+        "word": "extra",
+        "phonetic": "['ɛkstrə]",
+        "part": "adj./adv.",
+        "meaning": "額外的；特別地",
+        "source": "私測單 · Test 2",
+        "forms": [
+          "extra"
+        ]
+      },
+      {
+        "word": "shipping",
+        "phonetic": "['ʃɪpɪŋ]",
+        "part": "n.",
+        "meaning": "運送；運費",
+        "source": "私測單 · Test 4",
+        "forms": [
+          "shipping"
+        ]
+      },
+      {
+        "word": "can",
+        "phonetic": "[kæn]",
+        "part": "v.",
+        "meaning": "能；可以",
+        "source": "家-進階文法 · U15",
+        "forms": [
+          "can"
+        ]
+      },
+      {
+        "word": "pick up",
+        "phonetic": "[pɪk ʌp]",
+        "part": "ph.",
+        "meaning": "領取（本文指取回作品）",
+        "source": "全民英檢-補充1 · U1",
+        "forms": [
+          "pick them up"
+        ]
+      },
+      {
+        "word": "museum",
+        "phonetic": "[mjuˈziəm]",
+        "part": "n.",
+        "meaning": "博物館",
+        "source": "家-進階文法 · U12-14",
+        "forms": [
+          "museum"
+        ]
+      },
+      {
+        "word": "for free",
+        "phonetic": "[fɔr fri]",
+        "part": "ph.",
+        "meaning": "免費",
+        "source": "英-全民英檢(上) · U5",
+        "forms": [
+          "for free"
+        ]
+      },
+      {
+        "word": "discount",
+        "phonetic": "['dɪs,kaʊnt]",
+        "part": "n.",
+        "meaning": "折扣",
+        "source": "私測單 · Test 1",
+        "forms": [
+          "discount"
+        ]
+      },
+      {
+        "word": "sign up",
+        "phonetic": "[saɪn ʌp]",
+        "part": "ph.",
+        "meaning": "報名",
+        "source": "全民英檢-補充1 · U2",
+        "forms": [
+          "sign up"
+        ]
+      },
+      {
+        "word": "get",
+        "phonetic": "[gɛt]",
+        "part": "v.",
+        "meaning": "得到/拿到",
+        "source": "補充-1 · 動詞-2",
+        "forms": [
+          "get"
+        ]
+      },
+      {
+        "word": "per",
+        "phonetic": "[pɚ]",
+        "part": "prep.",
+        "meaning": "每一",
+        "source": "家-GEPT · U7",
+        "forms": [
+          "per"
+        ]
+      },
+      {
+        "word": "suitable",
+        "phonetic": "['sutəb!]",
+        "part": "adj.",
+        "meaning": "適合的",
+        "source": "私測單 · Test 4",
+        "forms": [
+          "suitable"
+        ]
+      },
+      {
+        "word": "age",
+        "phonetic": "[edʒ]",
+        "part": "n.",
+        "meaning": "年齡、年紀",
+        "source": "英-文法進階篇 · U7",
+        "forms": [
+          "ages"
+        ]
+      },
+      {
+        "word": "children",
+        "phonetic": "[ˈtʃɪldrən]",
+        "part": "n.",
+        "meaning": "孩子們",
+        "source": "家-進階文法 · U15",
+        "forms": [
+          "children"
+        ]
+      },
+      {
+        "word": "adult",
+        "phonetic": "[əˋdʌlt]",
+        "part": "n.",
+        "meaning": "成人",
+        "source": "英-文法進階篇 · U10",
+        "forms": [
+          "adult"
+        ]
+      },
+      {
+        "word": "allow",
+        "phonetic": "[ə'laʊ]",
+        "part": "v.",
+        "meaning": "允許",
+        "source": "全民英檢-補充1 · U1",
+        "forms": [
+          "allowed"
+        ]
+      },
+      {
+        "word": "apron",
+        "phonetic": "['eprən]",
+        "part": "n.",
+        "meaning": "圍裙",
+        "source": "私測單 · Test 4",
+        "forms": [
+          "aprons"
+        ]
+      },
+      {
+        "word": "arrive",
+        "phonetic": "[əˈraɪv]",
+        "part": "v.",
+        "meaning": "到達",
+        "source": "家-進階文法 · U12-14",
+        "forms": [
+          "arrive"
+        ]
+      },
+      {
+        "word": "start",
+        "phonetic": "[stɑrt]",
+        "part": "v.",
+        "meaning": "開始、著手",
+        "source": "英-文法進階篇 · U5",
+        "forms": [
+          "starts"
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "pattern": "Painted Ceramic Plate",
+        "topic": "分詞",
+        "explanation": "過去分詞修飾陶瓷盤。",
+        "ref": "g04-pp-noun",
+        "highlights": [
+          "Paint[ed]"
+        ],
+        "location": "S1.1"
+      },
+      {
+        "pattern": "tools, and kiln firing",
+        "topic": "連接詞",
+        "explanation": "連接費用所包含的項目。",
+        "ref": "g01-and",
+        "highlights": [
+          "and"
+        ],
+        "location": "S1.2"
+      },
+      {
+        "pattern": "Finished works",
+        "topic": "分詞",
+        "explanation": "過去分詞修飾完成的作品。",
+        "ref": "g04-pp-noun",
+        "highlights": [
+          "Finish[ed]"
+        ],
+        "location": "S1.3"
+      },
+      {
+        "pattern": "will be mailed",
+        "topic": "被動態與助動詞",
+        "explanation": "未來式被動語態。",
+        "ref": "g06-passive-future",
+        "highlights": [
+          "will be",
+          "mail[ed]"
+        ],
+        "location": "S1.3"
+      },
+      {
+        "pattern": "shipping fee, or you can",
+        "topic": "連接詞",
+        "explanation": "連接郵寄與自取兩種選擇。",
+        "ref": "g01-or",
+        "highlights": [
+          "or"
+        ],
+        "location": "S1.3"
+      },
+      {
+        "pattern": "can pick",
+        "topic": "被動態與助動詞",
+        "explanation": "助動詞 can 後接原形動詞。",
+        "ref": "g06-can",
+        "highlights": [
+          "can"
+        ],
+        "location": "S1.3"
+      },
+      {
+        "pattern": "3 or more people",
+        "topic": "連接詞",
+        "explanation": "表示三人或更多人。",
+        "ref": "g01-or",
+        "highlights": [
+          "or"
+        ],
+        "location": "S1.4"
+      },
+      {
+        "pattern": "more people",
+        "topic": "比較級與最高級",
+        "explanation": "more 為 many 的比較級。",
+        "ref": "g03-many-much-more-most",
+        "highlights": [
+          "more"
+        ],
+        "location": "S1.4"
+      },
+      {
+        "pattern": "ages 8 and above",
+        "topic": "連接詞",
+        "explanation": "連接年齡下限與以上。",
+        "ref": "g01-and",
+        "highlights": [
+          "and"
+        ],
+        "location": "S1.5"
+      },
+      {
+        "pattern": "must be accompanied",
+        "topic": "被動態與助動詞",
+        "explanation": "must 表示強制規定。",
+        "ref": "g06-must",
+        "highlights": [
+          "must"
+        ],
+        "location": "S1.5"
+      },
+      {
+        "pattern": "must be accompanied",
+        "topic": "被動態與助動詞",
+        "explanation": "情態助動詞加 be 與過去分詞構成被動態。",
+        "ref": "g06-passive-modal",
+        "highlights": [
+          "must be",
+          "accompani[ed]"
+        ],
+        "location": "S1.5"
+      },
+      {
+        "pattern": "food or drinks",
+        "topic": "連接詞",
+        "explanation": "連接食物和飲料。",
+        "ref": "g01-or",
+        "highlights": [
+          "or"
+        ],
+        "location": "S1.6"
+      },
+      {
+        "pattern": "are allowed",
+        "topic": "被動態與助動詞",
+        "explanation": "現在式被動語態。",
+        "ref": "g06-passive-present",
+        "highlights": [
+          "are",
+          "allow[ed]"
+        ],
+        "location": "S1.6"
+      },
+      {
+        "pattern": "aprons provided by the studio",
+        "topic": "分詞",
+        "explanation": "過去分詞片語修飾圍裙。",
+        "ref": "g04-noun-pp",
+        "highlights": [
+          "provid[ed]"
+        ],
+        "location": "S1.7"
+      },
+      {
+        "pattern": "before your session starts",
+        "topic": "連接詞",
+        "explanation": "before 引導時間副詞子句。",
+        "ref": "g01-before",
+        "highlights": [
+          "before"
+        ],
+        "location": "S1.8"
+      }
+    ],
+    "questions": [
+      {
+        "question": "Emma (age 9) and her 12-year-old brother want to join a pottery workshop on Saturday afternoon. According to the rules, what must they do?",
+        "options": [
+          "Join Session 3 at 3:30 p.m. by themselves.",
+          "Bring their own clay and painting tools from home.",
+          "Arrive 5 minutes after the workshop begins.",
+          "Have an adult join with them in Session 2 because Emma is under 10 years old."
+        ],
+        "correct": 3,
+        "category": "閱讀理解",
+        "explanation": "原卷第 43 題。第 3 場僅星期日開放，星期六下午可參加第 2 場。Emma 未滿 10 歲，須由成人陪同。"
+      },
+      {
+        "question": "Mr. Wang, his wife, and their two 11-year-old sons join Session 1 on Saturday morning. They choose to have all four finished cups mailed to their home together (each item requires the shipping fee). How much do they pay in total?",
+        "options": [
+          "NT$1,520",
+          "NT$1,400",
+          "NT$1,720",
+          "NT$1,200"
+        ],
+        "correct": 0,
+        "category": "閱讀理解",
+        "explanation": "原卷第 44 題。四人符合團體優惠，每人課程費 350 − 50 = 300 元，另加每件作品 80 元運費，共 4 × (300 + 80) = 1,520 元。"
+      },
+      {
+        "question": "Below are a student's notes about the Yingge Ceramics Museum workshop. Which option best fits in [ X ]? [1. Workshop Info: 90 mins; Session 3 on Sundays] → [2. Fees: NT$350/person; NT$80 mailing] → [3. Studio Rules: Ages 8+ (under 10 with adult); [ X ]]",
+        "options": [
+          "Free snacks and juice are served inside the studio.",
+          "Bring your own apron because the studio does not provide one.",
+          "No eating or drinking in the studio and arrive 15 minutes early.",
+          "Finished pottery works are ready to take home on the same day."
+        ],
+        "correct": 2,
+        "category": "閱讀理解",
+        "explanation": "原卷第 45 題。規則第 2 點禁止在教室飲食，第 4 點規定提早 15 分鐘抵達。"
+      },
+      {
+        "question": "What does \"pick them up\" mean in the fee information?",
+        "options": [
+          "Throw them away.",
+          "Collect the finished works in person.",
+          "Pay for them again.",
+          "Make new works."
+        ],
+        "correct": 1,
+        "category": "單字（補充）",
+        "explanation": "pick up 在此表示親自領取完成的陶藝作品，可以到博物館免費自取。"
+      },
+      {
+        "question": "Children under 10 must _____ by an adult.",
+        "options": [
+          "accompany",
+          "accompanied",
+          "be accompanying",
+          "be accompanied"
+        ],
+        "correct": 3,
+        "category": "文法（補充）",
+        "explanation": "孩童是被陪同的人。助動詞 must 後接 be + 過去分詞 accompanied，構成被動語態。"
+      }
+    ]
   }
 ]

@@ -1,0 +1,356 @@
+{
+  "S1.1": [
+    [
+      "Workshop Sessions (90 minutes each): Session 1: 10:00 a.m. (Hand-building Clay Cup) ｜ Session 2: 1:30 p.m. (Painted Ceramic Plate) ｜ Session 3: 3:30 p.m. (Animal Clay Sculpture) (Sunday only)",
+      "公告標題與並列場次資訊",
+      "公告採名詞片語及時間標示，列出三個場次、各場活動及開放日期。",
+      [
+        [
+          "App",
+          "Workshop Sessions (90 minutes each)",
+          "名詞片語標題，括號說明每場長度。"
+        ],
+        [
+          "App",
+          "Session 1: 10:00 a.m. (Hand-building Clay Cup)",
+          "第 1 場，上午時間及活動。"
+        ],
+        [
+          "App",
+          "Session 2: 1:30 p.m. (Painted Ceramic Plate)",
+          "第 2 場，下午時間及活動。"
+        ],
+        [
+          "App",
+          "Session 3: 3:30 p.m. (Animal Clay Sculpture) (Sunday only)",
+          "第 3 場，括號限制星期日才開放。"
+        ]
+      ]
+    ]
+  ],
+  "S1.2": [
+    [
+      "Fee & Firing Service: NT$350/person (includes clay, tools, and kiln firing).",
+      "公告標題 + 費用（省略主詞的補充說明）",
+      "費用公告中 NT$350/person 表示每人費用；includes 的主詞可理解為該費用。",
+      [
+        [
+          "App",
+          "Fee & Firing Service",
+          "公告標題，費用與窯燒服務。"
+        ],
+        [
+          "App",
+          "NT$350/person",
+          "每人 350 元，斜線表示每。"
+        ],
+        [
+          "App",
+          "includes clay, tools, and kiln firing",
+          "括號補充包含的項目。",
+          [
+            [
+              "V",
+              "includes",
+              "包含，主詞為前述費用。"
+            ],
+            [
+              "O",
+              "clay, tools, and kiln firing",
+              "三項包含的材料或服務。"
+            ]
+          ]
+        ]
+      ]
+    ]
+  ],
+  "S1.3": [
+    [
+      "Finished works will be mailed to your home in 3 weeks for an extra NT$80 shipping fee, or you can pick them up at the museum for free.",
+      "S + 未來被動 V + 地點與時間 + or + S + V + O",
+      "will be mailed 是未來被動語態；or 連接郵寄及免費自取的選擇。",
+      [
+        [
+          "Main",
+          "Finished works will be mailed to your home in 3 weeks for an extra NT$80 shipping fee",
+          "說明郵寄服務。",
+          [
+            [
+              "S",
+              "Finished works",
+              "完成的作品。"
+            ],
+            [
+              "V",
+              "will be mailed",
+              "未來式被動語態。"
+            ],
+            [
+              "PP",
+              "to your home",
+              "郵寄的目的地。"
+            ],
+            [
+              "PP",
+              "in 3 weeks",
+              "三週後。"
+            ],
+            [
+              "PP",
+              "for an extra NT$80 shipping fee",
+              "額外郵寄費用。"
+            ]
+          ]
+        ],
+        [
+          "Conj",
+          "or",
+          "表示二選一。"
+        ],
+        [
+          "Main",
+          "you can pick them up at the museum for free",
+          "說明另一種選擇。",
+          [
+            [
+              "S",
+              "you",
+              "參與者。"
+            ],
+            [
+              "V",
+              "can pick",
+              "助動詞加片語動詞 pick up 的前半部。"
+            ],
+            [
+              "O",
+              "them",
+              "代指完成的作品。"
+            ],
+            [
+              "M",
+              "up",
+              "片語動詞 pick up 的副詞小品詞。"
+            ],
+            [
+              "PP",
+              "at the museum",
+              "領取地點。"
+            ],
+            [
+              "PP",
+              "for free",
+              "免費。"
+            ]
+          ]
+        ]
+      ]
+    ]
+  ],
+  "S1.4": [
+    [
+      "Group Discount: Sign up with 3 or more people together to get NT$50 off per person!",
+      "公告標題 + 祈使句 + 目的不定詞",
+      "祈使句省略主詞 you，sign up 表示報名；to get 引出團體優惠。",
+      [
+        [
+          "App",
+          "Group Discount",
+          "團體優惠，公告標題。"
+        ],
+        [
+          "V",
+          "Sign up",
+          "原形動詞，祈使句。"
+        ],
+        [
+          "PP",
+          "with 3 or more people",
+          "團體報名的人數。"
+        ],
+        [
+          "M",
+          "together",
+          "一起。"
+        ],
+        [
+          "Inf",
+          "to get NT$50 off per person",
+          "目的不定詞，說明每人折扣。"
+        ]
+      ]
+    ]
+  ],
+  "S1.5": [
+    [
+      "Studio Rules: (1) Suitable for ages 8 and above; children under 10 must be accompanied by an adult.",
+      "公告標題 + 省略式說明 + S + 助動詞被動 V",
+      "第一個片語省略課程為主詞及 be 動詞；第二分句表示未滿 10 歲的限制。",
+      [
+        [
+          "App",
+          "Studio Rules: (1)",
+          "教室規則與項次。"
+        ],
+        [
+          "C",
+          "Suitable for ages 8 and above",
+          "省略 This workshop is，說明適合的年齡。"
+        ],
+        [
+          "S",
+          "children under 10",
+          "未滿十歲的孩童。"
+        ],
+        [
+          "V",
+          "must be accompanied",
+          "must + be + 過去分詞，必須被陪同。"
+        ],
+        [
+          "PP",
+          "by an adult",
+          "被動語態中陪同者。"
+        ]
+      ]
+    ]
+  ],
+  "S1.6": [
+    [
+      "(2) No food or drinks are allowed inside the clay studio.",
+      "S + 被動 V + 地點",
+      "no 直接限定主詞；are allowed 為現在式被動語態。",
+      [
+        [
+          "App",
+          "(2)",
+          "規則項次。"
+        ],
+        [
+          "S",
+          "No food or drinks",
+          "否定的並列主詞。"
+        ],
+        [
+          "V",
+          "are allowed",
+          "現在式被動語態，表示允許。"
+        ],
+        [
+          "PP",
+          "inside the clay studio",
+          "陶藝教室內。"
+        ]
+      ]
+    ]
+  ],
+  "S1.7": [
+    [
+      "(3) Please wear aprons provided by the studio; clay washes off easily with water.",
+      "祈使句 + S + V + 方式",
+      "第一分句省略主詞 you，第二分句解釋陶土可輕易洗去。",
+      [
+        [
+          "App",
+          "(3)",
+          "規則項次。"
+        ],
+        [
+          "M",
+          "Please",
+          "禮貌用語。"
+        ],
+        [
+          "V",
+          "wear",
+          "祈使句的原形動詞。"
+        ],
+        [
+          "O",
+          "aprons provided by the studio",
+          "穿著的圍裙。",
+          [
+            [
+              "Part",
+              "provided by the studio",
+              "過去分詞片語修飾 aprons。"
+            ]
+          ]
+        ],
+        [
+          "Main",
+          "clay washes off easily with water",
+          "說明容易清洗的性質。",
+          [
+            [
+              "S",
+              "clay",
+              "陶土。"
+            ],
+            [
+              "V",
+              "washes off",
+              "洗掉，中間語態描述物品容易被清洗的特性。"
+            ],
+            [
+              "M",
+              "easily",
+              "容易地。"
+            ],
+            [
+              "PP",
+              "with water",
+              "清洗所用的水。"
+            ]
+          ]
+        ]
+      ]
+    ]
+  ],
+  "S1.8": [
+    [
+      "(4) Arrive 15 minutes before your session starts.",
+      "祈使句 + 時間片語與時間子句",
+      "arrive 是祈使句的原形動詞；before 引出課程開始時間。",
+      [
+        [
+          "App",
+          "(4)",
+          "規則項次。"
+        ],
+        [
+          "V",
+          "Arrive",
+          "祈使句，省略主詞 you。"
+        ],
+        [
+          "M",
+          "15 minutes",
+          "時間長度。"
+        ],
+        [
+          "AdvCl",
+          "before your session starts",
+          "時間副詞子句。",
+          [
+            [
+              "Conj",
+              "before",
+              "在……之前。"
+            ],
+            [
+              "S",
+              "your session",
+              "你的場次。"
+            ],
+            [
+              "V",
+              "starts",
+              "第三人稱單數現在式。"
+            ]
+          ]
+        ]
+      ]
+    ]
+  ]
+}

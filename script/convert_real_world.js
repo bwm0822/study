@@ -205,6 +205,6 @@ function convert(name) {
     };
 }
 
-const articles = fileNames.map(convert).sort((a, b) => a.number - b.number);
+const articles = fileNames.map(convert).sort((a, b) => a.type === b.type ? a.number - b.number : a.type === 'life' ? -1 : 1);
 fs.writeFileSync(path.join(directory, 'real-world-articles.json'), JSON.stringify(articles, null, 2) + '\n');
 console.log(`已轉換 ${articles.length} 篇現實世界文章`);

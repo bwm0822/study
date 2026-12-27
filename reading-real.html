@@ -24,6 +24,9 @@
         .world-tabs { display: flex; gap: 4px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 4px; }
         .world-tabs a { padding: 7px 15px; border-radius: 7px; text-decoration: none; font-weight: 650; white-space: nowrap; color: var(--muted); }
         .world-tabs a[aria-current] { background: #343653; color: var(--gold); }
+        .library-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+        .library-actions label { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); white-space: nowrap; cursor: pointer; }
+        .library-actions input { margin: 0; accent-color: var(--gold); }
         .learning-info { padding: 7px 10px; white-space: nowrap; }
         body.library-view { overflow: hidden; }
         .library-view .wrap { height: 100dvh; display: flex; flex-direction: column; padding-bottom: env(safe-area-inset-bottom, 0px); }
@@ -33,14 +36,15 @@
         .shelf h1 { font-size: clamp(21px, 3vw, 30px); margin: 0 0 12px; color: var(--gold); }
         .knowledge h1 { color: var(--blue); }
         .cards { display: grid; grid-auto-rows: 50%; align-content: start; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scroll-snap-type: y mandatory; }
-        .card { display: flex; flex-direction: column; text-align: left; padding: 0; width: 100%; min-height: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--paper); box-shadow: 0 3px 14px #08081080; scroll-snap-align: start; }
+        .card { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); text-align: left; padding: 0; width: 100%; min-height: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--paper); box-shadow: 0 3px 14px #08081080; scroll-snap-align: start; }
         .card:focus-visible { outline-offset: -3px; }
-        .card img { width: 100%; flex: 1; min-height: 0; object-fit: contain; object-position: center; display: block; background: var(--paper); }
-        .card-info { flex: none; padding: clamp(8px, 1.7vw, 17px); width: 100%; min-width: 0; }
+        .card img { grid-area: 1 / 1; width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: contain; object-position: center; display: block; background: var(--paper); }
+        .card-info { grid-area: 1 / 1; align-self: end; z-index: 1; padding: clamp(8px, 1.7vw, 17px); width: 100%; min-width: 0; background: linear-gradient(to bottom, #101020c0, #101020f5); }
         .card-en { display: block; font-size: clamp(15px, 2.4vw, 23px); line-height: 1.35; font-weight: 750; overflow-wrap: anywhere; }
         .card-zh-row { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-top: 3px; }
         .card-zh { flex: 1; min-width: 0; font-size: clamp(13px, 1.7vw, 17px); }
-        .meta { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; column-gap: 6px; row-gap: 3px; max-width: 58%; font-size: clamp(13px, 1.7vw, 17px); color: var(--muted); }
+        .meta { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; column-gap: 6px; row-gap: 3px; margin-inline-start: auto; max-width: 58%; font-size: clamp(13px, 1.7vw, 17px); color: var(--muted); }
+        .card-zh[hidden] + .meta { max-width: 100%; }
         .meta > span { white-space: nowrap; }
         .meta .difficulty-badge { padding: 1px 5px; font-size: inherit; }
         .status { margin-top: 9px; font-size: 13px; color: var(--muted); display: flex; gap: 5px; flex-wrap: wrap; justify-content: space-between; }
@@ -84,9 +88,8 @@
         .reader-controls label { display: inline-flex; gap: 4px; align-items: center; color: var(--muted); }
         .reader-controls input { accent-color: var(--gold); }
         .reader-controls select { padding: 6px; }
-        .knowledge-body { background: var(--paper); padding: 16px; border: 1px solid var(--line); border-radius: 14px; }
-        .knowledge-body img { display: block; width: 100%; border-radius: 8px; margin: 12px 0; }
-        .knowledge-body .line { padding: 5px 0; }
+        .reader-body { background: var(--paper); padding: 16px; border: 1px solid var(--line); border-radius: 14px; }
+        .reader-body .line { padding: 5px 0; }
         .full-article .speaker { margin: 0 0 2px; }
         .full-article .sentence { font-size: clamp(18px, 2.5vw, 22px); cursor: default; }
         .full-article .scene-heading { color: var(--gold); margin: 16px 0 8px; font-size: clamp(18px, 2.6vw, 22px); font-weight: 750; }
@@ -246,6 +249,8 @@
             .wrap { padding: 10px 9px 24px; }
             header { margin-bottom: 7px; gap: 6px; }
             .world-tabs a { padding: 6px 7px; }
+            .library-actions { gap: 5px; }
+            .library-actions label { gap: 2px; }
             .learning-info { padding: 6px 5px; }
             .card { border-radius: 9px; }
             .status { font-size: 11px; }
@@ -259,6 +264,10 @@
             .reader-top button { padding-inline: 6px; }
         }
         @media (max-width: 360px) {
+            header { font-size: 15px; gap: 4px; }
+            .world-tabs { gap: 2px; padding: 3px; }
+            .world-tabs a { padding-inline: 4px; }
+            .library-actions { gap: 4px; }
             .reader-controls { gap: 3px; padding-inline: 1px; font-size: 11px; }
             .reader-controls button, .reader-controls select { padding-inline: 3px; }
             .reader-controls label { gap: 1px; }
@@ -285,7 +294,7 @@
     <header id="worldHeader">
         <a class="back" href="index.html">← 主頁</a>
         <nav class="world-tabs" aria-label="閱讀世界"><a href="reading.html">異世界</a><a href="reading-real.html" aria-current="page">現實世界</a></nav>
-        <button id="learningInfo" class="learning-info">成就</button>
+        <div class="library-actions"><label><input type="checkbox" id="showCardChinese" aria-label="顯示圖卡中文標題"> 中譯</label><button id="learningInfo" class="learning-info">成就</button></div>
     </header>
     <main>
         <section id="library">
@@ -293,23 +302,22 @@
         </section>
         <section class="reader" id="reader" hidden>
             <div class="reader-top"><button data-library>← 返回</button><div class="reader-modes" role="group" aria-label="閱讀模式"><button type="button" data-reader-mode="line" aria-pressed="true">逐句</button><button type="button" data-reader-mode="full" aria-pressed="false">全文</button><button type="button" data-reader-mode="quiz" aria-pressed="false">測驗</button><button type="button" data-reader-mode="stats" aria-pressed="false">統計</button></div></div>
-            <div id="lifeReader"><div class="stage"><img class="stage-bg" id="sceneImage" alt=""><div class="scene-name" id="sceneName"></div><div id="actors" class="actors"></div></div>
-                <div class="dialogue"><p id="speaker" class="speaker"></p><div id="lifeSentenceHost"><div id="englishSentence" class="sentence" tabindex="0" aria-label="朗讀本句"></div></div><div id="chineseSentence" class="translation" hidden></div></div>
+            <div id="lineReader"><div class="stage"><img class="stage-bg" id="sceneImage" alt=""><div class="scene-name" id="sceneName"></div><div id="actors" class="actors"></div></div>
+                <div class="dialogue"><p id="speaker" class="speaker"></p><div id="lineSentenceHost"><div id="englishSentence" class="sentence" tabindex="0" aria-label="朗讀本句"></div></div><div id="chineseSentence" class="translation" hidden></div></div>
             </div>
-            <div id="knowledgeReader" class="knowledge-body" hidden></div>
             <div class="reader-controls" role="group" aria-label="閱讀控制">
                 <button id="previous" data-line-control aria-label="上一句" title="上一句">◀</button><button id="play" class="primary">▶ 播放</button><button id="next" data-line-control aria-label="下一句">▶</button><button id="listen" data-line-control aria-label="重聽本句" title="重聽本句">🔊</button>
                 <label><input type="checkbox" id="showChinese"> 中譯</label><label><input type="checkbox" id="showMarks" checked> 標記</label><label><input type="checkbox" id="showSyntax"> 分析</label><label>讀速 <select id="rate"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
                 <button id="quizRestart" data-quiz-control>重測</button><button id="quizPrevious" data-quiz-control>上一題</button><button id="quizNext" data-quiz-control>下一題</button>
             </div>
             <div id="readerPanes" class="reader-panes" hidden>
-                <div id="fullReader" class="knowledge-body full-article" tabindex="0" role="region" aria-label="全文"></div>
+                <div id="fullReader" class="reader-body full-article" tabindex="0" role="region" aria-label="全文"></div>
                 <section class="quiz-section" id="quizArea" aria-label="閱讀測驗" hidden>
                     <div class="quiz-scroll" id="quizScroll" tabindex="0" role="region" aria-label="考題與詳解">
                         <div id="quizContent"></div><div id="quizSummary" class="panel quiz-summary" aria-live="polite" hidden></div>
                     </div>
                 </section>
-                <div id="statsArea" class="knowledge-body statistics" tabindex="0" role="region" aria-label="文章統計" hidden></div>
+                <div id="statsArea" class="reader-body statistics" tabindex="0" role="region" aria-label="文章統計" hidden></div>
             </div>
             <p id="statusNote" class="status-note" aria-live="polite"></p>
         </section>
@@ -329,6 +337,7 @@
     const storage = readStorage(STORAGE_KEY);
     storage.articles ||= {};
     storage.savedWords ||= {};
+    storage.showCardChinese = storage.showCardChinese === true;
     storage.showChinese = storage.showChinese === true;
     storage.showMarks = storage.showMarks !== false;
     storage.showSyntax = storage.showSyntax === true;
@@ -394,12 +403,14 @@
                 const meta = element('div', undefined, 'meta');
                 const quizScore = element('span', item.questions.length ? `測驗 ${quizCorrectCount(item, state)}/${item.questions.length}` : '無測驗');
                 meta.append(difficultyBadge(item.difficulty), element('span', `${item.wordCount}字`), quizScore);
-                chineseRow.append(element('span', item.title, 'card-zh'), meta);
+                const chineseTitle = element('span', item.title, 'card-zh');
+                chineseTitle.hidden = !storage.showCardChinese;
+                chineseRow.append(chineseTitle, meta);
                 info.append(chineseRow);
-                if (!state.completed) {
+                if (type === 'life' && !state.completed && state.furthest > 0) {
                     const progress = progressFor(item, state);
-                    info.append(element('div', progress ? `閱讀中 ${progress}%` : '未讀', 'status'));
-                    if (progress > 0) { const bar = element('progress'); bar.max = 100; bar.value = progress; bar.setAttribute('aria-label', '閱讀進度'); info.append(bar); }
+                    info.append(element('div', `閱讀中 ${progress}%`, 'status'));
+                    const bar = element('progress'); bar.max = 100; bar.value = progress; bar.setAttribute('aria-label', '閱讀進度'); info.append(bar);
                 }
                 card.append(img, info); container.append(card);
             }
@@ -444,8 +455,7 @@
         showView('reader');
         for (const button of document.querySelectorAll('[data-reader-mode]')) button.setAttribute('aria-pressed', String(button.dataset.readerMode === mode));
         const lineMode = mode === 'line';
-        $('lifeReader').hidden = !lineMode || article.type !== 'life';
-        $('knowledgeReader').hidden = !lineMode || article.type !== 'knowledge';
+        $('lineReader').hidden = !lineMode;
         $('readerPanes').hidden = lineMode;
         $('fullReader').hidden = mode !== 'full';
         $('quizArea').hidden = mode !== 'quiz';
@@ -465,7 +475,7 @@
                 : null;
             const anchorId = anchor?.querySelector('.sentence')?.id;
             const anchorOffset = anchor ? anchor.getBoundingClientRect().top - top : 0;
-            renderTextArticle(fullReader, true);
+            renderFullArticle(fullReader);
             fullReader.scrollTop = scrollTop;
             if (anchorId) {
                 const replacement = $(anchorId).closest('.line');
@@ -913,7 +923,6 @@
             nodes: segments.filter(segment => segment.start < zhEnd && segment.end > zhStart).map(segment => segment.node)
         })));
     }
-    function currentSentenceElement() { return article.type === 'life' ? $('englishSentence') : $(`knowledgeLine-${cursor}`); }
     function speakerLabel(speaker) {
         const names = article.speakerNames?.[speaker];
         if (!names) return speaker;
@@ -937,24 +946,22 @@
         const line = lines[cursor];
         if (!line) return;
         record.cursor = cursor; record.furthest = Math.max(record.furthest || 0, cursor + 1); save();
-        if (article.type === 'life') {
-            $('sceneImage').src = line.scene.image; $('sceneImage').alt = sceneLabel(line.scene);
-            const sceneHeading = element('span');
-            fillSentence(sceneHeading, line.scene.englishTitle || '', []);
-            $('sceneName').replaceChildren(document.createTextNode(`${line.sceneIndex + 1} / ${article.scenes.length}　`), sceneHeading);
-            if (storage.showChinese && line.scene.title) $('sceneName').append(document.createTextNode(`（${line.scene.title}）`));
-            renderActors(line);
-            $('speaker').replaceChildren();
-            if (article.characters[line.speaker]) { const avatar = element('img'); avatar.src = article.characters[line.speaker]; avatar.alt = ''; $('speaker').append(avatar); }
-            $('speaker').append(document.createTextNode(speakerLabel(line.speaker)));
-            const sentence = $('englishSentence');
-            fillSentence(sentence, line.en, line.marks);
-            syntaxLayouts = [];
-            $('lifeSentenceHost').replaceChildren(createSyntaxLayout(sentence, line));
-            renderAlignedTranslation(sentence, $('chineseSentence'), line.zh, line.alignment);
-            $('chineseSentence').hidden = !storage.showChinese;
-            if (storage.showSyntax) layoutSyntaxReader();
-        } else renderTextArticle($('knowledgeReader'), false);
+        $('sceneImage').src = line.scene.image; $('sceneImage').alt = sceneLabel(line.scene);
+        const sceneHeading = element('span');
+        fillSentence(sceneHeading, line.scene.englishTitle || '', []);
+        $('sceneName').replaceChildren(document.createTextNode(`${line.sceneIndex + 1} / ${article.scenes.length}　`), sceneHeading);
+        if (storage.showChinese && line.scene.title) $('sceneName').append(document.createTextNode(`（${line.scene.title}）`));
+        renderActors(line);
+        $('speaker').replaceChildren();
+        if (article.characters[line.speaker]) { const avatar = element('img'); avatar.src = article.characters[line.speaker]; avatar.alt = ''; $('speaker').append(avatar); }
+        $('speaker').append(document.createTextNode(speakerLabel(line.speaker)));
+        const sentence = $('englishSentence');
+        fillSentence(sentence, line.en, line.marks);
+        syntaxLayouts = [];
+        $('lineSentenceHost').replaceChildren(createSyntaxLayout(sentence, line));
+        renderAlignedTranslation(sentence, $('chineseSentence'), line.zh, line.alignment);
+        $('chineseSentence').hidden = !storage.showChinese;
+        if (storage.showSyntax) layoutSyntaxReader();
         $('previous').disabled = cursor === 0;
         $('next').setAttribute('aria-label', cursor === lines.length - 1 ? '完成閱讀' : '下一句');
         $('next').textContent = cursor === lines.length - 1 ? '完成 ✓' : '▶';
@@ -1136,24 +1143,22 @@
         }
         syntaxReaderWidth = syntaxLayouts[0]?.layout.clientWidth ?? 0;
     }
-    function renderTextArticle(container, full) {
+    function renderFullArticle(container) {
         container.replaceChildren();
         syntaxLayouts = [];
-        if (full) {
-            fullPassages = [];
-            const heading = element('h1', undefined, 'sentence article-title');
-            heading.id = 'fullTitle';
-            fillFullPassage(heading, article.englishTitle, [], lines[0]?.speaker);
-            container.append(heading);
-            if (storage.showChinese) {
-                const translation = element('p', undefined, 'article-title-zh');
-                renderAlignedTranslation(heading, translation, article.title, article.titleAlignment);
-                container.append(translation);
-            }
+        fullPassages = [];
+        const heading = element('h1', undefined, 'sentence article-title');
+        heading.id = 'fullTitle';
+        fillFullPassage(heading, article.englishTitle, [], lines[0]?.speaker);
+        container.append(heading);
+        if (storage.showChinese) {
+            const translation = element('p', undefined, 'article-title-zh');
+            renderAlignedTranslation(heading, translation, article.title, article.titleAlignment);
+            container.append(translation);
         }
         let index = 0;
         for (const scene of article.scenes) {
-            if (full && scene.englishTitle) {
+            if (scene.englishTitle) {
                 const heading = element('h2', undefined, 'sentence scene-heading');
                 fillFullPassage(heading, scene.englishTitle, [], scene.lines[0]?.speaker);
                 container.append(heading);
@@ -1162,23 +1167,16 @@
                     renderAlignedTranslation(heading, translation, scene.title, scene.alignment);
                     container.append(translation);
                 }
-            } else if (full && storage.showChinese && scene.title) container.append(element('p', scene.title, 'scene-heading-zh'));
-            if (scene.image && article.type === 'knowledge') { const image = element('img'); image.src = scene.image; image.alt = sceneLabel(scene); container.append(image); }
+            } else if (storage.showChinese && scene.title) container.append(element('p', scene.title, 'scene-heading-zh'));
             let previousSpeaker;
             for (const line of scene.lines) {
                 const position = index++;
                 const wrapper = element('div', undefined, 'line');
-                if (full && article.type === 'life' && line.speaker && line.speaker !== previousSpeaker) wrapper.append(element('p', speakerLabel(line.speaker), 'speaker'));
+                if (line.speaker && line.speaker !== previousSpeaker) wrapper.append(element('p', speakerLabel(line.speaker), 'speaker'));
                 previousSpeaker = line.speaker;
                 const sentence = element('div', undefined, 'sentence');
-                sentence.id = `${full ? 'fullLine' : 'knowledgeLine'}-${position}`;
-                if (full) fillFullPassage(sentence, line.en, line.marks, line.speaker, position);
-                else {
-                    fillSentence(sentence, line.en, line.marks);
-                    sentence.tabIndex = 0;
-                    const listen = () => { pause(); cursor = position; renderReadingLine(); speakCurrent(false); };
-                    sentence.onclick = listen; sentence.onkeydown = event => { if (event.target === sentence && event.key === 'Enter') listen(); };
-                }
+                sentence.id = `fullLine-${position}`;
+                fillFullPassage(sentence, line.en, line.marks, line.speaker, position);
                 wrapper.append(createSyntaxLayout(sentence, line));
                 if (storage.showChinese) {
                     const translation = element('div', undefined, 'translation');
@@ -1254,7 +1252,7 @@
         const words = Array.from(target?.querySelectorAll('.reading-word') || []).filter(word => Number(word.dataset.start) >= startOffset);
         if (!words.length || target.classList.contains('sentence')) target?.classList.add('speaking');
         clearSpeechHighlight = trackSpokenWords(speech, words, token, startOffset, storage.showChinese ? translationLinks.get(target) : undefined);
-        if (target?.classList.contains('sentence') && (readerMode !== 'line' || article?.type === 'knowledge')) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (target?.classList.contains('sentence') && readerMode !== 'line') target.scrollIntoView({ behavior: 'smooth', block: 'center' });
         speech.onend = () => { if (token !== speechToken) return; clearSpeechHighlight?.(); clearSpeechHighlight = null; target?.classList.remove('speaking'); speechElement = null; utterance = null; onend?.(); };
         speech.onerror = event => { if (token !== speechToken) return; pause(); if (event.error !== 'interrupted' && event.error !== 'canceled') $('statusNote').textContent = '朗讀暫時無法使用，請重新播放。'; };
         try { speechSynthesis.speak(speech); }
@@ -1267,7 +1265,7 @@
         }
         if (!lines[cursor]) return;
         $('statusNote').textContent = '';
-        speakText(lines[cursor].en, lines[cursor].speaker, currentSentenceElement(), () => { if (auto && playing) advance(true); });
+        speakText(lines[cursor].en, lines[cursor].speaker, $('englishSentence'), () => { if (auto && playing) advance(true); });
     }
     function speakFullArticle() {
         const passage = fullPassages[fullCursor];
@@ -1541,6 +1539,12 @@
 
     document.querySelectorAll('[data-library]').forEach(node => node.onclick = backToLibrary);
     $('learningInfo').onclick = showAchievements;
+    $('showCardChinese').checked = storage.showCardChinese;
+    $('showCardChinese').onchange = () => {
+        storage.showCardChinese = $('showCardChinese').checked;
+        document.querySelectorAll('.card-zh').forEach(node => node.hidden = !storage.showCardChinese);
+        save();
+    };
     $('closeDetail').onclick = () => $('detail').close(); $('detail').addEventListener('close', cancelSpeech);
     $('showChinese').checked = storage.showChinese; $('showChinese').onchange = () => { pause(); storage.showChinese = $('showChinese').checked; save(); renderReaderText(); };
     $('showMarks').checked = storage.showMarks; $('showMarks').onchange = () => { storage.showMarks = $('showMarks').checked; save(); pause(); renderReaderText(); };
@@ -1582,8 +1586,7 @@
     window.addEventListener('resize', () => { closeFullWordMenu(); refreshSyntaxLayoutOnResize(); });
     const syntaxResizeObserver = new ResizeObserver(refreshSyntaxLayoutOnResize);
     syntaxResizeObserver.observe($('fullReader'));
-    syntaxResizeObserver.observe($('knowledgeReader'));
-    syntaxResizeObserver.observe($('lifeSentenceHost'));
+    syntaxResizeObserver.observe($('lineSentenceHost'));
     window.addEventListener('storage', event => {
         if (event.key === 'english' || event.key === 'customWords' || event.key === null) {
             refreshCustomDictionary();

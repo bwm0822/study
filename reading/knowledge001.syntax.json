@@ -1,0 +1,560 @@
+{
+  "S1.1": [
+    [
+      "Every day, millions of online packages arrive at people's doors wrapped in white plastic foam.",
+      "S + V（時間、地點與狀態）",
+      "arrive 是不及物動詞；過去分詞描述包裹抵達時被包好的狀態。",
+      [
+        [
+          "M",
+          "Every day",
+          "頻率時間片語。"
+        ],
+        [
+          "S",
+          "millions of online packages",
+          "大量網購包裹，複數主詞。"
+        ],
+        [
+          "V",
+          "arrive",
+          "抵達，不及物動詞。"
+        ],
+        [
+          "M",
+          "at people's doors",
+          "地點介系詞片語。"
+        ],
+        [
+          "Part",
+          "wrapped in white plastic foam",
+          "過去分詞片語，描述包裹的狀態。",
+          [
+            [
+              "PP",
+              "in white plastic foam",
+              "in 引出包裝材料。"
+            ]
+          ]
+        ]
+      ]
+    ]
+  ],
+  "S1.2": [
+    [
+      "While plastic foam protects fragile items like TVs and glass cups, it creates a huge problem for our planet because it cannot break down naturally and pollutes oceans for hundreds of years.",
+      "讓步副詞子句 + S + V + O + 原因副詞子句",
+      "while 引出對照；because 解釋保麗龍造成問題的原因。",
+      [
+        [
+          "AdvCl",
+          "While plastic foam protects fragile items like TVs and glass cups",
+          "讓步與對照子句。",
+          [
+            [
+              "Conj",
+              "While",
+              "雖然，表示對照。"
+            ],
+            [
+              "S",
+              "plastic foam",
+              "保麗龍。"
+            ],
+            [
+              "V",
+              "protects",
+              "保護，第三人稱單數。"
+            ],
+            [
+              "O",
+              "fragile items like TVs and glass cups",
+              "保護的物品。",
+              [
+                [
+                  "PP",
+                  "like TVs and glass cups",
+                  "like 表示例如，修飾 fragile items。"
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "Main",
+          "it creates a huge problem for our planet",
+          "主要子句，說明環境問題。",
+          [
+            [
+              "S",
+              "it",
+              "代指 plastic foam。"
+            ],
+            [
+              "V",
+              "creates",
+              "造成。"
+            ],
+            [
+              "O",
+              "a huge problem",
+              "造成的問題。"
+            ],
+            [
+              "M",
+              "for our planet",
+              "for 引出受到影響的地球。"
+            ]
+          ]
+        ],
+        [
+          "AdvCl",
+          "because it cannot break down naturally and pollutes oceans for hundreds of years",
+          "原因子句，包含兩個並列的述語。",
+          [
+            [
+              "Conj",
+              "because",
+              "因為。"
+            ],
+            [
+              "S",
+              "it",
+              "代指保麗龍。"
+            ],
+            [
+              "V",
+              "cannot break down",
+              "cannot 加片語動詞 break down，表示不能分解。"
+            ],
+            [
+              "M",
+              "naturally",
+              "自然地。"
+            ],
+            [
+              "Conj",
+              "and",
+              "並列兩個述語。"
+            ],
+            [
+              "V",
+              "pollutes",
+              "污染。"
+            ],
+            [
+              "O",
+              "oceans",
+              "海洋。"
+            ],
+            [
+              "M",
+              "for hundreds of years",
+              "持續時間。"
+            ]
+          ]
+        ]
+      ]
+    ]
+  ],
+  "S1.3": [
+    [
+      "To replace plastic foam, scientists and designers have created an amazing new material made from mycelium—the underground network of tiny fungal threads!",
+      "目的不定詞 + S + V + O + 同位語",
+      "現在完成式 have created 描述已完成的研發成果，破折號後解釋 mycelium。",
+      [
+        [
+          "Inf",
+          "To replace plastic foam",
+          "目的不定詞片語。"
+        ],
+        [
+          "S",
+          "scientists and designers",
+          "兩組並列主詞。"
+        ],
+        [
+          "V",
+          "have created",
+          "現在完成式。"
+        ],
+        [
+          "O",
+          "an amazing new material made from mycelium",
+          "研發的材料。",
+          [
+            [
+              "Part",
+              "made from mycelium",
+              "過去分詞修飾 material，說明原料。"
+            ]
+          ]
+        ],
+        [
+          "App",
+          "the underground network of tiny fungal threads",
+          "同位語，解釋 mycelium。",
+          [
+            [
+              "PP",
+              "of tiny fungal threads",
+              "說明網絡由微小菌絲構成。"
+            ]
+          ]
+        ]
+      ]
+    ]
+  ],
+  "S1.4": [
+    [
+      "First, workers mix clean farm waste, such as corn husks and wood chips, with mushroom mycelium.",
+      "S + V + O + with 介系詞片語",
+      "mix A with B 表示將 A 和 B 混合；such as 帶出農業廢棄物的例子。",
+      [
+        [
+          "M",
+          "First",
+          "順序副詞。"
+        ],
+        [
+          "S",
+          "workers",
+          "工人。"
+        ],
+        [
+          "V",
+          "mix",
+          "混合。"
+        ],
+        [
+          "O",
+          "clean farm waste, such as corn husks and wood chips",
+          "混合的第一項材料。",
+          [
+            [
+              "PP",
+              "such as corn husks and wood chips",
+              "舉例說明農業廢棄物。"
+            ]
+          ]
+        ],
+        [
+          "PP",
+          "with mushroom mycelium",
+          "混合的第二項材料。"
+        ]
+      ]
+    ]
+  ],
+  "S1.5": [
+    [
+      "Next, they press this mixture into molds of different shapes, like cup holders or phone boxes.",
+      "S + V + O + into 介系詞片語",
+      "press A into B 表示將 A 壓入 B。",
+      [
+        [
+          "M",
+          "Next",
+          "順序副詞。"
+        ],
+        [
+          "S",
+          "they",
+          "代指工人。"
+        ],
+        [
+          "V",
+          "press",
+          "壓入。"
+        ],
+        [
+          "O",
+          "this mixture",
+          "這種混合物。"
+        ],
+        [
+          "PP",
+          "into molds of different shapes",
+          "方向及容器。",
+          [
+            [
+              "PP",
+              "of different shapes",
+              "說明模具的形狀。"
+            ]
+          ]
+        ],
+        [
+          "PP",
+          "like cup holders or phone boxes",
+          "例示容器的造型。"
+        ]
+      ]
+    ]
+  ],
+  "S1.6": [
+    [
+      "Over the next five days, the mycelium grows tightly around the farm waste, binding it into a solid, lightweight shape.",
+      "S + V（時間、方式）+ 分詞片語",
+      "binding 是補充結果的現在分詞片語，其隱含主詞是 mycelium。",
+      [
+        [
+          "M",
+          "Over the next five days",
+          "時間範圍。"
+        ],
+        [
+          "S",
+          "the mycelium",
+          "菌絲體。"
+        ],
+        [
+          "V",
+          "grows",
+          "生長。"
+        ],
+        [
+          "M",
+          "tightly",
+          "方式副詞，緊密地。"
+        ],
+        [
+          "PP",
+          "around the farm waste",
+          "生長的周圍。"
+        ],
+        [
+          "Part",
+          "binding it into a solid, lightweight shape",
+          "描述菌絲體結合材料的結果。",
+          [
+            [
+              "V",
+              "binding",
+              "現在分詞，表示結合。"
+            ],
+            [
+              "O",
+              "it",
+              "代指農業廢棄物。"
+            ],
+            [
+              "PP",
+              "into a solid, lightweight shape",
+              "描述成形結果。"
+            ]
+          ]
+        ]
+      ]
+    ]
+  ],
+  "S1.7": [
+    [
+      "Finally, the workers heat and dry the molded material at a low temperature to stop the mycelium from growing further.",
+      "S + 並列 V + O + 目的不定詞",
+      "heat 和 dry 共用受詞；stop A from V-ing 表示阻止 A 做某事。",
+      [
+        [
+          "M",
+          "Finally",
+          "順序副詞。"
+        ],
+        [
+          "S",
+          "the workers",
+          "工人。"
+        ],
+        [
+          "V",
+          "heat",
+          "加熱。"
+        ],
+        [
+          "Conj",
+          "and",
+          "連接並列動詞。"
+        ],
+        [
+          "V",
+          "dry",
+          "烘乾。"
+        ],
+        [
+          "O",
+          "the molded material",
+          "成形的材料。"
+        ],
+        [
+          "PP",
+          "at a low temperature",
+          "操作溫度。"
+        ],
+        [
+          "Inf",
+          "to stop the mycelium from growing further",
+          "說明加熱烘乾的目的。",
+          [
+            [
+              "V",
+              "to stop",
+              "不定詞。"
+            ],
+            [
+              "O",
+              "the mycelium",
+              "被阻止的菌絲體。"
+            ],
+            [
+              "PP",
+              "from growing further",
+              "from 後接動名詞片語，描述被阻止的行為。"
+            ]
+          ]
+        ]
+      ]
+    ]
+  ],
+  "S1.8": [
+    [
+      "The finished packaging is lightweight and can protect many products.",
+      "S + V + C + and + V + O",
+      "同一主詞有兩個並列述語：描述特性及保護產品的能力。",
+      [
+        [
+          "S",
+          "The finished packaging",
+          "完成的包裝材料。"
+        ],
+        [
+          "V",
+          "is",
+          "連綴動詞。"
+        ],
+        [
+          "C",
+          "lightweight",
+          "輕盈，形容包裝。"
+        ],
+        [
+          "Conj",
+          "and",
+          "連接兩個述語。"
+        ],
+        [
+          "V",
+          "can protect",
+          "情態助動詞加原形動詞。"
+        ],
+        [
+          "O",
+          "many products",
+          "受到保護的產品。"
+        ]
+      ]
+    ]
+  ],
+  "S1.9": [
+    [
+      "Its strength and water resistance depend on the materials and how it is made.",
+      "S + V + on 介系詞片語（含名詞子句）",
+      "depend on 表示取決於；how it is made 是名詞子句，與 the materials 並列。",
+      [
+        [
+          "S",
+          "Its strength and water resistance",
+          "兩項並列的包裝特性。"
+        ],
+        [
+          "V",
+          "depend",
+          "取決於，複數主詞用原形。"
+        ],
+        [
+          "PP",
+          "on the materials and how it is made",
+          "引出所依賴的材料與做法。",
+          [
+            [
+              "O",
+              "the materials",
+              "介系詞 on 的第一項受詞。"
+            ],
+            [
+              "Conj",
+              "and",
+              "連接兩項受詞。"
+            ],
+            [
+              "NounCl",
+              "how it is made",
+              "疑問詞 how 引導名詞子句。",
+              [
+                [
+                  "M",
+                  "how",
+                  "製造的方式。"
+                ],
+                [
+                  "S",
+                  "it",
+                  "代指包裝。"
+                ],
+                [
+                  "V",
+                  "is made",
+                  "現在式被動語態。"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  ],
+  "S1.10": [
+    [
+      "Under suitable conditions, mycelium-based packaging can biodegrade much more easily than many conventional plastic foams!",
+      "條件介系詞片語 + S + V + 比較片語",
+      "can 表示可分解；much 修飾副詞比較級 more easily，than 引出比較對象。",
+      [
+        [
+          "PP",
+          "Under suitable conditions",
+          "說明分解的條件。"
+        ],
+        [
+          "S",
+          "mycelium-based packaging",
+          "菌絲體包裝。"
+        ],
+        [
+          "V",
+          "can biodegrade",
+          "情態助動詞 can 加原形動詞。"
+        ],
+        [
+          "M",
+          "much more easily",
+          "副詞比較級，much 加強程度。"
+        ],
+        [
+          "Compare",
+          "than many conventional plastic foams",
+          "比較對象，省略重複的動詞。",
+          [
+            [
+              "Conj",
+              "than",
+              "比。"
+            ],
+            [
+              "S",
+              "many conventional plastic foams",
+              "比較的傳統泡棉。"
+            ]
+          ]
+        ]
+      ]
+    ]
+  ]
+}
