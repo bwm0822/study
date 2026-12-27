@@ -1,0 +1,585 @@
+{
+  "S1.1": [
+    [
+      "Guided Tours (60 minutes each):",
+      "Noun phrase + App",
+      "公告標題採名詞片語，括號補充每場時間。",
+      [
+        [
+          "M",
+          "Guided Tours",
+          "修飾語，補充時間、程度或方式等資訊。",
+          null,
+          {
+            "zh": "導覽行程"
+          }
+        ],
+        [
+          "App",
+          "60 minutes each",
+          "同位或列舉成分，補充前方資訊。",
+          null,
+          {
+            "zh": "每場 60 分鐘",
+            "modifies": [
+              "Guided Tours"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.2": [
+    [
+      "Tour A: 10:30 a.m.",
+      "Noun phrase + time",
+      "時刻表以場次名稱及時間呈現。",
+      [
+        [
+          "M",
+          "Tour A",
+          "修飾語，補充時間、程度或方式等資訊。",
+          null,
+          {
+            "zh": "A 場"
+          }
+        ],
+        [
+          "App",
+          "10:30 a.m",
+          "同位或列舉成分，補充前方資訊。",
+          null,
+          {
+            "zh": "上午 10:30",
+            "modifies": [
+              "Tour A"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.3": [
+    [
+      "Tour B: 1:30 p.m.",
+      "Noun phrase + time",
+      "時刻表以場次名稱及時間呈現。",
+      [
+        [
+          "M",
+          "Tour B",
+          "修飾語，補充時間、程度或方式等資訊。",
+          null,
+          {
+            "zh": "B 場"
+          }
+        ],
+        [
+          "App",
+          "1:30 p.m",
+          "同位或列舉成分，補充前方資訊。",
+          null,
+          {
+            "zh": "下午 1:30",
+            "modifies": [
+              "Tour B"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.4": [
+    [
+      "Tour C: 2:30 p.m.",
+      "Noun phrase + time",
+      "時刻表以場次名稱及時間呈現。",
+      [
+        [
+          "M",
+          "Tour C",
+          "修飾語，補充時間、程度或方式等資訊。",
+          null,
+          {
+            "zh": "C 場"
+          }
+        ],
+        [
+          "App",
+          "2:30 p.m",
+          "同位或列舉成分，補充前方資訊。",
+          null,
+          {
+            "zh": "下午 2:30",
+            "modifies": [
+              "Tour C"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.5": [
+    [
+      "Tour D: 4:30 p.m. (Saturday only)",
+      "Noun phrase + time + M",
+      "only 限制適用日期。",
+      [
+        [
+          "M",
+          "Tour D",
+          "修飾語，補充時間、程度或方式等資訊。",
+          null,
+          {
+            "zh": "D 場"
+          }
+        ],
+        [
+          "App",
+          "4:30 p.m",
+          "同位或列舉成分，補充前方資訊。",
+          null,
+          {
+            "zh": "下午 4:30",
+            "modifies": [
+              "Tour D"
+            ]
+          }
+        ],
+        [
+          "M",
+          "Saturday only",
+          "修飾語，補充時間、程度或方式等資訊。",
+          null,
+          {
+            "zh": "僅星期六",
+            "modifies": [
+              "Tour D"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.6": [
+    [
+      "Ticket Prices: Adult: NT$200  |  Child (Ages 6–12): NT$100  |  Under Age 6: Free",
+      "Noun phrases in a list",
+      "三項票價以名詞片語並列，各自補充金額或資格。",
+      [
+        [
+          "M",
+          "Ticket Prices",
+          "修飾語，補充時間、程度或方式等資訊。",
+          null,
+          {
+            "zh": "票價"
+          }
+        ],
+        [
+          "App",
+          "Adult: NT$200",
+          "同位或列舉成分，補充前方資訊。",
+          null,
+          {
+            "zh": "成人新台幣 200 元"
+          }
+        ],
+        [
+          "App",
+          "Child (Ages 6–12): NT$100",
+          "同位或列舉成分，補充前方資訊。",
+          null,
+          {
+            "zh": "兒童（6～12 歲）新台幣 100 元"
+          }
+        ],
+        [
+          "App",
+          "Under Age 6: Free",
+          "同位或列舉成分，補充前方資訊。",
+          null,
+          {
+            "zh": "未滿 6 歲免費"
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.7": [
+    [
+      "Early-Bird Discount:",
+      "Noun phrase",
+      "公告標題列出早鳥折扣項目。",
+      [
+        [
+          "M",
+          "Early-Bird Discount",
+          "修飾語，補充時間、程度或方式等資訊。",
+          null,
+          {
+            "zh": "早鳥優惠"
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.8": [
+    [
+      "Buy tickets online at least 2 days before your visit to get 10% off the total price!",
+      "V + O + M + PP + Inf (imperative)",
+      "祈使句省略主詞 you；不定詞表示購票的目的或結果。",
+      [
+        [
+          "V",
+          "Buy",
+          "主要動詞結構，表示動作或狀態。",
+          null,
+          {
+            "zh": "購買"
+          }
+        ],
+        [
+          "O",
+          "tickets",
+          "受詞，承接動詞或介系詞。",
+          null,
+          {
+            "zh": "票",
+            "objectOf": [
+              "Buy"
+            ]
+          }
+        ],
+        [
+          "M",
+          "online",
+          "修飾語，補充時間、程度或方式等資訊。",
+          null,
+          {
+            "zh": "上網",
+            "modifies": [
+              "Buy"
+            ]
+          }
+        ],
+        [
+          "M",
+          "at least 2 days",
+          "修飾語，補充時間、程度或方式等資訊。",
+          null,
+          {
+            "zh": "至少 2 天",
+            "modifies": [
+              "Buy"
+            ]
+          }
+        ],
+        [
+          "PP",
+          "before your visit",
+          "介系詞片語，補充時間、地點、對象或方式。",
+          null,
+          {
+            "zh": "在參觀前",
+            "modifies": [
+              "Buy"
+            ]
+          }
+        ],
+        [
+          "Inf",
+          "to get 10% off the total price",
+          "不定詞片語，表達目的或補充意義。",
+          [
+            [
+              "V",
+              "to get",
+              "主要動詞結構，表示動作或狀態。",
+              null,
+              {
+                "zh": "即可享有"
+              }
+            ],
+            [
+              "O",
+              "10% off the total price",
+              "受詞，承接動詞或介系詞。",
+              null,
+              {
+                "zh": "總價九折優惠",
+                "objectOf": [
+                  "to get"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "即可享有總價九折優惠",
+            "modifies": [
+              "Buy"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.9": [
+    [
+      "Visitor Rules:",
+      "Noun phrase",
+      "公告標題引出訪客須遵守的規定。",
+      [
+        [
+          "M",
+          "Visitor Rules",
+          "修飾語，補充時間、程度或方式等資訊。",
+          null,
+          {
+            "zh": "參觀規則"
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.10": [
+    [
+      "(1) No pets are allowed in any area.",
+      "S + V (passive) + PP",
+      "no 修飾主詞 pets，表示全面禁止攜帶寵物。",
+      [
+        [
+          "M",
+          "1",
+          "修飾語，補充時間、程度或方式等資訊。",
+          null,
+          {
+            "zh": "（1）"
+          }
+        ],
+        [
+          "S",
+          "No pets",
+          "主詞，指出句中描述的對象。",
+          null,
+          {
+            "zh": "不得攜帶寵物"
+          }
+        ],
+        [
+          "V",
+          "are allowed",
+          "主要動詞結構，表示動作或狀態。",
+          null,
+          {
+            "zh": "允許"
+          }
+        ],
+        [
+          "PP",
+          "in any area",
+          "介系詞片語，補充時間、地點、對象或方式。",
+          null,
+          {
+            "zh": "任何區域",
+            "modifies": [
+              "are allowed"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.11": [
+    [
+      "(2) No eating or drinking inside the 3D Space Theater.",
+      "No + Ger or Ger + PP",
+      "公告省略完整句子的動詞，以 No 加動名詞指出禁令。",
+      [
+        [
+          "M",
+          "2",
+          "修飾語，補充時間、程度或方式等資訊。",
+          null,
+          {
+            "zh": "（2）"
+          }
+        ],
+        [
+          "M",
+          "No",
+          "修飾語，補充時間、程度或方式等資訊。",
+          null,
+          {
+            "zh": "禁止"
+          }
+        ],
+        [
+          "Ger",
+          "eating or drinking",
+          "動名詞片語，表示一項活動。",
+          null,
+          {
+            "zh": "飲食"
+          }
+        ],
+        [
+          "PP",
+          "inside the 3D Space Theater",
+          "介系詞片語，補充時間、地點、對象或方式。",
+          null,
+          {
+            "zh": "3D 太空劇場內",
+            "modifies": [
+              "eating or drinking"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.12": [
+    [
+      "(3) Flash photography is not allowed in the Exhibition Hall.",
+      "S + V (negative passive) + PP",
+      "is not allowed 是現在式被動語態的否定式。",
+      [
+        [
+          "M",
+          "3",
+          "修飾語，補充時間、程度或方式等資訊。",
+          null,
+          {
+            "zh": "（3）"
+          }
+        ],
+        [
+          "S",
+          "Flash photography",
+          "主詞，指出句中描述的對象。",
+          null,
+          {
+            "zh": "使用閃光燈拍照"
+          }
+        ],
+        [
+          "V",
+          "is not allowed",
+          "主要動詞結構，表示動作或狀態。",
+          null,
+          {
+            "zh": "禁止"
+          }
+        ],
+        [
+          "PP",
+          "in the Exhibition Hall",
+          "介系詞片語，補充時間、地點、對象或方式。",
+          null,
+          {
+            "zh": "展示廳內",
+            "modifies": [
+              "is not allowed"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.13": [
+    [
+      "(4) Please arrive 10 minutes early; late visitors cannot enter and will not get a refund.",
+      "Imperative; S + modal V + Conj + V + O",
+      "please 引導禮貌的祈使句；分號連接相關規則。",
+      [
+        [
+          "M",
+          "4",
+          "修飾語，補充時間、程度或方式等資訊。",
+          null,
+          {
+            "zh": "（4）"
+          }
+        ],
+        [
+          "M",
+          "Please",
+          "修飾語，補充時間、程度或方式等資訊。",
+          null,
+          {
+            "zh": "請"
+          }
+        ],
+        [
+          "V",
+          "arrive",
+          "主要動詞結構，表示動作或狀態。",
+          null,
+          {
+            "zh": "抵達"
+          }
+        ],
+        [
+          "M",
+          "10 minutes early",
+          "修飾語，補充時間、程度或方式等資訊。",
+          null,
+          {
+            "zh": "提早 10 分鐘",
+            "modifies": [
+              "arrive"
+            ]
+          }
+        ],
+        [
+          "S",
+          "late visitors",
+          "主詞，指出句中描述的對象。",
+          null,
+          {
+            "zh": "遲到的訪客"
+          }
+        ],
+        [
+          "V",
+          "cannot enter",
+          "主要動詞結構，表示動作或狀態。",
+          null,
+          {
+            "zh": "無法入場"
+          }
+        ],
+        [
+          "Conj",
+          "and",
+          "連接詞，連接字詞、片語或子句。",
+          null,
+          {
+            "zh": "也"
+          }
+        ],
+        [
+          "V",
+          "will not get",
+          "主要動詞結構，表示動作或狀態。",
+          null,
+          {
+            "zh": "不會獲得"
+          }
+        ],
+        [
+          "O",
+          "a refund",
+          "受詞，承接動詞或介系詞。",
+          null,
+          {
+            "zh": "退款",
+            "objectOf": [
+              "will not get"
+            ]
+          }
+        ]
+      ]
+    ]
+  ]
+}

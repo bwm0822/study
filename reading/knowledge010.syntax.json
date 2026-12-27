@@ -1,0 +1,610 @@
+{
+  "S1.1": [
+    [
+      "Nightly Departures: Train 90: 6:10 p.m.  |  Train 92: 7:30 p.m.  |  Train 94: 8:15 p.m.  |  Train 96: 9:40 p.m. (Saturday only)",
+      "Noun phrase + App (schedule list)",
+      "公告以四個班次和時間的名詞片語列出班表，括號表示第四班僅星期六發車。",
+      [
+        [
+          "M",
+          "Nightly Departures",
+          "修飾語，補充程度、時間或方式等。",
+          null,
+          {
+            "zh": "每晚發車時間"
+          }
+        ],
+        [
+          "App",
+          "Train 90: 6:10 p.m.",
+          "同位或列舉成分，補充相關資訊。",
+          [
+            [
+              "M",
+              "Train 90",
+              "修飾語，補充程度、時間或方式等。",
+              null,
+              {
+                "zh": "90 班次"
+              }
+            ],
+            [
+              "App",
+              "6:10 p.m.",
+              "同位或列舉成分，補充相關資訊。",
+              null,
+              {
+                "zh": "晚上 6:10",
+                "modifies": [
+                  "Train 90"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "90 班次晚上 6:10"
+          }
+        ],
+        [
+          "App",
+          "Train 92: 7:30 p.m.",
+          "同位或列舉成分，補充相關資訊。",
+          [
+            [
+              "M",
+              "Train 92",
+              "修飾語，補充程度、時間或方式等。",
+              null,
+              {
+                "zh": "92 班次"
+              }
+            ],
+            [
+              "App",
+              "7:30 p.m.",
+              "同位或列舉成分，補充相關資訊。",
+              null,
+              {
+                "zh": "晚上 7:30",
+                "modifies": [
+                  "Train 92"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "92 班次晚上 7:30"
+          }
+        ],
+        [
+          "App",
+          "Train 94: 8:15 p.m.",
+          "同位或列舉成分，補充相關資訊。",
+          [
+            [
+              "M",
+              "Train 94",
+              "修飾語，補充程度、時間或方式等。",
+              null,
+              {
+                "zh": "94 班次"
+              }
+            ],
+            [
+              "App",
+              "8:15 p.m.",
+              "同位或列舉成分，補充相關資訊。",
+              null,
+              {
+                "zh": "晚上 8:15",
+                "modifies": [
+                  "Train 94"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "94 班次晚上 8:15"
+          }
+        ],
+        [
+          "App",
+          "Train 96: 9:40 p.m. (Saturday only)",
+          "同位或列舉成分，補充相關資訊。",
+          [
+            [
+              "M",
+              "Train 96",
+              "修飾語，補充程度、時間或方式等。",
+              null,
+              {
+                "zh": "96 班次"
+              }
+            ],
+            [
+              "App",
+              "9:40 p.m.",
+              "同位或列舉成分，補充相關資訊。",
+              null,
+              {
+                "zh": "晚上 9:40",
+                "modifies": [
+                  "Train 96"
+                ]
+              }
+            ],
+            [
+              "M",
+              "Saturday only",
+              "修飾語，補充程度、時間或方式等。",
+              null,
+              {
+                "zh": "僅星期六",
+                "modifies": [
+                  "Train 96"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "96 班次晚上 9:40（僅星期六）"
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.2": [
+    [
+      "Ticket Options: Standard Seat: NT$1,200/person  |  Private Family Cabin (fits up to 4 people): NT$4,800/cabin",
+      "Noun phrases in a list + parenthetical clause",
+      "標題後列出兩種票價；括號內 fits 的主詞為前面的 Private Family Cabin，表示容納人數。",
+      [
+        [
+          "M",
+          "Ticket Options",
+          "修飾語，補充程度、時間或方式等。",
+          null,
+          {
+            "zh": "車票選項"
+          }
+        ],
+        [
+          "App",
+          "Standard Seat: NT$1,200/person",
+          "同位或列舉成分，補充相關資訊。",
+          [
+            [
+              "M",
+              "Standard Seat",
+              "修飾語，補充程度、時間或方式等。",
+              null,
+              {
+                "zh": "標準座位"
+              }
+            ],
+            [
+              "App",
+              "NT$1,200/person",
+              "同位或列舉成分，補充相關資訊。",
+              null,
+              {
+                "zh": "每人新台幣 1,200 元",
+                "modifies": [
+                  "Standard Seat"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "標準座位每人新台幣 1,200 元"
+          }
+        ],
+        [
+          "App",
+          "Private Family Cabin (fits up to 4 people): NT$4,800/cabin",
+          "同位或列舉成分，補充相關資訊。",
+          [
+            [
+              "M",
+              "Private Family Cabin",
+              "修飾語，補充程度、時間或方式等。",
+              null,
+              {
+                "zh": "私人家庭包廂"
+              }
+            ],
+            [
+              "V",
+              "fits",
+              "動詞，表示動作或狀態。",
+              null,
+              {
+                "zh": "可容納"
+              }
+            ],
+            [
+              "O",
+              "up to 4 people",
+              "受詞，承接動詞或介系詞。",
+              null,
+              {
+                "zh": "最多 4 人",
+                "objectOf": [
+                  "fits"
+                ]
+              }
+            ],
+            [
+              "App",
+              "NT$4,800/cabin",
+              "同位或列舉成分，補充相關資訊。",
+              null,
+              {
+                "zh": "每間新台幣 4,800 元"
+              }
+            ]
+          ],
+          {
+            "zh": "私人家庭包廂（最多可容納 4 人）每間新台幣 4,800 元"
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.3": [
+    [
+      "Early-Bird Offer: Book online at least 10 days before departure to enjoy 15% off your total booking!",
+      "Heading: imperative V + M + M + PP + Inf",
+      "祈使句省略主詞 you，to enjoy 表示提前訂票所獲得的優惠。",
+      [
+        [
+          "M",
+          "Early-Bird Offer",
+          "修飾語，補充程度、時間或方式等。",
+          null,
+          {
+            "zh": "早鳥優惠"
+          }
+        ],
+        [
+          "V",
+          "Book",
+          "動詞，表示動作或狀態。",
+          null,
+          {
+            "zh": "訂票"
+          }
+        ],
+        [
+          "M",
+          "online",
+          "修飾語，補充程度、時間或方式等。",
+          null,
+          {
+            "zh": "上網",
+            "modifies": [
+              "Book"
+            ]
+          }
+        ],
+        [
+          "M",
+          "at least 10 days",
+          "修飾語，補充程度、時間或方式等。",
+          null,
+          {
+            "zh": "至少 10 天",
+            "modifies": [
+              "Book"
+            ]
+          }
+        ],
+        [
+          "PP",
+          "before departure",
+          "介系詞片語，補充地點、時間或對象。",
+          null,
+          {
+            "zh": "在出發前",
+            "modifies": [
+              "Book"
+            ]
+          }
+        ],
+        [
+          "Inf",
+          "to enjoy 15% off your total booking",
+          "不定詞片語，表示目的或補充動作。",
+          [
+            [
+              "V",
+              "to enjoy",
+              "動詞，表示動作或狀態。",
+              null,
+              {
+                "zh": "即可享有"
+              }
+            ],
+            [
+              "O",
+              "15% off your total booking",
+              "受詞，承接動詞或介系詞。",
+              null,
+              {
+                "zh": "總訂單金額八五折",
+                "objectOf": [
+                  "to enjoy"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "即可享有總訂單金額八五折的優惠",
+            "modifies": [
+              "Book"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.4": [
+    [
+      "Boarding Rules: (1) Boarding gates close 10 minutes before departure.",
+      "Heading: S + V + M + PP",
+      "close 此處為不及物動詞，時間片語說明閘門在出發前多久關閉。",
+      [
+        [
+          "M",
+          "Boarding Rules",
+          "修飾語，補充程度、時間或方式等。",
+          null,
+          {
+            "zh": "登車規則"
+          }
+        ],
+        [
+          "M",
+          "1",
+          "修飾語，補充程度、時間或方式等。",
+          null,
+          {
+            "zh": "（1）"
+          }
+        ],
+        [
+          "S",
+          "Boarding gates",
+          "主詞，說明句中描述的對象。",
+          null,
+          {
+            "zh": "登車閘門"
+          }
+        ],
+        [
+          "V",
+          "close",
+          "動詞，表示動作或狀態。",
+          null,
+          {
+            "zh": "關閉"
+          }
+        ],
+        [
+          "M",
+          "10 minutes",
+          "修飾語，補充程度、時間或方式等。",
+          null,
+          {
+            "zh": "10 分鐘",
+            "modifies": [
+              "close"
+            ]
+          }
+        ],
+        [
+          "PP",
+          "before departure",
+          "介系詞片語，補充地點、時間或對象。",
+          null,
+          {
+            "zh": "於發車前",
+            "modifies": [
+              "close"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.5": [
+    [
+      "(2) Each passenger may bring up to 2 carry-on bags.",
+      "S + modal V + O",
+      "may 表示許可，up to 表示上限。",
+      [
+        [
+          "M",
+          "2",
+          "修飾語，補充程度、時間或方式等。",
+          null,
+          {
+            "zh": "（2）"
+          }
+        ],
+        [
+          "S",
+          "Each passenger",
+          "主詞，說明句中描述的對象。",
+          null,
+          {
+            "zh": "每位乘客"
+          }
+        ],
+        [
+          "V",
+          "may bring",
+          "動詞，表示動作或狀態。",
+          null,
+          {
+            "zh": "可以攜帶"
+          }
+        ],
+        [
+          "O",
+          "up to 2 carry-on bags",
+          "受詞，承接動詞或介系詞。",
+          null,
+          {
+            "zh": "最多 2 件隨身行李",
+            "objectOf": [
+              "may bring"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.6": [
+    [
+      "(3) Pets are allowed ONLY in specially marked Pet Cabins.",
+      "S + V (passive) + M + PP",
+      "are allowed 是現在式被動語態，ONLY 限制准許進入的區域。",
+      [
+        [
+          "M",
+          "3",
+          "修飾語，補充程度、時間或方式等。",
+          null,
+          {
+            "zh": "（3）"
+          }
+        ],
+        [
+          "S",
+          "Pets",
+          "主詞，說明句中描述的對象。",
+          null,
+          {
+            "zh": "寵物"
+          }
+        ],
+        [
+          "V",
+          "are allowed",
+          "動詞，表示動作或狀態。",
+          null,
+          {
+            "zh": "可進入"
+          }
+        ],
+        [
+          "M",
+          "ONLY",
+          "修飾語，補充程度、時間或方式等。",
+          null,
+          {
+            "zh": "僅",
+            "modifies": [
+              "are allowed"
+            ]
+          }
+        ],
+        [
+          "PP",
+          "in specially marked Pet Cabins",
+          "介系詞片語，補充地點、時間或對象。",
+          null,
+          {
+            "zh": "特別標示的寵物包廂",
+            "modifies": [
+              "are allowed"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.7": [
+    [
+      "(4) Quiet hours in all coaches begin at 10:00 p.m. (no loud music or phone calls).",
+      "S + V + PP + App",
+      "主詞 quiet hours 指安靜時段，in all coaches 修飾適用範圍；括號用 no 加名詞列出禁令。",
+      [
+        [
+          "M",
+          "4",
+          "修飾語，補充程度、時間或方式等。",
+          null,
+          {
+            "zh": "（4）"
+          }
+        ],
+        [
+          "S",
+          "Quiet hours in all coaches",
+          "主詞，說明句中描述的對象。",
+          [
+            [
+              "M",
+              "Quiet hours",
+              "修飾語，補充程度、時間或方式等。",
+              null,
+              {
+                "zh": "安靜時段"
+              }
+            ],
+            [
+              "PP",
+              "in all coaches",
+              "介系詞片語，補充地點、時間或對象。",
+              null,
+              {
+                "zh": "所有車廂",
+                "modifies": [
+                  "Quiet hours"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "所有車廂的安靜時段"
+          }
+        ],
+        [
+          "V",
+          "begin",
+          "動詞，表示動作或狀態。",
+          null,
+          {
+            "zh": "起"
+          }
+        ],
+        [
+          "PP",
+          "at 10:00 p.m.",
+          "介系詞片語，補充地點、時間或對象。",
+          null,
+          {
+            "zh": "晚上 10:00",
+            "modifies": [
+              "begin"
+            ]
+          }
+        ],
+        [
+          "App",
+          "no loud music or phone calls",
+          "同位或列舉成分，補充相關資訊。",
+          null,
+          {
+            "zh": "禁止大聲播放音樂或講電話",
+            "modifies": [
+              "Quiet hours"
+            ]
+          }
+        ]
+      ]
+    ]
+  ]
+}

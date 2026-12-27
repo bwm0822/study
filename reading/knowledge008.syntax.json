@@ -1,0 +1,716 @@
+{
+  "S1.1": [
+    [
+      "For many years, budget airlines made flying across Europe cheap and easy, so slow overnight trains nearly disappeared.",
+      "PP, S + V + O + OC, so + S + M + V",
+      "make 在此表示使動，接動名詞片語作受詞及形容詞補語；so 連接前因後果。",
+      [
+        [
+          "PP",
+          "For many years",
+          "介系詞片語，補充地點、時間或對象。",
+          null,
+          {
+            "zh": "多年來",
+            "modifies": [
+              "made"
+            ]
+          }
+        ],
+        [
+          "S",
+          "budget airlines",
+          "主詞，說明句中描述的對象。",
+          null,
+          {
+            "zh": "廉價航空"
+          }
+        ],
+        [
+          "V",
+          "made",
+          "動詞，表示動作或狀態。",
+          null,
+          {
+            "zh": "使"
+          }
+        ],
+        [
+          "O",
+          "flying across Europe",
+          "受詞，承接動詞或介系詞。",
+          [
+            [
+              "V",
+              "flying",
+              "動詞，表示動作或狀態。",
+              null,
+              {
+                "zh": "飛行"
+              }
+            ],
+            [
+              "PP",
+              "across Europe",
+              "介系詞片語，補充地點、時間或對象。",
+              null,
+              {
+                "zh": "歐洲各地",
+                "modifies": [
+                  "flying"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "飛往歐洲各地",
+            "objectOf": [
+              "made"
+            ]
+          }
+        ],
+        [
+          "OC",
+          "cheap and easy",
+          "受詞補語，說明受詞的動作或狀態。",
+          null,
+          {
+            "zh": "變得便宜又容易",
+            "modifies": [
+              "flying across Europe"
+            ]
+          }
+        ],
+        [
+          "Conj",
+          "so",
+          "連接詞，連接地位相同的成分或引導子句。",
+          null,
+          {
+            "zh": "所以"
+          }
+        ],
+        [
+          "S",
+          "slow overnight trains",
+          "主詞，說明句中描述的對象。",
+          null,
+          {
+            "zh": "緩慢的夜間列車"
+          }
+        ],
+        [
+          "M",
+          "nearly",
+          "修飾語，補充程度、時間或方式等。",
+          null,
+          {
+            "zh": "幾乎",
+            "modifies": [
+              "disappeared"
+            ]
+          }
+        ],
+        [
+          "V",
+          "disappeared",
+          "動詞，表示動作或狀態。",
+          null,
+          {
+            "zh": "消失了"
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.2": [
+    [
+      "Recently, however, night sleeper trains have enjoyed an exciting revival.",
+      "M + M + S + have + p.p. + O",
+      "現在完成式 have enjoyed 表示近期發生、延續至現在的情況。",
+      [
+        [
+          "M",
+          "Recently",
+          "修飾語，補充程度、時間或方式等。",
+          null,
+          {
+            "zh": "最近",
+            "modifies": [
+              "have enjoyed"
+            ]
+          }
+        ],
+        [
+          "M",
+          "however",
+          "修飾語，補充程度、時間或方式等。",
+          null,
+          {
+            "zh": "然而",
+            "modifies": [
+              "have enjoyed"
+            ]
+          }
+        ],
+        [
+          "S",
+          "night sleeper trains",
+          "主詞，說明句中描述的對象。",
+          null,
+          {
+            "zh": "夜間臥鋪列車"
+          }
+        ],
+        [
+          "V",
+          "have enjoyed",
+          "動詞，表示動作或狀態。",
+          null,
+          {
+            "zh": "迎來了"
+          }
+        ],
+        [
+          "O",
+          "an exciting revival",
+          "受詞，承接動詞或介系詞。",
+          null,
+          {
+            "zh": "令人振奮的復興",
+            "objectOf": [
+              "have enjoyed"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.3": [
+    [
+      "Many travelers now care deeply about climate change and want to cut down on carbon emissions.",
+      "S + M + V + M + PP + and + V + Inf",
+      "兩個並列動詞 care 和 want 共用主詞 travelers；want 後接不定詞。",
+      [
+        [
+          "S",
+          "Many travelers",
+          "主詞，說明句中描述的對象。",
+          null,
+          {
+            "zh": "許多旅客"
+          }
+        ],
+        [
+          "M",
+          "now",
+          "修飾語，補充程度、時間或方式等。",
+          null,
+          {
+            "zh": "如今",
+            "modifies": [
+              "care",
+              "want"
+            ]
+          }
+        ],
+        [
+          "V",
+          "care",
+          "動詞，表示動作或狀態。",
+          null,
+          {
+            "zh": "關心"
+          }
+        ],
+        [
+          "M",
+          "deeply",
+          "修飾語，補充程度、時間或方式等。",
+          null,
+          {
+            "zh": "十分",
+            "modifies": [
+              "care"
+            ]
+          }
+        ],
+        [
+          "PP",
+          "about climate change",
+          "介系詞片語，補充地點、時間或對象。",
+          null,
+          {
+            "zh": "氣候變遷",
+            "modifies": [
+              "care"
+            ]
+          }
+        ],
+        [
+          "Conj",
+          "and",
+          "連接詞，連接地位相同的成分或引導子句。",
+          null,
+          {
+            "zh": "並"
+          }
+        ],
+        [
+          "V",
+          "want",
+          "動詞，表示動作或狀態。",
+          null,
+          {
+            "zh": "希望"
+          }
+        ],
+        [
+          "Inf",
+          "to cut down on carbon emissions",
+          "不定詞片語，表示目的或補充動作。",
+          [
+            [
+              "V",
+              "to cut down on",
+              "動詞，表示動作或狀態。",
+              null,
+              {
+                "zh": "減少"
+              }
+            ],
+            [
+              "O",
+              "carbon emissions",
+              "受詞，承接動詞或介系詞。",
+              null,
+              {
+                "zh": "碳排放",
+                "objectOf": [
+                  "to cut down on"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "減少碳排放",
+            "modifies": [
+              "want"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.4": [
+    [
+      "Because electric trains generally produce lower carbon emissions per passenger than airplanes, eco-friendly passengers are choosing the rails again.",
+      "Because + S + M + V + O + Compare, S + V + O + M",
+      "because 引導原因；lower ... than 比較每人碳排放量。",
+      [
+        [
+          "AdvCl",
+          "Because electric trains generally produce lower carbon emissions per passenger than airplanes",
+          "副詞子句，表示原因、時間或條件。",
+          [
+            [
+              "Conj",
+              "Because",
+              "連接詞，連接地位相同的成分或引導子句。",
+              null,
+              {
+                "zh": "因為"
+              }
+            ],
+            [
+              "S",
+              "electric trains",
+              "主詞，說明句中描述的對象。",
+              null,
+              {
+                "zh": "電動列車"
+              }
+            ],
+            [
+              "M",
+              "generally",
+              "修飾語，補充程度、時間或方式等。",
+              null,
+              {
+                "zh": "通常",
+                "modifies": [
+                  "produce"
+                ]
+              }
+            ],
+            [
+              "V",
+              "produce",
+              "動詞，表示動作或狀態。",
+              null,
+              {
+                "zh": "產生"
+              }
+            ],
+            [
+              "O",
+              "lower carbon emissions per passenger",
+              "受詞，承接動詞或介系詞。",
+              null,
+              {
+                "zh": "每位乘客較低的碳排放量",
+                "objectOf": [
+                  "produce"
+                ]
+              }
+            ],
+            [
+              "Compare",
+              "than airplanes",
+              "比較結構，指出比較的對象。",
+              null,
+              {
+                "zh": "比飛機",
+                "modifies": [
+                  "lower carbon emissions per passenger"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "因為電動列車每位乘客產生的碳排放量通常比飛機低",
+            "modifies": [
+              "are choosing"
+            ]
+          }
+        ],
+        [
+          "S",
+          "eco-friendly passengers",
+          "主詞，說明句中描述的對象。",
+          null,
+          {
+            "zh": "重視環保的乘客"
+          }
+        ],
+        [
+          "V",
+          "are choosing",
+          "動詞，表示動作或狀態。",
+          null,
+          {
+            "zh": "選擇"
+          }
+        ],
+        [
+          "O",
+          "the rails",
+          "受詞，承接動詞或介系詞。",
+          null,
+          {
+            "zh": "鐵路",
+            "objectOf": [
+              "are choosing"
+            ]
+          }
+        ],
+        [
+          "M",
+          "again",
+          "修飾語，補充程度、時間或方式等。",
+          null,
+          {
+            "zh": "再次",
+            "modifies": [
+              "are choosing"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.5": [
+    [
+      "Modern night trains are also much more comfortable than old ones.",
+      "S + be + M + C + Compare",
+      "much 修飾比較級 more comfortable，than 引入比較對象，ones 代替 trains。",
+      [
+        [
+          "S",
+          "Modern night trains",
+          "主詞，說明句中描述的對象。",
+          null,
+          {
+            "zh": "現代夜間列車"
+          }
+        ],
+        [
+          "V",
+          "are",
+          "動詞，表示動作或狀態。",
+          null,
+          {
+            "zh": "是"
+          }
+        ],
+        [
+          "M",
+          "also",
+          "修飾語，補充程度、時間或方式等。",
+          null,
+          {
+            "zh": "也",
+            "modifies": [
+              "much more comfortable"
+            ]
+          }
+        ],
+        [
+          "C",
+          "much more comfortable",
+          "主詞補語，補充說明主詞。",
+          null,
+          {
+            "zh": "舒適得多"
+          }
+        ],
+        [
+          "Compare",
+          "than old ones",
+          "比較結構，指出比較的對象。",
+          null,
+          {
+            "zh": "比舊式列車",
+            "modifies": [
+              "much more comfortable"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.6": [
+    [
+      "Families can book private sleeping cabins with cozy beds, reading lights, and small sinks.",
+      "S + modal V + O + PP",
+      "can 後接原形動詞 book；with 片語修飾 cabins，列舉設備。",
+      [
+        [
+          "S",
+          "Families",
+          "主詞，說明句中描述的對象。",
+          null,
+          {
+            "zh": "家庭"
+          }
+        ],
+        [
+          "V",
+          "can book",
+          "動詞，表示動作或狀態。",
+          null,
+          {
+            "zh": "可以預訂"
+          }
+        ],
+        [
+          "O",
+          "private sleeping cabins",
+          "受詞，承接動詞或介系詞。",
+          null,
+          {
+            "zh": "私人臥鋪包廂",
+            "objectOf": [
+              "can book"
+            ]
+          }
+        ],
+        [
+          "PP",
+          "with cozy beds, reading lights, and small sinks",
+          "介系詞片語，補充地點、時間或對象。",
+          null,
+          {
+            "zh": "配有舒適床鋪、閱讀燈和小型洗手台",
+            "modifies": [
+              "private sleeping cabins"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.7": [
+    [
+      "You simply board the train in Paris or Vienna after dinner, fall asleep to the gentle rhythm of the tracks, and wake up refreshed right in the center of another major city—saving both daytime travel hours and the cost of a hotel night.",
+      "S + M + V + O + PP + PP, V + PP, and V + C + PP + Part",
+      "三個動作 board、fall asleep、wake up 共用主詞；句末分詞片語補充這一連串動作帶來的結果。",
+      [
+        [
+          "S",
+          "You",
+          "主詞，說明句中描述的對象。",
+          null,
+          {
+            "zh": "你"
+          }
+        ],
+        [
+          "M",
+          "simply",
+          "修飾語，補充程度、時間或方式等。",
+          null,
+          {
+            "zh": "只要",
+            "modifies": [
+              "board",
+              "fall asleep",
+              "wake up"
+            ]
+          }
+        ],
+        [
+          "V",
+          "board",
+          "動詞，表示動作或狀態。",
+          null,
+          {
+            "zh": "搭上"
+          }
+        ],
+        [
+          "O",
+          "the train",
+          "受詞，承接動詞或介系詞。",
+          null,
+          {
+            "zh": "列車",
+            "objectOf": [
+              "board"
+            ]
+          }
+        ],
+        [
+          "PP",
+          "in Paris or Vienna",
+          "介系詞片語，補充地點、時間或對象。",
+          null,
+          {
+            "zh": "於巴黎或維也納",
+            "modifies": [
+              "board"
+            ]
+          }
+        ],
+        [
+          "PP",
+          "after dinner",
+          "介系詞片語，補充地點、時間或對象。",
+          null,
+          {
+            "zh": "在晚餐後",
+            "modifies": [
+              "board"
+            ]
+          }
+        ],
+        [
+          "V",
+          "fall asleep",
+          "動詞，表示動作或狀態。",
+          null,
+          {
+            "zh": "入睡"
+          }
+        ],
+        [
+          "PP",
+          "to the gentle rhythm of the tracks",
+          "介系詞片語，補充地點、時間或對象。",
+          null,
+          {
+            "zh": "伴著鐵軌的輕柔節奏",
+            "modifies": [
+              "fall asleep"
+            ]
+          }
+        ],
+        [
+          "Conj",
+          "and",
+          "連接詞，連接地位相同的成分或引導子句。",
+          null,
+          {
+            "zh": "並且"
+          }
+        ],
+        [
+          "V",
+          "wake up",
+          "動詞，表示動作或狀態。",
+          null,
+          {
+            "zh": "醒來"
+          }
+        ],
+        [
+          "C",
+          "refreshed",
+          "主詞補語，補充說明主詞。",
+          null,
+          {
+            "zh": "神清氣爽"
+          }
+        ],
+        [
+          "PP",
+          "right in the center of another major city",
+          "介系詞片語，補充地點、時間或對象。",
+          null,
+          {
+            "zh": "正好位於另一座大城市的中心",
+            "modifies": [
+              "wake up"
+            ]
+          }
+        ],
+        [
+          "Part",
+          "saving both daytime travel hours and the cost of a hotel night",
+          "分詞片語，修飾名詞或補充主要動作。",
+          [
+            [
+              "V",
+              "saving",
+              "動詞，表示動作或狀態。",
+              null,
+              {
+                "zh": "節省"
+              }
+            ],
+            [
+              "O",
+              "both daytime travel hours and the cost of a hotel night",
+              "受詞，承接動詞或介系詞。",
+              null,
+              {
+                "zh": "白天的旅行時間與一晚住宿費",
+                "objectOf": [
+                  "saving"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "既節省白天的旅行時間，又省下一晚的住宿費",
+            "modifies": [
+              "board",
+              "fall asleep",
+              "wake up"
+            ]
+          }
+        ]
+      ]
+    ]
+  ]
+}

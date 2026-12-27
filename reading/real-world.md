@@ -173,3 +173,9 @@ flowchart TD
 - [知識 002：將海洋垃圾變成藝術：台灣的海廢藝術家](knowledge002.md)（[圖像提示詞](assets/real-world/knowledge002/prompts.md)）
 - [知識 003：鶯歌陶瓷博物館課程時間表與規則（練習用）](knowledge003.md)（[圖像提示詞](assets/real-world/knowledge003/prompts.md)）
 - [知識 004：摩天大樓農場：在高樓內種植食物](knowledge004.md)（[圖像提示詞](assets/real-world/knowledge004/prompts.md)）
+- [知識 005：用紙打造堅固的庇護所](knowledge005.md)（[圖像提示詞](assets/real-world/knowledge005/prompts.md)）
+- [知識 006：將臺灣的城市變成巨型海綿](knowledge006.md)（[圖像提示詞](assets/real-world/knowledge006/prompts.md)）
+- [知識 007：臺北天文館：週末導覽與購票指南](knowledge007.md)（[圖像提示詞](assets/real-world/knowledge007/prompts.md)）
+- [知識 008：在鐵軌上入睡：歐洲夜間列車的復興](knowledge008.md)（[圖像提示詞](assets/real-world/knowledge008/prompts.md)）
+- [知識 009：解決「最後一哩路」：臺北 YouBike 前 30 分鐘免費政策](knowledge009.md)（[圖像提示詞](assets/real-world/knowledge009/prompts.md)）
+- [知識 010：北歐夜間快車：時刻表與票價範例（練習用）](knowledge010.md)（[圖像提示詞](assets/real-world/knowledge010/prompts.md)）

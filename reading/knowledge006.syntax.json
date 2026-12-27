@@ -1,0 +1,762 @@
+{
+  "S1.1": [
+    [
+      "In Taiwan, heavy afternoon thunderstorms and typhoons often bring huge amounts of rain in a short time.",
+      "PP, S + M + V + O + PP",
+      "時間及地點介系詞片語補充動作發生的背景。",
+      [
+        [
+          "PP",
+          "In Taiwan",
+          "介系詞片語，補充時間、地點、對象或方式。",
+          null,
+          {
+            "zh": "在臺灣",
+            "modifies": [
+              "bring"
+            ]
+          }
+        ],
+        [
+          "S",
+          "heavy afternoon thunderstorms and typhoons",
+          "主詞，指出句中描述的對象。",
+          null,
+          {
+            "zh": "午後強烈雷雨和颱風"
+          }
+        ],
+        [
+          "M",
+          "often",
+          "修飾語，補充時間、程度或方式等資訊。",
+          null,
+          {
+            "zh": "經常",
+            "modifies": [
+              "bring"
+            ]
+          }
+        ],
+        [
+          "V",
+          "bring",
+          "主要動詞結構，表示動作或狀態。",
+          null,
+          {
+            "zh": "帶來"
+          }
+        ],
+        [
+          "O",
+          "huge amounts of rain",
+          "受詞，承接動詞或介系詞。",
+          null,
+          {
+            "zh": "大量雨水",
+            "objectOf": [
+              "bring"
+            ]
+          }
+        ],
+        [
+          "PP",
+          "in a short time",
+          "介系詞片語，補充時間、地點、對象或方式。",
+          null,
+          {
+            "zh": "在短時間內",
+            "modifies": [
+              "bring"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.2": [
+    [
+      "In big cities like Taipei and New Taipei City, most roads and sidewalks are covered with hard concrete.",
+      "PP, S + V (passive) + PP",
+      "be covered with 表示被某物覆蓋的狀態。",
+      [
+        [
+          "PP",
+          "In big cities like Taipei and New Taipei City",
+          "介系詞片語，補充時間、地點、對象或方式。",
+          [
+            [
+              "M",
+              "like Taipei and New Taipei City",
+              "修飾語，補充時間、程度或方式等資訊。",
+              null,
+              {
+                "zh": "例如臺北和新北市",
+                "modifies": [
+                  "big cities"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "在臺北和新北市這樣的大城市",
+            "modifies": [
+              "are covered"
+            ]
+          }
+        ],
+        [
+          "S",
+          "most roads and sidewalks",
+          "主詞，指出句中描述的對象。",
+          null,
+          {
+            "zh": "大多數道路和人行道"
+          }
+        ],
+        [
+          "V",
+          "are covered",
+          "主要動詞結構，表示動作或狀態。",
+          null,
+          {
+            "zh": "覆蓋著"
+          }
+        ],
+        [
+          "PP",
+          "with hard concrete",
+          "介系詞片語，補充時間、地點、對象或方式。",
+          null,
+          {
+            "zh": "堅硬的混凝土",
+            "modifies": [
+              "are covered"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.3": [
+    [
+      "Because rainwater cannot pass through hard concrete, water quickly builds up on the streets and causes floods.",
+      "Because + S + V + PP, S + M + V + PP + Conj + V + O",
+      "because 表原因；兩個動詞 builds up 和 causes 共用主詞 water。",
+      [
+        [
+          "AdvCl",
+          "Because rainwater cannot pass through hard concrete",
+          "副詞子句，描述主要子句的背景或條件。",
+          [
+            [
+              "Conj",
+              "Because",
+              "連接詞，連接字詞、片語或子句。",
+              null,
+              {
+                "zh": "因為"
+              }
+            ],
+            [
+              "S",
+              "rainwater",
+              "主詞，指出句中描述的對象。",
+              null,
+              {
+                "zh": "雨水"
+              }
+            ],
+            [
+              "V",
+              "cannot pass",
+              "主要動詞結構，表示動作或狀態。",
+              null,
+              {
+                "zh": "無法穿過"
+              }
+            ],
+            [
+              "PP",
+              "through hard concrete",
+              "介系詞片語，補充時間、地點、對象或方式。",
+              null,
+              {
+                "zh": "穿過堅硬的混凝土",
+                "modifies": [
+                  "cannot pass"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "因為雨水無法穿過堅硬的混凝土",
+            "modifies": [
+              "builds up",
+              "causes"
+            ]
+          }
+        ],
+        [
+          "S",
+          "water",
+          "主詞，指出句中描述的對象。",
+          null,
+          {
+            "zh": "水"
+          }
+        ],
+        [
+          "M",
+          "quickly",
+          "修飾語，補充時間、程度或方式等資訊。",
+          null,
+          {
+            "zh": "很快",
+            "modifies": [
+              "builds up"
+            ]
+          }
+        ],
+        [
+          "V",
+          "builds up",
+          "主要動詞結構，表示動作或狀態。",
+          null,
+          {
+            "zh": "積聚"
+          }
+        ],
+        [
+          "PP",
+          "on the streets",
+          "介系詞片語，補充時間、地點、對象或方式。",
+          null,
+          {
+            "zh": "在街道上",
+            "modifies": [
+              "builds up"
+            ]
+          }
+        ],
+        [
+          "Conj",
+          "and",
+          "連接詞，連接字詞、片語或子句。",
+          null,
+          {
+            "zh": "並"
+          }
+        ],
+        [
+          "V",
+          "causes",
+          "主要動詞結構，表示動作或狀態。",
+          null,
+          {
+            "zh": "造成"
+          }
+        ],
+        [
+          "O",
+          "floods",
+          "受詞，承接動詞或介系詞。",
+          null,
+          {
+            "zh": "淹水",
+            "objectOf": [
+              "causes"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.4": [
+    [
+      "To solve this problem, city planners in Taiwan are building \"sponge cities.\"",
+      "Inf, S + V + O",
+      "句首不定詞表示目的，are building 是現在進行式。",
+      [
+        [
+          "Inf",
+          "To solve this problem",
+          "不定詞片語，表達目的或補充意義。",
+          [
+            [
+              "V",
+              "To solve",
+              "主要動詞結構，表示動作或狀態。",
+              null,
+              {
+                "zh": "為了解決"
+              }
+            ],
+            [
+              "O",
+              "this problem",
+              "受詞，承接動詞或介系詞。",
+              null,
+              {
+                "zh": "這個問題",
+                "objectOf": [
+                  "To solve"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "為了解決這個問題",
+            "modifies": [
+              "are building"
+            ]
+          }
+        ],
+        [
+          "S",
+          "city planners in Taiwan",
+          "主詞，指出句中描述的對象。",
+          null,
+          {
+            "zh": "臺灣的城市規劃者"
+          }
+        ],
+        [
+          "V",
+          "are building",
+          "主要動詞結構，表示動作或狀態。",
+          null,
+          {
+            "zh": "正在建設"
+          }
+        ],
+        [
+          "O",
+          "\"sponge cities.\"",
+          "受詞，承接動詞或介系詞。",
+          null,
+          {
+            "zh": "「海綿城市」",
+            "objectOf": [
+              "are building"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.5": [
+    [
+      "Instead of blocking rainwater, a sponge city uses permeable pavements—special sidewalks and bike lanes with tiny holes that let water soak straight into the soil underneath.",
+      "PP, S + V + O + App",
+      "instead of 後接動名詞；破折號後補充解釋透水鋪面，that 引導關係子句。",
+      [
+        [
+          "PP",
+          "Instead of blocking rainwater",
+          "介系詞片語，補充時間、地點、對象或方式。",
+          [
+            [
+              "M",
+              "Instead of",
+              "修飾語，補充時間、程度或方式等資訊。",
+              null,
+              {
+                "zh": "而非",
+                "modifies": [
+                  "blocking"
+                ]
+              }
+            ],
+            [
+              "Ger",
+              "blocking rainwater",
+              "動名詞片語，表示一項活動。",
+              null,
+              {
+                "zh": "阻擋雨水"
+              }
+            ]
+          ],
+          {
+            "zh": "不阻擋雨水",
+            "modifies": [
+              "uses"
+            ]
+          }
+        ],
+        [
+          "S",
+          "a sponge city",
+          "主詞，指出句中描述的對象。",
+          null,
+          {
+            "zh": "海綿城市"
+          }
+        ],
+        [
+          "V",
+          "uses",
+          "主要動詞結構，表示動作或狀態。",
+          null,
+          {
+            "zh": "使用"
+          }
+        ],
+        [
+          "O",
+          "permeable pavements",
+          "受詞，承接動詞或介系詞。",
+          null,
+          {
+            "zh": "透水鋪面",
+            "objectOf": [
+              "uses"
+            ]
+          }
+        ],
+        [
+          "App",
+          "special sidewalks and bike lanes with tiny holes that let water soak straight into the soil underneath",
+          "同位或列舉成分，補充前方資訊。",
+          [
+            [
+              "M",
+              "special sidewalks and bike lanes",
+              "修飾語，補充時間、程度或方式等資訊。",
+              null,
+              {
+                "zh": "特殊人行道和自行車道"
+              }
+            ],
+            [
+              "PP",
+              "with tiny holes",
+              "介系詞片語，補充時間、地點、對象或方式。",
+              null,
+              {
+                "zh": "帶有小孔",
+                "modifies": [
+                  "special sidewalks and bike lanes"
+                ]
+              }
+            ],
+            [
+              "RelCl",
+              "that let water soak straight into the soil underneath",
+              "關係子句，補充說明先行詞。",
+              [
+                [
+                  "S",
+                  "that",
+                  "主詞，指出句中描述的對象。",
+                  null,
+                  {
+                    "zh": "小孔"
+                  }
+                ],
+                [
+                  "V",
+                  "let",
+                  "主要動詞結構，表示動作或狀態。",
+                  null,
+                  {
+                    "zh": "讓"
+                  }
+                ],
+                [
+                  "O",
+                  "water",
+                  "受詞，承接動詞或介系詞。",
+                  null,
+                  {
+                    "zh": "水",
+                    "objectOf": [
+                      "let"
+                    ]
+                  }
+                ],
+                [
+                  "OC",
+                  "soak straight into the soil underneath",
+                  "受詞補語，補充受詞的動作或狀態。",
+                  [
+                    [
+                      "V",
+                      "soak",
+                      "主要動詞結構，表示動作或狀態。",
+                      null,
+                      {
+                        "zh": "滲入"
+                      }
+                    ],
+                    [
+                      "M",
+                      "straight",
+                      "修飾語，補充時間、程度或方式等資訊。",
+                      null,
+                      {
+                        "zh": "直接",
+                        "modifies": [
+                          "soak"
+                        ]
+                      }
+                    ],
+                    [
+                      "PP",
+                      "into the soil underneath",
+                      "介系詞片語，補充時間、地點、對象或方式。",
+                      null,
+                      {
+                        "zh": "下方的土壤",
+                        "modifies": [
+                          "soak"
+                        ]
+                      }
+                    ]
+                  ],
+                  {
+                    "zh": "直接滲入下方的土壤",
+                    "modifies": [
+                      "water"
+                    ]
+                  }
+                ]
+              ],
+              {
+                "zh": "讓水直接滲入下方的土壤",
+                "modifies": [
+                  "tiny holes"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "帶有小孔的特殊人行道和自行車道，讓水直接滲入下方的土壤",
+            "modifies": [
+              "permeable pavements"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.6": [
+    [
+      "Planners also add more green parks, rooftop gardens, and underground water tanks.",
+      "S + M + V + O",
+      "more 修飾複數名詞，and 連接並列的設施。",
+      [
+        [
+          "S",
+          "Planners",
+          "主詞，指出句中描述的對象。",
+          null,
+          {
+            "zh": "規劃者"
+          }
+        ],
+        [
+          "M",
+          "also",
+          "修飾語，補充時間、程度或方式等資訊。",
+          null,
+          {
+            "zh": "也",
+            "modifies": [
+              "add"
+            ]
+          }
+        ],
+        [
+          "V",
+          "add",
+          "主要動詞結構，表示動作或狀態。",
+          null,
+          {
+            "zh": "增設"
+          }
+        ],
+        [
+          "O",
+          "more green parks, rooftop gardens, and underground water tanks",
+          "受詞，承接動詞或介系詞。",
+          null,
+          {
+            "zh": "更多綠地公園、屋頂花園和地下儲水槽",
+            "objectOf": [
+              "add"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.7": [
+    [
+      "During heavy rain, these spaces act like a giant sponge to hold extra water.",
+      "PP, S + V + PP + Inf",
+      "介系詞片語表示時間，句尾不定詞說明功能。",
+      [
+        [
+          "PP",
+          "During heavy rain",
+          "介系詞片語，補充時間、地點、對象或方式。",
+          null,
+          {
+            "zh": "下大雨時",
+            "modifies": [
+              "act"
+            ]
+          }
+        ],
+        [
+          "S",
+          "these spaces",
+          "主詞，指出句中描述的對象。",
+          null,
+          {
+            "zh": "這些空間"
+          }
+        ],
+        [
+          "V",
+          "act",
+          "主要動詞結構，表示動作或狀態。",
+          null,
+          {
+            "zh": "發揮作用"
+          }
+        ],
+        [
+          "PP",
+          "like a giant sponge",
+          "介系詞片語，補充時間、地點、對象或方式。",
+          null,
+          {
+            "zh": "像巨型海綿一樣",
+            "modifies": [
+              "act"
+            ]
+          }
+        ],
+        [
+          "Inf",
+          "to hold extra water",
+          "不定詞片語，表達目的或補充意義。",
+          [
+            [
+              "V",
+              "to hold",
+              "主要動詞結構，表示動作或狀態。",
+              null,
+              {
+                "zh": "用來儲存"
+              }
+            ],
+            [
+              "O",
+              "extra water",
+              "受詞，承接動詞或介系詞。",
+              null,
+              {
+                "zh": "多餘的雨水",
+                "objectOf": [
+                  "to hold"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "用來儲存多餘的雨水",
+            "modifies": [
+              "act"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.8": [
+    [
+      "On hot summer days, the stored water helps cool down the city air and waters street trees.",
+      "PP, S + V + O + Conj + V + O",
+      "stored 是過去分詞修飾 water；helps 和 waters 共用主詞 the stored water。",
+      [
+        [
+          "PP",
+          "On hot summer days",
+          "介系詞片語，補充時間、地點、對象或方式。",
+          null,
+          {
+            "zh": "在炎熱的夏日",
+            "modifies": [
+              "helps",
+              "waters"
+            ]
+          }
+        ],
+        [
+          "S",
+          "the stored water",
+          "主詞，指出句中描述的對象。",
+          null,
+          {
+            "zh": "儲存的水"
+          }
+        ],
+        [
+          "V",
+          "helps cool down",
+          "主要動詞結構，表示動作或狀態。",
+          null,
+          {
+            "zh": "能幫助降低"
+          }
+        ],
+        [
+          "O",
+          "the city air",
+          "受詞，承接動詞或介系詞。",
+          null,
+          {
+            "zh": "都市氣溫",
+            "objectOf": [
+              "cool down"
+            ]
+          }
+        ],
+        [
+          "Conj",
+          "and",
+          "連接詞，連接字詞、片語或子句。",
+          null,
+          {
+            "zh": "並"
+          }
+        ],
+        [
+          "V",
+          "waters",
+          "主要動詞結構，表示動作或狀態。",
+          null,
+          {
+            "zh": "灌溉"
+          }
+        ],
+        [
+          "O",
+          "street trees",
+          "受詞，承接動詞或介系詞。",
+          null,
+          {
+            "zh": "街道樹木",
+            "objectOf": [
+              "waters"
+            ]
+          }
+        ]
+      ]
+    ]
+  ]
+}

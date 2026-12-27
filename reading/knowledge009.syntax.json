@@ -1,0 +1,636 @@
+{
+  "S1.1": [
+    [
+      "In big cities like Taipei, many commuters take the MRT or bus to get around, yet walking from the station to their home or school—often called the \"last mile\"—can still take 15 to 20 minutes.",
+      "PP, S + V + O + Inf, yet + Ger (S) + Part + modal V + O",
+      "yet 表轉折；walking ... 是第二個子句的動名詞主詞，破折號間的過去分詞片語補充說明這段路。",
+      [
+        [
+          "PP",
+          "In big cities like Taipei",
+          "介系詞片語，補充地點、時間或對象。",
+          null,
+          {
+            "zh": "在臺北這樣的大城市",
+            "modifies": [
+              [
+                "take",
+                1
+              ]
+            ]
+          }
+        ],
+        [
+          "S",
+          "many commuters",
+          "主詞，說明句中描述的對象。",
+          null,
+          {
+            "zh": "許多通勤者"
+          }
+        ],
+        [
+          "V",
+          "take",
+          "動詞，表示動作或狀態。",
+          null,
+          {
+            "zh": "搭乘"
+          }
+        ],
+        [
+          "O",
+          "the MRT or bus",
+          "受詞，承接動詞或介系詞。",
+          null,
+          {
+            "zh": "捷運或公車",
+            "objectOf": [
+              [
+                "take",
+                1
+              ]
+            ]
+          }
+        ],
+        [
+          "Inf",
+          "to get around",
+          "不定詞片語，表示目的或補充動作。",
+          null,
+          {
+            "zh": "四處移動",
+            "modifies": [
+              [
+                "take",
+                1
+              ]
+            ]
+          }
+        ],
+        [
+          "Conj",
+          "yet",
+          "連接詞，連接地位相同的成分或引導子句。",
+          null,
+          {
+            "zh": "但"
+          }
+        ],
+        [
+          "Ger",
+          "walking from the station to their home or school",
+          "動名詞片語，將動作當作名詞。",
+          [
+            [
+              "V",
+              "walking",
+              "動詞，表示動作或狀態。",
+              null,
+              {
+                "zh": "走路"
+              }
+            ],
+            [
+              "PP",
+              "from the station",
+              "介系詞片語，補充地點、時間或對象。",
+              null,
+              {
+                "zh": "從車站",
+                "modifies": [
+                  "walking"
+                ]
+              }
+            ],
+            [
+              "PP",
+              "to their home or school",
+              "介系詞片語，補充地點、時間或對象。",
+              null,
+              {
+                "zh": "到家裡或學校",
+                "modifies": [
+                  "walking"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "從車站走到家裡或學校"
+          }
+        ],
+        [
+          "Part",
+          "often called the \"last mile\"",
+          "分詞片語，修飾名詞或補充主要動作。",
+          null,
+          {
+            "zh": "通常稱為「最後一哩路」",
+            "modifies": [
+              "walking from the station to their home or school"
+            ]
+          }
+        ],
+        [
+          "V",
+          "can still take",
+          "動詞，表示動作或狀態。",
+          null,
+          {
+            "zh": "仍可能需要"
+          }
+        ],
+        [
+          "O",
+          "15 to 20 minutes",
+          "受詞，承接動詞或介系詞。",
+          null,
+          {
+            "zh": "15 到 20 分鐘",
+            "objectOf": [
+              "can still take"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.2": [
+    [
+      "To encourage more citizens to leave their cars and scooters at home, Taipei City brought back its YouBike First 30 Minutes Free Policy in early 2024.",
+      "Inf, S + V + O + PP",
+      "句首不定詞表示目的；encourage + 人 + to V 表示鼓勵某人做某事。",
+      [
+        [
+          "Inf",
+          "To encourage more citizens to leave their cars and scooters at home",
+          "不定詞片語，表示目的或補充動作。",
+          [
+            [
+              "V",
+              "To encourage",
+              "動詞，表示動作或狀態。",
+              null,
+              {
+                "zh": "為了鼓勵"
+              }
+            ],
+            [
+              "O",
+              "more citizens",
+              "受詞，承接動詞或介系詞。",
+              null,
+              {
+                "zh": "更多市民",
+                "objectOf": [
+                  "To encourage"
+                ]
+              }
+            ],
+            [
+              "OC",
+              "to leave their cars and scooters at home",
+              "受詞補語，說明受詞的動作或狀態。",
+              [
+                [
+                  "V",
+                  "to leave",
+                  "動詞，表示動作或狀態。",
+                  null,
+                  {
+                    "zh": "留下"
+                  }
+                ],
+                [
+                  "O",
+                  "their cars and scooters",
+                  "受詞，承接動詞或介系詞。",
+                  null,
+                  {
+                    "zh": "汽車和機車",
+                    "objectOf": [
+                      "to leave"
+                    ]
+                  }
+                ],
+                [
+                  "PP",
+                  "at home",
+                  "介系詞片語，補充地點、時間或對象。",
+                  null,
+                  {
+                    "zh": "家裡",
+                    "modifies": [
+                      "to leave"
+                    ]
+                  }
+                ]
+              ],
+              {
+                "zh": "把汽車和機車留在家裡",
+                "modifies": [
+                  "more citizens"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "為了鼓勵更多市民把汽車和機車留在家裡",
+            "modifies": [
+              "brought back"
+            ]
+          }
+        ],
+        [
+          "S",
+          "Taipei City",
+          "主詞，說明句中描述的對象。",
+          null,
+          {
+            "zh": "臺北市"
+          }
+        ],
+        [
+          "V",
+          "brought back",
+          "動詞，表示動作或狀態。",
+          null,
+          {
+            "zh": "恢復了"
+          }
+        ],
+        [
+          "O",
+          "its YouBike First 30 Minutes Free Policy",
+          "受詞，承接動詞或介系詞。",
+          null,
+          {
+            "zh": "YouBike 前 30 分鐘免費政策",
+            "objectOf": [
+              "brought back"
+            ]
+          }
+        ],
+        [
+          "PP",
+          "in early 2024",
+          "介系詞片語，補充地點、時間或對象。",
+          null,
+          {
+            "zh": "於 2024 年初",
+            "modifies": [
+              "brought back"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.3": [
+    [
+      "Registered YouBike members can use an EasyCard to rent a yellow-and-white YouBike 2.0 at more than 1,300 stations across the city and ride for free for up to half an hour.",
+      "S + modal V + O + Inf + Conj + V + PP + PP",
+      "Registered 是過去分詞修飾 members；can 支配 use 和 ride；不定詞說明用悠遊卡的目的。",
+      [
+        [
+          "S",
+          "Registered YouBike members",
+          "主詞，說明句中描述的對象。",
+          null,
+          {
+            "zh": "已註冊的 YouBike 會員"
+          }
+        ],
+        [
+          "V",
+          "can use",
+          "動詞，表示動作或狀態。",
+          null,
+          {
+            "zh": "可以使用"
+          }
+        ],
+        [
+          "O",
+          "an EasyCard",
+          "受詞，承接動詞或介系詞。",
+          null,
+          {
+            "zh": "悠遊卡",
+            "objectOf": [
+              "can use"
+            ]
+          }
+        ],
+        [
+          "Inf",
+          "to rent a yellow-and-white YouBike 2.0 at more than 1,300 stations across the city",
+          "不定詞片語，表示目的或補充動作。",
+          [
+            [
+              "V",
+              "to rent",
+              "動詞，表示動作或狀態。",
+              null,
+              {
+                "zh": "租用"
+              }
+            ],
+            [
+              "O",
+              "a yellow-and-white YouBike 2.0",
+              "受詞，承接動詞或介系詞。",
+              null,
+              {
+                "zh": "黃白相間的 YouBike 2.0",
+                "objectOf": [
+                  "to rent"
+                ]
+              }
+            ],
+            [
+              "PP",
+              "at more than 1,300 stations across the city",
+              "介系詞片語，補充地點、時間或對象。",
+              null,
+              {
+                "zh": "在全市超過 1,300 個站點",
+                "modifies": [
+                  "to rent"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "在全市超過 1,300 個站點租用黃白相間的 YouBike 2.0",
+            "modifies": [
+              "can use"
+            ]
+          }
+        ],
+        [
+          "Conj",
+          "and",
+          "連接詞，連接地位相同的成分或引導子句。",
+          null,
+          {
+            "zh": "並"
+          }
+        ],
+        [
+          "V",
+          "ride",
+          "動詞，表示動作或狀態。",
+          null,
+          {
+            "zh": "騎乘"
+          }
+        ],
+        [
+          "PP",
+          "for free",
+          "介系詞片語，補充地點、時間或對象。",
+          null,
+          {
+            "zh": "免費",
+            "modifies": [
+              "ride"
+            ]
+          }
+        ],
+        [
+          "PP",
+          "for up to half an hour",
+          "介系詞片語，補充地點、時間或對象。",
+          null,
+          {
+            "zh": "最多半小時",
+            "modifies": [
+              "ride"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.4": [
+    [
+      "The city expected daily YouBike rides to increase because short trips would become more affordable and convenient.",
+      "S + V + O + OC + because + S + V + C",
+      "expect + 受詞 + to V 預期某事發生；because 引出理由；would become 為從過去時間觀點表達未來。",
+      [
+        [
+          "S",
+          "The city",
+          "主詞，說明句中描述的對象。",
+          null,
+          {
+            "zh": "市政府"
+          }
+        ],
+        [
+          "V",
+          "expected",
+          "動詞，表示動作或狀態。",
+          null,
+          {
+            "zh": "預期"
+          }
+        ],
+        [
+          "O",
+          "daily YouBike rides",
+          "受詞，承接動詞或介系詞。",
+          null,
+          {
+            "zh": "YouBike 的每日騎乘次數",
+            "objectOf": [
+              "expected"
+            ]
+          }
+        ],
+        [
+          "OC",
+          "to increase",
+          "受詞補語，說明受詞的動作或狀態。",
+          null,
+          {
+            "zh": "會增加",
+            "modifies": [
+              "daily YouBike rides"
+            ]
+          }
+        ],
+        [
+          "AdvCl",
+          "because short trips would become more affordable and convenient",
+          "副詞子句，表示原因、時間或條件。",
+          [
+            [
+              "Conj",
+              "because",
+              "連接詞，連接地位相同的成分或引導子句。",
+              null,
+              {
+                "zh": "因為"
+              }
+            ],
+            [
+              "S",
+              "short trips",
+              "主詞，說明句中描述的對象。",
+              null,
+              {
+                "zh": "短程旅途"
+              }
+            ],
+            [
+              "V",
+              "would become",
+              "動詞，表示動作或狀態。",
+              null,
+              {
+                "zh": "將變得"
+              }
+            ],
+            [
+              "C",
+              "more affordable and convenient",
+              "主詞補語，補充說明主詞。",
+              null,
+              {
+                "zh": "更實惠且方便"
+              }
+            ]
+          ],
+          {
+            "zh": "因為短程旅途將變得更實惠且方便",
+            "modifies": [
+              "expected"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.5": [
+    [
+      "By connecting public bicycles with subways and buses, Taipei is making green transportation an easy daily habit.",
+      "PP (By + V-ing), S + V + O + OC",
+      "by 加動名詞表示方式；making 接受詞 green transportation 及名詞片語受詞補語。",
+      [
+        [
+          "PP",
+          "By connecting public bicycles with subways and buses",
+          "介系詞片語，補充地點、時間或對象。",
+          [
+            [
+              "M",
+              "By",
+              "修飾語，補充程度、時間或方式等。",
+              null,
+              {
+                "zh": "透過",
+                "modifies": [
+                  "connecting"
+                ]
+              }
+            ],
+            [
+              "Ger",
+              "connecting public bicycles with subways and buses",
+              "動名詞片語，將動作當作名詞。",
+              [
+                [
+                  "V",
+                  "connecting",
+                  "動詞，表示動作或狀態。",
+                  null,
+                  {
+                    "zh": "連結"
+                  }
+                ],
+                [
+                  "O",
+                  "public bicycles",
+                  "受詞，承接動詞或介系詞。",
+                  null,
+                  {
+                    "zh": "公共自行車",
+                    "objectOf": [
+                      "connecting"
+                    ]
+                  }
+                ],
+                [
+                  "PP",
+                  "with subways and buses",
+                  "介系詞片語，補充地點、時間或對象。",
+                  null,
+                  {
+                    "zh": "與捷運和公車",
+                    "modifies": [
+                      "connecting"
+                    ]
+                  }
+                ]
+              ],
+              {
+                "zh": "將公共自行車與捷運和公車連結"
+              }
+            ]
+          ],
+          {
+            "zh": "透過將公共自行車與捷運和公車連結",
+            "modifies": [
+              "is making"
+            ]
+          }
+        ],
+        [
+          "S",
+          "Taipei",
+          "主詞，說明句中描述的對象。",
+          null,
+          {
+            "zh": "臺北"
+          }
+        ],
+        [
+          "V",
+          "is making",
+          "動詞，表示動作或狀態。",
+          null,
+          {
+            "zh": "正讓"
+          }
+        ],
+        [
+          "O",
+          "green transportation",
+          "受詞，承接動詞或介系詞。",
+          null,
+          {
+            "zh": "綠色交通",
+            "objectOf": [
+              "is making"
+            ]
+          }
+        ],
+        [
+          "OC",
+          "an easy daily habit",
+          "受詞補語，說明受詞的動作或狀態。",
+          null,
+          {
+            "zh": "成為一種簡單的日常習慣",
+            "modifies": [
+              "green transportation"
+            ]
+          }
+        ]
+      ]
+    ]
+  ]
+}

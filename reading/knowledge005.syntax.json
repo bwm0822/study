@@ -1,0 +1,898 @@
+{
+  "S1.1": [
+    [
+      "When people think of paper, they usually think of books or notebooks—not strong buildings.",
+      "When + S + V, S + M + V + O",
+      "when 引導時間副詞子句；think of 表示想到。",
+      [
+        [
+          "AdvCl",
+          "When people think of paper",
+          "副詞子句，描述主要子句的背景或條件。",
+          [
+            [
+              "Conj",
+              "When",
+              "連接詞，連接字詞、片語或子句。",
+              null,
+              {
+                "zh": "當……時"
+              }
+            ],
+            [
+              "S",
+              "people",
+              "主詞，指出句中描述的對象。",
+              null,
+              {
+                "zh": "人們"
+              }
+            ],
+            [
+              "V",
+              "think of",
+              "主要動詞結構，表示動作或狀態。",
+              null,
+              {
+                "zh": "想到"
+              }
+            ],
+            [
+              "O",
+              "paper",
+              "受詞，承接動詞或介系詞。",
+              null,
+              {
+                "zh": "紙",
+                "objectOf": [
+                  [
+                    "think of",
+                    1
+                  ]
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "當人們想到紙時",
+            "modifies": [
+              [
+                "think of",
+                2
+              ]
+            ]
+          }
+        ],
+        [
+          "S",
+          "they",
+          "主詞，指出句中描述的對象。",
+          null,
+          {
+            "zh": "他們"
+          }
+        ],
+        [
+          "M",
+          "usually",
+          "修飾語，補充時間、程度或方式等資訊。",
+          null,
+          {
+            "zh": "通常",
+            "modifies": [
+              [
+                "think of",
+                2
+              ]
+            ]
+          }
+        ],
+        [
+          "V",
+          "think of",
+          "主要動詞結構，表示動作或狀態。",
+          null,
+          {
+            "zh": "想到"
+          }
+        ],
+        [
+          "O",
+          "books or notebooks",
+          "受詞，承接動詞或介系詞。",
+          null,
+          {
+            "zh": "書本或筆記本",
+            "objectOf": [
+              [
+                "think of",
+                2
+              ]
+            ]
+          }
+        ],
+        [
+          "App",
+          "not strong buildings",
+          "同位或列舉成分，補充前方資訊。",
+          null,
+          {
+            "zh": "而不是堅固的建築物",
+            "modifies": [
+              "books or notebooks"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.2": [
+    [
+      "However, Japanese architect Shigeru Ban uses thick cardboard paper tubes to build churches, schools, and temporary homes for people after big earthquakes.",
+      "M, S + V + O + Inf",
+      "不定詞片語說明使用紙管的目的。",
+      [
+        [
+          "M",
+          "However",
+          "修飾語，補充時間、程度或方式等資訊。",
+          null,
+          {
+            "zh": "然而",
+            "modifies": [
+              "uses"
+            ]
+          }
+        ],
+        [
+          "S",
+          "Japanese architect Shigeru Ban",
+          "主詞，指出句中描述的對象。",
+          null,
+          {
+            "zh": "日本建築師坂茂"
+          }
+        ],
+        [
+          "V",
+          "uses",
+          "主要動詞結構，表示動作或狀態。",
+          null,
+          {
+            "zh": "使用"
+          }
+        ],
+        [
+          "O",
+          "thick cardboard paper tubes",
+          "受詞，承接動詞或介系詞。",
+          null,
+          {
+            "zh": "厚紙板製成的紙管",
+            "objectOf": [
+              "uses"
+            ]
+          }
+        ],
+        [
+          "Inf",
+          "to build churches, schools, and temporary homes for people after big earthquakes",
+          "不定詞片語，表達目的或補充意義。",
+          [
+            [
+              "V",
+              "to build",
+              "主要動詞結構，表示動作或狀態。",
+              null,
+              {
+                "zh": "建造"
+              }
+            ],
+            [
+              "O",
+              "churches, schools, and temporary homes",
+              "受詞，承接動詞或介系詞。",
+              null,
+              {
+                "zh": "教堂、學校和臨時住所",
+                "objectOf": [
+                  "to build"
+                ]
+              }
+            ],
+            [
+              "PP",
+              "for people",
+              "介系詞片語，補充時間、地點、對象或方式。",
+              null,
+              {
+                "zh": "為人們",
+                "modifies": [
+                  "to build"
+                ]
+              }
+            ],
+            [
+              "PP",
+              "after big earthquakes",
+              "介系詞片語，補充時間、地點、對象或方式。",
+              null,
+              {
+                "zh": "在大地震後",
+                "modifies": [
+                  "to build"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "在大地震後為人們建造教堂、學校和臨時住所",
+            "modifies": [
+              "uses"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.3": [
+    [
+      "Unlike many traditional buildings made of stone or brick, paper tube structures are very light, low-cost, and quick to put together when families lose their homes.",
+      "PP, S + V + C + AdvCl",
+      "Unlike 引導對比；三個形容詞並列作主詞補語。",
+      [
+        [
+          "PP",
+          "Unlike many traditional buildings made of stone or brick",
+          "介系詞片語，補充時間、地點、對象或方式。",
+          [
+            [
+              "Part",
+              "made of stone or brick",
+              "分詞片語，補充描述名詞。",
+              null,
+              {
+                "zh": "由石頭或磚塊建成",
+                "modifies": [
+                  "many traditional buildings"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "不同於許多由石頭或磚塊建成的傳統建築",
+            "modifies": [
+              "are"
+            ]
+          }
+        ],
+        [
+          "S",
+          "paper tube structures",
+          "主詞，指出句中描述的對象。",
+          null,
+          {
+            "zh": "紙管結構"
+          }
+        ],
+        [
+          "V",
+          "are",
+          "主要動詞結構，表示動作或狀態。",
+          null,
+          {
+            "zh": "是"
+          }
+        ],
+        [
+          "C",
+          "very light, low-cost, and quick to put together",
+          "補語，說明主詞的狀態或特徵。",
+          null,
+          {
+            "zh": "非常輕巧、成本低，而且能快速組裝"
+          }
+        ],
+        [
+          "AdvCl",
+          "when families lose their homes",
+          "副詞子句，描述主要子句的背景或條件。",
+          [
+            [
+              "Conj",
+              "when",
+              "連接詞，連接字詞、片語或子句。",
+              null,
+              {
+                "zh": "當……時"
+              }
+            ],
+            [
+              "S",
+              "families",
+              "主詞，指出句中描述的對象。",
+              null,
+              {
+                "zh": "家庭"
+              }
+            ],
+            [
+              "V",
+              "lose",
+              "主要動詞結構，表示動作或狀態。",
+              null,
+              {
+                "zh": "失去"
+              }
+            ],
+            [
+              "O",
+              "their homes",
+              "受詞，承接動詞或介系詞。",
+              null,
+              {
+                "zh": "住所",
+                "objectOf": [
+                  "lose"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "當家庭失去住所時",
+            "modifies": [
+              "are"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.4": [
+    [
+      "To make sure the buildings are safe, workers treat the paper tubes with special coatings to help protect them from water and fire.",
+      "Inf, S + V + O + PP + Inf",
+      "兩個不定詞片語都表示目的；protect A from B 表示保護 A 免受 B 傷害。",
+      [
+        [
+          "Inf",
+          "To make sure the buildings are safe",
+          "不定詞片語，表達目的或補充意義。",
+          [
+            [
+              "V",
+              "To make sure",
+              "主要動詞結構，表示動作或狀態。",
+              null,
+              {
+                "zh": "為了確保"
+              }
+            ],
+            [
+              "NounCl",
+              "the buildings are safe",
+              "名詞子句，充當名詞成分。",
+              [
+                [
+                  "S",
+                  "the buildings",
+                  "主詞，指出句中描述的對象。",
+                  null,
+                  {
+                    "zh": "建築物"
+                  }
+                ],
+                [
+                  "V",
+                  "are",
+                  "主要動詞結構，表示動作或狀態。",
+                  null,
+                  {
+                    "zh": "是"
+                  }
+                ],
+                [
+                  "C",
+                  "safe",
+                  "補語，說明主詞的狀態或特徵。",
+                  null,
+                  {
+                    "zh": "安全"
+                  }
+                ]
+              ],
+              {
+                "zh": "建築物安全",
+                "modifies": [
+                  "To make sure"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "為了確保建築物安全",
+            "modifies": [
+              "treat"
+            ]
+          }
+        ],
+        [
+          "S",
+          "workers",
+          "主詞，指出句中描述的對象。",
+          null,
+          {
+            "zh": "工人"
+          }
+        ],
+        [
+          "V",
+          "treat",
+          "主要動詞結構，表示動作或狀態。",
+          null,
+          {
+            "zh": "處理"
+          }
+        ],
+        [
+          "O",
+          "the paper tubes",
+          "受詞，承接動詞或介系詞。",
+          null,
+          {
+            "zh": "紙管",
+            "objectOf": [
+              "treat"
+            ]
+          }
+        ],
+        [
+          "PP",
+          "with special coatings",
+          "介系詞片語，補充時間、地點、對象或方式。",
+          null,
+          {
+            "zh": "用特殊塗層",
+            "modifies": [
+              "treat"
+            ]
+          }
+        ],
+        [
+          "Inf",
+          "to help protect them from water and fire",
+          "不定詞片語，表達目的或補充意義。",
+          [
+            [
+              "V",
+              "to help protect",
+              "主要動詞結構，表示動作或狀態。",
+              null,
+              {
+                "zh": "以幫助保護"
+              }
+            ],
+            [
+              "O",
+              "them",
+              "受詞，承接動詞或介系詞。",
+              null,
+              {
+                "zh": "它們",
+                "objectOf": [
+                  "protect"
+                ]
+              }
+            ],
+            [
+              "PP",
+              "from water and fire",
+              "介系詞片語，補充時間、地點、對象或方式。",
+              null,
+              {
+                "zh": "免受水和火的破壞",
+                "modifies": [
+                  "protect"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "以幫助保護它們免受水和火的破壞",
+            "modifies": [
+              "treat"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.5": [
+    [
+      "After a strong earthquake hit Kobe, Japan in 1995, Ban designed a famous \"Paper Church\" for the local community.",
+      "After + S + V + O + M, S + V + O + PP",
+      "after 引導時間副詞子句；主要動詞 designed 採過去式。",
+      [
+        [
+          "AdvCl",
+          "After a strong earthquake hit Kobe, Japan in 1995",
+          "副詞子句，描述主要子句的背景或條件。",
+          [
+            [
+              "Conj",
+              "After",
+              "連接詞，連接字詞、片語或子句。",
+              null,
+              {
+                "zh": "在……後"
+              }
+            ],
+            [
+              "S",
+              "a strong earthquake",
+              "主詞，指出句中描述的對象。",
+              null,
+              {
+                "zh": "一場強烈地震"
+              }
+            ],
+            [
+              "V",
+              "hit",
+              "主要動詞結構，表示動作或狀態。",
+              null,
+              {
+                "zh": "侵襲"
+              }
+            ],
+            [
+              "O",
+              "Kobe, Japan",
+              "受詞，承接動詞或介系詞。",
+              null,
+              {
+                "zh": "日本神戶",
+                "objectOf": [
+                  "hit"
+                ]
+              }
+            ],
+            [
+              "PP",
+              "in 1995",
+              "介系詞片語，補充時間、地點、對象或方式。",
+              null,
+              {
+                "zh": "1995 年",
+                "modifies": [
+                  "hit"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "1995 年，一場強烈地震侵襲日本神戶後",
+            "modifies": [
+              "designed"
+            ]
+          }
+        ],
+        [
+          "S",
+          "Ban",
+          "主詞，指出句中描述的對象。",
+          null,
+          {
+            "zh": "坂茂"
+          }
+        ],
+        [
+          "V",
+          "designed",
+          "主要動詞結構，表示動作或狀態。",
+          null,
+          {
+            "zh": "設計"
+          }
+        ],
+        [
+          "O",
+          "a famous \"Paper Church\"",
+          "受詞，承接動詞或介系詞。",
+          null,
+          {
+            "zh": "一座著名的「紙教堂」",
+            "objectOf": [
+              "designed"
+            ]
+          }
+        ],
+        [
+          "PP",
+          "for the local community",
+          "介系詞片語，補充時間、地點、對象或方式。",
+          null,
+          {
+            "zh": "為當地社區",
+            "modifies": [
+              "designed"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.6": [
+    [
+      "Years later, when the city no longer needed it, the church was taken apart and rebuilt in Nantou, Taiwan, where it still stands today as a symbol of friendship and hope.",
+      "M, AdvCl, S + V (passive) + PP + RelCl",
+      "when 引導時間子句；was 同時支配 taken apart 和 rebuilt；where 引導補充地點的關係子句。",
+      [
+        [
+          "M",
+          "Years later",
+          "修飾語，補充時間、程度或方式等資訊。",
+          null,
+          {
+            "zh": "多年後",
+            "modifies": [
+              "was taken apart and rebuilt"
+            ]
+          }
+        ],
+        [
+          "AdvCl",
+          "when the city no longer needed it",
+          "副詞子句，描述主要子句的背景或條件。",
+          [
+            [
+              "Conj",
+              "when",
+              "連接詞，連接字詞、片語或子句。",
+              null,
+              {
+                "zh": "當……時"
+              }
+            ],
+            [
+              "S",
+              "the city",
+              "主詞，指出句中描述的對象。",
+              null,
+              {
+                "zh": "這座城市"
+              }
+            ],
+            [
+              "M",
+              "no longer",
+              "修飾語，補充時間、程度或方式等資訊。",
+              null,
+              {
+                "zh": "不再",
+                "modifies": [
+                  "needed"
+                ]
+              }
+            ],
+            [
+              "V",
+              "needed",
+              "主要動詞結構，表示動作或狀態。",
+              null,
+              {
+                "zh": "需要"
+              }
+            ],
+            [
+              "O",
+              "it",
+              "受詞，承接動詞或介系詞。",
+              null,
+              {
+                "zh": "它",
+                "objectOf": [
+                  "needed"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "當這座城市不再需要它時",
+            "modifies": [
+              "was taken apart and rebuilt"
+            ]
+          }
+        ],
+        [
+          "S",
+          "the church",
+          "主詞，指出句中描述的對象。",
+          null,
+          {
+            "zh": "這座教堂"
+          }
+        ],
+        [
+          "V",
+          "was taken apart and rebuilt",
+          "主要動詞結構，表示動作或狀態。",
+          null,
+          {
+            "zh": "被拆解並重建"
+          }
+        ],
+        [
+          "PP",
+          "in Nantou, Taiwan",
+          "介系詞片語，補充時間、地點、對象或方式。",
+          null,
+          {
+            "zh": "在臺灣南投",
+            "modifies": [
+              "rebuilt"
+            ]
+          }
+        ],
+        [
+          "RelCl",
+          "where it still stands today as a symbol of friendship and hope",
+          "關係子句，補充說明先行詞。",
+          [
+            [
+              "M",
+              "where",
+              "修飾語，補充時間、程度或方式等資訊。",
+              null,
+              {
+                "zh": "在那裡",
+                "modifies": [
+                  "stands"
+                ]
+              }
+            ],
+            [
+              "S",
+              "it",
+              "主詞，指出句中描述的對象。",
+              null,
+              {
+                "zh": "它"
+              }
+            ],
+            [
+              "M",
+              "still",
+              "修飾語，補充時間、程度或方式等資訊。",
+              null,
+              {
+                "zh": "仍",
+                "modifies": [
+                  "stands"
+                ]
+              }
+            ],
+            [
+              "V",
+              "stands",
+              "主要動詞結構，表示動作或狀態。",
+              null,
+              {
+                "zh": "矗立"
+              }
+            ],
+            [
+              "M",
+              "today",
+              "修飾語，補充時間、程度或方式等資訊。",
+              null,
+              {
+                "zh": "如今",
+                "modifies": [
+                  "stands"
+                ]
+              }
+            ],
+            [
+              "PP",
+              "as a symbol of friendship and hope",
+              "介系詞片語，補充時間、地點、對象或方式。",
+              null,
+              {
+                "zh": "象徵友誼與希望",
+                "modifies": [
+                  "stands"
+                ]
+              }
+            ]
+          ],
+          {
+            "zh": "如今仍矗立在那裡，象徵友誼與希望",
+            "modifies": [
+              "Nantou, Taiwan"
+            ]
+          }
+        ]
+      ]
+    ]
+  ],
+  "S1.7": [
+    [
+      "Because the tubes can be easily reused, Ban's creative designs help both people in need and the environment.",
+      "Because + S + modal passive, S + V + O",
+      "because 引導原因子句；both ... and ... 連接兩個受詞。",
+      [
+        [
+          "AdvCl",
+          "Because the tubes can be easily reused",
+          "副詞子句，描述主要子句的背景或條件。",
+          [
+            [
+              "Conj",
+              "Because",
+              "連接詞，連接字詞、片語或子句。",
+              null,
+              {
+                "zh": "因為"
+              }
+            ],
+            [
+              "S",
+              "the tubes",
+              "主詞，指出句中描述的對象。",
+              null,
+              {
+                "zh": "這些紙管"
+              }
+            ],
+            [
+              "V",
+              "can be easily reused",
+              "主要動詞結構，表示動作或狀態。",
+              null,
+              {
+                "zh": "能輕易重複使用"
+              }
+            ]
+          ],
+          {
+            "zh": "因為這些紙管能輕易重複使用",
+            "modifies": [
+              "help"
+            ]
+          }
+        ],
+        [
+          "S",
+          "Ban's creative designs",
+          "主詞，指出句中描述的對象。",
+          null,
+          {
+            "zh": "坂茂的創意設計"
+          }
+        ],
+        [
+          "V",
+          "help",
+          "主要動詞結構，表示動作或狀態。",
+          null,
+          {
+            "zh": "幫助"
+          }
+        ],
+        [
+          "O",
+          "both people in need and the environment",
+          "受詞，承接動詞或介系詞。",
+          null,
+          {
+            "zh": "既幫助有需要的人，也有益於環境",
+            "objectOf": [
+              "help"
+            ]
+          }
+        ]
+      ]
+    ]
+  ]
+}
