@@ -160,10 +160,16 @@
         .windowed-reader .reader > :not(#readerPanes) { flex: none; }
         .reader-panes { flex: 1; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr); }
         .reader-panes > * { min-height: 0; min-width: 0; }
-        #fullReader, #statsArea, .quiz-scroll { overflow-y: auto; overscroll-behavior: contain; }
+        #fullReader, .quiz-scroll { overflow-y: auto; overscroll-behavior: contain; }
         .statistics h2 { font-size: 20px; color: var(--gold); margin: 0 0 10px; }
-        .statistics section + section { margin-top: 24px; }
-        .statistics-list { margin: 0; }
+        .statistics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); gap: clamp(8px, 3vw, 32px); min-height: 0; overflow: hidden; }
+        .statistics > p { grid-column: 1 / -1; }
+        .statistics.statistics > section { display: flex; flex-direction: column; min-width: 0; min-height: 0; margin: 0; }
+        .statistics h2, .statistics-total { flex: none; }
+        .statistics-list, .statistics-total { margin: 0; scrollbar-gutter: stable; scrollbar-width: thin; }
+        .statistics-list { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+        .statistics-total { margin-top: auto; overflow: hidden; border-top: 1px solid var(--gold); }
+        .statistics-total .stat-row { border-bottom: 0; }
         .stat-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 62%); align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
         .stat-row dt { min-width: 0; overflow-wrap: anywhere; }
         .stat-row dd { display: grid; grid-template-columns: minmax(0, 1fr) 10ch; align-items: center; gap: 6px; margin: 0; color: var(--blue); white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -244,6 +250,9 @@
         .achievement-stats { display: grid; grid-template-columns: max-content minmax(0, 50%); align-items: center; gap: 12px 16px; margin: 0 0 18px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
         .achievement-stats dt { color: var(--muted); }
         .achievement-stats dd { margin: 0; font-weight: 700; color: var(--gold); }
+        dialog[open]:has(.coverage-content) { display: flex; flex-direction: column; width: 100%; max-width: none; height: 100dvh; max-height: none; border: 0; border-radius: 0; overflow: hidden; }
+        dialog:has(.coverage-content) .modal-header { flex: none; }
+        dialog:has(.coverage-content) .modal-body { display: grid; grid-template-rows: minmax(0, 1fr); flex: 1; min-height: 0; width: min(1100px, 100%); margin: 0 auto; }
         .progress-meter { display: grid; align-items: center; text-align: center; color: var(--ink); }
         .progress-meter > * { grid-area: 1 / 1; }
         .progress-meter progress { height: 32px; margin: 0; border: 1px solid var(--line); border-radius: 8px; }
@@ -256,6 +265,13 @@
         .difficulty-badge[data-level="進階"] { background: #fef3c7; color: #78350f; }
         .difficulty-badge[data-level="挑戰"] { background: #fecaca; color: #7f1d1d; }
         .achievement-contribution { color: var(--gold); font-weight: 700; white-space: nowrap; }
+        @media (max-width: 700px) {
+            .stat-row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 6px; font-size: 14px; }
+            .stat-row dd { display: contents; }
+            .stat-row .progress-meter { grid-area: 2 / 1 / auto / -1; }
+            .stat-ratio { grid-area: 1 / 2; color: var(--blue); white-space: nowrap; font-variant-numeric: tabular-nums; }
+            .stat-total .stat-ratio { color: var(--gold); }
+        }
         @media (max-width: 520px) {
             .wrap { padding: 10px 9px 24px; }
             header { margin-bottom: 7px; gap: 6px; }
@@ -274,11 +290,19 @@
             .reader-top, .reader-modes { gap: 4px; }
             .reader-top button { padding-inline: 6px; }
         }
-        @media (max-width: 360px) {
+        @media (max-width: 430px) {
             header { font-size: 15px; gap: 4px; }
             .world-tabs { gap: 2px; padding: 3px; }
             .world-tabs a { padding-inline: 4px; }
             .library-actions { gap: 4px; }
+        }
+        @media (max-width: 350px) {
+            header { font-size: 13px; gap: 3px; }
+            .world-tabs a { padding-inline: 2px; }
+            .library-actions { gap: 3px; }
+            .learning-info { padding-inline: 3px; }
+        }
+        @media (max-width: 360px) {
             .reader-controls { gap: 3px; padding-inline: 1px; font-size: 11px; }
             .reader-controls button, .reader-controls select { padding-inline: 3px; }
             .reader-controls label { gap: 1px; }
@@ -305,7 +329,7 @@
     <header id="worldHeader">
         <a class="back" href="index.html">← 主頁</a>
         <nav class="world-tabs" aria-label="閱讀世界"><a href="reading.html">異世界</a><a href="reading-real.html" aria-current="page">現實世界</a></nav>
-        <div class="library-actions"><label><input type="checkbox" id="showCardChinese" aria-label="顯示圖卡中文標題"> 中譯</label><button id="learningInfo" class="learning-info">成就</button></div>
+        <div class="library-actions"><label><input type="checkbox" id="showCardChinese" aria-label="顯示圖卡中文標題"> 中譯</label><button id="libraryStats" class="learning-info">統計</button><button id="learningInfo" class="learning-info">成就</button></div>
     </header>
     <main>
         <section id="library">
@@ -328,7 +352,7 @@
                         <div id="quizContent"></div><div id="quizSummary" class="panel quiz-summary" aria-live="polite" hidden></div>
                     </div>
                 </section>
-                <div id="statsArea" class="reader-body statistics" tabindex="0" role="region" aria-label="文章統計" hidden></div>
+                <div id="statsArea" class="reader-body statistics" role="region" aria-label="文章統計" hidden></div>
             </div>
             <p id="statusNote" class="status-note" aria-live="polite"></p>
         </section>
@@ -359,7 +383,7 @@
     const dictionaryIndex = new Map();
     const translationLinks = new WeakMap();
     let fullWordMenuAnchor = null, fullWordSelection = [];
-    let dictionaryReady, grammarReady, dictionaryLoaded = false, grammarLoaded = false;
+    let dictionaryReady, grammarReady, catalogueReady, dictionaryLoaded = false, grammarLoaded = false;
     let playing = false, speechToken = 0, utterance = null, speechElement = null, clearSpeechHighlight = null;
     let readerMode = 'line', quizSession = null;
     let syntaxLayout = null, syntaxLayoutWidth = 0;
@@ -512,7 +536,7 @@
         }
         return [...new Set(forms.filter(Boolean))];
     }
-    function vocabularyStatistics(item) {
+    function vocabularyStatistics(items) {
         const sources = new Map();
         const entriesByKey = new Map();
         let maxTerms = 1;
@@ -525,6 +549,10 @@
             entriesByKey.get(key).push(entry);
             maxTerms = Math.max(maxTerms, key.split(' ').length);
         }
+        for (const item of items) matchVocabulary(item, sources, entriesByKey, maxTerms);
+        return [...sources].map(([name, counts]) => ({ name, matched: counts.matched.size, total: counts.total.size }));
+    }
+    function matchVocabulary(item, sources, entriesByKey, maxTerms) {
         const bodyLines = item.scenes.flatMap(scene => scene.lines);
         const annotated = bodyLines.every(line => Array.isArray(line.marks));
         if (annotated) {
@@ -571,13 +599,14 @@
                 }
             }
         }
-        return [...sources].map(([name, counts]) => ({ name, matched: counts.matched.size, total: counts.total.size }));
     }
-    function grammarStatistics(item) {
-        const bodyLines = item.scenes.flatMap(scene => scene.lines);
-        const articleRefs = new Set(bodyLines.every(line => Array.isArray(line.marks))
-            ? bodyLines.flatMap(line => line.marks.filter(mark => mark.grammar !== undefined).map(mark => item.grammar[mark.grammar].ref))
-            : item.grammar.map(grammar => grammar.ref));
+    function grammarStatistics(items) {
+        const articleRefs = new Set(items.flatMap(item => {
+            const bodyLines = item.scenes.flatMap(scene => scene.lines);
+            return bodyLines.every(line => Array.isArray(line.marks))
+                ? bodyLines.flatMap(line => line.marks.filter(mark => mark.grammar !== undefined).map(mark => item.grammar[mark.grammar].ref))
+                : item.grammar.map(grammar => grammar.ref);
+        }));
         return grammarData.map(unit => {
             const refs = new Set(unit.sections.flatMap(section => (section.blocks || []).map(block => block.id)).filter(Boolean));
             return { name: unit.tag, matched: [...refs].filter(ref => articleRefs.has(ref)).length, total: refs.size };
@@ -606,14 +635,22 @@
         section.append(element('h2', title));
         if (!data) { section.append(element('p', unavailable, 'detail-note')); return section; }
         const list = element('dl', undefined, 'statistics-list');
+        list.tabIndex = 0; list.setAttribute('aria-label', title);
         for (const { name, matched, total } of data) {
             list.append(statisticsRow(name, matched, total));
         }
         const matchedTotal = data.reduce((sum, category) => sum + category.matched, 0);
         const total = data.reduce((sum, category) => sum + category.total, 0);
-        list.append(statisticsRow('總計', matchedTotal, total, true));
-        section.append(list);
+        const summary = element('dl', undefined, 'statistics-total');
+        summary.append(statisticsRow('總計', matchedTotal, total, true));
+        section.append(list, summary);
         return section;
+    }
+    function coverageSections(items) {
+        return [
+            coverageSection('單字佔比', dictionaryLoaded ? vocabularyStatistics(items) : null, '目前無法載入單字庫。'),
+            coverageSection('文法佔比', grammarLoaded ? grammarStatistics(items) : null, '目前無法載入文法資料。')
+        ];
     }
     async function renderStatistics() {
         const item = article;
@@ -621,11 +658,15 @@
         area.replaceChildren(element('p', '載入統計中…', 'detail-note'));
         await Promise.all([dictionaryReady, grammarReady]);
         if (article !== item || readerMode !== 'stats' || $('reader').hidden) return;
-        const vocabulary = dictionaryLoaded ? vocabularyStatistics(item) : null;
-        area.replaceChildren(
-            coverageSection('單字佔比', vocabulary, '目前無法載入單字庫。'),
-            coverageSection('文法佔比', grammarLoaded ? grammarStatistics(item) : null, '目前無法載入文法資料。')
-        );
+        area.replaceChildren(...coverageSections([item]));
+    }
+    async function showLibraryStatistics() {
+        const content = element('div', undefined, 'statistics coverage-content');
+        content.append(element('p', '載入統計中…', 'detail-note'));
+        modal('統計', content);
+        await Promise.all([dictionaryReady, grammarReady, catalogueReady]);
+        if (!catalogue.length) content.replaceChildren(element('p', '目前無法載入文章。', 'detail-note'));
+        else content.replaceChildren(...coverageSections(catalogue));
     }
     function findWord(text) {
         const forms = wordForms(text);
@@ -1706,6 +1747,7 @@
     }
 
     document.querySelectorAll('[data-library]').forEach(node => node.onclick = backToLibrary);
+    $('libraryStats').onclick = showLibraryStatistics;
     $('learningInfo').onclick = showAchievements;
     $('showCardChinese').checked = storage.showCardChinese;
     $('showCardChinese').onchange = () => {
@@ -1776,7 +1818,7 @@
         dictionaryLoaded = true;
     }).catch(() => {}).then(() => { refreshCustomDictionary(); migrateSavedWords(); });
     grammarReady = getJSON('json/grammar.json').then(data => { grammarData = data; grammarLoaded = true; }).catch(() => { grammarData = []; });
-    (async () => {
+    catalogueReady = (async () => {
         try { catalogue = await getJSON('reading/real-world-articles.json'); renderLibrary(); }
         catch (error) { $('lifeCards').textContent = `文章載入失敗：${error.message}`; $('knowledgeCards').textContent = ''; }
     })();
