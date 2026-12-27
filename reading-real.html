@@ -129,7 +129,8 @@
         .syntax-phrase-type { color: #ffbf9b; }
         .syntax-other { color: #b5b9d2; }
         .word-menu { position: fixed; z-index: 10; display: flex; flex-wrap: wrap; gap: 4px; width: max-content; max-width: calc(100vw - 16px); padding: 5px; background: #272945; border: 1px solid #77718e; border-radius: 10px; box-shadow: 0 4px 18px #0009; }
-        .word-menu button { padding: 7px 11px; white-space: nowrap; }
+        .word-menu button { padding: 7px 11px; white-space: nowrap; font-weight: 400; }
+        .word-menu button.dictionary-match > span { background: var(--gold); color: #242030; border-radius: 2px; }
         .status-note { font-size: 13px; color: var(--muted); margin: 10px 0 0; min-height: 1.5em; }
         .status-note:empty { display: none; }
         .panel { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: clamp(16px, 4vw, 28px); }
@@ -856,16 +857,26 @@
         fullWordSelection = selection;
         for (const node of selection) node.classList.add('word-selected');
         const action = (label, callback) => button(label, () => { closeFullWordMenu(true); callback(); });
+        const lookupButtons = [];
         function appendLookups(label, surface, rangeStart, rangeEnd) {
             const matches = vocabulary.filter(item => item.start === rangeStart && item.end === rangeEnd);
             const choices = matches.length ? matches : [{ surface }];
             for (const item of choices) {
                 const title = choices.length > 1 ? `${label}：${item.word.word}` : label;
-                menu.append(action(title, async () => {
+                const control = action(title, async () => {
                     if (dictionaryReady) await dictionaryReady;
                     if (readerMode === mode && word.isConnected && !$('reader').hidden &&
                         (!passage.syntaxAnalysis || $('syntaxAnalysis').open)) showWord(item.word || lookupWord(surface), item.surface);
-                }));
+                });
+                control.replaceChildren(element('span', title));
+                lookupButtons.push({ control, item });
+                menu.append(control);
+            }
+        }
+        function updateLookupStyles() {
+            for (const { control, item } of lookupButtons) {
+                const entry = item.word || lookupWord(item.surface);
+                control.classList.toggle('dictionary-match', Boolean(findDictionaryEntry(entry.word) || findDictionaryEntry(item.surface)));
             }
         }
         if (words.length > 1) appendLookups('片語', text, start, end);
@@ -894,14 +905,23 @@
         });
         play.setAttribute('aria-label', '從反白位置播放');
         menu.append(play);
+        updateLookupStyles();
         menu.hidden = false;
-        const rect = word.getBoundingClientRect();
-        const margin = 8, gap = 5;
-        const left = Math.max(margin, Math.min(rect.left + (rect.width - menu.offsetWidth) / 2, window.innerWidth - menu.offsetWidth - margin));
-        const above = rect.top - menu.offsetHeight - gap;
-        const top = above >= margin ? above : Math.max(margin, Math.min(rect.bottom + gap, window.innerHeight - menu.offsetHeight - margin));
-        menu.style.left = `${left}px`;
-        menu.style.top = `${top}px`;
+        function positionMenu() {
+            const rect = word.getBoundingClientRect();
+            const margin = 8, gap = 5;
+            const left = Math.max(margin, Math.min(rect.left + (rect.width - menu.offsetWidth) / 2, window.innerWidth - menu.offsetWidth - margin));
+            const above = rect.top - menu.offsetHeight - gap;
+            const top = above >= margin ? above : Math.max(margin, Math.min(rect.bottom + gap, window.innerHeight - menu.offsetHeight - margin));
+            menu.style.left = `${left}px`;
+            menu.style.top = `${top}px`;
+        }
+        positionMenu();
+        if (!dictionaryLoaded && dictionaryReady) dictionaryReady.then(() => {
+            if (menu.hidden || fullWordMenuAnchor !== word || !lookupButtons[0].control.isConnected) return;
+            updateLookupStyles();
+            positionMenu();
+        });
         menu.firstElementChild.focus({ preventScroll: true });
     }
     function markReadingWords(container, spokenText = container.textContent) {
