@@ -35,6 +35,10 @@ node script/encrypt-token-simple.js  # interactive encrypt/decrypt for the GitHu
 There is no test suite and no linter configured. `npm run convert` in `package.json` is stale (points
 at a nonexistent `convert.js` at the repo root) — use `node script/run.js` instead.
 
+## 圖片辨識與匯入對照
+
+收到照片、截圖或掃描圖時，依共用的 [圖片辨識與題型匯入對照表](IMAGE-IMPORT.md) 判斷圖片類型、用途、匯入位置及對應技能。使用者已指定其他用途時，依當次要求處理。
+
 ## 英文單字與片語圖片匯入
 
 收到英文單字表或片語表的照片、截圖或掃描圖時，依照 [import-gept-vocab-photos](.agents/skills/import-gept-vocab-photos/SKILL.md) 處理。
