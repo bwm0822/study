@@ -89,11 +89,34 @@ function parseAlignment(english, chinese, annotation, context) {
 }
 
 const syntaxRoles = new Set(['S', 'V', 'O', 'IO', 'DO', 'C', 'OC', 'M', 'Main', 'AdvCl', 'NounCl', 'RelCl', 'Compare', 'PP', 'Inf', 'Ger', 'Part', 'Conj', 'App', 'Voc', 'Excl']);
+const objectRoles = new Set(['O', 'IO', 'DO']);
 
-function locateSyntaxParts(text, parts, context, requireCoverage = false) {
+function locateSyntaxTargets(sentence, references, context, relation) {
+    if (!Array.isArray(references)) throw new Error(`${context} ${relation}格式錯誤`);
+    return references.map(reference => {
+        const [phrase, occurrence] = Array.isArray(reference) ? reference : [reference, null];
+        if (typeof phrase !== 'string' || !phrase.trim() ||
+            (occurrence !== null && (!Number.isInteger(occurrence) || occurrence < 1))) {
+            throw new Error(`${context} ${relation}格式錯誤：${reference}`);
+        }
+        const matches = [];
+        for (let start = sentence.indexOf(phrase); start >= 0; start = sentence.indexOf(phrase, start + 1)) {
+            const end = start + phrase.length;
+            if (/[\p{L}\p{N}]/u.test(phrase[0]) && /[\p{L}\p{N}]/u.test(sentence[start - 1] || '')) continue;
+            if (/[\p{L}\p{N}]/u.test(phrase.at(-1)) && /[\p{L}\p{N}]/u.test(sentence[end] || '')) continue;
+            matches.push({ start, end });
+        }
+        if (occurrence === null ? matches.length !== 1 : matches.length < occurrence) {
+            throw new Error(`${context} ${relation}無法唯一定位：${reference}`);
+        }
+        return matches[(occurrence || 1) - 1];
+    });
+}
+
+function locateSyntaxParts(text, parts, context, requireCoverage = false, sentence = text, base = 0) {
     if (!Array.isArray(parts) || !parts.length) throw new Error(`${context} 缺少文法成分`);
     let cursor = 0;
-    const result = parts.map(([role, phrase, note, children]) => {
+    const result = parts.map(([role, phrase, note, children, detail]) => {
         const start = text.indexOf(phrase, cursor);
         if (!syntaxRoles.has(role) || !phrase || !note || start < 0) {
             throw new Error(`${context} 文法成分有誤：${phrase}`);
@@ -102,10 +125,23 @@ function locateSyntaxParts(text, parts, context, requireCoverage = false) {
             throw new Error(`${context} 文法成分未涵蓋：${text.slice(cursor, start)}`);
         }
         cursor = start + phrase.length;
+        if (typeof detail?.zh !== 'string' || !detail.zh.trim()) {
+            throw new Error(`${context} 缺少成分中譯：${phrase}`);
+        }
+        const modifies = locateSyntaxTargets(sentence, detail.modifies ?? [], `${context} / ${phrase}`, '修飾對象');
+        const objectOf = locateSyntaxTargets(sentence, detail.objectOf ?? [], `${context} / ${phrase}`, '受詞對應');
+        if (objectRoles.has(role) !== Boolean(objectOf.length)) {
+            throw new Error(`${context} 受詞對應資料有誤：${phrase}`);
+        }
+        if ([...modifies, ...objectOf].some(target => target.start < base + cursor && target.end > base + start)) {
+            throw new Error(`${context} 對應範圍與成分重疊：${phrase}`);
+        }
         const clause = ['Main', 'AdvCl', 'NounCl', 'RelCl', 'Compare'].includes(role);
         return {
-            role, start, end: cursor, note,
-            ...(children ? { children: locateSyntaxParts(phrase, children, `${context} / ${phrase}`, clause) } : {})
+            role, start, end: cursor, note, zh: detail.zh,
+            ...(modifies.length ? { modifies } : {}),
+            ...(objectOf.length ? { objectOf } : {}),
+            ...(children ? { children: locateSyntaxParts(phrase, children, `${context} / ${phrase}`, clause, sentence, base + start) } : {})
         };
     });
     if (requireCoverage && /[\p{L}\p{N}]/u.test(text.slice(cursor))) {

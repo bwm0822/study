@@ -188,37 +188,67 @@
                     "role": "M",
                     "start": 0,
                     "end": 11,
-                    "note": "時間副詞片語，修飾 flew。"
+                    "note": "時間副詞片語，修飾 flew。",
+                    "zh": "去年冬天",
+                    "modifies": [
+                      {
+                        "start": 26,
+                        "end": 30
+                      }
+                    ]
                   },
                   {
                     "role": "S",
                     "start": 13,
                     "end": 25,
-                    "note": "由 and 連接的兩個主詞。"
+                    "note": "由 and 連接的兩個主詞。",
+                    "zh": "我媽媽和我"
                   },
                   {
                     "role": "V",
                     "start": 26,
                     "end": 30,
-                    "note": "fly 的過去式。"
+                    "note": "fly 的過去式。",
+                    "zh": "搭飛機前往"
                   },
                   {
                     "role": "M",
                     "start": 31,
                     "end": 49,
                     "note": "方向介系詞片語，Japan 補充北海道的位置。",
+                    "zh": "到日本北海道",
+                    "modifies": [
+                      {
+                        "start": 26,
+                        "end": 30
+                      }
+                    ],
                     "children": [
                       {
                         "role": "PP",
                         "start": 0,
                         "end": 11,
-                        "note": "to 表示目的地。"
+                        "note": "to 表示目的地。",
+                        "zh": "到北海道",
+                        "modifies": [
+                          {
+                            "start": 26,
+                            "end": 30
+                          }
+                        ]
                       },
                       {
                         "role": "App",
                         "start": 13,
                         "end": 18,
-                        "note": "地名補充說明。"
+                        "note": "地名補充說明。",
+                        "zh": "日本",
+                        "modifies": [
+                          {
+                            "start": 34,
+                            "end": 42
+                          }
+                        ]
                       }
                     ]
                   },
@@ -227,12 +257,26 @@
                     "start": 51,
                     "end": 63,
                     "note": "不定詞片語作目的副詞。",
+                    "zh": "為了去滑雪",
+                    "modifies": [
+                      {
+                        "start": 26,
+                        "end": 30
+                      }
+                    ],
                     "children": [
                       {
                         "role": "Inf",
                         "start": 0,
                         "end": 12,
-                        "note": "to + 原形動詞 go；go skiing 表示去滑雪。"
+                        "note": "to + 原形動詞 go；go skiing 表示去滑雪。",
+                        "zh": "為了去滑雪",
+                        "modifies": [
+                          {
+                            "start": 26,
+                            "end": 30
+                          }
+                        ]
                       }
                     ]
                   }
@@ -351,67 +395,102 @@
                     "role": "S",
                     "start": 0,
                     "end": 1,
-                    "note": "談論的人。"
+                    "note": "談論的人。",
+                    "zh": "我"
                   },
                   {
                     "role": "V",
                     "start": 2,
                     "end": 5,
-                    "note": "過去式連綴動詞。"
+                    "note": "過去式連綴動詞。",
+                    "zh": "是"
                   },
                   {
                     "role": "C",
                     "start": 6,
                     "end": 16,
-                    "note": "主詞補語，描述 I 的感受。so 修飾 excited。"
+                    "note": "主詞補語，描述 I 的感受。so 修飾 excited。",
+                    "zh": "如此興奮"
                   },
                   {
                     "role": "AdvCl",
                     "start": 17,
                     "end": 70,
                     "note": "結果副詞子句，說明興奮的結果。",
+                    "zh": "以致於我在班機起飛前一晚幾乎無法入睡",
+                    "modifies": [
+                      {
+                        "start": 6,
+                        "end": 16
+                      }
+                    ],
                     "children": [
                       {
                         "role": "Conj",
                         "start": 0,
                         "end": 4,
-                        "note": "引導結果子句。"
+                        "note": "引導結果子句。",
+                        "zh": "以致於"
                       },
                       {
                         "role": "S",
                         "start": 5,
                         "end": 6,
-                        "note": "子句主詞。"
+                        "note": "子句主詞。",
+                        "zh": "我"
                       },
                       {
                         "role": "V",
                         "start": 7,
                         "end": 12,
-                        "note": "情態助動詞，後接原形動詞。"
+                        "note": "情態助動詞，後接原形動詞。",
+                        "zh": "能夠"
                       },
                       {
                         "role": "M",
                         "start": 13,
                         "end": 19,
-                        "note": "程度副詞，意為幾乎不。"
+                        "note": "程度副詞，意為幾乎不。",
+                        "zh": "幾乎不",
+                        "modifies": [
+                          {
+                            "start": 37,
+                            "end": 42
+                          }
+                        ]
                       },
                       {
                         "role": "V",
                         "start": 20,
                         "end": 25,
-                        "note": "原形動詞，與 could 構成動詞片語。"
+                        "note": "原形動詞，與 could 構成動詞片語。",
+                        "zh": "入睡"
                       },
                       {
                         "role": "M",
                         "start": 26,
                         "end": 53,
                         "note": "時間名詞片語。",
+                        "zh": "在班機起飛前一晚",
+                        "modifies": [
+                          {
+                            "start": 37,
+                            "end": 42
+                          }
+                        ],
                         "children": [
                           {
                             "role": "PP",
                             "start": 10,
                             "end": 27,
-                            "note": "修飾 the night，指出是哪一晚。"
+                            "note": "修飾 the night，指出是哪一晚。",
+                            "zh": "在我們的班機起飛之前",
+                            "modifies": [
+                              {
+                                "start": 43,
+                                "end": 52
+                              }
+                            ]
                           }
                         ]
                       }
@@ -509,49 +588,81 @@
                     "role": "M",
                     "start": 0,
                     "end": 15,
-                    "note": "地點介系詞片語，修飾整個主要子句。"
+                    "note": "地點介系詞片語，修飾整個主要子句。",
+                    "zh": "在飛機上",
+                    "modifies": [
+                      {
+                        "start": 17,
+                        "end": 68
+                      }
+                    ]
                   },
                   {
                     "role": "S",
                     "start": 17,
                     "end": 18,
-                    "note": "兩個動作的共同主詞。"
+                    "note": "兩個動作的共同主詞。",
+                    "zh": "我"
                   },
                   {
                     "role": "V",
                     "start": 19,
                     "end": 22,
-                    "note": "sit 的過去式，不及物動詞。"
+                    "note": "sit 的過去式，不及物動詞。",
+                    "zh": "坐"
                   },
                   {
                     "role": "M",
                     "start": 23,
                     "end": 36,
-                    "note": "地點介系詞片語，修飾 sat。"
+                    "note": "地點介系詞片語，修飾 sat。",
+                    "zh": "在窗邊",
+                    "modifies": [
+                      {
+                        "start": 19,
+                        "end": 22
+                      }
+                    ]
                   },
                   {
                     "role": "Conj",
                     "start": 37,
                     "end": 40,
-                    "note": "連接兩個動詞片語。"
+                    "note": "連接兩個動詞片語。",
+                    "zh": "並且"
                   },
                   {
                     "role": "V",
                     "start": 41,
                     "end": 48,
-                    "note": "及物動詞 watch 的過去式。"
+                    "note": "及物動詞 watch 的過去式。",
+                    "zh": "觀看"
                   },
                   {
                     "role": "O",
                     "start": 49,
                     "end": 68,
                     "note": "watched 的受詞。",
+                    "zh": "我們下方的雲朵",
+                    "objectOf": [
+                      {
+                        "start": 41,
+                        "end": 48
+                      }
+                    ],
                     "children": [
                       {
                         "role": "PP",
                         "start": 11,
                         "end": 19,
-                        "note": "介系詞片語修飾 the clouds。"
+                        "note": "介系詞片語修飾 the clouds。",
+                        "zh": "在我們下方的",
+                        "modifies": [
+                          {
+                            "start": 49,
+                            "end": 59
+                          }
+                        ]
                       }
                     ]
                   }
@@ -667,36 +778,48 @@
                     "start": 0,
                     "end": 28,
                     "note": "表示兩件事發生的時間關係。",
+                    "zh": "當我們越來越接近北海道時",
+                    "modifies": [
+                      {
+                        "start": 30,
+                        "end": 63
+                      }
+                    ],
                     "children": [
                       {
                         "role": "Conj",
                         "start": 0,
                         "end": 2,
-                        "note": "在此意為「當……時、隨著」。"
+                        "note": "在此意為「當……時、隨著」。",
+                        "zh": "當……時"
                       },
                       {
                         "role": "S",
                         "start": 3,
                         "end": 5,
-                        "note": "子句主詞。"
+                        "note": "子句主詞。",
+                        "zh": "我們"
                       },
                       {
                         "role": "V",
                         "start": 6,
                         "end": 9,
-                        "note": "get 在此為連綴動詞，表示變得。"
+                        "note": "get 在此為連綴動詞，表示變得。",
+                        "zh": "變得"
                       },
                       {
                         "role": "C",
                         "start": 10,
                         "end": 28,
                         "note": "主詞補語，closer 是比較級。",
+                        "zh": "更接近北海道",
                         "children": [
                           {
                             "role": "PP",
                             "start": 7,
                             "end": 18,
-                            "note": "補充 closer 接近的對象。"
+                            "note": "補充 closer 接近的對象。",
+                            "zh": "到北海道"
                           }
                         ]
                       }
@@ -707,36 +830,54 @@
                     "start": 30,
                     "end": 63,
                     "note": "主要子句，描述看到的景象。",
+                    "zh": "我看見覆蓋著白雪的山巒",
                     "children": [
                       {
                         "role": "S",
                         "start": 0,
                         "end": 1,
-                        "note": "主詞。"
+                        "note": "主詞。",
+                        "zh": "我"
                       },
                       {
                         "role": "V",
                         "start": 2,
                         "end": 5,
-                        "note": "see 的過去式。"
+                        "note": "see 的過去式。",
+                        "zh": "看見"
                       },
                       {
                         "role": "O",
                         "start": 6,
                         "end": 33,
                         "note": "saw 的受詞。",
+                        "zh": "覆蓋著白雪的山巒",
+                        "objectOf": [
+                          {
+                            "start": 32,
+                            "end": 35
+                          }
+                        ],
                         "children": [
                           {
                             "role": "Part",
                             "start": 10,
                             "end": 27,
                             "note": "過去分詞片語修飾 mountains，可還原為 that were covered with snow。",
+                            "zh": "覆蓋著白雪的",
+                            "modifies": [
+                              {
+                                "start": 36,
+                                "end": 45
+                              }
+                            ],
                             "children": [
                               {
                                 "role": "PP",
                                 "start": 8,
                                 "end": 17,
-                                "note": "補充覆蓋的事物。"
+                                "note": "補充覆蓋的事物。",
+                                "zh": "覆蓋著白雪"
                               }
                             ]
                           }
@@ -822,13 +963,15 @@
                     "role": "Excl",
                     "start": 1,
                     "end": 4,
-                    "note": "感嘆詞，表達驚喜。"
+                    "note": "感嘆詞，表達驚喜。",
+                    "zh": "哇"
                   },
                   {
                     "role": "Voc",
                     "start": 6,
                     "end": 9,
-                    "note": "呼語，稱呼說話對象。"
+                    "note": "呼語，稱呼說話對象。",
+                    "zh": "媽媽"
                   }
                 ]
               },
@@ -841,19 +984,22 @@
                     "role": "S",
                     "start": 0,
                     "end": 10,
-                    "note": "不定代名詞，作單數主詞。"
+                    "note": "不定代名詞，作單數主詞。",
+                    "zh": "一切"
                   },
                   {
                     "role": "V",
                     "start": 11,
                     "end": 16,
-                    "note": "連綴動詞，因主詞為第三人稱單數而加 s。"
+                    "note": "連綴動詞，因主詞為第三人稱單數而加 s。",
+                    "zh": "看起來"
                   },
                   {
                     "role": "C",
                     "start": 17,
                     "end": 41,
-                    "note": "介系詞片語作主詞補語。"
+                    "note": "介系詞片語作主詞補語。",
+                    "zh": "像冬日仙境"
                   }
                 ]
               }
@@ -1037,24 +1183,34 @@
                     "start": 0,
                     "end": 15,
                     "note": "時間副詞子句。",
+                    "zh": "當我們抵達時",
+                    "modifies": [
+                      {
+                        "start": 17,
+                        "end": 69
+                      }
+                    ],
                     "children": [
                       {
                         "role": "Conj",
                         "start": 0,
                         "end": 4,
-                        "note": "引導時間子句。"
+                        "note": "引導時間子句。",
+                        "zh": "當……時"
                       },
                       {
                         "role": "S",
                         "start": 5,
                         "end": 7,
-                        "note": "子句主詞。"
+                        "note": "子句主詞。",
+                        "zh": "我們"
                       },
                       {
                         "role": "V",
                         "start": 8,
                         "end": 15,
-                        "note": "不及物動詞過去式。"
+                        "note": "不及物動詞過去式。",
+                        "zh": "抵達"
                       }
                     ]
                   },
@@ -1063,54 +1219,75 @@
                     "start": 17,
                     "end": 69,
                     "note": "描述氣溫及比較對象。",
+                    "zh": "氣溫比台灣低很多",
                     "children": [
                       {
                         "role": "S",
                         "start": 0,
                         "end": 15,
-                        "note": "主詞。"
+                        "note": "主詞。",
+                        "zh": "氣溫"
                       },
                       {
                         "role": "V",
                         "start": 16,
                         "end": 19,
-                        "note": "過去式連綴動詞。"
+                        "note": "過去式連綴動詞。",
+                        "zh": "是"
                       },
                       {
                         "role": "C",
                         "start": 20,
                         "end": 52,
                         "note": "主詞補語，much 加強比較級 lower。",
+                        "zh": "比台灣低許多",
                         "children": [
                           {
                             "role": "Compare",
                             "start": 11,
                             "end": 32,
                             "note": "比較子句；was 後省略重複的氣溫高低描述。",
+                            "zh": "比台灣的氣溫",
+                            "modifies": [
+                              {
+                                "start": 37,
+                                "end": 47
+                              }
+                            ],
                             "children": [
                               {
                                 "role": "Conj",
                                 "start": 0,
                                 "end": 4,
-                                "note": "引導比較子句。"
+                                "note": "引導比較子句。",
+                                "zh": "比"
                               },
                               {
                                 "role": "S",
                                 "start": 5,
                                 "end": 7,
-                                "note": "代替 the temperature。"
+                                "note": "代替 the temperature。",
+                                "zh": "氣溫"
                               },
                               {
                                 "role": "V",
                                 "start": 8,
                                 "end": 11,
-                                "note": "過去式連綴動詞。"
+                                "note": "過去式連綴動詞。",
+                                "zh": "是"
                               },
                               {
                                 "role": "M",
                                 "start": 12,
                                 "end": 21,
-                                "note": "地點介系詞片語。"
+                                "note": "地點介系詞片語。",
+                                "zh": "在台灣",
+                                "modifies": [
+                                  {
+                                    "start": 56,
+                                    "end": 59
+                                  }
+                                ]
                               }
                             ]
                           }
@@ -1122,37 +1299,55 @@
                     "role": "Conj",
                     "start": 71,
                     "end": 73,
-                    "note": "對等連接詞，表示結果。"
+                    "note": "對等連接詞，表示結果。",
+                    "zh": "所以"
                   },
                   {
                     "role": "Main",
                     "start": 74,
                     "end": 103,
                     "note": "表示因氣溫低而採取的動作。",
+                    "zh": "我迅速穿上我的保暖外套",
                     "children": [
                       {
                         "role": "S",
                         "start": 0,
                         "end": 1,
-                        "note": "主詞。"
+                        "note": "主詞。",
+                        "zh": "我"
                       },
                       {
                         "role": "M",
                         "start": 2,
                         "end": 9,
-                        "note": "副詞修飾 put on。"
+                        "note": "副詞修飾 put on。",
+                        "zh": "迅速地",
+                        "modifies": [
+                          {
+                            "start": 84,
+                            "end": 90
+                          }
+                        ]
                       },
                       {
                         "role": "V",
                         "start": 10,
                         "end": 16,
-                        "note": "片語動詞，put 的過去式同原形。"
+                        "note": "片語動詞，put 的過去式同原形。",
+                        "zh": "穿上"
                       },
                       {
                         "role": "O",
                         "start": 17,
                         "end": 29,
-                        "note": "put on 的受詞。"
+                        "note": "put on 的受詞。",
+                        "zh": "我的保暖外套",
+                        "objectOf": [
+                          {
+                            "start": 84,
+                            "end": 90
+                          }
+                        ]
                       }
                     ]
                   }
@@ -1285,31 +1480,54 @@
                     "role": "M",
                     "start": 0,
                     "end": 16,
-                    "note": "時間名詞片語。"
+                    "note": "時間名詞片語。",
+                    "zh": "隔天早上",
+                    "modifies": [
+                      {
+                        "start": 21,
+                        "end": 27
+                      }
+                    ]
                   },
                   {
                     "role": "S",
                     "start": 18,
                     "end": 20,
-                    "note": "主詞。"
+                    "note": "主詞。",
+                    "zh": "我們"
                   },
                   {
                     "role": "V",
                     "start": 21,
                     "end": 27,
-                    "note": "rent 的過去式。"
+                    "note": "rent 的過去式。",
+                    "zh": "租借"
                   },
                   {
                     "role": "O",
                     "start": 28,
                     "end": 52,
-                    "note": "三個並列名詞共同作 rented 的受詞。"
+                    "note": "三個並列名詞共同作 rented 的受詞。",
+                    "zh": "滑雪板、滑雪靴和安全帽",
+                    "objectOf": [
+                      {
+                        "start": 21,
+                        "end": 27
+                      }
+                    ]
                   },
                   {
                     "role": "M",
                     "start": 53,
                     "end": 70,
-                    "note": "地點介系詞片語。"
+                    "note": "地點介系詞片語。",
+                    "zh": "在滑雪度假村",
+                    "modifies": [
+                      {
+                        "start": 21,
+                        "end": 27
+                      }
+                    ]
                   }
                 ]
               }
@@ -1463,24 +1681,28 @@
                     "start": 0,
                     "end": 29,
                     "note": "第一個主要子句。",
+                    "zh": "那是我的第一堂滑雪課",
                     "children": [
                       {
                         "role": "S",
                         "start": 0,
                         "end": 2,
-                        "note": "指當時的滑雪課。"
+                        "note": "指當時的滑雪課。",
+                        "zh": "那"
                       },
                       {
                         "role": "V",
                         "start": 3,
                         "end": 6,
-                        "note": "連綴動詞。"
+                        "note": "連綴動詞。",
+                        "zh": "是"
                       },
                       {
                         "role": "C",
                         "start": 7,
                         "end": 29,
-                        "note": "名詞片語作主詞補語。"
+                        "note": "名詞片語作主詞補語。",
+                        "zh": "我的第一堂滑雪課"
                       }
                     ]
                   },
@@ -1488,61 +1710,77 @@
                     "role": "Conj",
                     "start": 31,
                     "end": 34,
-                    "note": "連接兩個主要子句。"
+                    "note": "連接兩個主要子句。",
+                    "zh": "而且"
                   },
                   {
                     "role": "Main",
                     "start": 35,
                     "end": 91,
                     "note": "第二個主要子句。",
+                    "zh": "當我望向白雪覆蓋的斜坡時，我感到有點緊張",
                     "children": [
                       {
                         "role": "S",
                         "start": 0,
                         "end": 1,
-                        "note": "主詞。"
+                        "note": "主詞。",
+                        "zh": "我"
                       },
                       {
                         "role": "V",
                         "start": 2,
                         "end": 6,
-                        "note": "feel 的過去式，在此為連綴動詞。"
+                        "note": "feel 的過去式，在此為連綴動詞。",
+                        "zh": "感覺"
                       },
                       {
                         "role": "C",
                         "start": 7,
                         "end": 23,
-                        "note": "形容詞補語，a little 修飾 nervous。"
+                        "note": "形容詞補語，a little 修飾 nervous。",
+                        "zh": "有一點緊張"
                       },
                       {
                         "role": "AdvCl",
                         "start": 24,
                         "end": 56,
                         "note": "說明感到緊張的時間。",
+                        "zh": "當我望向白雪覆蓋的斜坡時",
+                        "modifies": [
+                          {
+                            "start": 37,
+                            "end": 58
+                          }
+                        ],
                         "children": [
                           {
                             "role": "Conj",
                             "start": 0,
                             "end": 4,
-                            "note": "引導時間子句。"
+                            "note": "引導時間子句。",
+                            "zh": "當……時"
                           },
                           {
                             "role": "S",
                             "start": 5,
                             "end": 6,
-                            "note": "子句主詞。"
+                            "note": "子句主詞。",
+                            "zh": "我"
                           },
                           {
                             "role": "V",
                             "start": 7,
                             "end": 13,
-                            "note": "look 的過去式。"
+                            "note": "look 的過去式。",
+                            "zh": "看"
                           },
                           {
                             "role": "PP",
                             "start": 14,
                             "end": 32,
-                            "note": "at 引出觀看的對象。"
+                            "note": "at 引出觀看的對象。",
+                            "zh": "朝向白雪覆蓋的斜坡"
                           }
                         ]
                       }
@@ -1644,55 +1882,82 @@
                     "role": "S",
                     "start": 0,
                     "end": 17,
-                    "note": "主詞。"
+                    "note": "主詞。",
+                    "zh": "我的滑雪教練"
                   },
                   {
                     "role": "V",
                     "start": 18,
                     "end": 22,
-                    "note": "tell 的過去式。"
+                    "note": "tell 的過去式。",
+                    "zh": "告訴"
                   },
                   {
                     "role": "O",
                     "start": 23,
                     "end": 25,
-                    "note": "told 的受詞，也是後面動作的執行者。"
+                    "note": "told 的受詞，也是後面動作的執行者。",
+                    "zh": "我",
+                    "objectOf": [
+                      {
+                        "start": 18,
+                        "end": 22
+                      }
+                    ]
                   },
                   {
                     "role": "OC",
                     "start": 26,
                     "end": 57,
                     "note": "不定詞片語作受詞補語，說明 me 被要求做什麼。",
+                    "zh": "彎曲膝蓋並往前看",
                     "children": [
                       {
                         "role": "V",
                         "start": 0,
                         "end": 7,
-                        "note": "不定詞的第一個動詞。"
+                        "note": "不定詞的第一個動詞。",
+                        "zh": "彎曲"
                       },
                       {
                         "role": "O",
                         "start": 8,
                         "end": 16,
-                        "note": "bend 的受詞。"
+                        "note": "bend 的受詞。",
+                        "zh": "我的膝蓋",
+                        "objectOf": [
+                          {
+                            "start": 26,
+                            "end": 33
+                          }
+                        ]
                       },
                       {
                         "role": "Conj",
                         "start": 17,
                         "end": 20,
-                        "note": "連接兩個動作。"
+                        "note": "連接兩個動作。",
+                        "zh": "並且"
                       },
                       {
                         "role": "V",
                         "start": 21,
                         "end": 25,
-                        "note": "與 bend 並列，省略重複的 to。"
+                        "note": "與 bend 並列，省略重複的 to。",
+                        "zh": "看"
                       },
                       {
                         "role": "M",
                         "start": 26,
                         "end": 31,
-                        "note": "方向副詞，修飾 look。"
+                        "note": "方向副詞，修飾 look。",
+                        "zh": "向前",
+                        "modifies": [
+                          {
+                            "start": 47,
+                            "end": 51
+                          }
+                        ]
                       }
                     ]
                   }
@@ -1811,49 +2076,81 @@
                     "role": "M",
                     "start": 0,
                     "end": 8,
-                    "note": "時間副詞片語，表示起初。"
+                    "note": "時間副詞片語，表示起初。",
+                    "zh": "起初",
+                    "modifies": [
+                      {
+                        "start": 10,
+                        "end": 64
+                      }
+                    ]
                   },
                   {
                     "role": "S",
                     "start": 10,
                     "end": 11,
-                    "note": "共同主詞。"
+                    "note": "共同主詞。",
+                    "zh": "我"
                   },
                   {
                     "role": "V",
                     "start": 12,
                     "end": 16,
-                    "note": "lose 的過去式。"
+                    "note": "lose 的過去式。",
+                    "zh": "失去"
                   },
                   {
                     "role": "O",
                     "start": 17,
                     "end": 27,
-                    "note": "lost 的受詞。"
+                    "note": "lost 的受詞。",
+                    "zh": "我的平衡",
+                    "objectOf": [
+                      {
+                        "start": 12,
+                        "end": 16
+                      }
+                    ]
                   },
                   {
                     "role": "Conj",
                     "start": 28,
                     "end": 31,
-                    "note": "連接兩個動詞片語。"
+                    "note": "連接兩個動詞片語。",
+                    "zh": "並且"
                   },
                   {
                     "role": "V",
                     "start": 32,
                     "end": 36,
-                    "note": "fall 的過去式。"
+                    "note": "fall 的過去式。",
+                    "zh": "摔倒"
                   },
                   {
                     "role": "M",
                     "start": 37,
                     "end": 50,
-                    "note": "方向介系詞片語。"
+                    "note": "方向介系詞片語。",
+                    "zh": "到雪地裡",
+                    "modifies": [
+                      {
+                        "start": 32,
+                        "end": 36
+                      }
+                    ]
                   },
                   {
                     "role": "M",
                     "start": 51,
                     "end": 64,
-                    "note": "次數名詞片語，修飾 fell。"
+                    "note": "次數名詞片語，修飾 fell。",
+                    "zh": "好幾次",
+                    "modifies": [
+                      {
+                        "start": 32,
+                        "end": 36
+                      }
+                    ]
                   }
                 ]
               }
@@ -1948,49 +2245,63 @@
                     "role": "Voc",
                     "start": 1,
                     "end": 4,
-                    "note": "呼語。"
+                    "note": "呼語。",
+                    "zh": "媽媽"
                   },
                   {
                     "role": "S",
                     "start": 6,
                     "end": 12,
-                    "note": "動名詞作單數主詞。"
+                    "note": "動名詞作單數主詞。",
+                    "zh": "滑雪"
                   },
                   {
                     "role": "V",
                     "start": 13,
                     "end": 15,
-                    "note": "連綴動詞。"
+                    "note": "連綴動詞。",
+                    "zh": "是"
                   },
                   {
                     "role": "C",
                     "start": 16,
                     "end": 37,
                     "note": "比較級形容詞補語。",
+                    "zh": "比我想像的更難",
                     "children": [
                       {
                         "role": "Compare",
                         "start": 7,
                         "end": 21,
                         "note": "比較子句，省略 thought 後重複的內容，完整意思是 than I thought it would be。",
+                        "zh": "比我想像的",
+                        "modifies": [
+                          {
+                            "start": 16,
+                            "end": 22
+                          }
+                        ],
                         "children": [
                           {
                             "role": "Conj",
                             "start": 0,
                             "end": 4,
-                            "note": "比較連接詞。"
+                            "note": "比較連接詞。",
+                            "zh": "比"
                           },
                           {
                             "role": "S",
                             "start": 5,
                             "end": 6,
-                            "note": "子句主詞。"
+                            "note": "子句主詞。",
+                            "zh": "我"
                           },
                           {
                             "role": "V",
                             "start": 7,
                             "end": 14,
-                            "note": "think 的過去式。"
+                            "note": "think 的過去式。",
+                            "zh": "想像"
                           }
                         ]
                       }
@@ -2096,37 +2407,49 @@
                     "role": "V",
                     "start": 1,
                     "end": 9,
-                    "note": "do not + 原形 be。"
+                    "note": "do not + 原形 be。",
+                    "zh": "不要"
                   },
                   {
                     "role": "C",
                     "start": 10,
                     "end": 35,
                     "note": "主詞補語。",
+                    "zh": "害怕犯錯",
                     "children": [
                       {
                         "role": "PP",
                         "start": 7,
                         "end": 25,
                         "note": "of 引出害怕的對象，介系詞後接動名詞。",
+                        "zh": "犯錯這件事",
                         "children": [
                           {
                             "role": "Ger",
                             "start": 3,
                             "end": 18,
                             "note": "動名詞片語，作 of 的受詞。",
+                            "zh": "犯錯",
                             "children": [
                               {
                                 "role": "V",
                                 "start": 0,
                                 "end": 6,
-                                "note": "動名詞，保留動詞帶受詞的能力。"
+                                "note": "動名詞，保留動詞帶受詞的能力。",
+                                "zh": "犯"
                               },
                               {
                                 "role": "O",
                                 "start": 7,
                                 "end": 15,
-                                "note": "making 的受詞。"
+                                "note": "making 的受詞。",
+                                "zh": "錯誤",
+                                "objectOf": [
+                                  {
+                                    "start": 20,
+                                    "end": 26
+                                  }
+                                ]
                               }
                             ]
                           }
@@ -2138,7 +2461,8 @@
                     "role": "Voc",
                     "start": 37,
                     "end": 41,
-                    "note": "呼語。"
+                    "note": "呼語。",
+                    "zh": "Tony（東尼）"
                   }
                 ]
               },
@@ -2151,31 +2475,48 @@
                     "role": "M",
                     "start": 0,
                     "end": 4,
-                    "note": "副詞，表示只要。"
+                    "note": "副詞，表示只要。",
+                    "zh": "只要",
+                    "modifies": [
+                      {
+                        "start": 5,
+                        "end": 25
+                      }
+                    ]
                   },
                   {
                     "role": "V",
                     "start": 5,
                     "end": 11,
-                    "note": "片語動詞，意為站起來。"
+                    "note": "片語動詞，意為站起來。",
+                    "zh": "站起來"
                   },
                   {
                     "role": "Conj",
                     "start": 12,
                     "end": 15,
-                    "note": "連接兩個動作。"
+                    "note": "連接兩個動作。",
+                    "zh": "並且"
                   },
                   {
                     "role": "V",
                     "start": 16,
                     "end": 19,
-                    "note": "原形動詞。"
+                    "note": "原形動詞。",
+                    "zh": "嘗試"
                   },
                   {
                     "role": "M",
                     "start": 20,
                     "end": 25,
-                    "note": "副詞修飾 try。"
+                    "note": "副詞修飾 try。",
+                    "zh": "再一次",
+                    "modifies": [
+                      {
+                        "start": 16,
+                        "end": 19
+                      }
+                    ]
                   }
                 ]
               }
@@ -2268,31 +2609,48 @@
                     "role": "S",
                     "start": 0,
                     "end": 1,
-                    "note": "主詞。"
+                    "note": "主詞。",
+                    "zh": "我"
                   },
                   {
                     "role": "V",
                     "start": 2,
                     "end": 9,
-                    "note": "decide 的過去式。"
+                    "note": "decide 的過去式。",
+                    "zh": "決定"
                   },
                   {
                     "role": "O",
                     "start": 10,
                     "end": 24,
                     "note": "否定不定詞片語作 decide 的內容補語（學校文法常稱受詞）。",
+                    "zh": "不放棄",
+                    "objectOf": [
+                      {
+                        "start": 2,
+                        "end": 9
+                      }
+                    ],
                     "children": [
                       {
                         "role": "M",
                         "start": 0,
                         "end": 3,
-                        "note": "否定不定詞。"
+                        "note": "否定不定詞。",
+                        "zh": "不",
+                        "modifies": [
+                          {
+                            "start": 14,
+                            "end": 24
+                          }
+                        ]
                       },
                       {
                         "role": "Inf",
                         "start": 4,
                         "end": 14,
-                        "note": "to + 片語動詞 give up。"
+                        "note": "to + 片語動詞 give up。",
+                        "zh": "放棄"
                       }
                     ]
                   }
@@ -2412,67 +2770,94 @@
                     "role": "S",
                     "start": 0,
                     "end": 1,
-                    "note": "共同主詞。"
+                    "note": "共同主詞。",
+                    "zh": "我"
                   },
                   {
                     "role": "V",
                     "start": 2,
                     "end": 10,
-                    "note": "listen 的過去式。"
+                    "note": "listen 的過去式。",
+                    "zh": "聽從"
                   },
                   {
                     "role": "PP",
                     "start": 11,
                     "end": 36,
-                    "note": "to 引出聽從的對象；advice 是不可數名詞。"
+                    "note": "to 引出聽從的對象；advice 是不可數名詞。",
+                    "zh": "教練的建議"
                   },
                   {
                     "role": "Conj",
                     "start": 37,
                     "end": 40,
-                    "note": "連接兩個動詞片語。"
+                    "note": "連接兩個動詞片語。",
+                    "zh": "並且"
                   },
                   {
                     "role": "V",
                     "start": 41,
                     "end": 50,
-                    "note": "practice 的過去式。"
+                    "note": "practice 的過去式。",
+                    "zh": "練習"
                   },
                   {
                     "role": "O",
                     "start": 51,
                     "end": 78,
                     "note": "並列動名詞結構作 practiced 的受詞。",
+                    "zh": "慢慢轉彎和停下來",
+                    "objectOf": [
+                      {
+                        "start": 41,
+                        "end": 50
+                      }
+                    ],
                     "children": [
                       {
                         "role": "Ger",
                         "start": 0,
                         "end": 7,
-                        "note": "第一個動名詞。"
+                        "note": "第一個動名詞。",
+                        "zh": "轉彎"
                       },
                       {
                         "role": "Conj",
                         "start": 8,
                         "end": 11,
-                        "note": "連接兩個動名詞。"
+                        "note": "連接兩個動名詞。",
+                        "zh": "以及"
                       },
                       {
                         "role": "Ger",
                         "start": 12,
                         "end": 27,
                         "note": "第二個動名詞片語。",
+                        "zh": "慢慢停下來",
                         "children": [
                           {
                             "role": "V",
                             "start": 0,
                             "end": 8,
-                            "note": "stop 的動名詞。"
+                            "note": "stop 的動名詞。",
+                            "zh": "停下來"
                           },
                           {
                             "role": "M",
                             "start": 9,
                             "end": 15,
-                            "note": "方式副詞；可連同 turning 一起理解。"
+                            "note": "方式副詞；可連同 turning 一起理解。",
+                            "zh": "慢慢地",
+                            "modifies": [
+                              {
+                                "start": 51,
+                                "end": 58
+                              },
+                              {
+                                "start": 63,
+                                "end": 71
+                              }
+                            ]
                           }
                         ]
                       }
@@ -2573,24 +2958,40 @@
                     "start": 0,
                     "end": 20,
                     "note": "第一個比較子句，表示練習的程度或次數越多。",
+                    "zh": "我練習得越多",
+                    "modifies": [
+                      {
+                        "start": 22,
+                        "end": 49
+                      }
+                    ],
                     "children": [
                       {
                         "role": "M",
                         "start": 0,
                         "end": 8,
-                        "note": "前移的比較程度副詞。"
+                        "note": "前移的比較程度副詞。",
+                        "zh": "越多",
+                        "modifies": [
+                          {
+                            "start": 11,
+                            "end": 20
+                          }
+                        ]
                       },
                       {
                         "role": "S",
                         "start": 9,
                         "end": 10,
-                        "note": "子句主詞。"
+                        "note": "子句主詞。",
+                        "zh": "我"
                       },
                       {
                         "role": "V",
                         "start": 11,
                         "end": 20,
-                        "note": "動詞過去式。"
+                        "note": "動詞過去式。",
+                        "zh": "練習"
                       }
                     ]
                   },
@@ -2599,24 +3000,28 @@
                     "start": 22,
                     "end": 49,
                     "note": "第二個比較子句，表示信心隨之增加。",
+                    "zh": "我就變得越有信心",
                     "children": [
                       {
                         "role": "C",
                         "start": 0,
                         "end": 18,
-                        "note": "前移的主詞補語。"
+                        "note": "前移的主詞補語。",
+                        "zh": "越有信心"
                       },
                       {
                         "role": "S",
                         "start": 19,
                         "end": 20,
-                        "note": "主詞。"
+                        "note": "主詞。",
+                        "zh": "我"
                       },
                       {
                         "role": "V",
                         "start": 21,
                         "end": 27,
-                        "note": "become 的過去式，連綴動詞。"
+                        "note": "become 的過去式，連綴動詞。",
+                        "zh": "變得"
                       }
                     ]
                   }
@@ -2754,61 +3159,103 @@
                     "role": "M",
                     "start": 0,
                     "end": 16,
-                    "note": "時間介系詞片語，表示截至下午。"
+                    "note": "時間介系詞片語，表示截至下午。",
+                    "zh": "到了下午",
+                    "modifies": [
+                      {
+                        "start": 34,
+                        "end": 37
+                      },
+                      {
+                        "start": 66,
+                        "end": 70
+                      }
+                    ]
                   },
                   {
                     "role": "S",
                     "start": 18,
                     "end": 19,
-                    "note": "共同主詞。"
+                    "note": "共同主詞。",
+                    "zh": "我"
                   },
                   {
                     "role": "V",
                     "start": 20,
                     "end": 25,
-                    "note": "情態助動詞。"
+                    "note": "情態助動詞。",
+                    "zh": "能夠"
                   },
                   {
                     "role": "M",
                     "start": 26,
                     "end": 33,
-                    "note": "副詞，表示終於。"
+                    "note": "副詞，表示終於。",
+                    "zh": "終於",
+                    "modifies": [
+                      {
+                        "start": 34,
+                        "end": 37
+                      },
+                      {
+                        "start": 66,
+                        "end": 70
+                      }
+                    ]
                   },
                   {
                     "role": "V",
                     "start": 34,
                     "end": 37,
-                    "note": "第一個原形動詞。"
+                    "note": "第一個原形動詞。",
+                    "zh": "滑雪"
                   },
                   {
                     "role": "M",
                     "start": 38,
                     "end": 61,
-                    "note": "方向介系詞片語，修飾 ski。"
+                    "note": "方向介系詞片語，修飾 ski。",
+                    "zh": "沿著初學者雪道往下",
+                    "modifies": [
+                      {
+                        "start": 34,
+                        "end": 37
+                      }
+                    ]
                   },
                   {
                     "role": "Conj",
                     "start": 62,
                     "end": 65,
-                    "note": "連接兩個動詞片語。"
+                    "note": "連接兩個動詞片語。",
+                    "zh": "並且"
                   },
                   {
                     "role": "V",
                     "start": 66,
                     "end": 70,
-                    "note": "第二個原形動詞，共用 could。"
+                    "note": "第二個原形動詞，共用 could。",
+                    "zh": "停下來"
                   },
                   {
                     "role": "M",
                     "start": 71,
                     "end": 86,
                     "note": "介系詞片語修飾 stop，表示沒有摔倒。",
+                    "zh": "沒有摔倒",
+                    "modifies": [
+                      {
+                        "start": 66,
+                        "end": 70
+                      }
+                    ],
                     "children": [
                       {
                         "role": "Ger",
                         "start": 8,
                         "end": 15,
-                        "note": "動名詞，作 without 的受詞。"
+                        "note": "動名詞，作 without 的受詞。",
+                        "zh": "摔倒"
                       }
                     ]
                   }
@@ -2869,19 +3316,22 @@
                     "role": "V",
                     "start": 1,
                     "end": 5,
-                    "note": "原形動詞。"
+                    "note": "原形動詞。",
+                    "zh": "看"
                   },
                   {
                     "role": "PP",
                     "start": 6,
                     "end": 11,
-                    "note": "at 引出觀看對象；me 是介系詞受詞。"
+                    "note": "at 引出觀看對象；me 是介系詞受詞。",
+                    "zh": "我"
                   },
                   {
                     "role": "Voc",
                     "start": 13,
                     "end": 16,
-                    "note": "呼語。"
+                    "note": "呼語。",
+                    "zh": "媽媽"
                   }
                 ]
               },
@@ -2894,19 +3344,28 @@
                     "role": "S",
                     "start": 0,
                     "end": 1,
-                    "note": "主詞。"
+                    "note": "主詞。",
+                    "zh": "我"
                   },
                   {
                     "role": "V",
                     "start": 2,
                     "end": 5,
-                    "note": "do 的過去式。"
+                    "note": "do 的過去式。",
+                    "zh": "做到了"
                   },
                   {
                     "role": "O",
                     "start": 6,
                     "end": 8,
-                    "note": "受詞，指成功滑雪這件事。"
+                    "note": "受詞，指成功滑雪這件事。",
+                    "zh": "這件事",
+                    "objectOf": [
+                      {
+                        "start": 2,
+                        "end": 5
+                      }
+                    ]
                   }
                 ]
               }
@@ -2987,37 +3446,55 @@
                     "role": "S",
                     "start": 0,
                     "end": 6,
-                    "note": "共同主詞。"
+                    "note": "共同主詞。",
+                    "zh": "我媽媽"
                   },
                   {
                     "role": "V",
                     "start": 7,
                     "end": 13,
-                    "note": "smile 的過去式。"
+                    "note": "smile 的過去式。",
+                    "zh": "微笑"
                   },
                   {
                     "role": "Conj",
                     "start": 14,
                     "end": 17,
-                    "note": "連接兩個動詞片語。"
+                    "note": "連接兩個動詞片語。",
+                    "zh": "並且"
                   },
                   {
                     "role": "V",
                     "start": 18,
                     "end": 22,
-                    "note": "take 的過去式。"
+                    "note": "take 的過去式。",
+                    "zh": "拍攝"
                   },
                   {
                     "role": "O",
                     "start": 23,
                     "end": 38,
                     "note": "took 的受詞。",
+                    "zh": "一張我的照片",
+                    "objectOf": [
+                      {
+                        "start": 18,
+                        "end": 22
+                      }
+                    ],
                     "children": [
                       {
                         "role": "PP",
                         "start": 10,
                         "end": 15,
-                        "note": "修飾 a picture，表示照片的內容。"
+                        "note": "修飾 a picture，表示照片的內容。",
+                        "zh": "我的",
+                        "modifies": [
+                          {
+                            "start": 23,
+                            "end": 32
+                          }
+                        ]
                       }
                     ]
                   }
@@ -3078,31 +3555,42 @@
                     "role": "S",
                     "start": 1,
                     "end": 2,
-                    "note": "第一人稱主詞。"
+                    "note": "第一人稱主詞。",
+                    "zh": "我"
                   },
                   {
                     "role": "V",
                     "start": 2,
                     "end": 4,
-                    "note": "am 的縮寫，連綴動詞。"
+                    "note": "am 的縮寫，連綴動詞。",
+                    "zh": "是"
                   },
                   {
                     "role": "C",
                     "start": 5,
                     "end": 20,
                     "note": "形容詞片語作主詞補語。",
+                    "zh": "為你感到十分驕傲",
                     "children": [
                       {
                         "role": "M",
                         "start": 0,
                         "end": 2,
-                        "note": "程度副詞修飾 proud。"
+                        "note": "程度副詞修飾 proud。",
+                        "zh": "非常",
+                        "modifies": [
+                          {
+                            "start": 8,
+                            "end": 13
+                          }
+                        ]
                       },
                       {
                         "role": "PP",
                         "start": 9,
                         "end": 15,
-                        "note": "補充 proud 的對象；you 為介系詞受詞。"
+                        "note": "補充 proud 的對象；you 為介系詞受詞。",
+                        "zh": "為你"
                       }
                     ]
                   }
@@ -3254,37 +3742,67 @@
                     "role": "M",
                     "start": 0,
                     "end": 12,
-                    "note": "時間名詞片語。"
+                    "note": "時間名詞片語。",
+                    "zh": "那天晚上",
+                    "modifies": [
+                      {
+                        "start": 17,
+                        "end": 20
+                      }
+                    ]
                   },
                   {
                     "role": "S",
                     "start": 14,
                     "end": 16,
-                    "note": "主詞。"
+                    "note": "主詞。",
+                    "zh": "我們"
                   },
                   {
                     "role": "V",
                     "start": 17,
                     "end": 20,
-                    "note": "have 的過去式。"
+                    "note": "have 的過去式。",
+                    "zh": "吃了"
                   },
                   {
                     "role": "O",
                     "start": 21,
                     "end": 30,
-                    "note": "had 的受詞。"
+                    "note": "had 的受詞。",
+                    "zh": "熱騰騰的拉麵",
+                    "objectOf": [
+                      {
+                        "start": 17,
+                        "end": 20
+                      }
+                    ]
                   },
                   {
                     "role": "M",
                     "start": 31,
                     "end": 67,
                     "note": "地點介系詞片語。",
+                    "zh": "在飯店附近的一家小餐廳",
+                    "modifies": [
+                      {
+                        "start": 17,
+                        "end": 20
+                      }
+                    ],
                     "children": [
                       {
                         "role": "PP",
                         "start": 22,
                         "end": 36,
-                        "note": "修飾 a small restaurant，說明餐廳的位置。"
+                        "note": "修飾 a small restaurant，說明餐廳的位置。",
+                        "zh": "在我們飯店附近的",
+                        "modifies": [
+                          {
+                            "start": 34,
+                            "end": 52
+                          }
+                        ]
                       }
                     ]
                   }
@@ -3393,24 +3911,28 @@
                     "start": 0,
                     "end": 18,
                     "note": "第一個主要子句。",
+                    "zh": "我的雙腿很疲累",
                     "children": [
                       {
                         "role": "S",
                         "start": 0,
                         "end": 7,
-                        "note": "複數主詞。"
+                        "note": "複數主詞。",
+                        "zh": "我的雙腿"
                       },
                       {
                         "role": "V",
                         "start": 8,
                         "end": 12,
-                        "note": "複數主詞搭配的過去式連綴動詞。"
+                        "note": "複數主詞搭配的過去式連綴動詞。",
+                        "zh": "是"
                       },
                       {
                         "role": "C",
                         "start": 13,
                         "end": 18,
-                        "note": "形容詞作主詞補語。"
+                        "note": "形容詞作主詞補語。",
+                        "zh": "疲累的"
                       }
                     ]
                   },
@@ -3418,31 +3940,42 @@
                     "role": "Conj",
                     "start": 20,
                     "end": 23,
-                    "note": "表示轉折。"
+                    "note": "表示轉折。",
+                    "zh": "但是"
                   },
                   {
                     "role": "Main",
                     "start": 24,
                     "end": 47,
                     "note": "第二個主要子句。",
+                    "zh": "我忍不住一直微笑",
                     "children": [
                       {
                         "role": "S",
                         "start": 0,
                         "end": 1,
-                        "note": "主詞。"
+                        "note": "主詞。",
+                        "zh": "我"
                       },
                       {
                         "role": "V",
                         "start": 2,
                         "end": 15,
-                        "note": "could not + 原形動詞 stop。"
+                        "note": "could not + 原形動詞 stop。",
+                        "zh": "無法停止"
                       },
                       {
                         "role": "O",
                         "start": 16,
                         "end": 23,
-                        "note": "動名詞作 stop 的內容補語（學校文法常稱受詞）。"
+                        "note": "動名詞作 stop 的內容補語（學校文法常稱受詞）。",
+                        "zh": "微笑",
+                        "objectOf": [
+                          {
+                            "start": 26,
+                            "end": 39
+                          }
+                        ]
                       }
                     ]
                   }
@@ -3626,60 +4159,88 @@
                     "start": 0,
                     "end": 63,
                     "note": "第一個主要子句。",
+                    "zh": "這趟旅程教會我，嘗試新事物可能是一項挑戰",
                     "children": [
                       {
                         "role": "S",
                         "start": 0,
                         "end": 8,
-                        "note": "主詞。"
+                        "note": "主詞。",
+                        "zh": "這趟旅程"
                       },
                       {
                         "role": "V",
                         "start": 9,
                         "end": 15,
-                        "note": "teach 的過去式。"
+                        "note": "teach 的過去式。",
+                        "zh": "教會"
                       },
                       {
                         "role": "IO",
                         "start": 16,
                         "end": 18,
-                        "note": "間接受詞，學到的人。"
+                        "note": "間接受詞，學到的人。",
+                        "zh": "我",
+                        "objectOf": [
+                          {
+                            "start": 9,
+                            "end": 15
+                          }
+                        ]
                       },
                       {
                         "role": "DO",
                         "start": 19,
                         "end": 63,
                         "note": "that 名詞子句作直接受詞，說明學到的內容。",
+                        "zh": "嘗試新事物可能是一項挑戰",
+                        "objectOf": [
+                          {
+                            "start": 9,
+                            "end": 15
+                          }
+                        ],
                         "children": [
                           {
                             "role": "NounCl",
                             "start": 0,
                             "end": 44,
                             "note": "名詞子句。",
+                            "zh": "嘗試新事物可能是一項挑戰",
                             "children": [
                               {
                                 "role": "Conj",
                                 "start": 0,
                                 "end": 4,
-                                "note": "引導名詞子句。"
+                                "note": "引導名詞子句。",
+                                "zh": "（引導名詞子句）"
                               },
                               {
                                 "role": "S",
                                 "start": 5,
                                 "end": 25,
                                 "note": "動名詞片語作主詞。",
+                                "zh": "嘗試新事物",
                                 "children": [
                                   {
                                     "role": "V",
                                     "start": 0,
                                     "end": 6,
-                                    "note": "動名詞，保留動詞帶受詞的能力。"
+                                    "note": "動名詞，保留動詞帶受詞的能力。",
+                                    "zh": "嘗試"
                                   },
                                   {
                                     "role": "O",
                                     "start": 7,
                                     "end": 20,
-                                    "note": "trying 的受詞，new 後位修飾不定代名詞 something。"
+                                    "note": "trying 的受詞，new 後位修飾不定代名詞 something。",
+                                    "zh": "新事物",
+                                    "objectOf": [
+                                      {
+                                        "start": 24,
+                                        "end": 30
+                                      }
+                                    ]
                                   }
                                 ]
                               },
@@ -3687,13 +4248,15 @@
                                 "role": "V",
                                 "start": 26,
                                 "end": 32,
-                                "note": "情態助動詞 can + 連綴動詞 be。"
+                                "note": "情態助動詞 can + 連綴動詞 be。",
+                                "zh": "可能是"
                               },
                               {
                                 "role": "C",
                                 "start": 33,
                                 "end": 44,
-                                "note": "名詞片語作主詞補語。"
+                                "note": "名詞片語作主詞補語。",
+                                "zh": "一項挑戰"
                               }
                             ]
                           }
@@ -3705,67 +4268,102 @@
                     "role": "Conj",
                     "start": 65,
                     "end": 68,
-                    "note": "連接有轉折關係的觀點。"
+                    "note": "連接有轉折關係的觀點。",
+                    "zh": "但是"
                   },
                   {
                     "role": "Main",
                     "start": 69,
                     "end": 129,
                     "note": "第二個主要子句，說明有足夠練習時能做到的事。",
+                    "zh": "有了足夠的練習，我就能做曾經看似可怕的事",
                     "children": [
                       {
                         "role": "M",
                         "start": 0,
                         "end": 20,
-                        "note": "介系詞片語，表示條件。"
+                        "note": "介系詞片語，表示條件。",
+                        "zh": "有了足夠的練習",
+                        "modifies": [
+                          {
+                            "start": 91,
+                            "end": 129
+                          }
+                        ]
                       },
                       {
                         "role": "S",
                         "start": 22,
                         "end": 23,
-                        "note": "子句主詞。"
+                        "note": "子句主詞。",
+                        "zh": "我"
                       },
                       {
                         "role": "V",
                         "start": 24,
                         "end": 30,
-                        "note": "情態助動詞加原形動詞。"
+                        "note": "情態助動詞加原形動詞。",
+                        "zh": "能夠做"
                       },
                       {
                         "role": "O",
                         "start": 31,
                         "end": 60,
                         "note": "do 的受詞，包含關係子句。",
+                        "zh": "曾經看似可怕的事",
+                        "objectOf": [
+                          {
+                            "start": 93,
+                            "end": 99
+                          }
+                        ],
                         "children": [
                           {
                             "role": "RelCl",
                             "start": 7,
                             "end": 29,
                             "note": "關係子句修飾 things。",
+                            "zh": "曾經看似可怕的",
+                            "modifies": [
+                              {
+                                "start": 100,
+                                "end": 106
+                              }
+                            ],
                             "children": [
                               {
                                 "role": "S",
                                 "start": 0,
                                 "end": 4,
-                                "note": "關係代名詞，代替 things 並在子句中作主詞。"
+                                "note": "關係代名詞，代替 things 並在子句中作主詞。",
+                                "zh": "……的（關係代名詞）"
                               },
                               {
                                 "role": "M",
                                 "start": 5,
                                 "end": 9,
-                                "note": "時間副詞，意為曾經。"
+                                "note": "時間副詞，意為曾經。",
+                                "zh": "曾經",
+                                "modifies": [
+                                  {
+                                    "start": 117,
+                                    "end": 123
+                                  }
+                                ]
                               },
                               {
                                 "role": "V",
                                 "start": 10,
                                 "end": 16,
-                                "note": "過去式連綴動詞。"
+                                "note": "過去式連綴動詞。",
+                                "zh": "看似"
                               },
                               {
                                 "role": "C",
                                 "start": 17,
                                 "end": 22,
-                                "note": "形容詞作主詞補語。"
+                                "note": "形容詞作主詞補語。",
+                                "zh": "可怕的"
                               }
                             ]
                           }
@@ -3887,18 +4485,27 @@
                     "start": 0,
                     "end": 18,
                     "note": "動名詞片語作單數主詞。",
+                    "zh": "在北海道滑雪",
                     "children": [
                       {
                         "role": "Ger",
                         "start": 0,
                         "end": 6,
-                        "note": "動名詞。"
+                        "note": "動名詞。",
+                        "zh": "滑雪"
                       },
                       {
                         "role": "PP",
                         "start": 7,
                         "end": 18,
-                        "note": "修飾 Skiing，表示滑雪地點。"
+                        "note": "修飾 Skiing，表示滑雪地點。",
+                        "zh": "在北海道",
+                        "modifies": [
+                          {
+                            "start": 0,
+                            "end": 6
+                          }
+                        ]
                       }
                     ]
                   },
@@ -3906,49 +4513,79 @@
                     "role": "V",
                     "start": 19,
                     "end": 22,
-                    "note": "連綴動詞過去式。"
+                    "note": "連綴動詞過去式。",
+                    "zh": "是"
                   },
                   {
                     "role": "C",
                     "start": 23,
                     "end": 73,
                     "note": "名詞片語作主詞補語。",
+                    "zh": "一段我將永遠記得的美好經歷",
                     "children": [
                       {
                         "role": "RelCl",
                         "start": 23,
                         "end": 50,
                         "note": "關係子句修飾 experience；關係代名詞 that 在子句開頭作 remember 的受詞。",
+                        "zh": "我將永遠記得的",
+                        "modifies": [
+                          {
+                            "start": 35,
+                            "end": 45
+                          }
+                        ],
                         "children": [
                           {
                             "role": "O",
                             "start": 0,
                             "end": 4,
-                            "note": "關係代名詞，代替 experience。"
+                            "note": "關係代名詞，代替 experience。",
+                            "zh": "……的（關係代名詞）",
+                            "objectOf": [
+                              {
+                                "start": 53,
+                                "end": 57
+                              },
+                              {
+                                "start": 65,
+                                "end": 73
+                              }
+                            ]
                           },
                           {
                             "role": "S",
                             "start": 5,
                             "end": 6,
-                            "note": "子句主詞。"
+                            "note": "子句主詞。",
+                            "zh": "我"
                           },
                           {
                             "role": "V",
                             "start": 7,
                             "end": 11,
-                            "note": "情態助動詞，表示未來。"
+                            "note": "情態助動詞，表示未來。",
+                            "zh": "將會"
                           },
                           {
                             "role": "M",
                             "start": 12,
                             "end": 18,
-                            "note": "頻率副詞。"
+                            "note": "頻率副詞。",
+                            "zh": "永遠",
+                            "modifies": [
+                              {
+                                "start": 65,
+                                "end": 73
+                              }
+                            ]
                           },
                           {
                             "role": "V",
                             "start": 19,
                             "end": 27,
-                            "note": "原形動詞，與 will 組成動詞片語。"
+                            "note": "原形動詞，與 will 組成動詞片語。",
+                            "zh": "記得"
                           }
                         ]
                       }
@@ -5442,37 +6079,67 @@
                     "role": "M",
                     "start": 0,
                     "end": 9,
-                    "note": "頻率時間片語。"
+                    "note": "頻率時間片語。",
+                    "zh": "每天",
+                    "modifies": [
+                      {
+                        "start": 39,
+                        "end": 45
+                      }
+                    ]
                   },
                   {
                     "role": "S",
                     "start": 11,
                     "end": 38,
-                    "note": "大量網購包裹，複數主詞。"
+                    "note": "大量網購包裹，複數主詞。",
+                    "zh": "數百萬件網購包裹"
                   },
                   {
                     "role": "V",
                     "start": 39,
                     "end": 45,
-                    "note": "抵達，不及物動詞。"
+                    "note": "抵達，不及物動詞。",
+                    "zh": "送達"
                   },
                   {
                     "role": "M",
                     "start": 46,
                     "end": 63,
-                    "note": "地點介系詞片語。"
+                    "note": "地點介系詞片語。",
+                    "zh": "在人們家門口",
+                    "modifies": [
+                      {
+                        "start": 39,
+                        "end": 45
+                      }
+                    ]
                   },
                   {
                     "role": "Part",
                     "start": 64,
                     "end": 93,
                     "note": "過去分詞片語，描述包裹的狀態。",
+                    "zh": "包裹著白色塑膠泡棉",
+                    "modifies": [
+                      {
+                        "start": 11,
+                        "end": 38
+                      }
+                    ],
                     "children": [
                       {
                         "role": "PP",
                         "start": 8,
                         "end": 29,
-                        "note": "in 引出包裝材料。"
+                        "note": "in 引出包裝材料。",
+                        "zh": "用白色塑膠泡棉",
+                        "modifies": [
+                          {
+                            "start": 64,
+                            "end": 71
+                          }
+                        ]
                       }
                     ]
                   }
@@ -5738,36 +6405,60 @@
                     "start": 0,
                     "end": 65,
                     "note": "讓步與對照子句。",
+                    "zh": "雖然塑膠泡棉能保護電視和玻璃杯等易碎物品",
+                    "modifies": [
+                      {
+                        "start": 67,
+                        "end": 107
+                      }
+                    ],
                     "children": [
                       {
                         "role": "Conj",
                         "start": 0,
                         "end": 5,
-                        "note": "雖然，表示對照。"
+                        "note": "雖然，表示對照。",
+                        "zh": "雖然"
                       },
                       {
                         "role": "S",
                         "start": 6,
                         "end": 18,
-                        "note": "保麗龍。"
+                        "note": "不可數名詞，常稱為保麗龍。",
+                        "zh": "塑膠泡棉"
                       },
                       {
                         "role": "V",
                         "start": 19,
                         "end": 27,
-                        "note": "保護，第三人稱單數。"
+                        "note": "保護，第三人稱單數。",
+                        "zh": "保護"
                       },
                       {
                         "role": "O",
                         "start": 28,
                         "end": 65,
                         "note": "保護的物品。",
+                        "zh": "電視和玻璃杯等易碎物品",
+                        "objectOf": [
+                          {
+                            "start": 19,
+                            "end": 27
+                          }
+                        ],
                         "children": [
                           {
                             "role": "PP",
                             "start": 14,
                             "end": 37,
-                            "note": "like 表示例如，修飾 fragile items。"
+                            "note": "like 表示例如，修飾 fragile items。",
+                            "zh": "例如電視和玻璃杯",
+                            "modifies": [
+                              {
+                                "start": 28,
+                                "end": 41
+                              }
+                            ]
                           }
                         ]
                       }
@@ -5778,30 +6469,47 @@
                     "start": 67,
                     "end": 107,
                     "note": "主要子句，說明環境問題。",
+                    "zh": "它給地球造成一個大問題",
                     "children": [
                       {
                         "role": "S",
                         "start": 0,
                         "end": 2,
-                        "note": "代指 plastic foam。"
+                        "note": "代指 plastic foam。",
+                        "zh": "它"
                       },
                       {
                         "role": "V",
                         "start": 3,
                         "end": 10,
-                        "note": "造成。"
+                        "note": "造成。",
+                        "zh": "造成"
                       },
                       {
                         "role": "O",
                         "start": 11,
                         "end": 25,
-                        "note": "造成的問題。"
+                        "note": "造成的問題。",
+                        "zh": "一個大問題",
+                        "objectOf": [
+                          {
+                            "start": 70,
+                            "end": 77
+                          }
+                        ]
                       },
                       {
                         "role": "M",
                         "start": 26,
                         "end": 40,
-                        "note": "for 引出受到影響的地球。"
+                        "note": "for 引出受到影響的地球。",
+                        "zh": "對我們的地球而言",
+                        "modifies": [
+                          {
+                            "start": 78,
+                            "end": 92
+                          }
+                        ]
                       }
                     ]
                   },
@@ -5810,54 +6518,87 @@
                     "start": 108,
                     "end": 188,
                     "note": "原因子句，包含兩個並列的述語。",
+                    "zh": "因為它無法自然分解，並且會污染海洋數百年",
+                    "modifies": [
+                      {
+                        "start": 67,
+                        "end": 107
+                      }
+                    ],
                     "children": [
                       {
                         "role": "Conj",
                         "start": 0,
                         "end": 7,
-                        "note": "因為。"
+                        "note": "因為。",
+                        "zh": "因為"
                       },
                       {
                         "role": "S",
                         "start": 8,
                         "end": 10,
-                        "note": "代指保麗龍。"
+                        "note": "代指保麗龍。",
+                        "zh": "它"
                       },
                       {
                         "role": "V",
                         "start": 11,
                         "end": 28,
-                        "note": "cannot 加片語動詞 break down，表示不能分解。"
+                        "note": "cannot 加片語動詞 break down，表示不能分解。",
+                        "zh": "無法分解"
                       },
                       {
                         "role": "M",
                         "start": 29,
                         "end": 38,
-                        "note": "自然地。"
+                        "note": "自然地。",
+                        "zh": "自然地",
+                        "modifies": [
+                          {
+                            "start": 119,
+                            "end": 136
+                          }
+                        ]
                       },
                       {
                         "role": "Conj",
                         "start": 39,
                         "end": 42,
-                        "note": "並列兩個述語。"
+                        "note": "並列兩個述語。",
+                        "zh": "而且"
                       },
                       {
                         "role": "V",
                         "start": 43,
                         "end": 51,
-                        "note": "污染。"
+                        "note": "污染。",
+                        "zh": "污染"
                       },
                       {
                         "role": "O",
                         "start": 52,
                         "end": 58,
-                        "note": "海洋。"
+                        "note": "海洋。",
+                        "zh": "海洋",
+                        "objectOf": [
+                          {
+                            "start": 151,
+                            "end": 159
+                          }
+                        ]
                       },
                       {
                         "role": "M",
                         "start": 59,
                         "end": 80,
-                        "note": "持續時間。"
+                        "note": "持續時間。",
+                        "zh": "長達數百年",
+                        "modifies": [
+                          {
+                            "start": 151,
+                            "end": 159
+                          }
+                        ]
                       }
                     ]
                   }
@@ -6044,31 +6785,54 @@
                     "role": "Inf",
                     "start": 0,
                     "end": 23,
-                    "note": "目的不定詞片語。"
+                    "note": "目的不定詞片語。",
+                    "zh": "為了取代塑膠泡棉",
+                    "modifies": [
+                      {
+                        "start": 50,
+                        "end": 62
+                      }
+                    ]
                   },
                   {
                     "role": "S",
                     "start": 25,
                     "end": 49,
-                    "note": "兩組並列主詞。"
+                    "note": "兩組並列主詞。",
+                    "zh": "科學家和設計師"
                   },
                   {
                     "role": "V",
                     "start": 50,
                     "end": 62,
-                    "note": "現在完成式。"
+                    "note": "現在完成式。",
+                    "zh": "已經研發出"
                   },
                   {
                     "role": "O",
                     "start": 63,
                     "end": 105,
                     "note": "研發的材料。",
+                    "zh": "一種由菌絲體製成的驚人新材料",
+                    "objectOf": [
+                      {
+                        "start": 50,
+                        "end": 62
+                      }
+                    ],
                     "children": [
                       {
                         "role": "Part",
                         "start": 24,
                         "end": 42,
-                        "note": "過去分詞修飾 material，說明原料。"
+                        "note": "過去分詞修飾 material，說明原料。",
+                        "zh": "由菌絲體製成",
+                        "modifies": [
+                          {
+                            "start": 78,
+                            "end": 86
+                          }
+                        ]
                       }
                     ]
                   },
@@ -6077,12 +6841,26 @@
                     "start": 106,
                     "end": 152,
                     "note": "同位語，解釋 mycelium。",
+                    "zh": "由微小菌絲形成的地下網絡",
+                    "modifies": [
+                      {
+                        "start": 97,
+                        "end": 105
+                      }
+                    ],
                     "children": [
                       {
                         "role": "PP",
                         "start": 24,
                         "end": 46,
-                        "note": "說明網絡由微小菌絲構成。"
+                        "note": "說明網絡由微小菌絲構成。",
+                        "zh": "由微小菌絲構成",
+                        "modifies": [
+                          {
+                            "start": 122,
+                            "end": 129
+                          }
+                        ]
                       }
                     ]
                   }
@@ -6195,31 +6973,54 @@
                     "role": "M",
                     "start": 0,
                     "end": 5,
-                    "note": "順序副詞。"
+                    "note": "順序副詞。",
+                    "zh": "首先",
+                    "modifies": [
+                      {
+                        "start": 7,
+                        "end": 94
+                      }
+                    ]
                   },
                   {
                     "role": "S",
                     "start": 7,
                     "end": 14,
-                    "note": "工人。"
+                    "note": "複數名詞。",
+                    "zh": "工人們"
                   },
                   {
                     "role": "V",
                     "start": 15,
                     "end": 18,
-                    "note": "混合。"
+                    "note": "混合。",
+                    "zh": "混合"
                   },
                   {
                     "role": "O",
                     "start": 19,
                     "end": 70,
                     "note": "混合的第一項材料。",
+                    "zh": "乾淨的農業廢棄物，例如玉米外殼和木屑",
+                    "objectOf": [
+                      {
+                        "start": 15,
+                        "end": 18
+                      }
+                    ],
                     "children": [
                       {
                         "role": "PP",
                         "start": 18,
                         "end": 51,
-                        "note": "舉例說明農業廢棄物。"
+                        "note": "舉例說明農業廢棄物。",
+                        "zh": "例如玉米外殼和木屑",
+                        "modifies": [
+                          {
+                            "start": 19,
+                            "end": 35
+                          }
+                        ]
                       }
                     ]
                   },
@@ -6227,7 +7028,8 @@
                     "role": "PP",
                     "start": 72,
                     "end": 94,
-                    "note": "混合的第二項材料。"
+                    "note": "混合的第二項材料。",
+                    "zh": "與蘑菇菌絲體"
                   }
                 ]
               }
@@ -6348,37 +7150,67 @@
                     "role": "M",
                     "start": 0,
                     "end": 4,
-                    "note": "順序副詞。"
+                    "note": "順序副詞。",
+                    "zh": "接著",
+                    "modifies": [
+                      {
+                        "start": 6,
+                        "end": 93
+                      }
+                    ]
                   },
                   {
                     "role": "S",
                     "start": 6,
                     "end": 10,
-                    "note": "代指工人。"
+                    "note": "代指工人。",
+                    "zh": "他們"
                   },
                   {
                     "role": "V",
                     "start": 11,
                     "end": 16,
-                    "note": "壓入。"
+                    "note": "壓入。",
+                    "zh": "壓入"
                   },
                   {
                     "role": "O",
                     "start": 17,
                     "end": 29,
-                    "note": "這種混合物。"
+                    "note": "這種混合物。",
+                    "zh": "這種混合物",
+                    "objectOf": [
+                      {
+                        "start": 11,
+                        "end": 16
+                      }
+                    ]
                   },
                   {
                     "role": "PP",
                     "start": 30,
                     "end": 60,
                     "note": "方向及容器。",
+                    "zh": "放入不同形狀的模具中",
+                    "modifies": [
+                      {
+                        "start": 11,
+                        "end": 16
+                      }
+                    ],
                     "children": [
                       {
                         "role": "PP",
                         "start": 11,
                         "end": 30,
-                        "note": "說明模具的形狀。"
+                        "note": "說明模具的形狀。",
+                        "zh": "不同形狀的",
+                        "modifies": [
+                          {
+                            "start": 35,
+                            "end": 40
+                          }
+                        ]
                       }
                     ]
                   },
@@ -6386,7 +7218,14 @@
                     "role": "PP",
                     "start": 62,
                     "end": 93,
-                    "note": "例示容器的造型。"
+                    "note": "例示容器的造型。",
+                    "zh": "例如杯架或手機盒",
+                    "modifies": [
+                      {
+                        "start": 35,
+                        "end": 60
+                      }
+                    ]
                   }
                 ]
               }
@@ -6511,55 +7350,94 @@
                     "role": "M",
                     "start": 0,
                     "end": 23,
-                    "note": "時間範圍。"
+                    "note": "時間範圍。",
+                    "zh": "在接下來的五天內",
+                    "modifies": [
+                      {
+                        "start": 38,
+                        "end": 43
+                      }
+                    ]
                   },
                   {
                     "role": "S",
                     "start": 25,
                     "end": 37,
-                    "note": "菌絲體。"
+                    "note": "菌絲體。",
+                    "zh": "菌絲體"
                   },
                   {
                     "role": "V",
                     "start": 38,
                     "end": 43,
-                    "note": "生長。"
+                    "note": "生長。",
+                    "zh": "生長"
                   },
                   {
                     "role": "M",
                     "start": 44,
                     "end": 51,
-                    "note": "方式副詞，緊密地。"
+                    "note": "方式副詞，緊密地。",
+                    "zh": "緊密地",
+                    "modifies": [
+                      {
+                        "start": 38,
+                        "end": 43
+                      }
+                    ]
                   },
                   {
                     "role": "PP",
                     "start": 52,
                     "end": 73,
-                    "note": "生長的周圍。"
+                    "note": "生長的周圍。",
+                    "zh": "在農業廢棄物周圍",
+                    "modifies": [
+                      {
+                        "start": 38,
+                        "end": 43
+                      }
+                    ]
                   },
                   {
                     "role": "Part",
                     "start": 75,
                     "end": 117,
                     "note": "描述菌絲體結合材料的結果。",
+                    "zh": "將它黏合成堅固而輕盈的形狀",
+                    "modifies": [
+                      {
+                        "start": 25,
+                        "end": 73
+                      }
+                    ],
                     "children": [
                       {
                         "role": "V",
                         "start": 0,
                         "end": 7,
-                        "note": "現在分詞，表示結合。"
+                        "note": "現在分詞，表示結合。",
+                        "zh": "黏合"
                       },
                       {
                         "role": "O",
                         "start": 8,
                         "end": 10,
-                        "note": "代指農業廢棄物。"
+                        "note": "代指農業廢棄物。",
+                        "zh": "它",
+                        "objectOf": [
+                          {
+                            "start": 75,
+                            "end": 82
+                          }
+                        ]
                       },
                       {
                         "role": "PP",
                         "start": 11,
                         "end": 42,
-                        "note": "描述成形結果。"
+                        "note": "描述成形結果。",
+                        "zh": "成堅固而輕盈的形狀"
                       }
                     ]
                   }
@@ -6712,67 +7590,116 @@
                     "role": "M",
                     "start": 0,
                     "end": 7,
-                    "note": "順序副詞。"
+                    "note": "順序副詞。",
+                    "zh": "最後",
+                    "modifies": [
+                      {
+                        "start": 9,
+                        "end": 116
+                      }
+                    ]
                   },
                   {
                     "role": "S",
                     "start": 9,
                     "end": 20,
-                    "note": "工人。"
+                    "note": "複數名詞。",
+                    "zh": "工人們"
                   },
                   {
                     "role": "V",
                     "start": 21,
                     "end": 25,
-                    "note": "加熱。"
+                    "note": "加熱。",
+                    "zh": "加熱"
                   },
                   {
                     "role": "Conj",
                     "start": 26,
                     "end": 29,
-                    "note": "連接並列動詞。"
+                    "note": "連接並列動詞。",
+                    "zh": "並且"
                   },
                   {
                     "role": "V",
                     "start": 30,
                     "end": 33,
-                    "note": "烘乾。"
+                    "note": "烘乾。",
+                    "zh": "烘乾"
                   },
                   {
                     "role": "O",
                     "start": 34,
                     "end": 53,
-                    "note": "成形的材料。"
+                    "note": "成形的材料。",
+                    "zh": "成形的材料",
+                    "objectOf": [
+                      {
+                        "start": 21,
+                        "end": 33
+                      }
+                    ]
                   },
                   {
                     "role": "PP",
                     "start": 54,
                     "end": 74,
-                    "note": "操作溫度。"
+                    "note": "操作溫度。",
+                    "zh": "在低溫下",
+                    "modifies": [
+                      {
+                        "start": 21,
+                        "end": 25
+                      },
+                      {
+                        "start": 30,
+                        "end": 33
+                      }
+                    ]
                   },
                   {
                     "role": "Inf",
                     "start": 75,
                     "end": 116,
                     "note": "說明加熱烘乾的目的。",
+                    "zh": "為了阻止菌絲體繼續生長",
+                    "modifies": [
+                      {
+                        "start": 21,
+                        "end": 25
+                      },
+                      {
+                        "start": 30,
+                        "end": 33
+                      }
+                    ],
                     "children": [
                       {
                         "role": "V",
                         "start": 0,
                         "end": 7,
-                        "note": "不定詞。"
+                        "note": "不定詞。",
+                        "zh": "阻止"
                       },
                       {
                         "role": "O",
                         "start": 8,
                         "end": 20,
-                        "note": "被阻止的菌絲體。"
+                        "note": "被阻止的菌絲體。",
+                        "zh": "菌絲體",
+                        "objectOf": [
+                          {
+                            "start": 75,
+                            "end": 82
+                          }
+                        ]
                       },
                       {
                         "role": "PP",
                         "start": 21,
                         "end": 41,
-                        "note": "from 後接動名詞片語，描述被阻止的行為。"
+                        "note": "from 後接動名詞片語，描述被阻止的行為。",
+                        "zh": "繼續生長"
                       }
                     ]
                   }
@@ -6880,37 +7807,49 @@
                     "role": "S",
                     "start": 0,
                     "end": 22,
-                    "note": "完成的包裝材料。"
+                    "note": "完成的包裝材料。",
+                    "zh": "完成的包裝材料"
                   },
                   {
                     "role": "V",
                     "start": 23,
                     "end": 25,
-                    "note": "連綴動詞。"
+                    "note": "連綴動詞。",
+                    "zh": "是"
                   },
                   {
                     "role": "C",
                     "start": 26,
                     "end": 37,
-                    "note": "輕盈，形容包裝。"
+                    "note": "形容詞，描述包裝的特性。",
+                    "zh": "輕盈的"
                   },
                   {
                     "role": "Conj",
                     "start": 38,
                     "end": 41,
-                    "note": "連接兩個述語。"
+                    "note": "連接兩個述語。",
+                    "zh": "而且"
                   },
                   {
                     "role": "V",
                     "start": 42,
                     "end": 53,
-                    "note": "情態助動詞加原形動詞。"
+                    "note": "情態助動詞加原形動詞。",
+                    "zh": "能保護"
                   },
                   {
                     "role": "O",
                     "start": 54,
                     "end": 67,
-                    "note": "受到保護的產品。"
+                    "note": "受到保護的產品。",
+                    "zh": "許多產品",
+                    "objectOf": [
+                      {
+                        "start": 42,
+                        "end": 53
+                      }
+                    ]
                   }
                 ]
               }
@@ -7017,55 +7956,76 @@
                     "role": "S",
                     "start": 0,
                     "end": 33,
-                    "note": "兩項並列的包裝特性。"
+                    "note": "兩項並列的包裝特性。",
+                    "zh": "它的強度和防水性"
                   },
                   {
                     "role": "V",
                     "start": 34,
                     "end": 40,
-                    "note": "取決於，複數主詞用原形。"
+                    "note": "取決於，複數主詞用原形。",
+                    "zh": "取決於"
                   },
                   {
                     "role": "PP",
                     "start": 41,
                     "end": 76,
                     "note": "引出所依賴的材料與做法。",
+                    "zh": "材料以及它的製作方式",
                     "children": [
                       {
                         "role": "O",
                         "start": 3,
                         "end": 16,
-                        "note": "介系詞 on 的第一項受詞。"
+                        "note": "介系詞 on 的第一項受詞。",
+                        "zh": "材料",
+                        "objectOf": [
+                          {
+                            "start": 41,
+                            "end": 43
+                          }
+                        ]
                       },
                       {
                         "role": "Conj",
                         "start": 17,
                         "end": 20,
-                        "note": "連接兩項受詞。"
+                        "note": "連接兩項受詞。",
+                        "zh": "以及"
                       },
                       {
                         "role": "NounCl",
                         "start": 21,
                         "end": 35,
                         "note": "疑問詞 how 引導名詞子句。",
+                        "zh": "它的製作方式",
                         "children": [
                           {
                             "role": "M",
                             "start": 0,
                             "end": 3,
-                            "note": "製造的方式。"
+                            "note": "製造的方式。",
+                            "zh": "如何",
+                            "modifies": [
+                              {
+                                "start": 69,
+                                "end": 76
+                              }
+                            ]
                           },
                           {
                             "role": "S",
                             "start": 4,
                             "end": 6,
-                            "note": "代指包裝。"
+                            "note": "代指包裝。",
+                            "zh": "它"
                           },
                           {
                             "role": "V",
                             "start": 7,
                             "end": 14,
-                            "note": "現在式被動語態。"
+                            "note": "現在式被動語態。",
+                            "zh": "被製作"
                           }
                         ]
                       }
@@ -7208,43 +8168,68 @@
                     "role": "PP",
                     "start": 0,
                     "end": 25,
-                    "note": "說明分解的條件。"
+                    "note": "說明分解的條件。",
+                    "zh": "在適合的條件下",
+                    "modifies": [
+                      {
+                        "start": 52,
+                        "end": 66
+                      }
+                    ]
                   },
                   {
                     "role": "S",
                     "start": 27,
                     "end": 51,
-                    "note": "菌絲體包裝。"
+                    "note": "mycelium-based 是複合形容詞，修飾 packaging。",
+                    "zh": "菌絲體製成的包裝"
                   },
                   {
                     "role": "V",
                     "start": 52,
                     "end": 66,
-                    "note": "情態助動詞 can 加原形動詞。"
+                    "note": "情態助動詞 can 加原形動詞。",
+                    "zh": "能生物分解"
                   },
                   {
                     "role": "M",
                     "start": 67,
                     "end": 83,
-                    "note": "副詞比較級，much 加強程度。"
+                    "note": "副詞比較級，much 加強程度。",
+                    "zh": "容易得多",
+                    "modifies": [
+                      {
+                        "start": 52,
+                        "end": 66
+                      }
+                    ]
                   },
                   {
                     "role": "Compare",
                     "start": 84,
                     "end": 120,
                     "note": "比較對象，省略重複的動詞。",
+                    "zh": "比許多傳統塑膠泡棉",
+                    "modifies": [
+                      {
+                        "start": 67,
+                        "end": 83
+                      }
+                    ],
                     "children": [
                       {
                         "role": "Conj",
                         "start": 0,
                         "end": 4,
-                        "note": "比。"
+                        "note": "比。",
+                        "zh": "比"
                       },
                       {
                         "role": "S",
                         "start": 5,
                         "end": 36,
-                        "note": "比較的傳統泡棉。"
+                        "note": "比較的傳統泡棉。",
+                        "zh": "許多傳統塑膠泡棉"
                       }
                     ]
                   }
@@ -8359,30 +9344,41 @@
                     "start": 0,
                     "end": 55,
                     "note": "說明台灣的地理環境。",
+                    "zh": "台灣是一座被美麗湛藍海洋環繞的島嶼",
                     "children": [
                       {
                         "role": "S",
                         "start": 0,
                         "end": 6,
-                        "note": "台灣。"
+                        "note": "台灣。",
+                        "zh": "台灣"
                       },
                       {
                         "role": "V",
                         "start": 7,
                         "end": 9,
-                        "note": "連綴動詞。"
+                        "note": "連綴動詞。",
+                        "zh": "是"
                       },
                       {
                         "role": "C",
                         "start": 10,
                         "end": 55,
                         "note": "補語說明台灣是島嶼。",
+                        "zh": "一座被美麗湛藍海洋環繞的島嶼",
                         "children": [
                           {
                             "role": "Part",
                             "start": 10,
                             "end": 45,
-                            "note": "過去分詞片語修飾 island。"
+                            "note": "過去分詞片語修飾 island。",
+                            "zh": "被美麗湛藍的海洋環繞",
+                            "modifies": [
+                              {
+                                "start": 13,
+                                "end": 19
+                              }
+                            ]
                           }
                         ]
                       }
@@ -8392,43 +9388,68 @@
                     "role": "Conj",
                     "start": 57,
                     "end": 60,
-                    "note": "然而，連接語意相反的子句。"
+                    "note": "然而，連接語意相反的子句。",
+                    "zh": "然而"
                   },
                   {
                     "role": "Main",
                     "start": 61,
                     "end": 171,
                     "note": "洋流把垃圾沖上海岸。",
+                    "zh": "強勁的洋流常把大量塑膠瓶、廢棄漁網和破損浮標沖上海灘",
                     "children": [
                       {
                         "role": "S",
                         "start": 0,
                         "end": 21,
-                        "note": "強勁洋流，複數主詞。"
+                        "note": "強勁洋流，複數主詞。",
+                        "zh": "強勁的洋流"
                       },
                       {
                         "role": "M",
                         "start": 22,
                         "end": 27,
-                        "note": "頻率副詞。"
+                        "note": "頻率副詞。",
+                        "zh": "經常",
+                        "modifies": [
+                          {
+                            "start": 89,
+                            "end": 93
+                          }
+                        ]
                       },
                       {
                         "role": "V",
                         "start": 28,
                         "end": 32,
-                        "note": "沖刷、沖走。"
+                        "note": "及物動詞，後面的 onto 片語表示移動方向。",
+                        "zh": "沖刷"
                       },
                       {
                         "role": "O",
                         "start": 33,
                         "end": 93,
-                        "note": "洋流沖刷的垃圾。"
+                        "note": "洋流沖刷的垃圾。",
+                        "zh": "大量塑膠瓶、廢棄漁網和破損浮標",
+                        "objectOf": [
+                          {
+                            "start": 89,
+                            "end": 93
+                          }
+                        ]
                       },
                       {
                         "role": "PP",
                         "start": 94,
                         "end": 110,
-                        "note": "移動方向。"
+                        "note": "移動方向。",
+                        "zh": "沖到它的海灘上",
+                        "modifies": [
+                          {
+                            "start": 89,
+                            "end": 93
+                          }
+                        ]
                       }
                     ]
                   }
@@ -8621,36 +9642,60 @@
                     "start": 0,
                     "end": 60,
                     "note": "描述每年淨灘的情況。",
+                    "zh": "當數千名志工每年參加淨灘活動時",
+                    "modifies": [
+                      {
+                        "start": 62,
+                        "end": 130
+                      }
+                    ],
                     "children": [
                       {
                         "role": "Conj",
                         "start": 0,
                         "end": 5,
-                        "note": "表示對照。"
+                        "note": "表示對照。",
+                        "zh": "當……時"
                       },
                       {
                         "role": "S",
                         "start": 6,
                         "end": 29,
-                        "note": "數千名志工。"
+                        "note": "數千名志工。",
+                        "zh": "數千名志工"
                       },
                       {
                         "role": "V",
                         "start": 30,
                         "end": 34,
-                        "note": "參加。"
+                        "note": "參加。",
+                        "zh": "參加"
                       },
                       {
                         "role": "O",
                         "start": 35,
                         "end": 49,
-                        "note": "淨灘活動。"
+                        "note": "淨灘活動。",
+                        "zh": "淨灘活動",
+                        "objectOf": [
+                          {
+                            "start": 30,
+                            "end": 34
+                          }
+                        ]
                       },
                       {
                         "role": "M",
                         "start": 50,
                         "end": 60,
-                        "note": "頻率時間。"
+                        "note": "頻率時間。",
+                        "zh": "每年",
+                        "modifies": [
+                          {
+                            "start": 30,
+                            "end": 34
+                          }
+                        ]
                       }
                     ]
                   },
@@ -8658,31 +9703,42 @@
                     "role": "S",
                     "start": 62,
                     "end": 99,
-                    "note": "台灣的一群藝術家。"
+                    "note": "名詞片語作主詞，group 為中心名詞。",
+                    "zh": "台灣一群富有創意的藝術家"
                   },
                   {
                     "role": "V",
                     "start": 100,
                     "end": 107,
-                    "note": "過去式。"
+                    "note": "過去式。",
+                    "zh": "決定"
                   },
                   {
                     "role": "Inf",
                     "start": 108,
                     "end": 130,
-                    "note": "decide 後接不定詞。"
+                    "note": "decide 後接不定詞。",
+                    "zh": "更進一步"
                   },
                   {
                     "role": "App",
                     "start": 132,
                     "end": 178,
                     "note": "動名詞片語，解釋更進一步的行動。",
+                    "zh": "將海洋垃圾變成吸睛的藝術品",
+                    "modifies": [
+                      {
+                        "start": 108,
+                        "end": 130
+                      }
+                    ],
                     "children": [
                       {
                         "role": "Ger",
                         "start": 0,
                         "end": 46,
-                        "note": "turn A into B，將 A 變成 B。"
+                        "note": "turn A into B，將 A 變成 B。",
+                        "zh": "將海洋垃圾變成吸睛的藝術品"
                       }
                     ]
                   }
@@ -8949,12 +10005,24 @@
                     "start": 0,
                     "end": 75,
                     "note": "時間介系詞片語。",
+                    "zh": "在從澎湖、基隆和台東的海灘收集塑膠廢棄物之後",
+                    "modifies": [
+                      {
+                        "start": 91,
+                        "end": 95
+                      },
+                      {
+                        "start": 100,
+                        "end": 104
+                      }
+                    ],
                     "children": [
                       {
                         "role": "Ger",
                         "start": 6,
                         "end": 75,
-                        "note": "collecting 作 after 的受詞。"
+                        "note": "collecting 作 after 的受詞。",
+                        "zh": "從澎湖、基隆和台東的海灘收集塑膠廢棄物"
                       }
                     ]
                   },
@@ -8962,49 +10030,79 @@
                     "role": "S",
                     "start": 77,
                     "end": 90,
-                    "note": "這些藝術家。"
+                    "note": "這些藝術家。",
+                    "zh": "這些藝術家"
                   },
                   {
                     "role": "V",
                     "start": 91,
                     "end": 95,
-                    "note": "清洗。"
+                    "note": "清洗。",
+                    "zh": "清洗"
                   },
                   {
                     "role": "Conj",
                     "start": 96,
                     "end": 99,
-                    "note": "並列動詞。"
+                    "note": "並列動詞。",
+                    "zh": "並且"
                   },
                   {
                     "role": "V",
                     "start": 100,
                     "end": 104,
-                    "note": "分類。"
+                    "note": "分類。",
+                    "zh": "分類"
                   },
                   {
                     "role": "O",
                     "start": 105,
                     "end": 115,
-                    "note": "撿到的塑膠碎片。"
+                    "note": "撿到的塑膠碎片。",
+                    "zh": "這些碎片",
+                    "objectOf": [
+                      {
+                        "start": 91,
+                        "end": 104
+                      }
+                    ]
                   },
                   {
                     "role": "PP",
                     "start": 116,
                     "end": 133,
-                    "note": "分類依據。"
+                    "note": "分類依據。",
+                    "zh": "依顏色和大小",
+                    "modifies": [
+                      {
+                        "start": 100,
+                        "end": 104
+                      }
+                    ]
                   },
                   {
                     "role": "PP",
                     "start": 134,
                     "end": 155,
                     "note": "without 後接動名詞片語。",
+                    "zh": "無須為它們上色",
+                    "modifies": [
+                      {
+                        "start": 91,
+                        "end": 95
+                      },
+                      {
+                        "start": 100,
+                        "end": 104
+                      }
+                    ],
                     "children": [
                       {
                         "role": "Ger",
                         "start": 8,
                         "end": 21,
-                        "note": "為碎片上色。"
+                        "note": "動名詞片語，作 without 的受詞。",
+                        "zh": "為它們上色"
                       }
                     ]
                   },
@@ -9013,36 +10111,54 @@
                     "start": 156,
                     "end": 221,
                     "note": "原因副詞子句。",
+                    "zh": "因為這些廢棄塑膠本來就有許多鮮豔色彩",
+                    "modifies": [
+                      {
+                        "start": 77,
+                        "end": 155
+                      }
+                    ],
                     "children": [
                       {
                         "role": "Conj",
                         "start": 0,
                         "end": 7,
-                        "note": "因為。"
+                        "note": "因為。",
+                        "zh": "因為"
                       },
                       {
                         "role": "S",
                         "start": 8,
                         "end": 29,
-                        "note": "廢棄塑膠。"
+                        "note": "discarded 是過去分詞，作形容詞修飾 plastic。",
+                        "zh": "這些廢棄塑膠"
                       },
                       {
                         "role": "M",
                         "start": 30,
                         "end": 37,
-                        "note": "已經、本來就。"
+                        "note": "時間副詞。",
+                        "zh": "本來就",
+                        "modifies": [
+                          {
+                            "start": 194,
+                            "end": 199
+                          }
+                        ]
                       },
                       {
                         "role": "V",
                         "start": 38,
                         "end": 43,
-                        "note": "存在，有某種形式。"
+                        "note": "不及物動詞，後接 in 片語表示呈現的形式。",
+                        "zh": "呈現"
                       },
                       {
                         "role": "PP",
                         "start": 44,
                         "end": 65,
-                        "note": "形容原有顏色。"
+                        "note": "形容原有顏色。",
+                        "zh": "呈現許多鮮豔色彩"
                       }
                     ]
                   }
@@ -9198,49 +10314,91 @@
                     "role": "S",
                     "start": 0,
                     "end": 4,
-                    "note": "代指藝術家。"
+                    "note": "代指藝術家。",
+                    "zh": "他們"
                   },
                   {
                     "role": "M",
                     "start": 5,
                     "end": 9,
-                    "note": "接著。"
+                    "note": "接著。",
+                    "zh": "接著",
+                    "modifies": [
+                      {
+                        "start": 10,
+                        "end": 15
+                      }
+                    ]
                   },
                   {
                     "role": "V",
                     "start": 10,
                     "end": 15,
-                    "note": "拼接。"
+                    "note": "拼接。",
+                    "zh": "拼接"
                   },
                   {
                     "role": "O",
                     "start": 16,
                     "end": 66,
-                    "note": "創作原料。"
+                    "note": "創作原料。",
+                    "zh": "瓶蓋、舊夾腳拖鞋和漁繩",
+                    "objectOf": [
+                      {
+                        "start": 10,
+                        "end": 15
+                      },
+                      {
+                        "start": 67,
+                        "end": 75
+                      }
+                    ]
                   },
                   {
                     "role": "M",
                     "start": 67,
                     "end": 75,
-                    "note": "與 piece 構成可分離片語動詞。"
+                    "note": "與 piece 構成可分離片語動詞。",
+                    "zh": "拼在一起",
+                    "modifies": [
+                      {
+                        "start": 10,
+                        "end": 15
+                      }
+                    ]
                   },
                   {
                     "role": "Inf",
                     "start": 76,
                     "end": 130,
                     "note": "目的不定詞片語。",
+                    "zh": "為了創作巨大的海龜、鯨魚和熱帶魚",
+                    "modifies": [
+                      {
+                        "start": 10,
+                        "end": 15
+                      }
+                    ],
                     "children": [
                       {
                         "role": "V",
                         "start": 0,
                         "end": 9,
-                        "note": "創造。"
+                        "note": "不定詞片語中的原形動詞。",
+                        "zh": "創作"
                       },
                       {
                         "role": "O",
                         "start": 10,
                         "end": 54,
-                        "note": "作品所呈現的海洋動物。"
+                        "note": "作品所呈現的海洋動物。",
+                        "zh": "巨大的海龜、鯨魚和熱帶魚",
+                        "objectOf": [
+                          {
+                            "start": 76,
+                            "end": 85
+                          }
+                        ]
                       }
                     ]
                   }
@@ -9483,12 +10641,26 @@
                     "start": 0,
                     "end": 71,
                     "note": "過去分詞片語，說明雕塑的展出地點。",
+                    "zh": "在台灣各地的火車站、學校和沿海博物館展出",
+                    "modifies": [
+                      {
+                        "start": 73,
+                        "end": 89
+                      }
+                    ],
                     "children": [
                       {
                         "role": "PP",
                         "start": 10,
                         "end": 71,
-                        "note": "展出的場所。"
+                        "note": "展出的場所。",
+                        "zh": "在台灣各地的火車站、學校和沿海博物館",
+                        "modifies": [
+                          {
+                            "start": 0,
+                            "end": 9
+                          }
+                        ]
                       }
                     ]
                   },
@@ -9496,67 +10668,96 @@
                     "role": "S",
                     "start": 73,
                     "end": 89,
-                    "note": "這些雕塑。"
+                    "note": "這些雕塑。",
+                    "zh": "這些雕塑"
                   },
                   {
                     "role": "V",
                     "start": 90,
                     "end": 98,
-                    "note": "使驚訝。"
+                    "note": "及物動詞，受詞為 visitors。",
+                    "zh": "使……驚訝"
                   },
                   {
                     "role": "O",
                     "start": 99,
                     "end": 151,
                     "note": "感到驚訝的遊客。",
+                    "zh": "起初以為這些是彩色畫作的遊客",
+                    "objectOf": [
+                      {
+                        "start": 90,
+                        "end": 98
+                      }
+                    ],
                     "children": [
                       {
                         "role": "RelCl",
                         "start": 9,
                         "end": 52,
                         "note": "關係子句修飾 visitors。",
+                        "zh": "起初以為這些是彩色畫作的",
+                        "modifies": [
+                          {
+                            "start": 99,
+                            "end": 107
+                          }
+                        ],
                         "children": [
                           {
                             "role": "S",
                             "start": 0,
                             "end": 3,
-                            "note": "關係代名詞，當主詞。"
+                            "note": "關係代名詞，當主詞。",
+                            "zh": "……的人"
                           },
                           {
                             "role": "M",
                             "start": 4,
                             "end": 9,
-                            "note": "起初。"
+                            "note": "起初。",
+                            "zh": "起初",
+                            "modifies": [
+                              {
+                                "start": 118,
+                                "end": 123
+                              }
+                            ]
                           },
                           {
                             "role": "V",
                             "start": 10,
                             "end": 15,
-                            "note": "以為。"
+                            "note": "以為。",
+                            "zh": "以為"
                           },
                           {
                             "role": "NounCl",
                             "start": 16,
                             "end": 43,
                             "note": "think 的受詞子句，省略 that。",
+                            "zh": "它們是彩色畫作",
                             "children": [
                               {
                                 "role": "S",
                                 "start": 0,
                                 "end": 4,
-                                "note": "代指雕塑。"
+                                "note": "代指雕塑。",
+                                "zh": "它們"
                               },
                               {
                                 "role": "V",
                                 "start": 5,
                                 "end": 8,
-                                "note": "連綴動詞。"
+                                "note": "連綴動詞。",
+                                "zh": "是"
                               },
                               {
                                 "role": "C",
                                 "start": 9,
                                 "end": 27,
-                                "note": "誤以為是彩色畫作。"
+                                "note": "名詞片語作主詞補語。",
+                                "zh": "彩色畫作"
                               }
                             ]
                           }
@@ -9569,48 +10770,74 @@
                     "start": 152,
                     "end": 209,
                     "note": "時間副詞子句，說明認知持續到何時。",
+                    "zh": "直到他們走近，看到日常生活中的塑膠垃圾",
+                    "modifies": [
+                      {
+                        "start": 118,
+                        "end": 151
+                      }
+                    ],
                     "children": [
                       {
                         "role": "Conj",
                         "start": 0,
                         "end": 5,
-                        "note": "直到。"
+                        "note": "直到。",
+                        "zh": "直到"
                       },
                       {
                         "role": "S",
                         "start": 6,
                         "end": 10,
-                        "note": "代指遊客。"
+                        "note": "代指遊客。",
+                        "zh": "他們"
                       },
                       {
                         "role": "V",
                         "start": 11,
                         "end": 15,
-                        "note": "走。"
+                        "note": "走。",
+                        "zh": "走"
                       },
                       {
                         "role": "M",
                         "start": 16,
                         "end": 22,
-                        "note": "更近，副詞比較級。"
+                        "note": "更近，副詞比較級。",
+                        "zh": "更近",
+                        "modifies": [
+                          {
+                            "start": 163,
+                            "end": 167
+                          }
+                        ]
                       },
                       {
                         "role": "Conj",
                         "start": 23,
                         "end": 26,
-                        "note": "並列動作。"
+                        "note": "並列動作。",
+                        "zh": "並且"
                       },
                       {
                         "role": "V",
                         "start": 27,
                         "end": 30,
-                        "note": "看見。"
+                        "note": "看見。",
+                        "zh": "看見"
                       },
                       {
                         "role": "O",
                         "start": 31,
                         "end": 57,
-                        "note": "日常塑膠垃圾。"
+                        "note": "日常塑膠垃圾。",
+                        "zh": "日常生活中的塑膠垃圾",
+                        "objectOf": [
+                          {
+                            "start": 179,
+                            "end": 182
+                          }
+                        ]
                       }
                     ]
                   }
@@ -9726,61 +10953,95 @@
                     "role": "PP",
                     "start": 0,
                     "end": 17,
-                    "note": "表示方式、媒介。"
+                    "note": "表示方式、媒介。",
+                    "zh": "透過他們的藝術",
+                    "modifies": [
+                      {
+                        "start": 34,
+                        "end": 98
+                      }
+                    ]
                   },
                   {
                     "role": "S",
                     "start": 19,
                     "end": 33,
-                    "note": "這些創作者。"
+                    "note": "這些創作者。",
+                    "zh": "這些創作者"
                   },
                   {
                     "role": "V",
                     "start": 34,
                     "end": 38,
-                    "note": "希望。"
+                    "note": "希望。",
+                    "zh": "希望"
                   },
                   {
                     "role": "Inf",
                     "start": 39,
                     "end": 98,
                     "note": "hope 的不定詞受詞。",
+                    "zh": "提醒人們減少日常生活中的一次性塑膠",
                     "children": [
                       {
                         "role": "V",
                         "start": 0,
                         "end": 9,
-                        "note": "提醒。"
+                        "note": "提醒。",
+                        "zh": "提醒"
                       },
                       {
                         "role": "O",
                         "start": 10,
                         "end": 16,
-                        "note": "被提醒的人。"
+                        "note": "被提醒的人。",
+                        "zh": "人們",
+                        "objectOf": [
+                          {
+                            "start": 39,
+                            "end": 48
+                          }
+                        ]
                       },
                       {
                         "role": "Inf",
                         "start": 17,
                         "end": 59,
                         "note": "受詞後的不定詞，說明提醒的內容。",
+                        "zh": "減少日常生活中的一次性塑膠",
                         "children": [
                           {
                             "role": "V",
                             "start": 0,
                             "end": 9,
-                            "note": "減少。"
+                            "note": "減少。",
+                            "zh": "減少"
                           },
                           {
                             "role": "O",
                             "start": 10,
                             "end": 28,
-                            "note": "一次性塑膠。"
+                            "note": "一次性塑膠。",
+                            "zh": "一次性塑膠",
+                            "objectOf": [
+                              {
+                                "start": 56,
+                                "end": 65
+                              }
+                            ]
                           },
                           {
                             "role": "PP",
                             "start": 29,
                             "end": 42,
-                            "note": "日常生活中。"
+                            "note": "表示日常情境的介系詞片語。",
+                            "zh": "在日常生活中",
+                            "modifies": [
+                              {
+                                "start": 56,
+                                "end": 65
+                              }
+                            ]
                           }
                         ]
                       }
@@ -10780,25 +12041,29 @@
                     "role": "App",
                     "start": 0,
                     "end": 35,
-                    "note": "名詞片語標題，括號說明每場長度。"
+                    "note": "名詞片語標題，括號說明每場長度。",
+                    "zh": "工作坊場次（每場 90 分鐘）"
                   },
                   {
                     "role": "App",
                     "start": 37,
                     "end": 83,
-                    "note": "第 1 場，上午時間及活動。"
+                    "note": "第 1 場，上午時間及活動。",
+                    "zh": "第 1 場：上午 10:00（手作陶杯）"
                   },
                   {
                     "role": "App",
                     "start": 86,
                     "end": 130,
-                    "note": "第 2 場，下午時間及活動。"
+                    "note": "第 2 場，下午時間及活動。",
+                    "zh": "第 2 場：下午 1:30（彩繪陶盤）"
                   },
                   {
                     "role": "App",
                     "start": 133,
                     "end": 191,
-                    "note": "第 3 場，括號限制星期日才開放。"
+                    "note": "第 3 場，括號限制星期日才開放。",
+                    "zh": "第 3 場：下午 3:30（動物陶塑）（僅星期日）"
                   }
                 ]
               }
@@ -10891,31 +12156,48 @@
                     "role": "App",
                     "start": 0,
                     "end": 20,
-                    "note": "公告標題，費用與窯燒服務。"
+                    "note": "公告標題。",
+                    "zh": "費用與窯燒服務"
                   },
                   {
                     "role": "App",
                     "start": 22,
                     "end": 35,
-                    "note": "每人 350 元，斜線表示每。"
+                    "note": "斜線表示「每」。",
+                    "zh": "每人新臺幣 350 元"
                   },
                   {
                     "role": "App",
                     "start": 37,
                     "end": 74,
                     "note": "括號補充包含的項目。",
+                    "zh": "包含陶土、工具和窯燒",
+                    "modifies": [
+                      {
+                        "start": 22,
+                        "end": 35
+                      }
+                    ],
                     "children": [
                       {
                         "role": "V",
                         "start": 0,
                         "end": 8,
-                        "note": "包含，主詞為前述費用。"
+                        "note": "包含，主詞為前述費用。",
+                        "zh": "包含"
                       },
                       {
                         "role": "O",
                         "start": 9,
                         "end": 37,
-                        "note": "三項包含的材料或服務。"
+                        "note": "三項包含的材料或服務。",
+                        "zh": "陶土、工具和窯燒",
+                        "objectOf": [
+                          {
+                            "start": 37,
+                            "end": 45
+                          }
+                        ]
                       }
                     ]
                   }
@@ -11091,36 +12373,60 @@
                     "start": 0,
                     "end": 85,
                     "note": "說明郵寄服務。",
+                    "zh": "完成的作品將於三週後郵寄到府，另收新臺幣 80 元運費",
                     "children": [
                       {
                         "role": "S",
                         "start": 0,
                         "end": 14,
-                        "note": "完成的作品。"
+                        "note": "完成的作品。",
+                        "zh": "完成的作品"
                       },
                       {
                         "role": "V",
                         "start": 15,
                         "end": 29,
-                        "note": "未來式被動語態。"
+                        "note": "未來式被動語態。",
+                        "zh": "將被郵寄"
                       },
                       {
                         "role": "PP",
                         "start": 30,
                         "end": 42,
-                        "note": "郵寄的目的地。"
+                        "note": "郵寄的目的地。",
+                        "zh": "到你家",
+                        "modifies": [
+                          {
+                            "start": 15,
+                            "end": 29
+                          }
+                        ]
                       },
                       {
                         "role": "PP",
                         "start": 43,
                         "end": 53,
-                        "note": "三週後。"
+                        "note": "三週後。",
+                        "zh": "三週後",
+                        "modifies": [
+                          {
+                            "start": 15,
+                            "end": 29
+                          }
+                        ]
                       },
                       {
                         "role": "PP",
                         "start": 54,
                         "end": 85,
-                        "note": "額外郵寄費用。"
+                        "note": "額外郵寄費用。",
+                        "zh": "另收新臺幣 80 元運費",
+                        "modifies": [
+                          {
+                            "start": 15,
+                            "end": 29
+                          }
+                        ]
                       }
                     ]
                   },
@@ -11128,49 +12434,85 @@
                     "role": "Conj",
                     "start": 87,
                     "end": 89,
-                    "note": "表示二選一。"
+                    "note": "表示二選一。",
+                    "zh": "或者"
                   },
                   {
                     "role": "Main",
                     "start": 90,
                     "end": 133,
                     "note": "說明另一種選擇。",
+                    "zh": "你可以到博物館免費領取它們",
                     "children": [
                       {
                         "role": "S",
                         "start": 0,
                         "end": 3,
-                        "note": "參與者。"
+                        "note": "參與者。",
+                        "zh": "你"
                       },
                       {
                         "role": "V",
                         "start": 4,
                         "end": 12,
-                        "note": "助動詞加片語動詞 pick up 的前半部。"
+                        "note": "助動詞加片語動詞 pick up 的前半部。",
+                        "zh": "可以領取"
                       },
                       {
                         "role": "O",
                         "start": 13,
                         "end": 17,
-                        "note": "代指完成的作品。"
+                        "note": "代指完成的作品。",
+                        "zh": "它們",
+                        "objectOf": [
+                          {
+                            "start": 94,
+                            "end": 102
+                          },
+                          {
+                            "start": 108,
+                            "end": 110
+                          }
+                        ]
                       },
                       {
                         "role": "M",
                         "start": 18,
                         "end": 20,
-                        "note": "片語動詞 pick up 的副詞小品詞。"
+                        "note": "片語動詞 pick up 的副詞小品詞。",
+                        "zh": "領取（片語動詞的一部分）",
+                        "modifies": [
+                          {
+                            "start": 98,
+                            "end": 102
+                          }
+                        ]
                       },
                       {
                         "role": "PP",
                         "start": 21,
                         "end": 34,
-                        "note": "領取地點。"
+                        "note": "領取地點。",
+                        "zh": "在博物館",
+                        "modifies": [
+                          {
+                            "start": 94,
+                            "end": 102
+                          }
+                        ]
                       },
                       {
                         "role": "PP",
                         "start": 35,
                         "end": 43,
-                        "note": "免費。"
+                        "note": "免費。",
+                        "zh": "免費",
+                        "modifies": [
+                          {
+                            "start": 94,
+                            "end": 102
+                          }
+                        ]
                       }
                     ]
                   }
@@ -11267,31 +12609,54 @@
                     "role": "App",
                     "start": 0,
                     "end": 14,
-                    "note": "團體優惠，公告標題。"
+                    "note": "團體優惠，公告標題。",
+                    "zh": "團體優惠"
                   },
                   {
                     "role": "V",
                     "start": 16,
                     "end": 23,
-                    "note": "原形動詞，祈使句。"
+                    "note": "原形動詞，祈使句。",
+                    "zh": "報名"
                   },
                   {
                     "role": "PP",
                     "start": 24,
                     "end": 45,
-                    "note": "團體報名的人數。"
+                    "note": "團體報名的人數。",
+                    "zh": "與三人以上一起",
+                    "modifies": [
+                      {
+                        "start": 16,
+                        "end": 23
+                      }
+                    ]
                   },
                   {
                     "role": "M",
                     "start": 46,
                     "end": 54,
-                    "note": "一起。"
+                    "note": "一起。",
+                    "zh": "一起",
+                    "modifies": [
+                      {
+                        "start": 16,
+                        "end": 23
+                      }
+                    ]
                   },
                   {
                     "role": "Inf",
                     "start": 55,
                     "end": 82,
-                    "note": "目的不定詞，說明每人折扣。"
+                    "note": "目的不定詞，說明每人折扣。",
+                    "zh": "為了獲得每人新臺幣 50 元折扣",
+                    "modifies": [
+                      {
+                        "start": 16,
+                        "end": 23
+                      }
+                    ]
                   }
                 ]
               }
@@ -11403,31 +12768,36 @@
                     "role": "App",
                     "start": 0,
                     "end": 17,
-                    "note": "教室規則與項次。"
+                    "note": "公告標題與項次。",
+                    "zh": "教室規則：（1）"
                   },
                   {
                     "role": "C",
                     "start": 18,
                     "end": 47,
-                    "note": "省略 This workshop is，說明適合的年齡。"
+                    "note": "省略 This workshop is，說明適合的年齡。",
+                    "zh": "適合八歲以上人士"
                   },
                   {
                     "role": "S",
                     "start": 49,
                     "end": 66,
-                    "note": "未滿十歲的孩童。"
+                    "note": "未滿十歲的孩童。",
+                    "zh": "未滿十歲的孩童"
                   },
                   {
                     "role": "V",
                     "start": 67,
                     "end": 86,
-                    "note": "must + be + 過去分詞，必須被陪同。"
+                    "note": "must + be + 過去分詞，必須被陪同。",
+                    "zh": "必須有人陪同"
                   },
                   {
                     "role": "PP",
                     "start": 87,
                     "end": 98,
-                    "note": "被動語態中陪同者。"
+                    "note": "被動語態中陪同者。",
+                    "zh": "由成人"
                   }
                 ]
               }
@@ -11507,25 +12877,35 @@
                     "role": "App",
                     "start": 0,
                     "end": 3,
-                    "note": "規則項次。"
+                    "note": "規則項次。",
+                    "zh": "（2）"
                   },
                   {
                     "role": "S",
                     "start": 4,
                     "end": 21,
-                    "note": "否定的並列主詞。"
+                    "note": "否定的並列主詞。",
+                    "zh": "任何食物或飲料都不"
                   },
                   {
                     "role": "V",
                     "start": 22,
                     "end": 33,
-                    "note": "現在式被動語態，表示允許。"
+                    "note": "現在式被動語態，表示允許。",
+                    "zh": "被允許"
                   },
                   {
                     "role": "PP",
                     "start": 34,
                     "end": 56,
-                    "note": "陶藝教室內。"
+                    "note": "地點介系詞片語。",
+                    "zh": "在陶藝教室內",
+                    "modifies": [
+                      {
+                        "start": 22,
+                        "end": 33
+                      }
+                    ]
                   }
                 ]
               }
@@ -11619,31 +12999,54 @@
                     "role": "App",
                     "start": 0,
                     "end": 3,
-                    "note": "規則項次。"
+                    "note": "規則項次。",
+                    "zh": "（3）"
                   },
                   {
                     "role": "M",
                     "start": 4,
                     "end": 10,
-                    "note": "禮貌用語。"
+                    "note": "禮貌用語。",
+                    "zh": "請",
+                    "modifies": [
+                      {
+                        "start": 11,
+                        "end": 15
+                      }
+                    ]
                   },
                   {
                     "role": "V",
                     "start": 11,
                     "end": 15,
-                    "note": "祈使句的原形動詞。"
+                    "note": "祈使句的原形動詞。",
+                    "zh": "穿戴"
                   },
                   {
                     "role": "O",
                     "start": 16,
                     "end": 45,
                     "note": "穿著的圍裙。",
+                    "zh": "教室提供的圍裙",
+                    "objectOf": [
+                      {
+                        "start": 11,
+                        "end": 15
+                      }
+                    ],
                     "children": [
                       {
                         "role": "Part",
                         "start": 7,
                         "end": 29,
-                        "note": "過去分詞片語修飾 aprons。"
+                        "note": "過去分詞片語修飾 aprons。",
+                        "zh": "由教室提供的",
+                        "modifies": [
+                          {
+                            "start": 16,
+                            "end": 22
+                          }
+                        ]
                       }
                     ]
                   },
@@ -11652,30 +13055,47 @@
                     "start": 47,
                     "end": 80,
                     "note": "說明容易清洗的性質。",
+                    "zh": "陶土用水就能輕易洗掉",
                     "children": [
                       {
                         "role": "S",
                         "start": 0,
                         "end": 4,
-                        "note": "陶土。"
+                        "note": "陶土。",
+                        "zh": "陶土"
                       },
                       {
                         "role": "V",
                         "start": 5,
                         "end": 15,
-                        "note": "洗掉，中間語態描述物品容易被清洗的特性。"
+                        "note": "洗掉，中間語態描述物品容易被清洗的特性。",
+                        "zh": "洗掉"
                       },
                       {
                         "role": "M",
                         "start": 16,
                         "end": 22,
-                        "note": "容易地。"
+                        "note": "容易地。",
+                        "zh": "容易地",
+                        "modifies": [
+                          {
+                            "start": 52,
+                            "end": 62
+                          }
+                        ]
                       },
                       {
                         "role": "PP",
                         "start": 23,
                         "end": 33,
-                        "note": "清洗所用的水。"
+                        "note": "清洗所用的水。",
+                        "zh": "用水",
+                        "modifies": [
+                          {
+                            "start": 52,
+                            "end": 62
+                          }
+                        ]
                       }
                     ]
                   }
@@ -11763,43 +13183,62 @@
                     "role": "App",
                     "start": 0,
                     "end": 3,
-                    "note": "規則項次。"
+                    "note": "規則項次。",
+                    "zh": "（4）"
                   },
                   {
                     "role": "V",
                     "start": 4,
                     "end": 10,
-                    "note": "祈使句，省略主詞 you。"
+                    "note": "祈使句，省略主詞 you。",
+                    "zh": "抵達"
                   },
                   {
                     "role": "M",
                     "start": 11,
                     "end": 21,
-                    "note": "時間長度。"
+                    "note": "時間長度。",
+                    "zh": "十五分鐘",
+                    "modifies": [
+                      {
+                        "start": 22,
+                        "end": 48
+                      }
+                    ]
                   },
                   {
                     "role": "AdvCl",
                     "start": 22,
                     "end": 48,
                     "note": "時間副詞子句。",
+                    "zh": "在你的場次開始之前",
+                    "modifies": [
+                      {
+                        "start": 4,
+                        "end": 10
+                      }
+                    ],
                     "children": [
                       {
                         "role": "Conj",
                         "start": 0,
                         "end": 6,
-                        "note": "在……之前。"
+                        "note": "在……之前。",
+                        "zh": "在……之前"
                       },
                       {
                         "role": "S",
                         "start": 7,
                         "end": 19,
-                        "note": "你的場次。"
+                        "note": "你的場次。",
+                        "zh": "你的場次"
                       },
                       {
                         "role": "V",
                         "start": 20,
                         "end": 26,
-                        "note": "第三人稱單數現在式。"
+                        "note": "第三人稱單數現在式。",
+                        "zh": "開始"
                       }
                     ]
                   }

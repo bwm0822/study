@@ -8,22 +8,38 @@
         [
           "App",
           "Workshop Sessions (90 minutes each)",
-          "名詞片語標題，括號說明每場長度。"
+          "名詞片語標題，括號說明每場長度。",
+          null,
+          {
+            "zh": "工作坊場次（每場 90 分鐘）"
+          }
         ],
         [
           "App",
           "Session 1: 10:00 a.m. (Hand-building Clay Cup)",
-          "第 1 場，上午時間及活動。"
+          "第 1 場，上午時間及活動。",
+          null,
+          {
+            "zh": "第 1 場：上午 10:00（手作陶杯）"
+          }
         ],
         [
           "App",
           "Session 2: 1:30 p.m. (Painted Ceramic Plate)",
-          "第 2 場，下午時間及活動。"
+          "第 2 場，下午時間及活動。",
+          null,
+          {
+            "zh": "第 2 場：下午 1:30（彩繪陶盤）"
+          }
         ],
         [
           "App",
           "Session 3: 3:30 p.m. (Animal Clay Sculpture) (Sunday only)",
-          "第 3 場，括號限制星期日才開放。"
+          "第 3 場，括號限制星期日才開放。",
+          null,
+          {
+            "zh": "第 3 場：下午 3:30（動物陶塑）（僅星期日）"
+          }
         ]
       ]
     ]
@@ -37,12 +53,20 @@
         [
           "App",
           "Fee & Firing Service",
-          "公告標題，費用與窯燒服務。"
+          "公告標題。",
+          null,
+          {
+            "zh": "費用與窯燒服務"
+          }
         ],
         [
           "App",
           "NT$350/person",
-          "每人 350 元，斜線表示每。"
+          "斜線表示「每」。",
+          null,
+          {
+            "zh": "每人新臺幣 350 元"
+          }
         ],
         [
           "App",
@@ -52,14 +76,31 @@
             [
               "V",
               "includes",
-              "包含，主詞為前述費用。"
+              "包含，主詞為前述費用。",
+              null,
+              {
+                "zh": "包含"
+              }
             ],
             [
               "O",
               "clay, tools, and kiln firing",
-              "三項包含的材料或服務。"
+              "三項包含的材料或服務。",
+              null,
+              {
+                "zh": "陶土、工具和窯燒",
+                "objectOf": [
+                  "includes"
+                ]
+              }
             ]
-          ]
+          ],
+          {
+            "zh": "包含陶土、工具和窯燒",
+            "modifies": [
+              "NT$350/person"
+            ]
+          }
         ]
       ]
     ]
@@ -78,34 +119,70 @@
             [
               "S",
               "Finished works",
-              "完成的作品。"
+              "完成的作品。",
+              null,
+              {
+                "zh": "完成的作品"
+              }
             ],
             [
               "V",
               "will be mailed",
-              "未來式被動語態。"
+              "未來式被動語態。",
+              null,
+              {
+                "zh": "將被郵寄"
+              }
             ],
             [
               "PP",
               "to your home",
-              "郵寄的目的地。"
+              "郵寄的目的地。",
+              null,
+              {
+                "zh": "到你家",
+                "modifies": [
+                  "will be mailed"
+                ]
+              }
             ],
             [
               "PP",
               "in 3 weeks",
-              "三週後。"
+              "三週後。",
+              null,
+              {
+                "zh": "三週後",
+                "modifies": [
+                  "will be mailed"
+                ]
+              }
             ],
             [
               "PP",
               "for an extra NT$80 shipping fee",
-              "額外郵寄費用。"
+              "額外郵寄費用。",
+              null,
+              {
+                "zh": "另收新臺幣 80 元運費",
+                "modifies": [
+                  "will be mailed"
+                ]
+              }
             ]
-          ]
+          ],
+          {
+            "zh": "完成的作品將於三週後郵寄到府，另收新臺幣 80 元運費"
+          }
         ],
         [
           "Conj",
           "or",
-          "表示二選一。"
+          "表示二選一。",
+          null,
+          {
+            "zh": "或者"
+          }
         ],
         [
           "Main",
@@ -115,34 +192,74 @@
             [
               "S",
               "you",
-              "參與者。"
+              "參與者。",
+              null,
+              {
+                "zh": "你"
+              }
             ],
             [
               "V",
               "can pick",
-              "助動詞加片語動詞 pick up 的前半部。"
+              "助動詞加片語動詞 pick up 的前半部。",
+              null,
+              {
+                "zh": "可以領取"
+              }
             ],
             [
               "O",
               "them",
-              "代指完成的作品。"
+              "代指完成的作品。",
+              null,
+              {
+                "zh": "它們",
+                "objectOf": [
+                  "can pick",
+                  "up"
+                ]
+              }
             ],
             [
               "M",
               "up",
-              "片語動詞 pick up 的副詞小品詞。"
+              "片語動詞 pick up 的副詞小品詞。",
+              null,
+              {
+                "zh": "領取（片語動詞的一部分）",
+                "modifies": [
+                  "pick"
+                ]
+              }
             ],
             [
               "PP",
               "at the museum",
-              "領取地點。"
+              "領取地點。",
+              null,
+              {
+                "zh": "在博物館",
+                "modifies": [
+                  "can pick"
+                ]
+              }
             ],
             [
               "PP",
               "for free",
-              "免費。"
+              "免費。",
+              null,
+              {
+                "zh": "免費",
+                "modifies": [
+                  "can pick"
+                ]
+              }
             ]
-          ]
+          ],
+          {
+            "zh": "你可以到博物館免費領取它們"
+          }
         ]
       ]
     ]
@@ -156,27 +273,56 @@
         [
           "App",
           "Group Discount",
-          "團體優惠，公告標題。"
+          "團體優惠，公告標題。",
+          null,
+          {
+            "zh": "團體優惠"
+          }
         ],
         [
           "V",
           "Sign up",
-          "原形動詞，祈使句。"
+          "原形動詞，祈使句。",
+          null,
+          {
+            "zh": "報名"
+          }
         ],
         [
           "PP",
           "with 3 or more people",
-          "團體報名的人數。"
+          "團體報名的人數。",
+          null,
+          {
+            "zh": "與三人以上一起",
+            "modifies": [
+              "Sign up"
+            ]
+          }
         ],
         [
           "M",
           "together",
-          "一起。"
+          "一起。",
+          null,
+          {
+            "zh": "一起",
+            "modifies": [
+              "Sign up"
+            ]
+          }
         ],
         [
           "Inf",
           "to get NT$50 off per person",
-          "目的不定詞，說明每人折扣。"
+          "目的不定詞，說明每人折扣。",
+          null,
+          {
+            "zh": "為了獲得每人新臺幣 50 元折扣",
+            "modifies": [
+              "Sign up"
+            ]
+          }
         ]
       ]
     ]
@@ -190,27 +336,47 @@
         [
           "App",
           "Studio Rules: (1)",
-          "教室規則與項次。"
+          "公告標題與項次。",
+          null,
+          {
+            "zh": "教室規則：（1）"
+          }
         ],
         [
           "C",
           "Suitable for ages 8 and above",
-          "省略 This workshop is，說明適合的年齡。"
+          "省略 This workshop is，說明適合的年齡。",
+          null,
+          {
+            "zh": "適合八歲以上人士"
+          }
         ],
         [
           "S",
           "children under 10",
-          "未滿十歲的孩童。"
+          "未滿十歲的孩童。",
+          null,
+          {
+            "zh": "未滿十歲的孩童"
+          }
         ],
         [
           "V",
           "must be accompanied",
-          "must + be + 過去分詞，必須被陪同。"
+          "must + be + 過去分詞，必須被陪同。",
+          null,
+          {
+            "zh": "必須有人陪同"
+          }
         ],
         [
           "PP",
           "by an adult",
-          "被動語態中陪同者。"
+          "被動語態中陪同者。",
+          null,
+          {
+            "zh": "由成人"
+          }
         ]
       ]
     ]
@@ -224,22 +390,41 @@
         [
           "App",
           "(2)",
-          "規則項次。"
+          "規則項次。",
+          null,
+          {
+            "zh": "（2）"
+          }
         ],
         [
           "S",
           "No food or drinks",
-          "否定的並列主詞。"
+          "否定的並列主詞。",
+          null,
+          {
+            "zh": "任何食物或飲料都不"
+          }
         ],
         [
           "V",
           "are allowed",
-          "現在式被動語態，表示允許。"
+          "現在式被動語態，表示允許。",
+          null,
+          {
+            "zh": "被允許"
+          }
         ],
         [
           "PP",
           "inside the clay studio",
-          "陶藝教室內。"
+          "地點介系詞片語。",
+          null,
+          {
+            "zh": "在陶藝教室內",
+            "modifies": [
+              "are allowed"
+            ]
+          }
         ]
       ]
     ]
@@ -253,17 +438,32 @@
         [
           "App",
           "(3)",
-          "規則項次。"
+          "規則項次。",
+          null,
+          {
+            "zh": "（3）"
+          }
         ],
         [
           "M",
           "Please",
-          "禮貌用語。"
+          "禮貌用語。",
+          null,
+          {
+            "zh": "請",
+            "modifies": [
+              "wear"
+            ]
+          }
         ],
         [
           "V",
           "wear",
-          "祈使句的原形動詞。"
+          "祈使句的原形動詞。",
+          null,
+          {
+            "zh": "穿戴"
+          }
         ],
         [
           "O",
@@ -273,9 +473,22 @@
             [
               "Part",
               "provided by the studio",
-              "過去分詞片語修飾 aprons。"
+              "過去分詞片語修飾 aprons。",
+              null,
+              {
+                "zh": "由教室提供的",
+                "modifies": [
+                  "aprons"
+                ]
+              }
             ]
-          ]
+          ],
+          {
+            "zh": "教室提供的圍裙",
+            "objectOf": [
+              "wear"
+            ]
+          }
         ],
         [
           "Main",
@@ -285,24 +498,49 @@
             [
               "S",
               "clay",
-              "陶土。"
+              "陶土。",
+              null,
+              {
+                "zh": "陶土"
+              }
             ],
             [
               "V",
               "washes off",
-              "洗掉，中間語態描述物品容易被清洗的特性。"
+              "洗掉，中間語態描述物品容易被清洗的特性。",
+              null,
+              {
+                "zh": "洗掉"
+              }
             ],
             [
               "M",
               "easily",
-              "容易地。"
+              "容易地。",
+              null,
+              {
+                "zh": "容易地",
+                "modifies": [
+                  "washes off"
+                ]
+              }
             ],
             [
               "PP",
               "with water",
-              "清洗所用的水。"
+              "清洗所用的水。",
+              null,
+              {
+                "zh": "用水",
+                "modifies": [
+                  "washes off"
+                ]
+              }
             ]
-          ]
+          ],
+          {
+            "zh": "陶土用水就能輕易洗掉"
+          }
         ]
       ]
     ]
@@ -316,17 +554,32 @@
         [
           "App",
           "(4)",
-          "規則項次。"
+          "規則項次。",
+          null,
+          {
+            "zh": "（4）"
+          }
         ],
         [
           "V",
           "Arrive",
-          "祈使句，省略主詞 you。"
+          "祈使句，省略主詞 you。",
+          null,
+          {
+            "zh": "抵達"
+          }
         ],
         [
           "M",
           "15 minutes",
-          "時間長度。"
+          "時間長度。",
+          null,
+          {
+            "zh": "十五分鐘",
+            "modifies": [
+              "before your session starts"
+            ]
+          }
         ],
         [
           "AdvCl",
@@ -336,19 +589,37 @@
             [
               "Conj",
               "before",
-              "在……之前。"
+              "在……之前。",
+              null,
+              {
+                "zh": "在……之前"
+              }
             ],
             [
               "S",
               "your session",
-              "你的場次。"
+              "你的場次。",
+              null,
+              {
+                "zh": "你的場次"
+              }
             ],
             [
               "V",
               "starts",
-              "第三人稱單數現在式。"
+              "第三人稱單數現在式。",
+              null,
+              {
+                "zh": "開始"
+              }
             ]
-          ]
+          ],
+          {
+            "zh": "在你的場次開始之前",
+            "modifies": [
+              "Arrive"
+            ]
+          }
         ]
       ]
     ]

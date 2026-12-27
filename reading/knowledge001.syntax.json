@@ -8,22 +8,44 @@
         [
           "M",
           "Every day",
-          "頻率時間片語。"
+          "頻率時間片語。",
+          null,
+          {
+            "zh": "每天",
+            "modifies": [
+              "arrive"
+            ]
+          }
         ],
         [
           "S",
           "millions of online packages",
-          "大量網購包裹，複數主詞。"
+          "大量網購包裹，複數主詞。",
+          null,
+          {
+            "zh": "數百萬件網購包裹"
+          }
         ],
         [
           "V",
           "arrive",
-          "抵達，不及物動詞。"
+          "抵達，不及物動詞。",
+          null,
+          {
+            "zh": "送達"
+          }
         ],
         [
           "M",
           "at people's doors",
-          "地點介系詞片語。"
+          "地點介系詞片語。",
+          null,
+          {
+            "zh": "在人們家門口",
+            "modifies": [
+              "arrive"
+            ]
+          }
         ],
         [
           "Part",
@@ -33,9 +55,22 @@
             [
               "PP",
               "in white plastic foam",
-              "in 引出包裝材料。"
+              "in 引出包裝材料。",
+              null,
+              {
+                "zh": "用白色塑膠泡棉",
+                "modifies": [
+                  "wrapped"
+                ]
+              }
             ]
-          ]
+          ],
+          {
+            "zh": "包裹著白色塑膠泡棉",
+            "modifies": [
+              "millions of online packages"
+            ]
+          }
         ]
       ]
     ]
@@ -54,17 +89,29 @@
             [
               "Conj",
               "While",
-              "雖然，表示對照。"
+              "雖然，表示對照。",
+              null,
+              {
+                "zh": "雖然"
+              }
             ],
             [
               "S",
               "plastic foam",
-              "保麗龍。"
+              "不可數名詞，常稱為保麗龍。",
+              null,
+              {
+                "zh": "塑膠泡棉"
+              }
             ],
             [
               "V",
               "protects",
-              "保護，第三人稱單數。"
+              "保護，第三人稱單數。",
+              null,
+              {
+                "zh": "保護"
+              }
             ],
             [
               "O",
@@ -74,11 +121,30 @@
                 [
                   "PP",
                   "like TVs and glass cups",
-                  "like 表示例如，修飾 fragile items。"
+                  "like 表示例如，修飾 fragile items。",
+                  null,
+                  {
+                    "zh": "例如電視和玻璃杯",
+                    "modifies": [
+                      "fragile items"
+                    ]
+                  }
                 ]
-              ]
+              ],
+              {
+                "zh": "電視和玻璃杯等易碎物品",
+                "objectOf": [
+                  "protects"
+                ]
+              }
             ]
-          ]
+          ],
+          {
+            "zh": "雖然塑膠泡棉能保護電視和玻璃杯等易碎物品",
+            "modifies": [
+              "it creates a huge problem for our planet"
+            ]
+          }
         ],
         [
           "Main",
@@ -88,24 +154,49 @@
             [
               "S",
               "it",
-              "代指 plastic foam。"
+              "代指 plastic foam。",
+              null,
+              {
+                "zh": "它"
+              }
             ],
             [
               "V",
               "creates",
-              "造成。"
+              "造成。",
+              null,
+              {
+                "zh": "造成"
+              }
             ],
             [
               "O",
               "a huge problem",
-              "造成的問題。"
+              "造成的問題。",
+              null,
+              {
+                "zh": "一個大問題",
+                "objectOf": [
+                  "creates"
+                ]
+              }
             ],
             [
               "M",
               "for our planet",
-              "for 引出受到影響的地球。"
+              "for 引出受到影響的地球。",
+              null,
+              {
+                "zh": "對我們的地球而言",
+                "modifies": [
+                  "a huge problem"
+                ]
+              }
             ]
-          ]
+          ],
+          {
+            "zh": "它給地球造成一個大問題"
+          }
         ],
         [
           "AdvCl",
@@ -115,44 +206,91 @@
             [
               "Conj",
               "because",
-              "因為。"
+              "因為。",
+              null,
+              {
+                "zh": "因為"
+              }
             ],
             [
               "S",
               "it",
-              "代指保麗龍。"
+              "代指保麗龍。",
+              null,
+              {
+                "zh": "它"
+              }
             ],
             [
               "V",
               "cannot break down",
-              "cannot 加片語動詞 break down，表示不能分解。"
+              "cannot 加片語動詞 break down，表示不能分解。",
+              null,
+              {
+                "zh": "無法分解"
+              }
             ],
             [
               "M",
               "naturally",
-              "自然地。"
+              "自然地。",
+              null,
+              {
+                "zh": "自然地",
+                "modifies": [
+                  "cannot break down"
+                ]
+              }
             ],
             [
               "Conj",
               "and",
-              "並列兩個述語。"
+              "並列兩個述語。",
+              null,
+              {
+                "zh": "而且"
+              }
             ],
             [
               "V",
               "pollutes",
-              "污染。"
+              "污染。",
+              null,
+              {
+                "zh": "污染"
+              }
             ],
             [
               "O",
               "oceans",
-              "海洋。"
+              "海洋。",
+              null,
+              {
+                "zh": "海洋",
+                "objectOf": [
+                  "pollutes"
+                ]
+              }
             ],
             [
               "M",
               "for hundreds of years",
-              "持續時間。"
+              "持續時間。",
+              null,
+              {
+                "zh": "長達數百年",
+                "modifies": [
+                  "pollutes"
+                ]
+              }
             ]
-          ]
+          ],
+          {
+            "zh": "因為它無法自然分解，並且會污染海洋數百年",
+            "modifies": [
+              "it creates a huge problem for our planet"
+            ]
+          }
         ]
       ]
     ]
@@ -166,17 +304,32 @@
         [
           "Inf",
           "To replace plastic foam",
-          "目的不定詞片語。"
+          "目的不定詞片語。",
+          null,
+          {
+            "zh": "為了取代塑膠泡棉",
+            "modifies": [
+              "have created"
+            ]
+          }
         ],
         [
           "S",
           "scientists and designers",
-          "兩組並列主詞。"
+          "兩組並列主詞。",
+          null,
+          {
+            "zh": "科學家和設計師"
+          }
         ],
         [
           "V",
           "have created",
-          "現在完成式。"
+          "現在完成式。",
+          null,
+          {
+            "zh": "已經研發出"
+          }
         ],
         [
           "O",
@@ -186,9 +339,22 @@
             [
               "Part",
               "made from mycelium",
-              "過去分詞修飾 material，說明原料。"
+              "過去分詞修飾 material，說明原料。",
+              null,
+              {
+                "zh": "由菌絲體製成",
+                "modifies": [
+                  "material"
+                ]
+              }
             ]
-          ]
+          ],
+          {
+            "zh": "一種由菌絲體製成的驚人新材料",
+            "objectOf": [
+              "have created"
+            ]
+          }
         ],
         [
           "App",
@@ -198,9 +364,22 @@
             [
               "PP",
               "of tiny fungal threads",
-              "說明網絡由微小菌絲構成。"
+              "說明網絡由微小菌絲構成。",
+              null,
+              {
+                "zh": "由微小菌絲構成",
+                "modifies": [
+                  "network"
+                ]
+              }
             ]
-          ]
+          ],
+          {
+            "zh": "由微小菌絲形成的地下網絡",
+            "modifies": [
+              "mycelium"
+            ]
+          }
         ]
       ]
     ]
@@ -214,17 +393,32 @@
         [
           "M",
           "First",
-          "順序副詞。"
+          "順序副詞。",
+          null,
+          {
+            "zh": "首先",
+            "modifies": [
+              "workers mix clean farm waste, such as corn husks and wood chips, with mushroom mycelium"
+            ]
+          }
         ],
         [
           "S",
           "workers",
-          "工人。"
+          "複數名詞。",
+          null,
+          {
+            "zh": "工人們"
+          }
         ],
         [
           "V",
           "mix",
-          "混合。"
+          "混合。",
+          null,
+          {
+            "zh": "混合"
+          }
         ],
         [
           "O",
@@ -234,14 +428,31 @@
             [
               "PP",
               "such as corn husks and wood chips",
-              "舉例說明農業廢棄物。"
+              "舉例說明農業廢棄物。",
+              null,
+              {
+                "zh": "例如玉米外殼和木屑",
+                "modifies": [
+                  "clean farm waste"
+                ]
+              }
             ]
-          ]
+          ],
+          {
+            "zh": "乾淨的農業廢棄物，例如玉米外殼和木屑",
+            "objectOf": [
+              "mix"
+            ]
+          }
         ],
         [
           "PP",
           "with mushroom mycelium",
-          "混合的第二項材料。"
+          "混合的第二項材料。",
+          null,
+          {
+            "zh": "與蘑菇菌絲體"
+          }
         ]
       ]
     ]
@@ -255,22 +466,44 @@
         [
           "M",
           "Next",
-          "順序副詞。"
+          "順序副詞。",
+          null,
+          {
+            "zh": "接著",
+            "modifies": [
+              "they press this mixture into molds of different shapes, like cup holders or phone boxes"
+            ]
+          }
         ],
         [
           "S",
           "they",
-          "代指工人。"
+          "代指工人。",
+          null,
+          {
+            "zh": "他們"
+          }
         ],
         [
           "V",
           "press",
-          "壓入。"
+          "壓入。",
+          null,
+          {
+            "zh": "壓入"
+          }
         ],
         [
           "O",
           "this mixture",
-          "這種混合物。"
+          "這種混合物。",
+          null,
+          {
+            "zh": "這種混合物",
+            "objectOf": [
+              "press"
+            ]
+          }
         ],
         [
           "PP",
@@ -280,14 +513,34 @@
             [
               "PP",
               "of different shapes",
-              "說明模具的形狀。"
+              "說明模具的形狀。",
+              null,
+              {
+                "zh": "不同形狀的",
+                "modifies": [
+                  "molds"
+                ]
+              }
             ]
-          ]
+          ],
+          {
+            "zh": "放入不同形狀的模具中",
+            "modifies": [
+              "press"
+            ]
+          }
         ],
         [
           "PP",
           "like cup holders or phone boxes",
-          "例示容器的造型。"
+          "例示容器的造型。",
+          null,
+          {
+            "zh": "例如杯架或手機盒",
+            "modifies": [
+              "molds of different shapes"
+            ]
+          }
         ]
       ]
     ]
@@ -301,27 +554,56 @@
         [
           "M",
           "Over the next five days",
-          "時間範圍。"
+          "時間範圍。",
+          null,
+          {
+            "zh": "在接下來的五天內",
+            "modifies": [
+              "grows"
+            ]
+          }
         ],
         [
           "S",
           "the mycelium",
-          "菌絲體。"
+          "菌絲體。",
+          null,
+          {
+            "zh": "菌絲體"
+          }
         ],
         [
           "V",
           "grows",
-          "生長。"
+          "生長。",
+          null,
+          {
+            "zh": "生長"
+          }
         ],
         [
           "M",
           "tightly",
-          "方式副詞，緊密地。"
+          "方式副詞，緊密地。",
+          null,
+          {
+            "zh": "緊密地",
+            "modifies": [
+              "grows"
+            ]
+          }
         ],
         [
           "PP",
           "around the farm waste",
-          "生長的周圍。"
+          "生長的周圍。",
+          null,
+          {
+            "zh": "在農業廢棄物周圍",
+            "modifies": [
+              "grows"
+            ]
+          }
         ],
         [
           "Part",
@@ -331,19 +613,40 @@
             [
               "V",
               "binding",
-              "現在分詞，表示結合。"
+              "現在分詞，表示結合。",
+              null,
+              {
+                "zh": "黏合"
+              }
             ],
             [
               "O",
               "it",
-              "代指農業廢棄物。"
+              "代指農業廢棄物。",
+              null,
+              {
+                "zh": "它",
+                "objectOf": [
+                  "binding"
+                ]
+              }
             ],
             [
               "PP",
               "into a solid, lightweight shape",
-              "描述成形結果。"
+              "描述成形結果。",
+              null,
+              {
+                "zh": "成堅固而輕盈的形狀"
+              }
             ]
-          ]
+          ],
+          {
+            "zh": "將它黏合成堅固而輕盈的形狀",
+            "modifies": [
+              "the mycelium grows tightly around the farm waste"
+            ]
+          }
         ]
       ]
     ]
@@ -357,37 +660,75 @@
         [
           "M",
           "Finally",
-          "順序副詞。"
+          "順序副詞。",
+          null,
+          {
+            "zh": "最後",
+            "modifies": [
+              "the workers heat and dry the molded material at a low temperature to stop the mycelium from growing further"
+            ]
+          }
         ],
         [
           "S",
           "the workers",
-          "工人。"
+          "複數名詞。",
+          null,
+          {
+            "zh": "工人們"
+          }
         ],
         [
           "V",
           "heat",
-          "加熱。"
+          "加熱。",
+          null,
+          {
+            "zh": "加熱"
+          }
         ],
         [
           "Conj",
           "and",
-          "連接並列動詞。"
+          "連接並列動詞。",
+          null,
+          {
+            "zh": "並且"
+          }
         ],
         [
           "V",
           "dry",
-          "烘乾。"
+          "烘乾。",
+          null,
+          {
+            "zh": "烘乾"
+          }
         ],
         [
           "O",
           "the molded material",
-          "成形的材料。"
+          "成形的材料。",
+          null,
+          {
+            "zh": "成形的材料",
+            "objectOf": [
+              "heat and dry"
+            ]
+          }
         ],
         [
           "PP",
           "at a low temperature",
-          "操作溫度。"
+          "操作溫度。",
+          null,
+          {
+            "zh": "在低溫下",
+            "modifies": [
+              "heat",
+              "dry"
+            ]
+          }
         ],
         [
           "Inf",
@@ -397,19 +738,41 @@
             [
               "V",
               "to stop",
-              "不定詞。"
+              "不定詞。",
+              null,
+              {
+                "zh": "阻止"
+              }
             ],
             [
               "O",
               "the mycelium",
-              "被阻止的菌絲體。"
+              "被阻止的菌絲體。",
+              null,
+              {
+                "zh": "菌絲體",
+                "objectOf": [
+                  "to stop"
+                ]
+              }
             ],
             [
               "PP",
               "from growing further",
-              "from 後接動名詞片語，描述被阻止的行為。"
+              "from 後接動名詞片語，描述被阻止的行為。",
+              null,
+              {
+                "zh": "繼續生長"
+              }
             ]
-          ]
+          ],
+          {
+            "zh": "為了阻止菌絲體繼續生長",
+            "modifies": [
+              "heat",
+              "dry"
+            ]
+          }
         ]
       ]
     ]
@@ -423,32 +786,59 @@
         [
           "S",
           "The finished packaging",
-          "完成的包裝材料。"
+          "完成的包裝材料。",
+          null,
+          {
+            "zh": "完成的包裝材料"
+          }
         ],
         [
           "V",
           "is",
-          "連綴動詞。"
+          "連綴動詞。",
+          null,
+          {
+            "zh": "是"
+          }
         ],
         [
           "C",
           "lightweight",
-          "輕盈，形容包裝。"
+          "形容詞，描述包裝的特性。",
+          null,
+          {
+            "zh": "輕盈的"
+          }
         ],
         [
           "Conj",
           "and",
-          "連接兩個述語。"
+          "連接兩個述語。",
+          null,
+          {
+            "zh": "而且"
+          }
         ],
         [
           "V",
           "can protect",
-          "情態助動詞加原形動詞。"
+          "情態助動詞加原形動詞。",
+          null,
+          {
+            "zh": "能保護"
+          }
         ],
         [
           "O",
           "many products",
-          "受到保護的產品。"
+          "受到保護的產品。",
+          null,
+          {
+            "zh": "許多產品",
+            "objectOf": [
+              "can protect"
+            ]
+          }
         ]
       ]
     ]
@@ -462,12 +852,20 @@
         [
           "S",
           "Its strength and water resistance",
-          "兩項並列的包裝特性。"
+          "兩項並列的包裝特性。",
+          null,
+          {
+            "zh": "它的強度和防水性"
+          }
         ],
         [
           "V",
           "depend",
-          "取決於，複數主詞用原形。"
+          "取決於，複數主詞用原形。",
+          null,
+          {
+            "zh": "取決於"
+          }
         ],
         [
           "PP",
@@ -477,12 +875,23 @@
             [
               "O",
               "the materials",
-              "介系詞 on 的第一項受詞。"
+              "介系詞 on 的第一項受詞。",
+              null,
+              {
+                "zh": "材料",
+                "objectOf": [
+                  "on"
+                ]
+              }
             ],
             [
               "Conj",
               "and",
-              "連接兩項受詞。"
+              "連接兩項受詞。",
+              null,
+              {
+                "zh": "以及"
+              }
             ],
             [
               "NounCl",
@@ -492,21 +901,42 @@
                 [
                   "M",
                   "how",
-                  "製造的方式。"
+                  "製造的方式。",
+                  null,
+                  {
+                    "zh": "如何",
+                    "modifies": [
+                      "is made"
+                    ]
+                  }
                 ],
                 [
                   "S",
                   "it",
-                  "代指包裝。"
+                  "代指包裝。",
+                  null,
+                  {
+                    "zh": "它"
+                  }
                 ],
                 [
                   "V",
                   "is made",
-                  "現在式被動語態。"
+                  "現在式被動語態。",
+                  null,
+                  {
+                    "zh": "被製作"
+                  }
                 ]
-              ]
+              ],
+              {
+                "zh": "它的製作方式"
+              }
             ]
-          ]
+          ],
+          {
+            "zh": "材料以及它的製作方式"
+          }
         ]
       ]
     ]
@@ -520,22 +950,44 @@
         [
           "PP",
           "Under suitable conditions",
-          "說明分解的條件。"
+          "說明分解的條件。",
+          null,
+          {
+            "zh": "在適合的條件下",
+            "modifies": [
+              "can biodegrade"
+            ]
+          }
         ],
         [
           "S",
           "mycelium-based packaging",
-          "菌絲體包裝。"
+          "mycelium-based 是複合形容詞，修飾 packaging。",
+          null,
+          {
+            "zh": "菌絲體製成的包裝"
+          }
         ],
         [
           "V",
           "can biodegrade",
-          "情態助動詞 can 加原形動詞。"
+          "情態助動詞 can 加原形動詞。",
+          null,
+          {
+            "zh": "能生物分解"
+          }
         ],
         [
           "M",
           "much more easily",
-          "副詞比較級，much 加強程度。"
+          "副詞比較級，much 加強程度。",
+          null,
+          {
+            "zh": "容易得多",
+            "modifies": [
+              "can biodegrade"
+            ]
+          }
         ],
         [
           "Compare",
@@ -545,14 +997,28 @@
             [
               "Conj",
               "than",
-              "比。"
+              "比。",
+              null,
+              {
+                "zh": "比"
+              }
             ],
             [
               "S",
               "many conventional plastic foams",
-              "比較的傳統泡棉。"
+              "比較的傳統泡棉。",
+              null,
+              {
+                "zh": "許多傳統塑膠泡棉"
+              }
             ]
-          ]
+          ],
+          {
+            "zh": "比許多傳統塑膠泡棉",
+            "modifies": [
+              "much more easily"
+            ]
+          }
         ]
       ]
     ]

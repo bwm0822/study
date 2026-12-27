@@ -117,17 +117,20 @@
         .syntax-detail { font-size: 22px; }
         .syntax-detail p { margin: 8px 0; overflow-wrap: anywhere; }
         .syntax-detail .syntax-phrase { color: var(--ink); font-weight: 650; }
-        .syntax-role-badge { display: inline-block; max-width: 100%; padding: 3px 8px; border: 1px solid currentColor; border-radius: 4px; background: #343653; background: color-mix(in srgb, currentColor 20%, transparent); font-size: 16px; font-weight: 650; line-height: 1.4; }
+        .syntax-detail .syntax-role-badge { display: inline-block; max-width: 100%; padding: 3px 8px; border-radius: 4px; background: var(--syntax-role-color); color: #000; font-size: 16px; font-weight: 650; line-height: 1.4; }
+        .syntax-detail .syntax-translation { color: var(--ink); }
+        .syntax-detail .syntax-selected { background: var(--syntax-role-color); color: #000; }
+        .syntax-detail .syntax-modified { background: var(--gold); color: #000; }
         .syntax-detail .syntax-pattern { color: var(--gold); font-weight: 650; }
         .syntax-detail .syntax-context { color: var(--muted); }
-        .syntax-subject { color: #9dcaff; }
-        .syntax-verb { color: #ffabae; }
-        .syntax-object { color: #a3e6b0; }
-        .syntax-complement { color: #f8d78e; }
-        .syntax-modifier { color: #d8b9ff; }
-        .syntax-clause { color: #80e3e4; }
-        .syntax-phrase-type { color: #ffbf9b; }
-        .syntax-other { color: #b5b9d2; }
+        .syntax-subject { --syntax-role-color: #9dcaff; color: var(--syntax-role-color); }
+        .syntax-verb { --syntax-role-color: #ffabae; color: var(--syntax-role-color); }
+        .syntax-object { --syntax-role-color: #a3e6b0; color: var(--syntax-role-color); }
+        .syntax-complement { --syntax-role-color: #f8d78e; color: var(--syntax-role-color); }
+        .syntax-modifier { --syntax-role-color: #d8b9ff; color: var(--syntax-role-color); }
+        .syntax-clause { --syntax-role-color: #80e3e4; color: var(--syntax-role-color); }
+        .syntax-phrase-type { --syntax-role-color: #ffbf9b; color: var(--syntax-role-color); }
+        .syntax-other { --syntax-role-color: #b5b9d2; color: var(--syntax-role-color); }
         .word-menu { position: fixed; z-index: 10; display: flex; flex-wrap: wrap; gap: 4px; width: max-content; max-width: calc(100vw - 16px); padding: 5px; background: #272945; border: 1px solid #77718e; border-radius: 10px; box-shadow: 0 4px 18px #0009; }
         .word-menu button { padding: 7px 11px; white-space: nowrap; font-weight: 400; }
         .word-menu button.dictionary-match > span { background: var(--gold); color: #242030; border-radius: 2px; }
@@ -1054,28 +1057,65 @@
         const text = plain(line.en);
         let offset = 0;
         for (const analysis of line.syntax) {
-            const start = text.indexOf(analysis.text, offset);
-            if (start < 0) continue;
+            const sentenceStart = text.indexOf(analysis.text, offset);
+            if (sentenceStart < 0) continue;
             function addParts(entries, base, depth) {
                 for (const part of entries) {
                     const start = base + part.start, end = base + part.end;
-                    parts.push({ role: part.role, note: part.note, start, end, depth, analysis, phrase: text.slice(start, end) });
+                    parts.push({ role: part.role, note: part.note, zh: part.zh, modifies: part.modifies || [], objectOf: part.objectOf || [],
+                        start, end, sentenceStart, depth, analysis, phrase: text.slice(start, end) });
                     if (part.children) addParts(part.children, start, depth + 1);
                 }
             }
-            addParts(analysis.parts, start, 0);
-            offset = start + analysis.text.length;
+            addParts(analysis.parts, sentenceStart, 0);
+            offset = sentenceStart + analysis.text.length;
         }
         return parts;
+    }
+    function syntaxPartNote(part) {
+        const note = part.note.trim();
+        const withoutEndPunctuation = text => text.trim().replace(/[。！？.!?]+$/u, '');
+        const translation = withoutEndPunctuation(part.zh || '');
+        if (!translation) return note;
+        if (withoutEndPunctuation(note) === translation) return '';
+        if (note.startsWith(translation)) {
+            const remainder = note.slice(translation.length);
+            if (/^[，；。,. ;]/u.test(remainder)) return remainder.replace(/^[，；。,. ;\s]+/u, '');
+        }
+        const closingClause = note.match(/^(.*)[，,；;]\s*(?:表示|意為|意思是)?([^，,；;]+)$/u);
+        if (closingClause && withoutEndPunctuation(closingClause[2]) === translation) return `${closingClause[1]}。`;
+        return note;
     }
     function showSyntaxPart(part) {
         const [label, color, englishLabel] = syntaxRoles[part.role];
         const content = element('div', undefined, 'syntax-detail');
         const role = element('p');
         role.append(element('span', `${label} · ${englishLabel}`, `syntax-role-badge ${color}`));
-        content.append(element('p', part.phrase, 'syntax-phrase'), role,
-            element('p', part.note), element('p', part.analysis.text, 'syntax-context'),
-            element('p', part.analysis.pattern, 'syntax-pattern'), element('p', part.analysis.note, 'syntax-context'));
+        const selected = { start: part.start - part.sentenceStart, end: part.end - part.sentenceStart };
+        const related = [...part.modifies, ...part.objectOf];
+        const ranges = [selected, ...related];
+        const sentence = element('p', undefined, `syntax-context ${color}`);
+        const segments = renderTextSegments(sentence, part.analysis.text, ranges.flatMap(range => [range.start, range.end]), '');
+        for (const segment of segments) {
+            if (segment.start >= selected.start && segment.end <= selected.end) segment.node.classList.add('syntax-selected');
+            else if (related.some(target => segment.start >= target.start && segment.end <= target.end)) segment.node.classList.add('syntax-modified');
+        }
+        content.append(element('p', part.phrase, 'syntax-phrase'), element('p', part.zh || '', 'syntax-translation'), role);
+        const objectLabel = label.split(' ')[0];
+        const governing = [...part.objectOf].sort((a, b) => a.start - b.start)
+            .map(({ start, end }) => part.analysis.text.slice(start, end)).join(' … ');
+        const note = syntaxPartNote(part);
+        if (note && !(governing && [`${governing} 的${objectLabel}。`, '介系詞的受詞。'].includes(note))) {
+            content.append(element('p', note));
+        }
+        if (part.modifies.length) {
+            const targets = part.modifies.map(({ start, end }) => part.analysis.text.slice(start, end));
+            content.append(element('p', `${part.role === 'App' ? '補充說明' : '修飾'}對象：${targets.map(target => `「${target}」`).join('、')}`));
+        }
+        if (governing) {
+            content.append(element('p', `「${part.phrase}」是「${governing}」的${objectLabel}。`));
+        }
+        content.append(sentence, element('p', part.analysis.pattern, 'syntax-pattern'), element('p', part.analysis.note, 'syntax-context'));
         modal(label, content);
     }
     function withSyntaxButton(sentence, line) {
@@ -1249,10 +1289,12 @@
                     underline.style.borderInlineStartWidth = '0';
                 }
                 previousUnderlines.set(part, underline);
-                const label = button(text, () => {
+                const openDetail = () => {
                     highlightSyntaxPart(entry, null);
                     showSyntaxPart(part);
-                }, `syntax-label ${color}`);
+                };
+                const label = button(text, openDetail, `syntax-label ${color}`);
+                underline.onclick = openDetail;
                 label.setAttribute('aria-label', `${text}：${part.phrase}`);
                 Object.assign(label.style, { left: `${labelLeft}px`, top: `${above ? top - trackHeight + 5 : top + 4}px` });
                 const partLabels = entry.labelsByPart.get(part) || [];

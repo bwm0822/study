@@ -1,307 +1,364 @@
 {
   "S1.1": [
     ["Last winter, my mom and I flew to Hokkaido, Japan, to go skiing.", "S + V（附時間、地點與目的）", "一般過去式。to go skiing 說明搭飛機的目的。", [
-      ["M", "Last winter", "時間副詞片語，修飾 flew。"],
-      ["S", "my mom and I", "由 and 連接的兩個主詞。"],
-      ["V", "flew", "fly 的過去式。"],
+      ["M", "Last winter", "時間副詞片語，修飾 flew。", null, {"zh":"去年冬天","modifies":["flew"]}],
+      ["S", "my mom and I", "由 and 連接的兩個主詞。", null, {"zh":"我媽媽和我"}],
+      ["V", "flew", "fly 的過去式。", null, {"zh":"搭飛機前往"}],
       ["M", "to Hokkaido, Japan", "方向介系詞片語，Japan 補充北海道的位置。", [
-        ["PP", "to Hokkaido", "to 表示目的地。"],
-        ["App", "Japan", "地名補充說明。"]
-      ]],
+        ["PP", "to Hokkaido", "to 表示目的地。", null, {"zh":"到北海道","modifies":["flew"]}],
+        ["App", "Japan", "地名補充說明。", null, {"zh":"日本","modifies":["Hokkaido"]}]
+      ], {"zh":"到日本北海道","modifies":["flew"]}],
       ["M", "to go skiing", "不定詞片語作目的副詞。", [
-        ["Inf", "to go skiing", "to + 原形動詞 go；go skiing 表示去滑雪。"]
-      ]]
+        ["Inf", "to go skiing", "to + 原形動詞 go；go skiing 表示去滑雪。", null, {"zh":"為了去滑雪","modifies":["flew"]}]
+      ], {"zh":"為了去滑雪","modifies":["flew"]}]
     ]]
   ],
   "S1.2": [
     ["I was so excited that I could hardly sleep the night before our flight.", "S + V + C + 結果副詞子句", "so + 形容詞 + that 子句，表示程度及其結果。", [
-      ["S", "I", "談論的人。"],
-      ["V", "was", "過去式連綴動詞。"],
-      ["C", "so excited", "主詞補語，描述 I 的感受。so 修飾 excited。"],
+      ["S", "I", "談論的人。", null, {"zh":"我"}],
+      ["V", "was", "過去式連綴動詞。", null, {"zh":"是"}],
+      ["C", "so excited", "主詞補語，描述 I 的感受。so 修飾 excited。", null, {"zh":"如此興奮"}],
       ["AdvCl", "that I could hardly sleep the night before our flight", "結果副詞子句，說明興奮的結果。", [
-        ["Conj", "that", "引導結果子句。"],
-        ["S", "I", "子句主詞。"],
-        ["V", "could", "情態助動詞，後接原形動詞。"],
-        ["M", "hardly", "程度副詞，意為幾乎不。"],
-        ["V", "sleep", "原形動詞，與 could 構成動詞片語。"],
+        ["Conj", "that", "引導結果子句。", null, {"zh":"以致於"}],
+        ["S", "I", "子句主詞。", null, {"zh":"我"}],
+        ["V", "could", "情態助動詞，後接原形動詞。", null, {"zh":"能夠"}],
+        ["M", "hardly", "程度副詞，意為幾乎不。", null, {"zh":"幾乎不","modifies":["sleep"]}],
+        ["V", "sleep", "原形動詞，與 could 構成動詞片語。", null, {"zh":"入睡"}],
         ["M", "the night before our flight", "時間名詞片語。", [
-          ["PP", "before our flight", "修飾 the night，指出是哪一晚。"]
-        ]]
-      ]]
+          ["PP", "before our flight", "修飾 the night，指出是哪一晚。", null, {"zh":"在我們的班機起飛之前","modifies":["the night"]}]
+        ], {"zh":"在班機起飛前一晚","modifies":["sleep"]}]
+      ], {"zh":"以致於我在班機起飛前一晚幾乎無法入睡","modifies":["so excited"]}]
     ]]
   ],
   "S1.3": [
     ["On the airplane, I sat by the window and watched the clouds below us.", "S + V₁ + and + V₂ + O", "同一個主詞 I 搭配兩個並列的過去式動詞。", [
-      ["M", "On the airplane", "地點介系詞片語，修飾整個主要子句。"],
-      ["S", "I", "兩個動作的共同主詞。"],
-      ["V", "sat", "sit 的過去式，不及物動詞。"],
-      ["M", "by the window", "地點介系詞片語，修飾 sat。"],
-      ["Conj", "and", "連接兩個動詞片語。"],
-      ["V", "watched", "及物動詞 watch 的過去式。"],
+      ["M", "On the airplane", "地點介系詞片語，修飾整個主要子句。", null, {"zh":"在飛機上","modifies":["I sat by the window and watched the clouds below us"]}],
+      ["S", "I", "兩個動作的共同主詞。", null, {"zh":"我"}],
+      ["V", "sat", "sit 的過去式，不及物動詞。", null, {"zh":"坐"}],
+      ["M", "by the window", "地點介系詞片語，修飾 sat。", null, {"zh":"在窗邊","modifies":["sat"]}],
+      ["Conj", "and", "連接兩個動詞片語。", null, {"zh":"並且"}],
+      ["V", "watched", "及物動詞 watch 的過去式。", null, {"zh":"觀看"}],
       ["O", "the clouds below us", "watched 的受詞。", [
-        ["PP", "below us", "介系詞片語修飾 the clouds。"]
-      ]]
+        ["PP", "below us", "介系詞片語修飾 the clouds。", null, {"zh":"在我們下方的","modifies":["the clouds"]}]
+      ], {"zh":"我們下方的雲朵","objectOf":["watched"]}]
     ]]
   ],
   "S1.4": [
     ["As we got closer to Hokkaido, I saw mountains covered with snow.", "時間副詞子句 + S + V + O", "as 引導時間副詞子句；covered with snow 是修飾 mountains 的過去分詞片語。", [
       ["AdvCl", "As we got closer to Hokkaido", "表示兩件事發生的時間關係。", [
-        ["Conj", "As", "在此意為「當……時、隨著」。"],
-        ["S", "we", "子句主詞。"],
-        ["V", "got", "get 在此為連綴動詞，表示變得。"],
+        ["Conj", "As", "在此意為「當……時、隨著」。", null, {"zh":"當……時"}],
+        ["S", "we", "子句主詞。", null, {"zh":"我們"}],
+        ["V", "got", "get 在此為連綴動詞，表示變得。", null, {"zh":"變得"}],
         ["C", "closer to Hokkaido", "主詞補語，closer 是比較級。", [
-          ["PP", "to Hokkaido", "補充 closer 接近的對象。"]
-        ]]
-      ]],
+          ["PP", "to Hokkaido", "補充 closer 接近的對象。", null, {"zh":"到北海道"}]
+        ], {"zh":"更接近北海道"}]
+      ], {"zh":"當我們越來越接近北海道時","modifies":["I saw mountains covered with snow"]}],
       ["Main", "I saw mountains covered with snow", "主要子句，描述看到的景象。", [
-        ["S", "I", "主詞。"],
-        ["V", "saw", "see 的過去式。"],
+        ["S", "I", "主詞。", null, {"zh":"我"}],
+        ["V", "saw", "see 的過去式。", null, {"zh":"看見"}],
         ["O", "mountains covered with snow", "saw 的受詞。", [
           ["Part", "covered with snow", "過去分詞片語修飾 mountains，可還原為 that were covered with snow。", [
-            ["PP", "with snow", "補充覆蓋的事物。"]
-          ]]
-        ]]
-      ]]
+            ["PP", "with snow", "補充覆蓋的事物。", null, {"zh":"覆蓋著白雪"}]
+          ], {"zh":"覆蓋著白雪的","modifies":["mountains"]}]
+        ], {"zh":"覆蓋著白雪的山巒","objectOf":["saw"]}]
+      ], {"zh":"我看見覆蓋著白雪的山巒"}]
     ]]
   ],
   "S1.5": [
     ["“Wow, Mom!", "感嘆語 + 呼語", "口語感嘆，沒有完整的主詞與述語。", [
-      ["Excl", "Wow", "感嘆詞，表達驚喜。"],
-      ["Voc", "Mom", "呼語，稱呼說話對象。"]
+      ["Excl", "Wow", "感嘆詞，表達驚喜。", null, {"zh":"哇"}],
+      ["Voc", "Mom", "呼語，稱呼說話對象。", null, {"zh":"媽媽"}]
     ]],
     ["Everything looks like a winter wonderland!”", "S + V + C", "look like 表示看起來像；like 引導描述主詞的介系詞片語。", [
-      ["S", "Everything", "不定代名詞，作單數主詞。"],
-      ["V", "looks", "連綴動詞，因主詞為第三人稱單數而加 s。"],
-      ["C", "like a winter wonderland", "介系詞片語作主詞補語。"]
+      ["S", "Everything", "不定代名詞，作單數主詞。", null, {"zh":"一切"}],
+      ["V", "looks", "連綴動詞，因主詞為第三人稱單數而加 s。", null, {"zh":"看起來"}],
+      ["C", "like a winter wonderland", "介系詞片語作主詞補語。", null, {"zh":"像冬日仙境"}]
     ]]
   ],
   "S1.6": [
     ["When we arrived, the temperature was much lower than it was in Taiwan, so I quickly put on my warm coat.", "時間子句 + 主要子句 + so + 主要子句", "複合複句，包含時間、比較和因果關係。", [
       ["AdvCl", "When we arrived", "時間副詞子句。", [
-        ["Conj", "When", "引導時間子句。"], ["S", "we", "子句主詞。"], ["V", "arrived", "不及物動詞過去式。"]
-      ]],
+        ["Conj", "When", "引導時間子句。", null, {"zh":"當……時"}],
+        ["S", "we", "子句主詞。", null, {"zh":"我們"}],
+        ["V", "arrived", "不及物動詞過去式。", null, {"zh":"抵達"}]
+      ], {"zh":"當我們抵達時","modifies":["the temperature was much lower than it was in Taiwan"]}],
       ["Main", "the temperature was much lower than it was in Taiwan", "描述氣溫及比較對象。", [
-        ["S", "the temperature", "主詞。"],
-        ["V", "was", "過去式連綴動詞。"],
+        ["S", "the temperature", "主詞。", null, {"zh":"氣溫"}],
+        ["V", "was", "過去式連綴動詞。", null, {"zh":"是"}],
         ["C", "much lower than it was in Taiwan", "主詞補語，much 加強比較級 lower。", [
           ["Compare", "than it was in Taiwan", "比較子句；was 後省略重複的氣溫高低描述。", [
-            ["Conj", "than", "引導比較子句。"], ["S", "it", "代替 the temperature。"], ["V", "was", "過去式連綴動詞。"], ["M", "in Taiwan", "地點介系詞片語。"]
-          ]]
-        ]]
-      ]],
-      ["Conj", "so", "對等連接詞，表示結果。"],
+            ["Conj", "than", "引導比較子句。", null, {"zh":"比"}],
+            ["S", "it", "代替 the temperature。", null, {"zh":"氣溫"}],
+            ["V", "was", "過去式連綴動詞。", null, {"zh":"是"}],
+            ["M", "in Taiwan", "地點介系詞片語。", null, {"zh":"在台灣","modifies":[["was",2]]}]
+          ], {"zh":"比台灣的氣溫","modifies":["much lower"]}]
+        ], {"zh":"比台灣低許多"}]
+      ], {"zh":"氣溫比台灣低很多"}],
+      ["Conj", "so", "對等連接詞，表示結果。", null, {"zh":"所以"}],
       ["Main", "I quickly put on my warm coat", "表示因氣溫低而採取的動作。", [
-        ["S", "I", "主詞。"], ["M", "quickly", "副詞修飾 put on。"], ["V", "put on", "片語動詞，put 的過去式同原形。"], ["O", "my warm coat", "put on 的受詞。"]
-      ]]
+        ["S", "I", "主詞。", null, {"zh":"我"}],
+        ["M", "quickly", "副詞修飾 put on。", null, {"zh":"迅速地","modifies":["put on"]}],
+        ["V", "put on", "片語動詞，put 的過去式同原形。", null, {"zh":"穿上"}],
+        ["O", "my warm coat", "put on 的受詞。", null, {"zh":"我的保暖外套","objectOf":["put on"]}]
+      ], {"zh":"我迅速穿上我的保暖外套"}]
     ]]
   ],
   "S2.1": [
     ["The next morning, we rented skis, boots, and helmets at the ski resort.", "S + V + O（附時間與地點）", "及物動詞 rented 後接三個並列的名詞。", [
-      ["M", "The next morning", "時間名詞片語。"],
-      ["S", "we", "主詞。"],
-      ["V", "rented", "rent 的過去式。"],
-      ["O", "skis, boots, and helmets", "三個並列名詞共同作 rented 的受詞。"],
-      ["M", "at the ski resort", "地點介系詞片語。"]
+      ["M", "The next morning", "時間名詞片語。", null, {"zh":"隔天早上","modifies":["rented"]}],
+      ["S", "we", "主詞。", null, {"zh":"我們"}],
+      ["V", "rented", "rent 的過去式。", null, {"zh":"租借"}],
+      ["O", "skis, boots, and helmets", "三個並列名詞共同作 rented 的受詞。", null, {"zh":"滑雪板、滑雪靴和安全帽","objectOf":["rented"]}],
+      ["M", "at the ski resort", "地點介系詞片語。", null, {"zh":"在滑雪度假村","modifies":["rented"]}]
     ]]
   ],
   "S2.2": [
     ["It was my first skiing lesson, and I felt a little nervous when I looked at the snowy slope.", "S + V + C + and + S + V + C + 時間子句", "兩個主要子句由 and 連接，第二個子句含 when 時間副詞子句。", [
       ["Main", "It was my first skiing lesson", "第一個主要子句。", [
-        ["S", "It", "指當時的滑雪課。"], ["V", "was", "連綴動詞。"], ["C", "my first skiing lesson", "名詞片語作主詞補語。"]
-      ]],
-      ["Conj", "and", "連接兩個主要子句。"],
+        ["S", "It", "指當時的滑雪課。", null, {"zh":"那"}],
+        ["V", "was", "連綴動詞。", null, {"zh":"是"}],
+        ["C", "my first skiing lesson", "名詞片語作主詞補語。", null, {"zh":"我的第一堂滑雪課"}]
+      ], {"zh":"那是我的第一堂滑雪課"}],
+      ["Conj", "and", "連接兩個主要子句。", null, {"zh":"而且"}],
       ["Main", "I felt a little nervous when I looked at the snowy slope", "第二個主要子句。", [
-        ["S", "I", "主詞。"], ["V", "felt", "feel 的過去式，在此為連綴動詞。"], ["C", "a little nervous", "形容詞補語，a little 修飾 nervous。"],
+        ["S", "I", "主詞。", null, {"zh":"我"}],
+        ["V", "felt", "feel 的過去式，在此為連綴動詞。", null, {"zh":"感覺"}],
+        ["C", "a little nervous", "形容詞補語，a little 修飾 nervous。", null, {"zh":"有一點緊張"}],
         ["AdvCl", "when I looked at the snowy slope", "說明感到緊張的時間。", [
-          ["Conj", "when", "引導時間子句。"], ["S", "I", "子句主詞。"], ["V", "looked", "look 的過去式。"], ["PP", "at the snowy slope", "at 引出觀看的對象。"]
-        ]]
-      ]]
+          ["Conj", "when", "引導時間子句。", null, {"zh":"當……時"}],
+          ["S", "I", "子句主詞。", null, {"zh":"我"}],
+          ["V", "looked", "look 的過去式。", null, {"zh":"看"}],
+          ["PP", "at the snowy slope", "at 引出觀看的對象。", null, {"zh":"朝向白雪覆蓋的斜坡"}]
+        ], {"zh":"當我望向白雪覆蓋的斜坡時","modifies":["felt a little nervous"]}]
+      ], {"zh":"當我望向白雪覆蓋的斜坡時，我感到有點緊張"}]
     ]]
   ],
   "S2.3": [
     ["My ski instructor told me to bend my knees and look ahead.", "S + V + O + OC", "tell + 人 + to V，表示叫某人做某事。to 同時作用於 bend 和 look。", [
-      ["S", "My ski instructor", "主詞。"],
-      ["V", "told", "tell 的過去式。"],
-      ["O", "me", "told 的受詞，也是後面動作的執行者。"],
+      ["S", "My ski instructor", "主詞。", null, {"zh":"我的滑雪教練"}],
+      ["V", "told", "tell 的過去式。", null, {"zh":"告訴"}],
+      ["O", "me", "told 的受詞，也是後面動作的執行者。", null, {"zh":"我","objectOf":["told"]}],
       ["OC", "to bend my knees and look ahead", "不定詞片語作受詞補語，說明 me 被要求做什麼。", [
-        ["V", "to bend", "不定詞的第一個動詞。"], ["O", "my knees", "bend 的受詞。"], ["Conj", "and", "連接兩個動作。"], ["V", "look", "與 bend 並列，省略重複的 to。"], ["M", "ahead", "方向副詞，修飾 look。"]
-      ]]
+        ["V", "to bend", "不定詞的第一個動詞。", null, {"zh":"彎曲"}],
+        ["O", "my knees", "bend 的受詞。", null, {"zh":"我的膝蓋","objectOf":["to bend"]}],
+        ["Conj", "and", "連接兩個動作。", null, {"zh":"並且"}],
+        ["V", "look", "與 bend 並列，省略重複的 to。", null, {"zh":"看"}],
+        ["M", "ahead", "方向副詞，修飾 look。", null, {"zh":"向前","modifies":["look"]}]
+      ], {"zh":"彎曲膝蓋並往前看"}]
     ]]
   ],
   "S2.4": [
     ["At first, I lost my balance and fell into the snow several times.", "S + V₁ + O + and + V₂", "兩個並列動詞共用主詞 I。fell 是不及物動詞。", [
-      ["M", "At first", "時間副詞片語，表示起初。"],
-      ["S", "I", "共同主詞。"],
-      ["V", "lost", "lose 的過去式。"],
-      ["O", "my balance", "lost 的受詞。"],
-      ["Conj", "and", "連接兩個動詞片語。"],
-      ["V", "fell", "fall 的過去式。"],
-      ["M", "into the snow", "方向介系詞片語。"],
-      ["M", "several times", "次數名詞片語，修飾 fell。"]
+      ["M", "At first", "時間副詞片語，表示起初。", null, {"zh":"起初","modifies":["I lost my balance and fell into the snow several times"]}],
+      ["S", "I", "共同主詞。", null, {"zh":"我"}],
+      ["V", "lost", "lose 的過去式。", null, {"zh":"失去"}],
+      ["O", "my balance", "lost 的受詞。", null, {"zh":"我的平衡","objectOf":["lost"]}],
+      ["Conj", "and", "連接兩個動詞片語。", null, {"zh":"並且"}],
+      ["V", "fell", "fall 的過去式。", null, {"zh":"摔倒"}],
+      ["M", "into the snow", "方向介系詞片語。", null, {"zh":"到雪地裡","modifies":["fell"]}],
+      ["M", "several times", "次數名詞片語，修飾 fell。", null, {"zh":"好幾次","modifies":["fell"]}]
     ]]
   ],
   "S2.5": [
     ["“Mom, skiing is harder than I thought!”", "S + V + C（含比較子句）", "動名詞 skiing 作主詞，harder than 表示比預期更難。", [
-      ["Voc", "Mom", "呼語。"],
-      ["S", "skiing", "動名詞作單數主詞。"],
-      ["V", "is", "連綴動詞。"],
+      ["Voc", "Mom", "呼語。", null, {"zh":"媽媽"}],
+      ["S", "skiing", "動名詞作單數主詞。", null, {"zh":"滑雪"}],
+      ["V", "is", "連綴動詞。", null, {"zh":"是"}],
       ["C", "harder than I thought", "比較級形容詞補語。", [
         ["Compare", "than I thought", "比較子句，省略 thought 後重複的內容，完整意思是 than I thought it would be。", [
-          ["Conj", "than", "比較連接詞。"], ["S", "I", "子句主詞。"], ["V", "thought", "think 的過去式。"]
-        ]]
-      ]]
+          ["Conj", "than", "比較連接詞。", null, {"zh":"比"}],
+          ["S", "I", "子句主詞。", null, {"zh":"我"}],
+          ["V", "thought", "think 的過去式。", null, {"zh":"想像"}]
+        ], {"zh":"比我想像的","modifies":["harder"]}]
+      ], {"zh":"比我想像的更難"}]
     ]]
   ],
   "S2.6": [
     ["“Don't be afraid of making mistakes, Tony.", "否定祈使句：Don't + V + C", "祈使句省略主詞 you；don't + 原形動詞構成否定命令或勸告。", [
-      ["V", "Don't be", "do not + 原形 be。"],
+      ["V", "Don't be", "do not + 原形 be。", null, {"zh":"不要"}],
       ["C", "afraid of making mistakes", "主詞補語。", [
         ["PP", "of making mistakes", "of 引出害怕的對象，介系詞後接動名詞。", [
           ["Ger", "making mistakes", "動名詞片語，作 of 的受詞。", [
-            ["V", "making", "動名詞，保留動詞帶受詞的能力。"], ["O", "mistakes", "making 的受詞。"]
-          ]]
-        ]]
-      ]],
-      ["Voc", "Tony", "呼語。"]
+            ["V", "making", "動名詞，保留動詞帶受詞的能力。", null, {"zh":"犯"}],
+            ["O", "mistakes", "making 的受詞。", null, {"zh":"錯誤","objectOf":["making"]}]
+          ], {"zh":"犯錯"}]
+        ], {"zh":"犯錯這件事"}]
+      ], {"zh":"害怕犯錯"}],
+      ["Voc", "Tony", "呼語。", null, {"zh":"Tony（東尼）"}]
     ]],
     ["Just get up and try again.”", "祈使句：V₁ + and + V₂", "省略共同主詞 you，使用兩個並列的原形動詞給予鼓勵。", [
-      ["M", "Just", "副詞，表示只要。"],
-      ["V", "get up", "片語動詞，意為站起來。"],
-      ["Conj", "and", "連接兩個動作。"],
-      ["V", "try", "原形動詞。"],
-      ["M", "again", "副詞修飾 try。"]
+      ["M", "Just", "副詞，表示只要。", null, {"zh":"只要","modifies":["get up and try again"]}],
+      ["V", "get up", "片語動詞，意為站起來。", null, {"zh":"站起來"}],
+      ["Conj", "and", "連接兩個動作。", null, {"zh":"並且"}],
+      ["V", "try", "原形動詞。", null, {"zh":"嘗試"}],
+      ["M", "again", "副詞修飾 try。", null, {"zh":"再一次","modifies":["try"]}]
     ]]
   ],
   "S3.1": [
     ["I decided not to give up.", "S + V + O", "decide + to V；否定不定詞使用 not to V。", [
-      ["S", "I", "主詞。"],
-      ["V", "decided", "decide 的過去式。"],
+      ["S", "I", "主詞。", null, {"zh":"我"}],
+      ["V", "decided", "decide 的過去式。", null, {"zh":"決定"}],
       ["O", "not to give up", "否定不定詞片語作 decide 的內容補語（學校文法常稱受詞）。", [
-        ["M", "not", "否定不定詞。"], ["Inf", "to give up", "to + 片語動詞 give up。"]
-      ]]
+        ["M", "not", "否定不定詞。", null, {"zh":"不","modifies":["to give up"]}],
+        ["Inf", "to give up", "to + 片語動詞 give up。", null, {"zh":"放棄"}]
+      ], {"zh":"不放棄","objectOf":["decided"]}]
     ]]
   ],
   "S3.2": [
     ["I listened to my instructor's advice and practiced turning and stopping slowly.", "S + V₁ + 介系詞片語 + and + V₂ + O", "兩個動詞共用主詞 I；practice + V-ing 是固定用法。", [
-      ["S", "I", "共同主詞。"],
-      ["V", "listened", "listen 的過去式。"],
-      ["PP", "to my instructor's advice", "to 引出聽從的對象；advice 是不可數名詞。"],
-      ["Conj", "and", "連接兩個動詞片語。"],
-      ["V", "practiced", "practice 的過去式。"],
+      ["S", "I", "共同主詞。", null, {"zh":"我"}],
+      ["V", "listened", "listen 的過去式。", null, {"zh":"聽從"}],
+      ["PP", "to my instructor's advice", "to 引出聽從的對象；advice 是不可數名詞。", null, {"zh":"教練的建議"}],
+      ["Conj", "and", "連接兩個動詞片語。", null, {"zh":"並且"}],
+      ["V", "practiced", "practice 的過去式。", null, {"zh":"練習"}],
       ["O", "turning and stopping slowly", "並列動名詞結構作 practiced 的受詞。", [
-        ["Ger", "turning", "第一個動名詞。"], ["Conj", "and", "連接兩個動名詞。"], ["Ger", "stopping slowly", "第二個動名詞片語。", [
-          ["V", "stopping", "stop 的動名詞。"], ["M", "slowly", "方式副詞；可連同 turning 一起理解。"]
-        ]]
-      ]]
+        ["Ger", "turning", "第一個動名詞。", null, {"zh":"轉彎"}],
+        ["Conj", "and", "連接兩個動名詞。", null, {"zh":"以及"}],
+        ["Ger", "stopping slowly", "第二個動名詞片語。", [
+          ["V", "stopping", "stop 的動名詞。", null, {"zh":"停下來"}],
+          ["M", "slowly", "方式副詞；可連同 turning 一起理解。", null, {"zh":"慢慢地","modifies":["turning","stopping"]}]
+        ], {"zh":"慢慢停下來"}]
+      ], {"zh":"慢慢轉彎和停下來","objectOf":["practiced"]}]
     ]]
   ],
   "S3.3": [
     ["The more I practiced, the more confident I became.", "The + 比較級 + S + V, the + 比較級 + S + V", "相互比較句型，表示「越……，就越……」。比較成分前移到子句開頭。", [
       ["Compare", "The more I practiced", "第一個比較子句，表示練習的程度或次數越多。", [
-        ["M", "The more", "前移的比較程度副詞。"], ["S", "I", "子句主詞。"], ["V", "practiced", "動詞過去式。"]
-      ]],
+        ["M", "The more", "前移的比較程度副詞。", null, {"zh":"越多","modifies":["practiced"]}],
+        ["S", "I", "子句主詞。", null, {"zh":"我"}],
+        ["V", "practiced", "動詞過去式。", null, {"zh":"練習"}]
+      ], {"zh":"我練習得越多","modifies":["the more confident I became"]}],
       ["Main", "the more confident I became", "第二個比較子句，表示信心隨之增加。", [
-        ["C", "the more confident", "前移的主詞補語。"], ["S", "I", "主詞。"], ["V", "became", "become 的過去式，連綴動詞。"]
-      ]]
+        ["C", "the more confident", "前移的主詞補語。", null, {"zh":"越有信心"}],
+        ["S", "I", "主詞。", null, {"zh":"我"}],
+        ["V", "became", "become 的過去式，連綴動詞。", null, {"zh":"變得"}]
+      ], {"zh":"我就變得越有信心"}]
     ]]
   ],
   "S3.4": [
     ["By the afternoon, I could finally ski down the beginner slope and stop without falling.", "S + 助動詞 + V₁ + and + V₂", "could 同時支配原形動詞 ski 與 stop；without 後使用動名詞。", [
-      ["M", "By the afternoon", "時間介系詞片語，表示截至下午。"],
-      ["S", "I", "共同主詞。"],
-      ["V", "could", "情態助動詞。"],
-      ["M", "finally", "副詞，表示終於。"],
-      ["V", "ski", "第一個原形動詞。"],
-      ["M", "down the beginner slope", "方向介系詞片語，修飾 ski。"],
-      ["Conj", "and", "連接兩個動詞片語。"],
-      ["V", "stop", "第二個原形動詞，共用 could。"],
+      ["M", "By the afternoon", "時間介系詞片語，表示截至下午。", null, {"zh":"到了下午","modifies":["ski","stop"]}],
+      ["S", "I", "共同主詞。", null, {"zh":"我"}],
+      ["V", "could", "情態助動詞。", null, {"zh":"能夠"}],
+      ["M", "finally", "副詞，表示終於。", null, {"zh":"終於","modifies":["ski","stop"]}],
+      ["V", "ski", "第一個原形動詞。", null, {"zh":"滑雪"}],
+      ["M", "down the beginner slope", "方向介系詞片語，修飾 ski。", null, {"zh":"沿著初學者雪道往下","modifies":["ski"]}],
+      ["Conj", "and", "連接兩個動詞片語。", null, {"zh":"並且"}],
+      ["V", "stop", "第二個原形動詞，共用 could。", null, {"zh":"停下來"}],
       ["M", "without falling", "介系詞片語修飾 stop，表示沒有摔倒。", [
-        ["Ger", "falling", "動名詞，作 without 的受詞。"]
-      ]]
+        ["Ger", "falling", "動名詞，作 without 的受詞。", null, {"zh":"摔倒"}]
+      ], {"zh":"沒有摔倒","modifies":["stop"]}]
     ]]
   ],
   "S3.5": [
     ["“Look at me, Mom!", "祈使句：V + 介系詞片語", "省略主詞 you，直接以原形動詞開頭。", [
-      ["V", "Look", "原形動詞。"], ["PP", "at me", "at 引出觀看對象；me 是介系詞受詞。"], ["Voc", "Mom", "呼語。"]
+      ["V", "Look", "原形動詞。", null, {"zh":"看"}],
+      ["PP", "at me", "at 引出觀看對象；me 是介系詞受詞。", null, {"zh":"我"}],
+      ["Voc", "Mom", "呼語。", null, {"zh":"媽媽"}]
     ]],
     ["I did it!”", "S + V + O", "一般過去式，表示成功完成前文的動作。", [
-      ["S", "I", "主詞。"], ["V", "did", "do 的過去式。"], ["O", "it", "受詞，指成功滑雪這件事。"]
+      ["S", "I", "主詞。", null, {"zh":"我"}],
+      ["V", "did", "do 的過去式。", null, {"zh":"做到了"}],
+      ["O", "it", "受詞，指成功滑雪這件事。", null, {"zh":"這件事","objectOf":["did"]}]
     ]]
   ],
   "S3.6": [
     ["My mom smiled and took a picture of me.", "S + V₁ + and + V₂ + O", "共用主詞 My mom；smiled 不及物，took 為及物動詞。", [
-      ["S", "My mom", "共同主詞。"], ["V", "smiled", "smile 的過去式。"], ["Conj", "and", "連接兩個動詞片語。"], ["V", "took", "take 的過去式。"],
+      ["S", "My mom", "共同主詞。", null, {"zh":"我媽媽"}],
+      ["V", "smiled", "smile 的過去式。", null, {"zh":"微笑"}],
+      ["Conj", "and", "連接兩個動詞片語。", null, {"zh":"並且"}],
+      ["V", "took", "take 的過去式。", null, {"zh":"拍攝"}],
       ["O", "a picture of me", "took 的受詞。", [
-        ["PP", "of me", "修飾 a picture，表示照片的內容。"]
-      ]]
+        ["PP", "of me", "修飾 a picture，表示照片的內容。", null, {"zh":"我的","modifies":["a picture"]}]
+      ], {"zh":"一張我的照片","objectOf":["took"]}]
     ]]
   ],
   "S3.7": [
     ["“I'm so proud of you!”", "S + V + C", "I'm 是 I am 的縮寫；be proud of 表示以……為榮。", [
-      ["S", "I", "第一人稱主詞。"], ["V", "'m", "am 的縮寫，連綴動詞。"],
+      ["S", "I", "第一人稱主詞。", null, {"zh":"我"}],
+      ["V", "'m", "am 的縮寫，連綴動詞。", null, {"zh":"是"}],
       ["C", "so proud of you", "形容詞片語作主詞補語。", [
-        ["M", "so", "程度副詞修飾 proud。"], ["PP", "of you", "補充 proud 的對象；you 為介系詞受詞。"]
-      ]]
+        ["M", "so", "程度副詞修飾 proud。", null, {"zh":"非常","modifies":["proud"]}],
+        ["PP", "of you", "補充 proud 的對象；you 為介系詞受詞。", null, {"zh":"為你"}]
+      ], {"zh":"為你感到十分驕傲"}]
     ]]
   ],
   "S4.1": [
     ["That evening, we had hot ramen at a small restaurant near our hotel.", "S + V + O（附時間與地點）", "一般過去式；had 在此表示吃。", [
-      ["M", "That evening", "時間名詞片語。"], ["S", "we", "主詞。"], ["V", "had", "have 的過去式。"], ["O", "hot ramen", "had 的受詞。"],
+      ["M", "That evening", "時間名詞片語。", null, {"zh":"那天晚上","modifies":["had"]}],
+      ["S", "we", "主詞。", null, {"zh":"我們"}],
+      ["V", "had", "have 的過去式。", null, {"zh":"吃了"}],
+      ["O", "hot ramen", "had 的受詞。", null, {"zh":"熱騰騰的拉麵","objectOf":["had"]}],
       ["M", "at a small restaurant near our hotel", "地點介系詞片語。", [
-        ["PP", "near our hotel", "修飾 a small restaurant，說明餐廳的位置。"]
-      ]]
+        ["PP", "near our hotel", "修飾 a small restaurant，說明餐廳的位置。", null, {"zh":"在我們飯店附近的","modifies":["a small restaurant"]}]
+      ], {"zh":"在飯店附近的一家小餐廳","modifies":["had"]}]
     ]]
   ],
   "S4.2": [
     ["My legs were tired, but I couldn't stop smiling.", "S + V + C + but + S + V + O", "對等連接詞 but 連接兩個主要子句，表示轉折；stop + V-ing 指停止某個動作。", [
       ["Main", "My legs were tired", "第一個主要子句。", [
-        ["S", "My legs", "複數主詞。"], ["V", "were", "複數主詞搭配的過去式連綴動詞。"], ["C", "tired", "形容詞作主詞補語。"]
-      ]],
-      ["Conj", "but", "表示轉折。"],
+        ["S", "My legs", "複數主詞。", null, {"zh":"我的雙腿"}],
+        ["V", "were", "複數主詞搭配的過去式連綴動詞。", null, {"zh":"是"}],
+        ["C", "tired", "形容詞作主詞補語。", null, {"zh":"疲累的"}]
+      ], {"zh":"我的雙腿很疲累"}],
+      ["Conj", "but", "表示轉折。", null, {"zh":"但是"}],
       ["Main", "I couldn't stop smiling", "第二個主要子句。", [
-        ["S", "I", "主詞。"], ["V", "couldn't stop", "could not + 原形動詞 stop。"], ["O", "smiling", "動名詞作 stop 的內容補語（學校文法常稱受詞）。"]
-      ]]
+        ["S", "I", "主詞。", null, {"zh":"我"}],
+        ["V", "couldn't stop", "could not + 原形動詞 stop。", null, {"zh":"無法停止"}],
+        ["O", "smiling", "動名詞作 stop 的內容補語（學校文法常稱受詞）。", null, {"zh":"微笑","objectOf":["couldn't stop"]}]
+      ], {"zh":"我忍不住一直微笑"}]
     ]]
   ],
   "S4.3": [
     ["The trip taught me that trying something new can be a challenge, but with enough practice, I can do things that once seemed scary.", "S + V + IO + DO + but + S + V + O", "複合複句。第一個 that 引出學到的內容，最後的 that 是關係代名詞；but 後也可理解為承接前面名詞子句的第二個觀點。", [
       ["Main", "The trip taught me that trying something new can be a challenge", "第一個主要子句。", [
-        ["S", "The trip", "主詞。"],
-        ["V", "taught", "teach 的過去式。"],
-        ["IO", "me", "間接受詞，學到的人。"],
+        ["S", "The trip", "主詞。", null, {"zh":"這趟旅程"}],
+        ["V", "taught", "teach 的過去式。", null, {"zh":"教會"}],
+        ["IO", "me", "間接受詞，學到的人。", null, {"zh":"我","objectOf":["taught"]}],
         ["DO", "that trying something new can be a challenge", "that 名詞子句作直接受詞，說明學到的內容。", [
           ["NounCl", "that trying something new can be a challenge", "名詞子句。", [
-            ["Conj", "that", "引導名詞子句。"],
+            ["Conj", "that", "引導名詞子句。", null, {"zh":"（引導名詞子句）"}],
             ["S", "trying something new", "動名詞片語作主詞。", [
-              ["V", "trying", "動名詞，保留動詞帶受詞的能力。"], ["O", "something new", "trying 的受詞，new 後位修飾不定代名詞 something。"]
-            ]],
-            ["V", "can be", "情態助動詞 can + 連綴動詞 be。"],
-            ["C", "a challenge", "名詞片語作主詞補語。"]
-          ]]
-        ]]
-      ]],
-      ["Conj", "but", "連接有轉折關係的觀點。"],
+              ["V", "trying", "動名詞，保留動詞帶受詞的能力。", null, {"zh":"嘗試"}],
+              ["O", "something new", "trying 的受詞，new 後位修飾不定代名詞 something。", null, {"zh":"新事物","objectOf":["trying"]}]
+            ], {"zh":"嘗試新事物"}],
+            ["V", "can be", "情態助動詞 can + 連綴動詞 be。", null, {"zh":"可能是"}],
+            ["C", "a challenge", "名詞片語作主詞補語。", null, {"zh":"一項挑戰"}]
+          ], {"zh":"嘗試新事物可能是一項挑戰"}]
+        ], {"zh":"嘗試新事物可能是一項挑戰","objectOf":["taught"]}]
+      ], {"zh":"這趟旅程教會我，嘗試新事物可能是一項挑戰"}],
+      ["Conj", "but", "連接有轉折關係的觀點。", null, {"zh":"但是"}],
       ["Main", "with enough practice, I can do things that once seemed scary", "第二個主要子句，說明有足夠練習時能做到的事。", [
-        ["M", "with enough practice", "介系詞片語，表示條件。"], ["S", "I", "子句主詞。"], ["V", "can do", "情態助動詞加原形動詞。"],
+        ["M", "with enough practice", "介系詞片語，表示條件。", null, {"zh":"有了足夠的練習","modifies":["I can do things that once seemed scary"]}],
+        ["S", "I", "子句主詞。", null, {"zh":"我"}],
+        ["V", "can do", "情態助動詞加原形動詞。", null, {"zh":"能夠做"}],
         ["O", "things that once seemed scary", "do 的受詞，包含關係子句。", [
           ["RelCl", "that once seemed scary", "關係子句修飾 things。", [
-            ["S", "that", "關係代名詞，代替 things 並在子句中作主詞。"], ["M", "once", "時間副詞，意為曾經。"], ["V", "seemed", "過去式連綴動詞。"], ["C", "scary", "形容詞作主詞補語。"]
-          ]]
-        ]]
-      ]]
+            ["S", "that", "關係代名詞，代替 things 並在子句中作主詞。", null, {"zh":"……的（關係代名詞）"}],
+            ["M", "once", "時間副詞，意為曾經。", null, {"zh":"曾經","modifies":["seemed"]}],
+            ["V", "seemed", "過去式連綴動詞。", null, {"zh":"看似"}],
+            ["C", "scary", "形容詞作主詞補語。", null, {"zh":"可怕的"}]
+          ], {"zh":"曾經看似可怕的","modifies":["things"]}]
+        ], {"zh":"曾經看似可怕的事","objectOf":["can do"]}]
+      ], {"zh":"有了足夠的練習，我就能做曾經看似可怕的事"}]
     ]]
   ],
   "S4.4": [
     ["Skiing in Hokkaido was a wonderful experience that I will always remember.", "S + V + C（含關係子句）", "動名詞片語作主詞，that 關係子句修飾 experience。", [
       ["S", "Skiing in Hokkaido", "動名詞片語作單數主詞。", [
-        ["Ger", "Skiing", "動名詞。"], ["PP", "in Hokkaido", "修飾 Skiing，表示滑雪地點。"]
-      ]],
-      ["V", "was", "連綴動詞過去式。"],
+        ["Ger", "Skiing", "動名詞。", null, {"zh":"滑雪"}],
+        ["PP", "in Hokkaido", "修飾 Skiing，表示滑雪地點。", null, {"zh":"在北海道","modifies":["Skiing"]}]
+      ], {"zh":"在北海道滑雪"}],
+      ["V", "was", "連綴動詞過去式。", null, {"zh":"是"}],
       ["C", "a wonderful experience that I will always remember", "名詞片語作主詞補語。", [
         ["RelCl", "that I will always remember", "關係子句修飾 experience；關係代名詞 that 在子句開頭作 remember 的受詞。", [
-          ["O", "that", "關係代名詞，代替 experience。"], ["S", "I", "子句主詞。"], ["V", "will", "情態助動詞，表示未來。"], ["M", "always", "頻率副詞。"], ["V", "remember", "原形動詞，與 will 組成動詞片語。"]
-        ]]
-      ]]
+          ["O", "that", "關係代名詞，代替 experience。", null, {"zh":"……的（關係代名詞）","objectOf":["will","remember"]}],
+          ["S", "I", "子句主詞。", null, {"zh":"我"}],
+          ["V", "will", "情態助動詞，表示未來。", null, {"zh":"將會"}],
+          ["M", "always", "頻率副詞。", null, {"zh":"永遠","modifies":["remember"]}],
+          ["V", "remember", "原形動詞，與 will 組成動詞片語。", null, {"zh":"記得"}]
+        ], {"zh":"我將永遠記得的","modifies":["experience"]}]
+      ], {"zh":"一段我將永遠記得的美好經歷"}]
     ]]
   ]
 }

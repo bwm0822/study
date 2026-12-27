@@ -13,12 +13,20 @@
             [
               "S",
               "Taiwan",
-              "台灣。"
+              "台灣。",
+              null,
+              {
+                "zh": "台灣"
+              }
             ],
             [
               "V",
               "is",
-              "連綴動詞。"
+              "連綴動詞。",
+              null,
+              {
+                "zh": "是"
+              }
             ],
             [
               "C",
@@ -28,16 +36,33 @@
                 [
                   "Part",
                   "surrounded by beautiful blue oceans",
-                  "過去分詞片語修飾 island。"
+                  "過去分詞片語修飾 island。",
+                  null,
+                  {
+                    "zh": "被美麗湛藍的海洋環繞",
+                    "modifies": [
+                      "island"
+                    ]
+                  }
                 ]
-              ]
+              ],
+              {
+                "zh": "一座被美麗湛藍海洋環繞的島嶼"
+              }
             ]
-          ]
+          ],
+          {
+            "zh": "台灣是一座被美麗湛藍海洋環繞的島嶼"
+          }
         ],
         [
           "Conj",
           "yet",
-          "然而，連接語意相反的子句。"
+          "然而，連接語意相反的子句。",
+          null,
+          {
+            "zh": "然而"
+          }
         ],
         [
           "Main",
@@ -47,29 +72,61 @@
             [
               "S",
               "strong ocean currents",
-              "強勁洋流，複數主詞。"
+              "強勁洋流，複數主詞。",
+              null,
+              {
+                "zh": "強勁的洋流"
+              }
             ],
             [
               "M",
               "often",
-              "頻率副詞。"
+              "頻率副詞。",
+              null,
+              {
+                "zh": "經常",
+                "modifies": [
+                  "wash"
+                ]
+              }
             ],
             [
               "V",
               "wash",
-              "沖刷、沖走。"
+              "及物動詞，後面的 onto 片語表示移動方向。",
+              null,
+              {
+                "zh": "沖刷"
+              }
             ],
             [
               "O",
               "tons of plastic bottles, lost fishing nets, and broken buoys",
-              "洋流沖刷的垃圾。"
+              "洋流沖刷的垃圾。",
+              null,
+              {
+                "zh": "大量塑膠瓶、廢棄漁網和破損浮標",
+                "objectOf": [
+                  "wash"
+                ]
+              }
             ],
             [
               "PP",
               "onto its beaches",
-              "移動方向。"
+              "移動方向。",
+              null,
+              {
+                "zh": "沖到它的海灘上",
+                "modifies": [
+                  "wash"
+                ]
+              }
             ]
-          ]
+          ],
+          {
+            "zh": "強勁的洋流常把大量塑膠瓶、廢棄漁網和破損浮標沖上海灘"
+          }
         ]
       ]
     ]
@@ -88,44 +145,88 @@
             [
               "Conj",
               "While",
-              "表示對照。"
+              "表示對照。",
+              null,
+              {
+                "zh": "當……時"
+              }
             ],
             [
               "S",
               "thousands of volunteers",
-              "數千名志工。"
+              "數千名志工。",
+              null,
+              {
+                "zh": "數千名志工"
+              }
             ],
             [
               "V",
               "join",
-              "參加。"
+              "參加。",
+              null,
+              {
+                "zh": "參加"
+              }
             ],
             [
               "O",
               "beach cleanups",
-              "淨灘活動。"
+              "淨灘活動。",
+              null,
+              {
+                "zh": "淨灘活動",
+                "objectOf": [
+                  "join"
+                ]
+              }
             ],
             [
               "M",
               "every year",
-              "頻率時間。"
+              "頻率時間。",
+              null,
+              {
+                "zh": "每年",
+                "modifies": [
+                  "join"
+                ]
+              }
             ]
-          ]
+          ],
+          {
+            "zh": "當數千名志工每年參加淨灘活動時",
+            "modifies": [
+              "a group of creative artists in Taiwan decided to go one step further"
+            ]
+          }
         ],
         [
           "S",
           "a group of creative artists in Taiwan",
-          "台灣的一群藝術家。"
+          "名詞片語作主詞，group 為中心名詞。",
+          null,
+          {
+            "zh": "台灣一群富有創意的藝術家"
+          }
         ],
         [
           "V",
           "decided",
-          "過去式。"
+          "過去式。",
+          null,
+          {
+            "zh": "決定"
+          }
         ],
         [
           "Inf",
           "to go one step further",
-          "decide 後接不定詞。"
+          "decide 後接不定詞。",
+          null,
+          {
+            "zh": "更進一步"
+          }
         ],
         [
           "App",
@@ -135,9 +236,19 @@
             [
               "Ger",
               "turning ocean trash into eye-catching artworks",
-              "turn A into B，將 A 變成 B。"
+              "turn A into B，將 A 變成 B。",
+              null,
+              {
+                "zh": "將海洋垃圾變成吸睛的藝術品"
+              }
             ]
-          ]
+          ],
+          {
+            "zh": "將海洋垃圾變成吸睛的藝術品",
+            "modifies": [
+              "to go one step further"
+            ]
+          }
         ]
       ]
     ]
@@ -156,39 +267,80 @@
             [
               "Ger",
               "collecting plastic waste from beaches in Penghu, Keelung, and Taitung",
-              "collecting 作 after 的受詞。"
+              "collecting 作 after 的受詞。",
+              null,
+              {
+                "zh": "從澎湖、基隆和台東的海灘收集塑膠廢棄物"
+              }
             ]
-          ]
+          ],
+          {
+            "zh": "在從澎湖、基隆和台東的海灘收集塑膠廢棄物之後",
+            "modifies": [
+              "wash",
+              "sort"
+            ]
+          }
         ],
         [
           "S",
           "these artists",
-          "這些藝術家。"
+          "這些藝術家。",
+          null,
+          {
+            "zh": "這些藝術家"
+          }
         ],
         [
           "V",
           "wash",
-          "清洗。"
+          "清洗。",
+          null,
+          {
+            "zh": "清洗"
+          }
         ],
         [
           "Conj",
           "and",
-          "並列動詞。"
+          "並列動詞。",
+          null,
+          {
+            "zh": "並且"
+          }
         ],
         [
           "V",
           "sort",
-          "分類。"
+          "分類。",
+          null,
+          {
+            "zh": "分類"
+          }
         ],
         [
           "O",
           "the pieces",
-          "撿到的塑膠碎片。"
+          "撿到的塑膠碎片。",
+          null,
+          {
+            "zh": "這些碎片",
+            "objectOf": [
+              "wash and sort"
+            ]
+          }
         ],
         [
           "PP",
           "by color and size",
-          "分類依據。"
+          "分類依據。",
+          null,
+          {
+            "zh": "依顏色和大小",
+            "modifies": [
+              "sort"
+            ]
+          }
         ],
         [
           "PP",
@@ -198,9 +350,20 @@
             [
               "Ger",
               "painting them",
-              "為碎片上色。"
+              "動名詞片語，作 without 的受詞。",
+              null,
+              {
+                "zh": "為它們上色"
+              }
             ]
-          ]
+          ],
+          {
+            "zh": "無須為它們上色",
+            "modifies": [
+              "wash",
+              "sort"
+            ]
+          }
         ],
         [
           "AdvCl",
@@ -210,29 +373,58 @@
             [
               "Conj",
               "because",
-              "因為。"
+              "因為。",
+              null,
+              {
+                "zh": "因為"
+              }
             ],
             [
               "S",
               "the discarded plastic",
-              "廢棄塑膠。"
+              "discarded 是過去分詞，作形容詞修飾 plastic。",
+              null,
+              {
+                "zh": "這些廢棄塑膠"
+              }
             ],
             [
               "M",
               "already",
-              "已經、本來就。"
+              "時間副詞。",
+              null,
+              {
+                "zh": "本來就",
+                "modifies": [
+                  "comes"
+                ]
+              }
             ],
             [
               "V",
               "comes",
-              "存在，有某種形式。"
+              "不及物動詞，後接 in 片語表示呈現的形式。",
+              null,
+              {
+                "zh": "呈現"
+              }
             ],
             [
               "PP",
               "in many bright colors",
-              "形容原有顏色。"
+              "形容原有顏色。",
+              null,
+              {
+                "zh": "呈現許多鮮豔色彩"
+              }
             ]
-          ]
+          ],
+          {
+            "zh": "因為這些廢棄塑膠本來就有許多鮮豔色彩",
+            "modifies": [
+              "these artists wash and sort the pieces by color and size without painting them"
+            ]
+          }
         ]
       ]
     ]
@@ -246,27 +438,57 @@
         [
           "S",
           "They",
-          "代指藝術家。"
+          "代指藝術家。",
+          null,
+          {
+            "zh": "他們"
+          }
         ],
         [
           "M",
           "then",
-          "接著。"
+          "接著。",
+          null,
+          {
+            "zh": "接著",
+            "modifies": [
+              "piece"
+            ]
+          }
         ],
         [
           "V",
           "piece",
-          "拼接。"
+          "拼接。",
+          null,
+          {
+            "zh": "拼接"
+          }
         ],
         [
           "O",
           "the bottle caps, old flip-flops, and fishing ropes",
-          "創作原料。"
+          "創作原料。",
+          null,
+          {
+            "zh": "瓶蓋、舊夾腳拖鞋和漁繩",
+            "objectOf": [
+              "piece",
+              "together"
+            ]
+          }
         ],
         [
           "M",
           "together",
-          "與 piece 構成可分離片語動詞。"
+          "與 piece 構成可分離片語動詞。",
+          null,
+          {
+            "zh": "拼在一起",
+            "modifies": [
+              "piece"
+            ]
+          }
         ],
         [
           "Inf",
@@ -276,14 +498,31 @@
             [
               "V",
               "to create",
-              "創造。"
+              "不定詞片語中的原形動詞。",
+              null,
+              {
+                "zh": "創作"
+              }
             ],
             [
               "O",
               "giant sea turtles, whales, and tropical fish",
-              "作品所呈現的海洋動物。"
+              "作品所呈現的海洋動物。",
+              null,
+              {
+                "zh": "巨大的海龜、鯨魚和熱帶魚",
+                "objectOf": [
+                  "to create"
+                ]
+              }
             ]
-          ]
+          ],
+          {
+            "zh": "為了創作巨大的海龜、鯨魚和熱帶魚",
+            "modifies": [
+              "piece"
+            ]
+          }
         ]
       ]
     ]
@@ -302,19 +541,40 @@
             [
               "PP",
               "at train stations, schools, and coastal museums across Taiwan",
-              "展出的場所。"
+              "展出的場所。",
+              null,
+              {
+                "zh": "在台灣各地的火車站、學校和沿海博物館",
+                "modifies": [
+                  "Displayed"
+                ]
+              }
             ]
-          ]
+          ],
+          {
+            "zh": "在台灣各地的火車站、學校和沿海博物館展出",
+            "modifies": [
+              "these sculptures"
+            ]
+          }
         ],
         [
           "S",
           "these sculptures",
-          "這些雕塑。"
+          "這些雕塑。",
+          null,
+          {
+            "zh": "這些雕塑"
+          }
         ],
         [
           "V",
           "surprise",
-          "使驚訝。"
+          "及物動詞，受詞為 visitors。",
+          null,
+          {
+            "zh": "使……驚訝"
+          }
         ],
         [
           "O",
@@ -329,17 +589,32 @@
                 [
                   "S",
                   "who",
-                  "關係代名詞，當主詞。"
+                  "關係代名詞，當主詞。",
+                  null,
+                  {
+                    "zh": "……的人"
+                  }
                 ],
                 [
                   "M",
                   "first",
-                  "起初。"
+                  "起初。",
+                  null,
+                  {
+                    "zh": "起初",
+                    "modifies": [
+                      "think"
+                    ]
+                  }
                 ],
                 [
                   "V",
                   "think",
-                  "以為。"
+                  "以為。",
+                  null,
+                  {
+                    "zh": "以為"
+                  }
                 ],
                 [
                   "NounCl",
@@ -349,23 +624,50 @@
                     [
                       "S",
                       "they",
-                      "代指雕塑。"
+                      "代指雕塑。",
+                      null,
+                      {
+                        "zh": "它們"
+                      }
                     ],
                     [
                       "V",
                       "are",
-                      "連綴動詞。"
+                      "連綴動詞。",
+                      null,
+                      {
+                        "zh": "是"
+                      }
                     ],
                     [
                       "C",
                       "colorful paintings",
-                      "誤以為是彩色畫作。"
+                      "名詞片語作主詞補語。",
+                      null,
+                      {
+                        "zh": "彩色畫作"
+                      }
                     ]
-                  ]
+                  ],
+                  {
+                    "zh": "它們是彩色畫作"
+                  }
                 ]
-              ]
+              ],
+              {
+                "zh": "起初以為這些是彩色畫作的",
+                "modifies": [
+                  "visitors"
+                ]
+              }
             ]
-          ]
+          ],
+          {
+            "zh": "起初以為這些是彩色畫作的遊客",
+            "objectOf": [
+              "surprise"
+            ]
+          }
         ],
         [
           "AdvCl",
@@ -375,39 +677,79 @@
             [
               "Conj",
               "until",
-              "直到。"
+              "直到。",
+              null,
+              {
+                "zh": "直到"
+              }
             ],
             [
               "S",
               "they",
-              "代指遊客。"
+              "代指遊客。",
+              null,
+              {
+                "zh": "他們"
+              }
             ],
             [
               "V",
               "step",
-              "走。"
+              "走。",
+              null,
+              {
+                "zh": "走"
+              }
             ],
             [
               "M",
               "closer",
-              "更近，副詞比較級。"
+              "更近，副詞比較級。",
+              null,
+              {
+                "zh": "更近",
+                "modifies": [
+                  "step"
+                ]
+              }
             ],
             [
               "Conj",
               "and",
-              "並列動作。"
+              "並列動作。",
+              null,
+              {
+                "zh": "並且"
+              }
             ],
             [
               "V",
               "see",
-              "看見。"
+              "看見。",
+              null,
+              {
+                "zh": "看見"
+              }
             ],
             [
               "O",
               "the everyday plastic trash",
-              "日常塑膠垃圾。"
+              "日常塑膠垃圾。",
+              null,
+              {
+                "zh": "日常生活中的塑膠垃圾",
+                "objectOf": [
+                  "see"
+                ]
+              }
             ]
-          ]
+          ],
+          {
+            "zh": "直到他們走近，看到日常生活中的塑膠垃圾",
+            "modifies": [
+              "think they are colorful paintings"
+            ]
+          }
         ]
       ]
     ]
@@ -421,17 +763,32 @@
         [
           "PP",
           "Through their art",
-          "表示方式、媒介。"
+          "表示方式、媒介。",
+          null,
+          {
+            "zh": "透過他們的藝術",
+            "modifies": [
+              "hope to remind people to reduce single-use plastic in daily life"
+            ]
+          }
         ],
         [
           "S",
           "these creators",
-          "這些創作者。"
+          "這些創作者。",
+          null,
+          {
+            "zh": "這些創作者"
+          }
         ],
         [
           "V",
           "hope",
-          "希望。"
+          "希望。",
+          null,
+          {
+            "zh": "希望"
+          }
         ],
         [
           "Inf",
@@ -441,12 +798,23 @@
             [
               "V",
               "to remind",
-              "提醒。"
+              "提醒。",
+              null,
+              {
+                "zh": "提醒"
+              }
             ],
             [
               "O",
               "people",
-              "被提醒的人。"
+              "被提醒的人。",
+              null,
+              {
+                "zh": "人們",
+                "objectOf": [
+                  "to remind"
+                ]
+              }
             ],
             [
               "Inf",
@@ -456,21 +824,45 @@
                 [
                   "V",
                   "to reduce",
-                  "減少。"
+                  "減少。",
+                  null,
+                  {
+                    "zh": "減少"
+                  }
                 ],
                 [
                   "O",
                   "single-use plastic",
-                  "一次性塑膠。"
+                  "一次性塑膠。",
+                  null,
+                  {
+                    "zh": "一次性塑膠",
+                    "objectOf": [
+                      "to reduce"
+                    ]
+                  }
                 ],
                 [
                   "PP",
                   "in daily life",
-                  "日常生活中。"
+                  "表示日常情境的介系詞片語。",
+                  null,
+                  {
+                    "zh": "在日常生活中",
+                    "modifies": [
+                      "to reduce"
+                    ]
+                  }
                 ]
-              ]
+              ],
+              {
+                "zh": "減少日常生活中的一次性塑膠"
+              }
             ]
-          ]
+          ],
+          {
+            "zh": "提醒人們減少日常生活中的一次性塑膠"
+          }
         ]
       ]
     ]
