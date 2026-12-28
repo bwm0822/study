@@ -3397,6 +3397,7 @@
         </div>
     </div>
 
+    <script src="./lib/word-lookup.js"></script>
     <script>
         let allWords = [];
         let sheetData = {};
@@ -5912,19 +5913,20 @@
             body.innerHTML = '';
             const queue = [];
             renderGrammarBlock(grammarItem.block, body, queue);
-            // 視窗內點哪一句就只唸哪一句
+            // 點單字以外的地方跳出 ▶，按下只唸那一句
             body.onclick = (e) => {
-                const target = e.target.closest('[data-grammar-queue-index]');
-                if (!target) return;
-                const { text, lang } = queue[Number(target.dataset.grammarQueueIndex)];
-                if (lang === 'en') playPronunciation(text);
-                else playPronunciationZh(text);
+                const item = findGrammarQueueItem(queue, body, e);
+                if (!item) return;
+                wordLookup.showPlayMenu(item.element, e, () => {
+                    if (item.lang === 'en') wordLookup.play(item.element);
+                    else playPronunciationZh(item.text);
+                });
             };
             document.getElementById('grammarModal').style.display = 'flex';
         }
 
         function closeGrammarModal() {
-            speechSynthesis.cancel();
+            wordLookup.stop();
             document.getElementById('grammarModal').style.display = 'none';
         }
 
@@ -5945,8 +5947,31 @@
 
         function pushGrammarQueue(queue, element, text, lang) {
             if (!queue) return;
-            element.dataset.grammarQueueIndex = String(queue.length);
+            const index = queue.length;
+            element.dataset.grammarQueueIndex = String(index);
             queue.push({ element, text, lang });
+            // 英文可點單字；文法頁的 ▶ 會從該字接著往下連續朗讀
+            if (lang === 'en') wordLookup.attach(element, { play: queue.playFrom && (start => queue.playFrom(index, start)) });
+        }
+
+        // 點擊位置所在的朗讀項目；點在空白處時取最靠近的一項
+        function findGrammarQueueItem(queue, container, event) {
+            const target = event.target.closest('[data-grammar-queue-index]');
+            if (target) return queue[Number(target.dataset.grammarQueueIndex)];
+            let nearest = null, nearestDistance = Infinity;
+            queue.forEach(item => {
+                if (!container.contains(item.element)) return;
+                const rect = item.element.getBoundingClientRect();
+                const distance = Math.hypot(
+                    Math.max(rect.left - event.clientX, 0, event.clientX - rect.right),
+                    Math.max(rect.top - event.clientY, 0, event.clientY - rect.bottom)
+                );
+                if (distance < nearestDistance) {
+                    nearest = item;
+                    nearestDistance = distance;
+                }
+            });
+            return nearest;
         }
 
         function renderGrammarBlock(block, parent, queue) {
@@ -6301,13 +6326,17 @@
                         showGrammarToast('停止');
                         return;
                     }
-                    const target = e.target.closest('[data-grammar-queue-index]');
-                    const idx = target ? parseInt(target.dataset.grammarQueueIndex, 10) : 0;
-                    playGrammarUnitFrom(tag, idx);
-                    showGrammarToast('朗讀');
+                    // 點單字以外的地方跳出 ▶，按下才從該項開始連續朗讀
+                    const item = findGrammarQueueItem(queue, unitBody, e);
+                    if (!item) return;
+                    wordLookup.showPlayMenu(item.element, e, () => {
+                        playGrammarUnitFrom(tag, queue.indexOf(item));
+                        showGrammarToast('朗讀');
+                    });
                 };
 
                 const queue = [];
+                queue.playFrom = (index, start) => playGrammarUnitFrom(tag, index, start);
                 grammarReadingQueues[tag] = queue;
                 pushGrammarQueue(queue, unitTitle, unit.title, 'zh');
 
@@ -6448,23 +6477,23 @@
 
         function stopGrammarReading() {
             stopSegmentedAudio?.();
-            speechSynthesis.cancel();
+            wordLookup.stop();
             if (grammarReadingUnit) {
                 clearGrammarReadHighlights(grammarReadingUnit);
                 grammarReadingUnit = null;
             }
         }
 
-        function playGrammarUnitFrom(tag, startIndex) {
+        function playGrammarUnitFrom(tag, startIndex, startOffset = 0) {
             stopSegmentedAudio?.();
-            speechSynthesis.cancel();
+            wordLookup.stop();
             if (grammarReadingUnit) clearGrammarReadHighlights(grammarReadingUnit);
             expandGrammarUnitBody(tag);
             grammarReadingUnit = tag;
-            speakGrammarQueueItem(tag, startIndex);
+            speakGrammarQueueItem(tag, startIndex, startOffset);
         }
 
-        function speakGrammarQueueItem(tag, index) {
+        function speakGrammarQueueItem(tag, index, startOffset = 0) {
             if (grammarReadingUnit !== tag) return;
             const queue = grammarReadingQueues[tag] || [];
 
@@ -6478,10 +6507,15 @@
             item.element.classList.add('grammar-read-done');
             item.element.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
+            const next = () => speakGrammarQueueItem(tag, index + 1);
+            if (item.lang === 'en') {
+                wordLookup.speak(item.element, { start: startOffset, onend: next });
+                return;
+            }
             const utterance = new SpeechSynthesisUtterance(item.text);
-            utterance.lang = item.lang === 'en' ? pronunciationLang : 'zh-TW';
+            utterance.lang = 'zh-TW';
             utterance.rate = pronunciationRate;
-            utterance.onend = () => speakGrammarQueueItem(tag, index + 1);
+            utterance.onend = next;
             speechSynthesis.speak(utterance);
         }
 
@@ -6521,7 +6555,9 @@
 
                 const questionEl = document.createElement('div');
                 questionEl.className = 'grammar-quiz-question';
-                questionEl.textContent = `${qIndex + 1}. ${q.question}`;
+                const questionText = document.createElement('span');
+                questionText.textContent = q.question;
+                questionEl.append(`${qIndex + 1}. `, questionText);
                 questionEl.onclick = (e) => {
                     e.stopPropagation();
                     playPronunciation(q.question);
@@ -6556,6 +6592,7 @@
                         e.stopPropagation();
                         if (answered) return;
                         answered = true;
+                        wordLookup.attach(questionText); // 作答後題目才可點單字
 
                         const allOptionBtns = optionsEl.querySelectorAll('.grammar-quiz-option');
                         allOptionBtns.forEach(btn => btn.classList.add('disabled'));
@@ -8600,6 +8637,9 @@
                 el.textContent = el.dataset.text;
                 el.classList.add('revealed', isCorrect ? 'correct' : 'wrong');
             });
+            // 作答後例句才可點單字；退回題顯示的是中文，不處理
+            const sentenceEl = document.getElementById('clozeSentence');
+            if (!sentenceEl.classList.contains('cloze-fallback')) wordLookup.attach(sentenceEl);
             showChoiceFeedback(isCorrect);
         }
 
@@ -8642,6 +8682,27 @@
         function closeAboutModal() {
             document.getElementById('aboutModal').style.display = 'none';
         }
+
+        // 例句點單字：操作選單、查詢視窗與逐字反白朗讀
+        const wordLookup = StudyWordLookup.create({
+            getWords: () => allWords,
+            configureSpeech(speech) {
+                speech.lang = pronunciationLang;
+                speech.rate = pronunciationRate;
+            },
+            stop() {
+                stopKKAudio?.();
+                stopGrammarReading();
+            },
+            getMarker: getFavoriteFromStorage,
+            setMarker(entry, value) {
+                const wordKey = `${entry.sheet}/${entry.tag}/${entry.單字}`;
+                if (value) saveFavoriteToStorage(wordKey, value);
+                else deleteFavoriteFromStorage(wordKey);
+                refreshFavoriteMarkers(wordKey);
+            },
+            addCustom: addLookupCustomWord
+        });
 
         const settings = JSON.parse(localStorage.getItem('setting') || '{}');
         let pronunciationLang = settings.pronunciationLang || 'en-US';
@@ -8867,7 +8928,8 @@
             const modalExampleEl = document.getElementById('modalExample');
             modalExampleEl.textContent = word.例句;
             modalExampleEl.style.cursor = 'pointer';
-            modalExampleEl.onclick = () => playPronunciation(word.例句);
+            wordLookup.attach(modalExampleEl);
+            modalExampleEl.onclick = () => wordLookup.play(modalExampleEl);
 
             document.getElementById('modalTranslation').textContent = word.翻譯;
 
@@ -9900,7 +9962,8 @@
                 exampleEl.textContent = details.example;
                 if (details.example) {
                     exampleEl.style.cursor = 'pointer';
-                    exampleEl.onclick = () => playPronunciation(details.example);
+                    wordLookup.attach(exampleEl);
+                    exampleEl.onclick = () => wordLookup.play(exampleEl);
                 }
                 translationEl.textContent = details.translation;
 
@@ -10085,11 +10148,15 @@
                 } else {
                     saveFavoriteToStorage(wordKey, true);
                 }
-                const value = getFavoriteFromStorage(wordKey);
-                document.querySelectorAll('.favorite-marker').forEach(item => {
-                    if (item.dataset.wordKey === wordKey) renderFavoriteMarker(item, value);
-                });
+                refreshFavoriteMarkers(wordKey);
             };
+        }
+
+        function refreshFavoriteMarkers(wordKey) {
+            const value = getFavoriteFromStorage(wordKey);
+            document.querySelectorAll('.favorite-marker').forEach(item => {
+                if (item.dataset.wordKey === wordKey) renderFavoriteMarker(item, value);
+            });
         }
 
         function appendPentagonFavoriteFilter(container, mode, onChange) {
@@ -10158,6 +10225,20 @@
             } catch (e) {
                 console.error('保存customWords失敗:', e);
             }
+        }
+
+        // 從例句查詢視窗加入自訂單字
+        function addLookupCustomWord({ word, meaning }) {
+            const customWords = getCustomWords();
+            customWords.push({
+                sheet: '自訂', tag: '例句補充', 單字: word,
+                音標: '', 詞性: '', 中文: meaning, 例句: '', 翻譯: ''
+            });
+            saveCustomWords(customWords);
+            if (getCustomWords().length !== customWords.length) throw new Error('儲存失敗');
+            updateCustomWordsInAllModes();
+            if (currentMode === 'add') renderCustomWords();
+            else if (currentMode === 'normal') renderWords();
         }
 
         function renderCustomWords() {
