@@ -1792,7 +1792,6 @@
             font-size: 1.15em;
             color: #e8e8e8;
             margin-bottom: 10px;
-            cursor: pointer;
         }
 
         .grammar-quiz-options {
@@ -1802,18 +1801,46 @@
         }
 
         .grammar-quiz-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
             background: #33335c;
             border: 1px solid #4a4a60;
             border-radius: 6px;
-            padding: 8px 12px;
+            padding: 4px 12px 4px 4px;
             cursor: pointer;
             color: #d8d8d8;
             font-size: 1.05em;
             text-align: left;
         }
 
-        .grammar-quiz-option:hover {
-            background: #3d3d6b;
+        .grammar-quiz-option-text {
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        /* 只有這顆按鈕會作答 */
+        .grammar-quiz-pick {
+            flex-shrink: 0;
+            width: 44px;
+            height: 44px;
+            padding: 0;
+            background: #1f1f42;
+            border: 1px solid #66668a;
+            border-radius: 6px;
+            color: inherit;
+            font: inherit;
+            font-size: 1.2em;
+            cursor: pointer;
+        }
+
+        .grammar-quiz-pick:hover:enabled {
+            background: #4a4a80;
+            border-color: #ffa500;
+        }
+
+        .grammar-quiz-pick:disabled {
+            cursor: default;
         }
 
         .grammar-quiz-option.correct {
@@ -1826,10 +1853,6 @@
             background: #5a2d2d;
             border-color: #f44336;
             color: #fff;
-        }
-
-        .grammar-quiz-option.disabled {
-            cursor: default;
         }
 
         .grammar-quiz-explanation {
@@ -6258,7 +6281,9 @@
             const quizTitle = grammarQuizElements[tag];
             if (!quizTitle) return;
             quizTitle.querySelector('.phonetics-group-arrow').textContent = expanded ? '▼' : '▶';
-            quizTitle.nextElementSibling.style.display = expanded ? 'block' : 'none';
+            const quizBody = quizTitle.nextElementSibling;
+            if (expanded && !quizBody.hasChildNodes()) quizTitle.renderQuiz();
+            quizBody.style.display = expanded ? 'block' : 'none';
         }
 
         async function scrollToGrammarUnit(tag) {
@@ -6427,7 +6452,8 @@
                     const quizContainer = document.createElement('div');
                     quizContainer.onclick = (e) => e.stopPropagation();
                     unitBody.appendChild(quizContainer);
-                    renderGrammarQuiz(visibleQuiz, quizContainer);
+                    // 題目拆成可點單字較耗時，第一次展開才產生
+                    quizTitle.renderQuiz = () => renderGrammarQuiz(visibleQuiz, quizContainer);
                     setGrammarQuizExpanded(tag, grammarExpandedQuizzes.has(tag));
                 }
 
@@ -6557,11 +6583,8 @@
                 questionEl.className = 'grammar-quiz-question';
                 const questionText = document.createElement('span');
                 questionText.textContent = q.question;
+                wordLookup.attach(questionText);
                 questionEl.append(`${qIndex + 1}. `, questionText);
-                questionEl.onclick = (e) => {
-                    e.stopPropagation();
-                    playPronunciation(q.question);
-                };
                 item.appendChild(questionEl);
 
                 const optionsEl = document.createElement('div');
@@ -6582,32 +6605,38 @@
                 const refIds = (q.refs || []).filter(id => grammarItems[id]);
                 refIds.forEach(id => refsEl.appendChild(createGrammarQuizRef(id)));
 
-                let answered = false;
-
                 q.options.forEach((optionText, optIndex) => {
-                    const optionBtn = document.createElement('button');
-                    optionBtn.className = 'grammar-quiz-option';
-                    optionBtn.textContent = `${String.fromCharCode(9312 + optIndex)} ${optionText}`;
-                    optionBtn.onclick = (e) => {
-                        e.stopPropagation();
-                        if (answered) return;
-                        answered = true;
-                        wordLookup.attach(questionText); // 作答後題目才可點單字
+                    const optionEl = document.createElement('div');
+                    optionEl.className = 'grammar-quiz-option';
 
-                        const allOptionBtns = optionsEl.querySelectorAll('.grammar-quiz-option');
-                        allOptionBtns.forEach(btn => btn.classList.add('disabled'));
+                    const textEl = document.createElement('span');
+                    textEl.className = 'grammar-quiz-option-text';
+                    textEl.textContent = optionText;
+                    wordLookup.attach(textEl);
+                    // 單字以外的地方不作答，只跳出 ▶ 朗讀整個選項
+                    optionEl.onclick = (e) => wordLookup.showPlayMenu(textEl, e, () => wordLookup.play(textEl));
+
+                    const pickBtn = document.createElement('button');
+                    pickBtn.type = 'button';
+                    pickBtn.className = 'grammar-quiz-pick';
+                    pickBtn.textContent = String.fromCharCode(9312 + optIndex);
+                    pickBtn.setAttribute('aria-label', `選擇 ${optIndex + 1}：${optionText}`);
+                    pickBtn.onclick = (e) => {
+                        e.stopPropagation();
+                        optionsEl.querySelectorAll('.grammar-quiz-pick').forEach(btn => { btn.disabled = true; });
 
                         if (optIndex === q.answer) {
-                            optionBtn.classList.add('correct');
+                            optionEl.classList.add('correct');
                         } else {
-                            optionBtn.classList.add('wrong');
-                            allOptionBtns[q.answer].classList.add('correct');
+                            optionEl.classList.add('wrong');
+                            optionsEl.children[q.answer].classList.add('correct');
                         }
 
                         explanationEl.classList.add('show');
                         if (refIds.length > 0) refsEl.classList.add('show');
                     };
-                    optionsEl.appendChild(optionBtn);
+                    optionEl.append(pickBtn, textEl);
+                    optionsEl.appendChild(optionEl);
                 });
 
                 item.appendChild(optionsEl);

@@ -141,8 +141,11 @@
         .panel { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: clamp(16px, 4vw, 28px); }
         .panel h1, .panel h2 { margin-top: 0; }
         .quiz-options { display: grid; gap: 10px; }
-        .quiz-option { display: flex; gap: 9px; align-items: center; min-width: 0; text-align: left; padding: 12px 14px; font-size: 20px; line-height: 1.4; }
-        .quiz-option .letter { flex-shrink: 0; background: #15172c; color: #c4bfdc; border: 1px solid #575b82; border-radius: 6px; padding: 3px 8px; }
+        .quiz-option { display: flex; gap: 10px; align-items: center; min-width: 0; text-align: left; padding: 5px 14px 5px 5px; border: 1px solid var(--line); border-radius: 8px; background: var(--control); font-size: 20px; line-height: 1.4; cursor: pointer; }
+        .quiz-option .letter { flex-shrink: 0; width: 46px; height: 46px; background: #15172c; color: #c4bfdc; border: 1px solid #575b82; border-radius: 6px; padding: 0; }
+        .quiz-option .letter:hover:enabled { border-color: var(--gold); background: #343653; }
+        .quiz-option .letter:disabled { opacity: 1; }
+        .quiz-option.answered { opacity: .6; }
         .quiz-option > span:last-child { min-width: 0; overflow-wrap: anywhere; }
         .quiz-option.selected { border-color: var(--blue); background: #343653; }
         .quiz-option.correct { border-color: #83d9a0; background: #245340; opacity: 1; }
@@ -1718,7 +1721,10 @@
         if (!question) container.append(element('p', '這篇文章目前沒有測驗題目。', 'empty'));
         else {
             const card = element('section', undefined, 'panel question-card');
-            card.append(element('p', `${index + 1} / ${article.questions.length}　${question.category}`, 'question-meta'), element('h3', question.question));
+            card.append(element('p', `${index + 1} / ${article.questions.length}　${question.category}`, 'question-meta'));
+            const title = element('h3', question.question);
+            wordLookup.attach(title);
+            card.append(title);
             const choices = element('div');
             card.append(choices); container.append(card);
             renderQuestionChoices(choices, index);
@@ -1747,10 +1753,16 @@
     function renderQuestionChoices(container, index) {
         const question = article.questions[index];
         const selected = quizSession.answers[index], answered = selected !== null;
+        wordLookup.stop();
         container.replaceChildren();
         const options = element('div', undefined, 'quiz-options');
         question.options.forEach((label, optionIndex) => {
-            const choice = button('', () => {
+            // 只有字母按鈕會作答；單字可查詢，其他位置跳出 ▶ 朗讀整個選項
+            const choice = element('div', undefined, 'quiz-option'), text = element('span', label);
+            wordLookup.attach(text);
+            choice.onclick = event => wordLookup.showPlayMenu(text, event, () => wordLookup.play(text));
+            const pick = button('ABCD'[optionIndex], event => {
+                event.stopPropagation();
                 if (quizSession.answers[index] !== null) return;
                 quizSession.answers[index] = optionIndex;
                 recordAnswer(index, optionIndex);
@@ -1758,10 +1770,11 @@
                 if (!quizSession.answers.includes(null)) submitQuiz();
                 updateQuizNavigation();
                 container.querySelector('.feedback')?.scrollIntoView({ block: 'nearest' });
-            }, 'quiz-option');
-            choice.append(element('span', 'ABCD'[optionIndex], 'letter'), element('span', label));
+            }, 'letter');
+            pick.setAttribute('aria-label', `選擇 ${'ABCD'[optionIndex]}：${label}`);
+            choice.append(pick, text);
             if (selected === optionIndex) choice.classList.add('selected');
-            if (answered) { choice.disabled = true; if (optionIndex === question.correct) choice.classList.add('correct'); else if (optionIndex === selected) choice.classList.add('wrong'); }
+            if (answered) { pick.disabled = true; choice.classList.add('answered'); if (optionIndex === question.correct) choice.classList.add('correct'); else if (optionIndex === selected) choice.classList.add('wrong'); }
             options.append(choice);
         });
         container.append(options);
