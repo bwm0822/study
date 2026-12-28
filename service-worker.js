@@ -55,6 +55,7 @@ const staticAssets = [
   'reading/assets/real-world/knowledge010/cover.png',
   'reading/assets/real-world/knowledge010/s1.png',
   'lib/study-timer.js',
+  'lib/word-lookup.js',
   'audio/study-timer-click.mp3',
   'json/english.json',
   'json/grammar.json',

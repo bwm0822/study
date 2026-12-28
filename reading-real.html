@@ -210,6 +210,7 @@
         .favorite-marker.pentagon { color: #a855f7; }
         .detail-example { padding: 10px 12px; margin-top: 10px; background: #272945; border-radius: 8px; }
         .detail-example p { margin: 5px 0; }
+        .lookup-sentence { cursor: pointer; }
         .detail-example .text-token { color: var(--ink); }
         .detail-example .grammar-mark { color: var(--blue); }
         .word-detail { font-size: 23px; line-height: 1.25; }
@@ -364,6 +365,7 @@
 <div id="fullWordMenu" class="word-menu" role="group" aria-label="單字操作" hidden></div>
 <dialog id="syntaxAnalysis" aria-labelledby="syntaxTitle"><div class="modal-header"><h2 id="syntaxTitle">文法分析</h2><button id="closeSyntax" aria-label="關閉文法分析">×</button></div><div class="modal-body" id="syntaxBody"></div></dialog>
 <dialog id="detail"><div class="modal-header"><h2 id="detailTitle"></h2><div id="detailActions"></div><button id="closeDetail" aria-label="關閉">×</button></div><div class="modal-body" id="detailBody"></div></dialog>
+<script src="./lib/word-lookup.js"></script>
 <script>
     const $ = id => document.getElementById(id);
     const STORAGE_KEY = 'readingRealWorld';
@@ -697,11 +699,11 @@
             dictionaryIndex.set(key, entries);
         }
     }
-    function addReadingCustomWord(word, surface) {
+    function addReadingCustomWord(word, surface, findEntry = findDictionaryEntry) {
         const data = JSON.parse(localStorage.getItem('english') || '{}');
         const custom = getStoredCustomWords(data);
         refreshCustomDictionary(custom);
-        const existing = findDictionaryEntry(word.word) || findDictionaryEntry(surface);
+        const existing = findEntry(word.word) || findEntry(surface);
         if (existing) return existing;
         const entry = {
             sheet: '自訂', tag: '閱讀補充', 單字: word.word || surface,
@@ -798,6 +800,7 @@
             marker.title = value === 'pentagon' ? '紫五角形，點擊取消標記' : value === true ? '星號，點擊切換紫五角形' : '未標記，點擊設定星號';
             marker.setAttribute('aria-label', marker.title);
         }
+        marker.refresh = render;
         render(); return marker;
     }
     function grammarLabel(grammar) {
@@ -1442,11 +1445,7 @@
         };
         return () => { finished = true; clearTimeout(timer); highlight(-1); };
     }
-    function speakText(text, speaker, target, onend, language = 'en-US', startOffset = 0, selection = null) {
-        cancelSpeech();
-        if (!window.speechSynthesis || typeof SpeechSynthesisUtterance !== 'function') { pause(); $('statusNote').textContent = '此瀏覽器目前不支援語音朗讀。'; return; }
-        const token = speechToken;
-        const speech = new SpeechSynthesisUtterance(plain(text).slice(startOffset));
+    function configureSpeech(speech, speaker, language = 'en-US') {
         const chinese = language === 'zh-TW';
         const voices = speechSynthesis.getVoices().filter(voice => (chinese ? /^zh[-_]/i : /^en[-_]/i).test(voice.lang));
         const roles = article ? [...new Set(lines.map(line => line.speaker))] : [];
@@ -1456,6 +1455,32 @@
         if (candidates.length) speech.voice = candidates[chinese ? 0 : roleIndex % candidates.length];
         speech.lang = speech.voice?.lang || language; speech.rate = storage.rate;
         speech.pitch = chinese ? 1 : [1.0, 1.12, .9][roleIndex % 3];
+    }
+    // 詳細視窗的例句：點單字查詢與播放
+    const wordLookup = StudyWordLookup.create({
+        getWords: () => dictionary,
+        get ready() { return dictionaryReady; },
+        configureSpeech: speech => configureSpeech(speech, 'Tony'),
+        stop: pause,
+        getMarker: readSharedMarker,
+        setMarker(entry, value) {
+            setWordMarker(dictionaryWord(entry), value);
+            document.querySelectorAll('.favorite-marker').forEach(marker => marker.refresh());
+        },
+        addCustom: ({ word, meaning }) => addReadingCustomWord({ word, meaning }, word, wordLookup.findEntry)
+    });
+    function lookupSentence(sentence) {
+        sentence.classList.add('lookup-sentence');
+        wordLookup.attach(sentence);
+        sentence.onclick = () => wordLookup.play(sentence);
+        return sentence;
+    }
+    function speakText(text, speaker, target, onend, language = 'en-US', startOffset = 0, selection = null) {
+        cancelSpeech();
+        if (!window.speechSynthesis || typeof SpeechSynthesisUtterance !== 'function') { pause(); $('statusNote').textContent = '此瀏覽器目前不支援語音朗讀。'; return; }
+        const token = speechToken;
+        const speech = new SpeechSynthesisUtterance(plain(text).slice(startOffset));
+        configureSpeech(speech, speaker, language);
         utterance = speech; speechElement = target;
         const words = Array.from(target?.querySelectorAll('.reading-word') || []).filter(word => Number(word.dataset.start) >= startOffset);
         if (!words.length || target.classList.contains('sentence')) target?.classList.add('speaking');
@@ -1552,9 +1577,7 @@
         if (word.dictionaryMeaning && word.dictionaryMeaning !== word.meaning) content.append(element('p', `單字庫詞義：${word.dictionaryMeaning}`, 'detail-note'));
         if (word.example) {
             const example = element('div', undefined, 'detail-example');
-            const sentence = button(word.example, () => speakText(word.example, 'Tony', sentence), 'text-token');
-            markReadingWords(sentence, plain(word.example));
-            example.append(sentence);
+            example.append(lookupSentence(element('div', plain(word.example))));
             if (word.translation) example.append(element('p', word.translation, 'detail-note'));
             content.append(example);
         }
@@ -1602,13 +1625,21 @@
     function grammarSentence(text, className, language = 'en-US', spokenText = text) {
         const spoken = plain(spokenText).replace(/^=\s*/, '');
         const sentence = button('', () => speakText(spoken, 'Tony', sentence, undefined, language), `text-token grammar-sentence ${className}`);
+        fillGrammarText(sentence, text);
+        if (language === 'en-US') markReadingWords(sentence, spoken);
+        return sentence;
+    }
+    function fillGrammarText(sentence, text) {
         for (const part of text.split(/(\*\*.*?\*\*|\(過去分詞\))/g)) {
             if (part === '(過去分詞)') sentence.append(element('span', '過去分詞', 'grammar-small'));
             else if (part.startsWith('**') && part.endsWith('**')) sentence.append(element('strong', part.slice(2, -2)));
             else sentence.append(document.createTextNode(part));
         }
-        if (language === 'en-US') markReadingWords(sentence, spoken);
-        return sentence;
+    }
+    function grammarExample(text, className) {
+        const sentence = element('div', undefined, `grammar-sentence ${className}`);
+        fillGrammarText(sentence, text);
+        return lookupSentence(sentence);
     }
     async function showGrammar(grammar, relatedWords = []) {
         pause();
@@ -1625,7 +1656,7 @@
         for (const block of entry?.group.blocks || []) {
             if (block.type === 'example') {
                 const example = element('div', undefined, 'grammar-example');
-                block.en.forEach((line, index) => example.append(grammarSentence(line, index === 0 ? 'grammar-example-en' : 'grammar-example-en grammar-example-alt')));
+                block.en.forEach((line, index) => example.append(grammarExample(line, index === 0 ? 'grammar-example-en' : 'grammar-example-en grammar-example-alt')));
                 if (block.zh) example.append(grammarSentence(`（${block.zh}）`, 'grammar-example-zh', 'zh-TW', block.zh));
                 if (block.note) example.append(element('div', `📝 ${block.note}`, 'grammar-example-note'));
                 group.append(example);
