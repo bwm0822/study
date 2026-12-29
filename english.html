@@ -2402,18 +2402,6 @@
             color: #ffa500;
         }
 
-        .favorite-empty-star {
-            color: #999;
-        }
-
-        .favorite-filled-star {
-            color: #ffa500;
-        }
-
-        .favorite-purple-pentagon {
-            color: #a855f7;
-        }
-
         .modal-tag {
             background: #667eea;
             color: white;
@@ -2516,6 +2504,17 @@
 
         .modal-chinese {
             flex: 1;
+        }
+
+        .word-pos-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .modal-info .verb-form-trigger {
+            font-size: 0.65em;
         }
 
         .modal-example {
@@ -3200,7 +3199,7 @@
                     <div>
                         <strong style="color: white;">便捷功能：</strong>
                         <div style="margin-left: 10px; color: #b8b8b8;">
-                            • 點擊 <span class="favorite-empty-star">☆</span> → <span class="favorite-filled-star">★</span> → <span class="favorite-purple-pentagon">⬟</span> 循環標記單字<br>
+                            • 使用 □、■、★、⬟ 下拉選單標記單字<br>
                             • 點單字列其他區域聽整個字，點個別音節或音標聽該音<br>
                             • 正確率追蹤（基於最近5次測驗）<br>
                             • 多語言發音支援<br>
@@ -3218,7 +3217,7 @@
                 <div class="word-modal-header">
                     <div class="word-modal-left">
                         <span id="modalWordIndex" class="modal-index"></span>
-                        <span id="modalWordStar" class="modal-star favorite-empty-star">☆</span>
+                        <span id="modalWordStar" class="modal-star">□</span>
                         <div id="modalWordTag" class="modal-tag">
                             <div class="modal-tag-sheet"></div>
                             <div class="modal-tag-tag"></div>
@@ -3243,7 +3242,10 @@
                     </div>
                     <div class="modal-phonetic" id="modalPhonetic"></div>
                     <div class="modal-info">
-                        <span id="modalPos" class="modal-pos"></span>
+                        <span class="word-pos-actions">
+                            <span id="modalPos" class="modal-pos"></span>
+                            <button type="button" class="verb-form-trigger" id="modalVerbFormsButton" aria-haspopup="dialog" hidden>變化</button>
+                        </span>
                         <span id="modalChinese" class="modal-chinese"></span>
                     </div>
                     <div class="modal-example" id="modalExample"></div>
@@ -3421,8 +3423,11 @@
     </div>
 
     <script src="./lib/word-lookup.js"></script>
+    <script src="./lib/study-marker.js"></script>
     <script>
         let allWords = [];
+        let commonWordsList = null;
+        let commonWordsLoadPromise = null;
         let sheetData = {};
         let selectedTags = new Map(); // {sheetName: Set<tag>}
         let currentMode = 'normal'; // 'normal' or 'review' or 'quiz'
@@ -3463,16 +3468,16 @@
         const grammarCollapsedUnits = new Set(); // 已收合的單元 tag，重新篩選後沿用
         const grammarExpandedQuizzes = new Set(); // 已展開小測驗的單元 tag（預設摺疊），重新篩選後沿用
         let grammarItems = {}; // {文法 id: {block, title, unitTitle}}，供考題出處與詳細視窗查詢
-        const grammarFilter = { star: false, pentagon: false, hiddenUnits: new Set() }; // 文法篩選條件（不儲存）
+        const grammarFilter = { marker: 'all', hiddenUnits: new Set() }; // 文法篩選條件（不儲存）
         let normalModeSheetNames = new Set(); // 記錄一般/複習模式的 sheet 名稱
         let normalModeCheckStates = {}; // 保存 normal 模式 sheet 的狀態 {sheetName: checked}
         let normalModeTagStates = {}; // 保存 normal 模式 tag 的狀態 {sheetName: {tagName: checked}}
         let reviewModeCheckStates = {}; // 保存 review 模式 sheet 的狀態 {sheetName: checked}
         let reviewModeTagStates = {}; // 保存 review 模式 tag 的狀態 {sheetName: {tagName: checked}}
-        let reviewModeFilterStates = {}; // 保存 review 模式的過濾狀態 {starFilter, pentagonFilter, accuracyFilter, accuracyThreshold}
+        let reviewModeFilterStates = {}; // 保存 review 模式的過濾狀態 {markerFilter, accuracyFilter, accuracyThreshold}
         let quizModeCheckStates = {}; // 保存 quiz 模式 sheet 的狀態 {sheetName: checked}
         let quizModeTagStates = {}; // 保存 quiz 模式 tag 的狀態 {sheetName: {tagName: checked}}
-        let quizModeFilterStates = {}; // 保存 quiz 模式的過濾狀態 {starFilter, pentagonFilter, accuracyFilter, accuracyThreshold}
+        let quizModeFilterStates = {}; // 保存 quiz 模式的過濾狀態 {markerFilter, accuracyFilter, accuracyThreshold}
 
         // 測驗相關變數
         let quizWords = [];
@@ -3811,7 +3816,8 @@
         Promise.all([
             fetch('./json/english.json').then(r => r.json()),
             loadKKPhonetics(),
-            loadSyllableAudio()
+            loadSyllableAudio(),
+            loadCommonWordsList().catch(() => null)
         ])
             .then(([data]) => {
                 sheetData = data;
@@ -3821,31 +3827,9 @@
                 // 建立分組下拉選單
                 const container = document.getElementById('sheetGroupsContainer');
 
-                // 添加星號過濾（只在複習模式顯示）
-                const starItem = document.createElement('div');
-                starItem.className = 'tag-checkbox-item';
+                // 添加標記過濾
+                const starItem = StudyMarker.filterRow('normal-marker-filter', updateFilter);
                 starItem.id = 'review-star-filter-item';
-                starItem.style.borderBottom = '1px solid #eee';
-                starItem.style.paddingBottom = '10px';
-                starItem.style.marginBottom = '10px';
-                starItem.style.display = 'none';
-
-                const starCheckbox = document.createElement('input');
-                starCheckbox.type = 'checkbox';
-                starCheckbox.id = 'normal-star-filter';
-
-                const starLabel = document.createElement('span');
-                starLabel.innerHTML = '<span class="favorite-filled-star">★</span> 有星號';
-
-                starItem.appendChild(starCheckbox);
-                starItem.appendChild(starLabel);
-                starCheckbox.addEventListener('change', updateFilter);
-                starItem.onclick = (e) => {
-                    if (e.target !== starCheckbox) {
-                        starCheckbox.checked = !starCheckbox.checked;
-                        updateFilter();
-                    }
-                };
                 container.appendChild(starItem);
 
                 // 添加正確率過濾（只在複習模式顯示）
@@ -4152,16 +4136,14 @@
                     reviewModeTagStates[sheetName][checkbox.value] = checkbox.checked;
                 });
                 // 保存過濾器狀態
-                const reviewStarCheckbox = document.getElementById('review-star-filter');
-                const reviewPentagonCheckbox = document.getElementById('review-pentagon-filter');
+                const reviewMarkerSelect = document.getElementById('review-marker-filter');
+
                 const reviewAccuracyCheckbox = document.getElementById('review-accuracy-filter-checkbox');
                 const reviewAccuracySelect = document.getElementById('review-accuracy-filter-select');
-                if (reviewStarCheckbox) {
-                    reviewModeFilterStates.starFilter = reviewStarCheckbox.checked;
+                if (reviewMarkerSelect) {
+                    reviewModeFilterStates.markerFilter = reviewMarkerSelect.value;
                 }
-                if (reviewPentagonCheckbox) {
-                    reviewModeFilterStates.pentagonFilter = reviewPentagonCheckbox.checked;
-                }
+
                 if (reviewAccuracyCheckbox) {
                     reviewModeFilterStates.accuracyFilter = reviewAccuracyCheckbox.checked;
                 }
@@ -4186,16 +4168,14 @@
                     quizModeTagStates[sheetName][checkbox.value] = checkbox.checked;
                 });
                 // 保存過濾器狀態
-                const starCheckbox = document.getElementById('quiz-star-filter');
-                const pentagonCheckbox = document.getElementById('quiz-pentagon-filter');
+                const markerSelect = document.getElementById('quiz-marker-filter');
+
                 const accuracyCheckbox = document.getElementById('quiz-accuracy-filter-checkbox');
                 const accuracySelect = document.getElementById('quiz-accuracy-filter-select');
-                if (starCheckbox) {
-                    quizModeFilterStates.starFilter = starCheckbox.checked;
+                if (markerSelect) {
+                    quizModeFilterStates.markerFilter = markerSelect.value;
                 }
-                if (pentagonCheckbox) {
-                    quizModeFilterStates.pentagonFilter = pentagonCheckbox.checked;
-                }
+
                 if (accuracyCheckbox) {
                     quizModeFilterStates.accuracyFilter = accuracyCheckbox.checked;
                 }
@@ -4751,32 +4731,10 @@
 
             container.innerHTML = '';
 
-            // 添加星號過濾
-            const starItem = document.createElement('div');
-            starItem.className = 'tag-checkbox-item';
-            starItem.style.borderBottom = '1px solid #eee';
-            starItem.style.paddingBottom = '10px';
-            starItem.style.marginBottom = '10px';
-
-            const starCheckbox = document.createElement('input');
-            starCheckbox.type = 'checkbox';
-            starCheckbox.id = 'review-star-filter';
-            starCheckbox.addEventListener('change', updateFilter);
-
-            const starLabel = document.createElement('span');
-            starLabel.innerHTML = '<span class="favorite-filled-star">★</span> 有星號';
-
-            starItem.appendChild(starCheckbox);
-            starItem.appendChild(starLabel);
-            starCheckbox.addEventListener('change', updateFilter);
-            starItem.onclick = (e) => {
-                if (e.target !== starCheckbox) {
-                    starCheckbox.checked = !starCheckbox.checked;
-                    updateFilter();
-                }
-            };
+            // 添加標記過濾
+            const starItem = StudyMarker.filterRow('review-marker-filter', updateFilter);
             container.appendChild(starItem);
-            appendPentagonFavoriteFilter(container, 'review', updateFilter);
+
 
             // 添加正確率過濾
             const accuracyFilterContainer = document.createElement('div');
@@ -4975,17 +4933,15 @@
 
             // 恢復過濾器狀態
             if (Object.keys(reviewModeFilterStates).length > 0) {
-                const reviewStarCheckbox = document.getElementById('review-star-filter');
-                const reviewPentagonCheckbox = document.getElementById('review-pentagon-filter');
+                const reviewMarkerSelect = document.getElementById('review-marker-filter');
+
                 const reviewAccuracyCheckbox = document.getElementById('review-accuracy-filter-checkbox');
                 const reviewAccuracySelect = document.getElementById('review-accuracy-filter-select');
 
-                if (reviewStarCheckbox && 'starFilter' in reviewModeFilterStates) {
-                    reviewStarCheckbox.checked = reviewModeFilterStates.starFilter;
+                if (reviewMarkerSelect && 'markerFilter' in reviewModeFilterStates) {
+                    reviewMarkerSelect.value = reviewModeFilterStates.markerFilter;
                 }
-                if (reviewPentagonCheckbox && 'pentagonFilter' in reviewModeFilterStates) {
-                    reviewPentagonCheckbox.checked = reviewModeFilterStates.pentagonFilter;
-                }
+
                 if (reviewAccuracyCheckbox && 'accuracyFilter' in reviewModeFilterStates) {
                     reviewAccuracyCheckbox.checked = reviewModeFilterStates.accuracyFilter;
                 }
@@ -5917,14 +5873,14 @@
         }
 
         function isGrammarMarkFilterActive() {
-            return grammarFilter.star || grammarFilter.pentagon;
+            return grammarFilter.marker !== 'all';
         }
 
         function matchesGrammarMarkFilter(id) {
             if (!isGrammarMarkFilterActive()) return true;
             if (!id) return false;
             const value = getFavoriteFromStorage(getGrammarFavoriteKey(id));
-            return (grammarFilter.star && value === true) || (grammarFilter.pentagon && value === 'pentagon');
+            return StudyMarker.matches(grammarFilter.marker, value);
         }
 
         function openGrammarModal(id) {
@@ -6172,22 +6128,18 @@
                 menu.appendChild(item);
                 return { item, checkbox };
             };
-            const createLabel = (text, symbol, symbolClass) => {
+            const createLabel = text => {
                 const label = document.createElement('span');
-                if (symbol) {
-                    const symbolEl = document.createElement('span');
-                    symbolEl.className = symbolClass;
-                    symbolEl.textContent = symbol;
-                    label.append(symbolEl, ' ');
-                }
-                label.append(text);
+                label.textContent = text;
                 return label;
             };
 
-            addItem(createLabel('有星號', '★', 'favorite-filled-star'), grammarFilter.star,
-                checked => { grammarFilter.star = checked; }).item.style.paddingLeft = '12px';
-            addItem(createLabel('紫五角形', '⬟', 'favorite-purple-pentagon'), grammarFilter.pentagon,
-                checked => { grammarFilter.pentagon = checked; }).item.style.paddingLeft = '12px';
+            const markerRow = StudyMarker.filterRow('grammar-marker-filter', event => {
+                grammarFilter.marker = event.target.value;
+                renderGrammar();
+            });
+            markerRow.querySelector('.study-marker-filter').value = grammarFilter.marker;
+            menu.append(markerRow);
 
             const unitCheckboxes = [];
             const all = addItem(createLabel('全部單元'), true, checked => {
@@ -6223,8 +6175,7 @@
         async function revealGrammarTarget(elements, tag) {
             if (elements()[tag]) return;
             grammarFilter.hiddenUnits.delete(tag);
-            grammarFilter.star = false;
-            grammarFilter.pentagon = false;
+            grammarFilter.marker = 'all';
             renderGrammarFilter(await loadGrammar());
             await renderGrammar();
         }
@@ -6675,11 +6626,9 @@
             }
 
             // 檢查星號和正確率過濾（只在複習模式中）
-            let filterByStar = false;
+            const markerFilter = document.getElementById('normal-marker-filter')?.value;
             let filterByAccuracy = null;
             if (currentMode === 'review') {
-                const starCheckbox = document.getElementById('review-star-filter');
-                filterByStar = starCheckbox ? starCheckbox.checked : false;
 
                 const accuracyCheckbox = document.getElementById('review-accuracy-filter-checkbox');
                 const accuracySelect = document.getElementById('review-accuracy-filter-select');
@@ -6838,13 +6787,9 @@
                     if (!(sheetTags && sheetTags.has(word.tag))) {
                         return false;
                     }
-                    // 如果勾選星號過濾，只顯示有星號的
-                    if (filterByStar) {
-                        const wordKey = `${word.sheet}/${word.tag}/${word.單字}`;
-                        if (getFavoriteFromStorage(wordKey) !== true) {
-                            return false;
-                        }
-                    }
+                    // 如果勾選標記過濾，只顯示符合標記的
+                    const wordKey = `${word.sheet}/${word.tag}/${word.單字}`;
+                    if (!StudyMarker.matches(markerFilter, getFavoriteFromStorage(wordKey))) return false;
                     // 如果勾選正確率過濾，檢查是否符合條件
                     if (filterByAccuracy !== null) {
                         const historyKey = `${word.sheet}/${word.tag}/${word.單字}`;
@@ -6926,9 +6871,13 @@
                 <span class="word-accuracy">${accuracyDisplay}</span>
                 <span class="word-word"><span class="word-word-main">${renderWordRowSyllableHTML(word)}</span></span>
                 <span class="word-phonetic"></span>
-                <span class="word-pos">${word.詞性}</span>
+                <span class="word-pos-actions">
+                    <span class="word-pos">${word.詞性}</span>
+                    <button type="button" class="verb-form-trigger" aria-haspopup="dialog" hidden>變化</button>
+                </span>
                 <span class="word-chinese">${word.中文}</span>
             `;
+            wordLookup.bindVerbFormsButton(wordLeft.querySelector('.verb-form-trigger'), word);
 
             // 點個別音節或整字播放。
             renderKKPronunciation(wordLeft.querySelector('.word-phonetic'), word.音標, word.單字, '--', getSyllableAudioEntry(word));
@@ -7372,33 +7321,10 @@
             const container = document.getElementById('quizSheetGroupsContainer');
             container.innerHTML = '';
 
-            // 添加星號選項
-            const starItem = document.createElement('div');
-            starItem.className = 'tag-checkbox-item';
-            starItem.style.borderBottom = '1px solid #eee';
-            starItem.style.paddingBottom = '10px';
-            starItem.style.marginBottom = '10px';
-
-            const starCheckbox = document.createElement('input');
-            starCheckbox.type = 'checkbox';
-            starCheckbox.id = 'quiz-star-filter';
-            starCheckbox.dataset.isStar = 'true';
-            starCheckbox.addEventListener('change', updateQuizDropdownButton);
-
-            const starLabel = document.createElement('span');
-            starLabel.innerHTML = '<span class="favorite-filled-star">★</span> 有星號';
-
-            starItem.appendChild(starCheckbox);
-            starItem.appendChild(starLabel);
-            starItem.onclick = (e) => {
-                if (e.target !== starCheckbox) {
-                    // 只有點擊非checkbox的地方時才手動切換
-                    starCheckbox.checked = !starCheckbox.checked;
-                    updateQuizDropdownButton();
-                }
-            };
+            // 添加標記選項
+            const starItem = StudyMarker.filterRow('quiz-marker-filter', updateQuizDropdownButton);
             container.appendChild(starItem);
-            appendPentagonFavoriteFilter(container, 'quiz', updateQuizDropdownButton);
+
 
             // 添加正確率過濾 checkbox + 下拉菜單
             const accuracyFilterContainer = document.createElement('div');
@@ -7612,17 +7538,15 @@
 
             // 恢復過濾器狀態
             if (Object.keys(quizModeFilterStates).length > 0) {
-                const starCheckbox = document.getElementById('quiz-star-filter');
-                const pentagonCheckbox = document.getElementById('quiz-pentagon-filter');
+                const markerSelect = document.getElementById('quiz-marker-filter');
+
                 const accuracyCheckbox = document.getElementById('quiz-accuracy-filter-checkbox');
                 const accuracySelect = document.getElementById('quiz-accuracy-filter-select');
 
-                if (starCheckbox && 'starFilter' in quizModeFilterStates) {
-                    starCheckbox.checked = quizModeFilterStates.starFilter;
+                if (markerSelect && 'markerFilter' in quizModeFilterStates) {
+                    markerSelect.value = quizModeFilterStates.markerFilter;
                 }
-                if (pentagonCheckbox && 'pentagonFilter' in quizModeFilterStates) {
-                    pentagonCheckbox.checked = quizModeFilterStates.pentagonFilter;
-                }
+
                 if (accuracyCheckbox && 'accuracyFilter' in quizModeFilterStates) {
                     accuracyCheckbox.checked = quizModeFilterStates.accuracyFilter;
                 }
@@ -8715,9 +8639,13 @@
         // 例句點單字：操作選單、查詢視窗與逐字反白朗讀
         const wordLookup = StudyWordLookup.create({
             getWords: () => allWords,
+            getCommonWords: () => commonWordsList,
             configureSpeech(speech) {
                 speech.lang = pronunciationLang;
                 speech.rate = pronunciationRate;
+            },
+            playVerbForm(text, button) {
+                playPronunciationSequence([{ text, index: -1 }], button);
             },
             stop() {
                 stopKKAudio?.();
@@ -8953,6 +8881,7 @@
 
             document.getElementById('modalPos').textContent = word.詞性;
             document.getElementById('modalChinese').textContent = word.中文;
+            wordLookup.bindVerbFormsButton(document.getElementById('modalVerbFormsButton'), word);
 
             const modalExampleEl = document.getElementById('modalExample');
             modalExampleEl.textContent = word.例句;
@@ -9369,9 +9298,13 @@
                     <span class="word-accuracy">${accuracyDisplay}</span>
                     <span class="word-word"><span class="word-word-main">${renderWordRowSyllableHTML(word)}</span></span>
                     <span class="word-phonetic"></span>
-                    <span class="word-pos">${word.詞性}</span>
+                    <span class="word-pos-actions">
+                        <span class="word-pos">${word.詞性}</span>
+                        <button type="button" class="verb-form-trigger" aria-haspopup="dialog" hidden>變化</button>
+                    </span>
                     <span class="word-chinese">${word.中文}</span>
                 `;
+                wordLookup.bindVerbFormsButton(wordLeft.querySelector('.verb-form-trigger'), word);
 
                 // 發音事件
                 renderKKPronunciation(wordLeft.querySelector('.word-phonetic'), word.音標, word.單字, '--', getSyllableAudioEntry(word));
@@ -9864,9 +9797,6 @@
         }
 
         // ======== 字典查詢視窗 ========
-        let commonWordsList = null;
-        let commonWordsLoadPromise = null;
-
         function loadCommonWordsList() {
             if (commonWordsList) return Promise.resolve(commonWordsList);
             if (!commonWordsLoadPromise) {
@@ -9875,6 +9805,9 @@
                     .then(list => {
                         commonWordsList = list;
                         return list;
+                    }).catch(error => {
+                        commonWordsLoadPromise = null;
+                        throw error;
                     });
             }
             return commonWordsLoadPromise;
@@ -10107,11 +10040,7 @@
                     const data = JSON.parse(englishData);
                     if (data.favorite && data.favorite[favoriteKey] !== undefined) {
                         const value = data.favorite[favoriteKey];
-                        if (value === 'pink' || value === 'triangle' || value === 'pentagon') return 'pentagon';
-                        if (typeof value === 'string') {
-                            return value === 'true';
-                        }
-                        return value;
+                        return StudyMarker.normalize(value);
                     }
                 }
             } catch (e) {
@@ -10119,7 +10048,7 @@
             }
             // 向後相容：嘗試從舊格式讀取並轉換為boolean
             const oldValue = localStorage.getItem(`favorite_${favoriteKey}`);
-            return oldValue === 'true' ? true : false;
+            return StudyMarker.normalize(oldValue);
         }
 
         function saveFavoriteToStorage(favoriteKey, value) {
@@ -10156,64 +10085,28 @@
             }
         }
 
-        function renderFavoriteMarker(marker, value) {
-            marker.textContent = value === 'pentagon' ? '⬟' : (value === true ? '★' : '☆');
-            marker.classList.toggle('favorite-empty-star', value !== true && value !== 'pentagon');
-            marker.classList.toggle('favorite-filled-star', value === true);
-            marker.classList.toggle('favorite-purple-pentagon', value === 'pentagon');
-        }
-
         function setupFavoriteMarker(marker, wordKey) {
             marker.classList.add('favorite-marker');
             marker.dataset.wordKey = wordKey;
-            renderFavoriteMarker(marker, getFavoriteFromStorage(wordKey));
-            marker.onclick = (e) => {
-                e.stopPropagation();
-                const current = getFavoriteFromStorage(wordKey);
-                if (current === true) {
-                    saveFavoriteToStorage(wordKey, 'pentagon');
-                } else if (current === 'pentagon') {
-                    deleteFavoriteFromStorage(wordKey);
-                } else {
-                    saveFavoriteToStorage(wordKey, true);
-                }
+            StudyMarker.mount(marker, () => getFavoriteFromStorage(wordKey), value => {
+                if (value) saveFavoriteToStorage(wordKey, value);
+                else deleteFavoriteFromStorage(wordKey);
                 refreshFavoriteMarkers(wordKey);
-            };
-        }
-
-        function refreshFavoriteMarkers(wordKey) {
-            const value = getFavoriteFromStorage(wordKey);
-            document.querySelectorAll('.favorite-marker').forEach(item => {
-                if (item.dataset.wordKey === wordKey) renderFavoriteMarker(item, value);
             });
         }
 
-        function appendPentagonFavoriteFilter(container, mode, onChange) {
-            const item = document.createElement('label');
-            item.className = 'tag-checkbox-item';
-            item.style.borderBottom = '1px solid #eee';
-            item.style.paddingBottom = '10px';
-            item.style.marginBottom = '10px';
-
-            const checkbox = document.createElement('input');
-            checkbox.type = 'checkbox';
-            checkbox.id = `${mode}-pentagon-filter`;
-            checkbox.addEventListener('change', onChange);
-
-            const label = document.createElement('span');
-            label.innerHTML = '<span class="favorite-purple-pentagon">⬟</span> 紫五角形';
-            item.append(checkbox, label);
-            container.appendChild(item);
+        function refreshFavoriteMarkers(wordKey) {
+            document.querySelectorAll('.favorite-marker').forEach(item => {
+                if (item.dataset.wordKey === wordKey) item.refreshMarker?.();
+            });
         }
 
         function getFavoriteFilter(mode) {
-            const starChecked = document.getElementById(`${mode}-star-filter`)?.checked || false;
-            const pentagonChecked = document.getElementById(`${mode}-pentagon-filter`)?.checked || false;
+            const select = document.getElementById(`${mode}-marker-filter`);
             return {
-                active: starChecked || pentagonChecked,
+                active: Boolean(select),
                 matches(wordKey) {
-                    const value = getFavoriteFromStorage(wordKey);
-                    return (starChecked && value === true) || (pentagonChecked && value === 'pentagon');
+                    return StudyMarker.matches(select?.value, getFavoriteFromStorage(wordKey));
                 }
             };
         }
@@ -10313,9 +10206,13 @@
                     <span class="word-accuracy">${accuracyDisplay}</span>
                     <span class="word-word"><span class="word-word-main">${renderWordRowSyllableHTML(word)}</span></span>
                     <span class="word-phonetic"></span>
-                    <span class="word-pos">${word.詞性 || '--'}</span>
+                    <span class="word-pos-actions">
+                        <span class="word-pos">${word.詞性 || '--'}</span>
+                        <button type="button" class="verb-form-trigger" aria-haspopup="dialog" hidden>變化</button>
+                    </span>
                     <span class="word-chinese">${word.中文 || '--'}</span>
                 `;
+                wordLookup.bindVerbFormsButton(wordLeft.querySelector('.verb-form-trigger'), word);
 
                 // 點個別音節或整字播放。
                 renderKKPronunciation(wordLeft.querySelector('.word-phonetic'), word.音標, word.單字, '--', getSyllableAudioEntry(word));

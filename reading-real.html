@@ -37,7 +37,9 @@
         .knowledge h1 { color: var(--blue); }
         .cards { display: grid; grid-auto-rows: 50%; align-content: start; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scroll-snap-type: y mandatory; }
         .card { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); text-align: left; padding: 0; width: 100%; min-height: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--paper); box-shadow: 0 3px 14px #08081080; scroll-snap-align: start; }
-        .card:focus-visible { outline-offset: -3px; }
+        .card-open { grid-area: 1 / 1; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); width: 100%; min-width: 0; min-height: 0; padding: 0; border: 0; text-align: left; background: transparent; }
+        .card-open:focus-visible { outline-offset: -3px; }
+        .card > .study-marker { grid-area: 1 / 1; place-self: start end; z-index: 2; margin: 8px; min-width: 34px; min-height: 34px; border-radius: 5px; background: #101020d9; }
         .card img { grid-area: 1 / 1; width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: contain; object-position: center; display: block; background: var(--paper); }
         .card-info { grid-area: 1 / 1; align-self: end; z-index: 1; padding: clamp(8px, 1.7vw, 17px); width: 100%; min-width: 0; background: linear-gradient(to bottom, #101020c0, #101020f5); }
         .card-en { display: block; font-size: clamp(15px, 2.4vw, 23px); line-height: 1.35; font-weight: 750; overflow-wrap: anywhere; }
@@ -208,9 +210,6 @@
         .detail-note { color: var(--muted); font-size: 13px; }
         .detail-heading { margin: 0 0 10px; }
         .favorite-marker { padding: 0 5px; border: 0; background: transparent; font-size: 25px; line-height: 1; }
-        .favorite-marker.empty-star { color: #999; }
-        .favorite-marker.filled-star { color: #ffa500; }
-        .favorite-marker.pentagon { color: #a855f7; }
         .detail-example { padding: 10px 12px; margin-top: 10px; background: #272945; border-radius: 8px; }
         .detail-example p { margin: 5px 0; }
         .lookup-sentence { cursor: pointer; }
@@ -226,6 +225,7 @@
         .word-detail p { margin: 4px 0; }
         .word-detail .custom-meaning { display: block; width: 100%; margin-top: 8px; padding: 8px; font: inherit; color: var(--ink); background: var(--control); border: 1px solid var(--line); border-radius: 8px; }
         .word-detail .detail-part { display: inline-block; border: 1px solid #000; border-radius: 4px; background: #ffa500; color: #000; font-size: .75em; padding: 1px 5px; margin-right: 6px; vertical-align: middle; }
+        .word-detail .verb-form-trigger { margin-right: 6px; font-size: .75em; vertical-align: middle; }
         .word-detail .detail-example { padding: 6px 10px; margin-top: 4px; }
         dialog:has(.word-detail) .modal-header h2,
         dialog:has(.word-detail) .modal-header a,
@@ -335,7 +335,7 @@
     <header id="worldHeader">
         <a class="back" href="index.html">← 主頁</a>
         <nav class="world-tabs" aria-label="閱讀世界"><a href="reading.html">異世界</a><a href="reading-real.html" aria-current="page">現實世界</a></nav>
-        <div class="library-actions"><label><input type="checkbox" id="showCardChinese" aria-label="顯示圖卡中文標題"> 中譯</label><button id="libraryStats" class="learning-info">統計</button><button id="learningInfo" class="learning-info">成就</button></div>
+        <div class="library-actions"><span id="libraryMarkerFilter"></span><label><input type="checkbox" id="showCardChinese" aria-label="顯示圖卡中文標題"> 中譯</label><button id="libraryStats" class="learning-info">統計</button><button id="learningInfo" class="learning-info">成就</button></div>
     </header>
     <main>
         <section id="library">
@@ -369,7 +369,8 @@
 <dialog id="syntaxAnalysis" aria-labelledby="syntaxTitle"><div class="modal-header"><h2 id="syntaxTitle">文法分析</h2><button id="closeSyntax" aria-label="關閉文法分析">×</button></div><div class="modal-body" id="syntaxBody"></div></dialog>
 <dialog id="detail"><div class="modal-header"><h2 id="detailTitle"></h2><div id="detailActions"></div><button id="closeDetail" aria-label="關閉">×</button></div><div class="modal-body" id="detailBody"></div></dialog>
 <script src="./lib/word-lookup.js"></script>
-<script>
+<script src="./lib/study-marker.js"></script>
+    <script>
     const $ = id => document.getElementById(id);
     const STORAGE_KEY = 'readingRealWorld';
     const rates = [.5, .75, 1, 1.25, 1.5, 2];
@@ -385,7 +386,7 @@
     storage.showMarks = storage.showMarks !== false;
     storage.showSyntax = storage.showSyntax === true;
     if (!rates.includes(storage.rate)) storage.rate = 1;
-    let catalogue = [], grammarData = [], dictionary = [], article, lines = [], record, cursor = 0;
+    let catalogue = [], grammarData = [], dictionary = [], commonWordsList = [], article, lines = [], record, cursor = 0;
     let fullPassages = [], fullCursor = 0, fullOffset = 0;
     const dictionaryIndex = new Map();
     const translationLinks = new WeakMap();
@@ -430,15 +431,27 @@
     function quizCorrectCount(item, state) {
         return item.questions.filter((_, index) => state.correct?.[index] === true).length;
     }
+    function articleMarker(state) {
+        return state.marker ?? (state.completed ? 'completed' : false);
+    }
+    const libraryMarkerFilter = StudyMarker.filter('article-marker-filter', renderLibrary);
+    $('libraryMarkerFilter').append(libraryMarkerFilter);
     function renderLibrary() {
         for (const type of ['life', 'knowledge']) {
             const container = $(`${type}Cards`);
-            const items = catalogue.filter(item => item.type === type).sort((a, b) => a.number - b.number);
+            const items = catalogue.filter(item => item.type === type && StudyMarker.matches(libraryMarkerFilter.value, articleMarker(articleRecord(item.id)))).sort((a, b) => a.number - b.number);
             container.replaceChildren();
-            if (!items.length) container.append(element('p', `尚無${type === 'life' ? '生活' : '知識'}文章`, 'empty'));
+            if (!items.length) container.append(element('p', libraryMarkerFilter.value === 'all' ? `尚無${type === 'life' ? '生活' : '知識'}文章` : '沒有符合標記的文章', 'empty'));
             for (const item of items) {
                 const state = articleRecord(item.id);
-                const card = button('', () => openArticle(item), 'card');
+                const card = element('div', undefined, 'card');
+                const open = button('', () => openArticle(item), 'card-open');
+                const marker = element('span');
+                StudyMarker.mount(marker, () => articleMarker(state), value => {
+                    state.marker = value;
+                    save();
+                    if (libraryMarkerFilter.value !== 'all') renderLibrary();
+                });
                 const img = element('img'); img.src = item.cover; img.alt = item.title; img.loading = 'lazy';
                 const info = element('div', undefined, 'card-info');
                 const englishTitle = element('span', undefined, 'card-en');
@@ -457,7 +470,7 @@
                     info.append(element('div', `閱讀中 ${progress}%`, 'status'));
                     const bar = element('progress'); bar.max = 100; bar.value = progress; bar.setAttribute('aria-label', '閱讀進度'); info.append(bar);
                 }
-                card.append(img, info); container.append(card);
+                open.append(img, info); card.append(open, marker); container.append(card);
             }
         }
     }
@@ -747,10 +760,7 @@
         const base = normalized(text);
         return storage.savedWords[base] || { word: text, source: '閱讀補充' };
     }
-    function favoriteValue(value) {
-        if (['pink', 'triangle', 'pentagon'].includes(value)) return 'pentagon';
-        return value === true || value === 'true';
-    }
+    function favoriteValue(value) { return StudyMarker.normalize(value); }
     function readSharedMarker(key) {
         try {
             const current = readStorage('english').favorite?.[key];
@@ -783,28 +793,18 @@
         for (const [key, old] of Object.entries(storage.savedWords)) {
             if (old.marker !== undefined) continue;
             const word = enrichWord(old), shared = sharedWordKey(word);
-            const value = shared && readSharedMarker(shared) === 'pentagon' ? 'pentagon' : true;
+            const value = (shared && readSharedMarker(shared)) || true;
             delete storage.savedWords[key];
             setWordMarker(word, value);
         }
     }
     function markerButton(getValue, setValue) {
-        const marker = button('', () => {
-            const current = getValue();
-            setValue(current === true ? 'pentagon' : current === 'pentagon' ? false : true);
-            render();
-        }, 'favorite-marker');
-        function render() {
-            const value = getValue();
-            marker.textContent = value === 'pentagon' ? '⬟' : value === true ? '★' : '☆';
-            marker.classList.toggle('empty-star', !value);
-            marker.classList.toggle('filled-star', value === true);
-            marker.classList.toggle('pentagon', value === 'pentagon');
-            marker.title = value === 'pentagon' ? '紫五角形，點擊取消標記' : value === true ? '星號，點擊切換紫五角形' : '未標記，點擊設定星號';
-            marker.setAttribute('aria-label', marker.title);
-        }
-        marker.refresh = render;
-        render(); return marker;
+        const marker = element('div', undefined, 'favorite-marker');
+        StudyMarker.mount(marker, getValue, value => {
+            setValue(value);
+            document.querySelectorAll('.favorite-marker').forEach(item => item.refreshMarker?.());
+        });
+        return marker;
     }
     function grammarLabel(grammar) {
         return grammarEntry(grammar.ref)?.group.blocks.find(block => block.type === 'subheading')?.text || grammar.pattern;
@@ -1462,13 +1462,14 @@
     // 詳細視窗的例句：點單字查詢與播放
     const wordLookup = StudyWordLookup.create({
         getWords: () => dictionary,
+        getCommonWords: () => commonWordsList,
         get ready() { return dictionaryReady; },
         configureSpeech: speech => configureSpeech(speech, 'Tony'),
         stop: pause,
         getMarker: readSharedMarker,
         setMarker(entry, value) {
             setWordMarker(dictionaryWord(entry), value);
-            document.querySelectorAll('.favorite-marker').forEach(marker => marker.refresh());
+            document.querySelectorAll('.favorite-marker').forEach(marker => marker.refreshMarker?.());
         },
         addCustom: ({ word, meaning }) => addReadingCustomWord({ word, meaning }, word, wordLookup.findEntry)
     });
@@ -1575,6 +1576,15 @@
         if (detail) content.append(element('p', detail, 'detail-note'));
         const meaningRow = element('p');
         if (word.part) meaningRow.append(element('span', word.part, 'detail-part'));
+        const formsButton = button('變化', null, 'verb-form-trigger');
+        formsButton.setAttribute('aria-haspopup', 'dialog');
+        wordLookup.bindVerbFormsButton(formsButton, {
+            ...dictionaryEntry,
+            單字: word.word,
+            詞性: word.part || dictionaryEntry?.詞性,
+            中文: word.meaning || dictionaryEntry?.中文
+        });
+        if (!formsButton.hidden) meaningRow.append(formsButton);
         const meaning = element('span', word.meaning || '查詢中…');
         meaningRow.append(meaning); content.append(meaningRow);
         if (word.dictionaryMeaning && word.dictionaryMeaning !== word.meaning) content.append(element('p', `單字庫詞義：${word.dictionaryMeaning}`, 'detail-note'));
@@ -1861,10 +1871,13 @@
     });
     document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
     window.addEventListener('pagehide', () => { pause(); save(); });
-    dictionaryReady = getJSON('json/english.json').then(data => {
-        dictionary = Object.values(data).flat().filter(word => word?.單字);
-        dictionaryLoaded = true;
-    }).catch(() => {}).then(() => { refreshCustomDictionary(); migrateSavedWords(); });
+    dictionaryReady = Promise.all([
+        getJSON('json/english.json').then(data => {
+            dictionary = Object.values(data).flat().filter(word => word?.單字);
+            dictionaryLoaded = true;
+        }).catch(() => {}).then(() => { refreshCustomDictionary(); migrateSavedWords(); }),
+        getJSON('json/word-suggestions.json').then(words => { commonWordsList = words; }).catch(() => {})
+    ]);
     grammarReady = getJSON('json/grammar.json').then(data => { grammarData = data; grammarLoaded = true; }).catch(() => { grammarData = []; });
     catalogueReady = (async () => {
         try { catalogue = await getJSON('reading/real-world-articles.json'); renderLibrary(); }

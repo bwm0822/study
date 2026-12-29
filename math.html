@@ -458,13 +458,7 @@
             height: 36px;
             background: transparent;
             border: 0;
-            color: #ffcc66;
-            font-size: 1.5em;
             cursor: pointer;
-        }
-
-        .math-question-mark[data-mark="unattempted"] {
-            color: #c7c8df;
         }
 
         .math-difficulty,
@@ -972,17 +966,15 @@
             </label>
             <div class="unit-picker">
                 <label class="unit-picker" for="difficultySelect">
-                    <span>篩選</span>
+                    <span>難度</span>
                     <select id="difficultySelect" disabled>
                         <option value="">全部</option>
                         <option value="基本">基本</option>
                         <option value="困難">困難</option>
                         <option value="放棄">放棄</option>
-                        <option value="unattempted" data-unit-only>未做</option>
-                        <option value="completed" data-unit-only>已做</option>
-                        <option value="starred">星號</option>
                     </select>
                 </label>
+                <div class="unit-picker" id="mathMarkerFilterContainer"><span>標記</span></div>
                 <button type="button" id="refreshMathFilter" class="math-reveal-btn math-filter-refresh"
                     aria-label="重新篩選" title="重新篩選" aria-controls="mathContainer" disabled>⟳</button>
             </div>
@@ -1084,13 +1076,8 @@
             </span>
         </form>
     </template>
+    <script src="./lib/study-marker.js"></script>
     <script>
-        const MATH_QUESTION_MARKS = {
-            unattempted: { icon: '☐', label: '未做過', next: 'completed' },
-            completed: { icon: '☆', label: '已做過', next: 'starred' },
-            starred: { icon: '★', label: '待複習', next: 'unattempted' }
-        };
-
         // 解答 PDF 清單：新增解答時把檔案放進 math/answers/ 並在此加一筆
         const ANSWER_PDFS = [
             { title: '第一回', file: './math/answers/第一回.pdf', revision: 2 },
@@ -1415,11 +1402,11 @@
             const container = document.getElementById('mathContainer');
             const unitSelect = document.getElementById('unitSelect');
             const difficultySelect = document.getElementById('difficultySelect');
+            const markSelect = StudyMarker.filter('math-marker-filter');
+            markSelect.disabled = true;
+            document.getElementById('mathMarkerFilterContainer').append(markSelect);
             const refreshFilterButton = document.getElementById('refreshMathFilter');
-            const unitOnlyMarkFilters = new Map(Array.from(
-                difficultySelect.querySelectorAll('option[data-unit-only]'),
-                option => [option.value, option]
-            ));
+            const unitOnlyMarkFilters = ['unattempted', 'completed'];
             const reviewButton = document.getElementById('reviewButton');
             const roundPicker = document.getElementById('roundPicker');
             const roundTrigger = document.getElementById('roundTrigger');
@@ -1440,6 +1427,7 @@
                 const { units, questions } = bank;
                 const statisticsSelect = document.getElementById('statisticsSelect');
                 let selectedDifficulty = difficultySelect.value;
+                let selectedMark = markSelect.value;
                 const findQuestionCard = id => container.querySelector(`[data-question-id="${CSS.escape(id)}"]`);
                 const refreshQuestionEdits = openSolutionId => {
                     const scrollTop = container.scrollTop;
@@ -1451,8 +1439,11 @@
                 const jumpToEdit = (question, selector) => {
                     let card = findQuestionCard(question.id);
                     if (!card) {
-                        if (reviewing && !isStarred(question)) reviewing = false;
-                        if (!matchesFilter(question)) selectedDifficulty = '';
+                        if (reviewing && !needsReview(question)) reviewing = false;
+                        if (!matchesFilter(question)) {
+                            selectedDifficulty = '';
+                            selectedMark = 'all';
+                        }
                         if (!reviewing) {
                             const unit = units.find(item => item.id === selectedUnit);
                             if (unit && !question.categories.includes(unit.title)) selectedUnit = '';
@@ -1484,17 +1475,16 @@
                         if (Array.isArray(legacyStars)) legacyStars.forEach(id => questionMarks.set(id, 'starred'));
                     } else {
                         for (const [id, mark] of Object.entries(JSON.parse(saved) ?? {})) {
-                            if (mark === 'completed' || mark === 'starred') questionMarks.set(id, mark);
+                            if (['completed', 'starred', 'pentagon'].includes(mark)) questionMarks.set(id, mark);
                         }
                     }
                 } catch (err) {
                     console.warn('無法讀取數學作答標記', err);
                 }
                 const getQuestionMark = id => questionMarks.get(id) ?? 'unattempted';
-                const isStarred = question => getQuestionMark(question.id) === 'starred';
-                const isQuestionMarkFilter = value => value === 'starred' || unitOnlyMarkFilters.has(value);
-                const cycleQuestionMark = id => {
-                    const next = MATH_QUESTION_MARKS[getQuestionMark(id)].next;
+                const needsReview = question => ['starred', 'pentagon'].includes(getQuestionMark(question.id));
+                const setQuestionMark = (id, value) => {
+                    const next = StudyMarker.key(value);
                     if (next === 'unattempted') questionMarks.delete(id);
                     else questionMarks.set(id, next);
                     try {
@@ -1535,6 +1525,7 @@
                     reviewButton.setAttribute('aria-pressed', 'false');
                     reviewButton.textContent = '複習';
                     difficultySelect.selectedIndex = -1;
+                    markSelect.value = 'none';
                     refreshFilterButton.disabled = true;
                     roundTrigger.disabled = false;
                     showRoundPanel(false);
@@ -1562,22 +1553,24 @@
                     statisticsSelect.onchange = showStatistics;
                     statisticsSelect.disabled = false;
                 }
-                const getActiveFilter = () => reviewing && unitOnlyMarkFilters.has(selectedDifficulty) ? '' : selectedDifficulty;
-                const matchesFilter = question => {
-                    const filter = getActiveFilter();
-                    return isQuestionMarkFilter(filter)
-                        ? getQuestionMark(question.id) === filter
-                        : !filter || question.difficulty === filter;
+                const getActiveMark = () => {
+                    if (!reviewing || selectedMark === 'all' || selectedMark === 'none') return selectedMark;
+                    const reviewMarks = StudyMarker.selectedKeys(selectedMark).filter(mark => !unitOnlyMarkFilters.includes(mark));
+                    return reviewMarks.join(',') || 'all';
                 };
+                const matchesFilter = question => (!selectedDifficulty || question.difficulty === selectedDifficulty)
+                    && StudyMarker.matches(getActiveMark(), getQuestionMark(question.id));
                 const show = () => {
                     closeEditor();
                     answerSelect.selectedIndex = -1;
                     statisticsSelect.selectedIndex = -1;
                     pdfRenderToken++;
-                    const activeFilter = getActiveFilter();
+                    const activeMark = getActiveMark();
                     difficultySelect.disabled = false;
-                    unitOnlyMarkFilters.forEach(option => { option.disabled = reviewing; });
-                    difficultySelect.value = activeFilter;
+                    markSelect.disabled = false;
+                    markSelect.setDisabledKeys(reviewing ? unitOnlyMarkFilters : []);
+                    difficultySelect.value = selectedDifficulty;
+                    markSelect.value = activeMark;
                     roundTrigger.disabled = reviewing;
                     if (reviewing) showRoundPanel(false);
                     reviewButton.setAttribute('aria-pressed', String(reviewing));
@@ -1600,14 +1593,14 @@
                         ? matchingRounds.filter(question => question.categories.includes(unit.title))
                         : matchingRounds;
                     const visible = reviewing
-                        ? matchingFilter.filter(isStarred)
+                        ? matchingFilter.filter(needsReview)
                         : unitQuestions;
                     let empty = '目前沒有符合篩選條件的題目';
-                    const markFilter = unitOnlyMarkFilters.get(activeFilter);
-                    if (markFilter) empty = `目前沒有${markFilter.text}的題目`;
-                    if (reviewing && (!activeFilter || activeFilter === 'starred')) empty = '目前沒有加星號的題目';
+                    if (activeMark === 'none') empty = '請至少勾選一個標記';
+                    else if (StudyMarker.marks[activeMark]) empty = `目前沒有${StudyMarker.marks[activeMark].label}的題目`;
+                    if (reviewing && activeMark === 'all') empty = '目前沒有待複習或重點加強的題目';
                     if (!reviewing && !selectedRounds.size) empty = '請至少勾選一回';
-                    renderMath(reviewing ? '複習' : unit?.title || '不分類', visible, container, getQuestionMark, cycleQuestionMark, editQuestion, getSolutionEditor, empty);
+                    renderMath(reviewing ? '複習' : unit?.title || '不分類', visible, container, getQuestionMark, setQuestionMark, editQuestion, getSolutionEditor, empty);
                     container.scrollTop = 0;
                     refreshFilterButton.disabled = false;
                 };
@@ -1618,6 +1611,10 @@
                 };
                 difficultySelect.onchange = () => {
                     selectedDifficulty = difficultySelect.value;
+                    show();
+                };
+                markSelect.onchange = () => {
+                    selectedMark = markSelect.value;
                     show();
                 };
                 refreshFilterButton.onclick = show;
@@ -3600,7 +3597,7 @@
             });
         }
 
-        function renderMath(title, questions, container, getQuestionMark, cycleQuestionMark, editQuestion, getSolutionEditor, emptyMessage) {
+        function renderMath(title, questions, container, getQuestionMark, setQuestionMark, editQuestion, getSolutionEditor, emptyMessage) {
             const titleEl = document.createElement('h1');
             titleEl.className = 'math-unit-title';
             titleEl.textContent = title;
@@ -3638,26 +3635,13 @@
                     categories.appendChild(label);
                 });
 
-                const markButton = document.createElement('button');
+                const markButton = document.createElement('span');
                 const edit = document.createElement('button');
                 edit.type = 'button';
                 edit.className = 'math-reveal-btn math-edit-trigger';
                 edit.textContent = '編輯';
-                markButton.type = 'button';
                 markButton.className = 'math-question-mark';
-                const refreshMark = () => {
-                    const mark = getQuestionMark(question.id);
-                    const { icon, label, next } = MATH_QUESTION_MARKS[mark];
-                    markButton.textContent = icon;
-                    markButton.dataset.mark = mark;
-                    markButton.title = `${label} → ${MATH_QUESTION_MARKS[next].label}`;
-                    markButton.setAttribute('aria-label', `${number.textContent}，${label}，切換作答標記`);
-                };
-                markButton.onclick = () => {
-                    cycleQuestionMark(question.id);
-                    refreshMark();
-                };
-                refreshMark();
+                StudyMarker.mount(markButton, () => getQuestionMark(question.id), value => setQuestionMark(question.id, value));
 
                 const heading = document.createElement('div');
                 heading.className = 'math-question-heading';

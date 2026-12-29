@@ -127,6 +127,9 @@
         .review-item small { display: block; color: var(--muted); }
         .review-filter { display: flex; gap: 8px; margin-bottom: 8px; position: sticky; top: 65px; background: #20223a; padding: 3px 0; z-index: 2; }
         .chapter-card { display: grid; grid-template-columns: 112px 1fr; gap: 12px; padding: 10px; text-align: left; width: 100%; margin-bottom: 10px; }
+        .chapter-card-row { position: relative; }
+        .chapter-card-row .chapter-card { padding-right: 42px; }
+        .chapter-card-row .study-marker { position: absolute; top: 8px; right: 8px; }
         .chapter-card img { width: 100%; aspect-ratio: 3/2; object-fit: cover; border-radius: 4px; }
         .chapter-card strong, .chapter-card small { display: block; }
         .chapter-card small { color: var(--muted); margin-top: 5px; }
@@ -232,11 +235,13 @@
     </div>
     <p id="loading" class="empty" role="status">正在載入故事…</p>
 </div>
-<dialog id="chaptersDialog"><div class="modal-header"><h2>章節目錄</h2><button data-close aria-label="關閉">×</button></div><div class="modal-body" id="chaptersList"></div></dialog>
+<dialog id="chaptersDialog"><div class="modal-header"><h2>章節目錄</h2><span id="chapterMarkerFilter"></span><button data-close aria-label="關閉">×</button></div><div class="modal-body" id="chaptersList"></div></dialog>
 <dialog id="historyDialog"><div class="modal-header"><h2>劇情紀錄</h2><button data-close aria-label="關閉">×</button></div><div class="modal-body" id="historyList"></div></dialog>
 <dialog id="reviewDialog"><div class="modal-header"><h2>本章單字複習</h2><button data-close aria-label="關閉">×</button></div><div class="modal-body"><div class="review-filter"><button id="allWords" class="primary">已讀單字</button><button id="wrongWords">錯題單字</button></div><div id="reviewList"></div></div></dialog>
 <dialog id="wordDialog"><div class="modal-header"><h2>單字</h2><button data-close aria-label="關閉">×</button></div><div class="modal-body"><p class="word-title" id="wordTitle"></p><p class="word-detail" id="wordDetail"></p><p class="word-meaning" id="wordMeaning"></p><p id="wordContext"></p><p class="word-source" id="wordSource"></p><button id="wordSpeak">🔊 發音</button></div></dialog>
-<script>
+<script src="./lib/study-marker.js"></script>
+<script src="./lib/word-lookup.js"></script>
+    <script>
     const $ = id => document.getElementById(id);
     const STORAGE_KEY = 'reading';
     const asset = (folder, name) => `reading/assets/${folder}/${name}`;
@@ -261,9 +266,28 @@
     }
     storage.showChinese = storage.showChinese !== false;
     let catalogue = [], chapter, record, words, sceneIndices = [];
+    let verbFormDictionary = [], verbFormCommonWords = [];
     let playing = false, playbackToken = 0, answering = false, selectedWord = null;
     let readingToken = null, finishSpeech = null;
     const readingPaces = new Map();
+
+    function verbFormEntry(word) {
+        return { 單字: word.word, 詞性: word.partOfSpeech, 中文: word.meaning, sheet: word.sheet };
+    }
+
+    const verbForms = StudyWordLookup.createVerbForms({
+        getWords: () => verbFormDictionary.length ? verbFormDictionary : (chapter?.vocabulary || []).map(verbFormEntry),
+        getCommonWords: () => verbFormCommonWords,
+        stop: stopSpeech,
+        playVerbForm(text, control) {
+            control.classList.add('is-playing');
+            const playback = speak(text);
+            control.verbFormPlayback = playback;
+            playback.finally(() => {
+                if (control.verbFormPlayback === playback) control.classList.remove('is-playing');
+            });
+        }
+    });
 
     function save() {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(storage)); }
@@ -459,7 +483,15 @@
         pause();
         selectedWord = surface || word.word;
         $('wordTitle').textContent = selectedWord;
-        $('wordDetail').textContent = `${selectedWord.toLowerCase() === word.word.toLowerCase() ? '' : `${word.word} · `}${word.phonetic || ''} ${word.partOfSpeech || ''}`;
+        const detail = $('wordDetail');
+        detail.textContent = `${selectedWord.toLowerCase() === word.word.toLowerCase() ? '' : `${word.word} · `}${word.phonetic || ''} ${word.partOfSpeech || ''}`;
+        const formsButton = document.createElement('button');
+        formsButton.type = 'button';
+        formsButton.className = 'verb-form-trigger';
+        formsButton.textContent = '變化';
+        formsButton.setAttribute('aria-haspopup', 'dialog');
+        verbForms.bindVerbFormsButton(formsButton, verbFormEntry(word));
+        if (!formsButton.hidden) detail.append(' ', formsButton);
         $('wordMeaning').textContent = word.meaning;
         $('wordContext').textContent = word.context || '';
         $('wordSource').textContent = `${word.sheet} · ${word.tag}`;
@@ -813,10 +845,16 @@
             sprite.src = asset('characters', scene.hero);
         }
     }
-    function openChapters() {
-        pause();
+    function chapterMarker(state) { return state.marker ?? (state.completed ? 'completed' : false); }
+    const chapterMarkerFilter = StudyMarker.filter('chapter-marker-filter', renderChapterCards);
+    $('chapterMarkerFilter').append(chapterMarkerFilter);
+    function renderChapterCards() {
         $('chaptersList').replaceChildren();
         catalogue.forEach((item, index) => {
+            const state = getRecord(item.id);
+            if (!StudyMarker.matches(chapterMarkerFilter.value, chapterMarker(state))) return;
+            const row = document.createElement('div');
+            row.className = 'chapter-card-row';
             const button = document.createElement('button');
             button.className = 'chapter-card';
             button.disabled = !unlocked(index);
@@ -831,8 +869,25 @@
             label.append(title, info);
             button.append(image, label);
             button.onclick = async () => { $('chaptersDialog').close(); await loadChapter(item.id); };
-            $('chaptersList').append(button);
+            const marker = document.createElement('span');
+            StudyMarker.mount(marker, () => chapterMarker(state), value => {
+                state.marker = value;
+                save();
+                if (chapterMarkerFilter.value !== 'all') renderChapterCards();
+            });
+            row.append(button, marker);
+            $('chaptersList').append(row);
         });
+        if (!$('chaptersList').children.length) {
+            const empty = document.createElement('p');
+            empty.className = 'empty';
+            empty.textContent = '沒有符合標記的章節';
+            $('chaptersList').append(empty);
+        }
+    }
+    function openChapters() {
+        pause();
+        renderChapterCards();
         $('chaptersDialog').showModal();
     }
     function openHistory() {
@@ -918,7 +973,14 @@
     window.addEventListener('pagehide', () => { pause(); save(); });
     (async () => {
         try {
-            catalogue = await getJSON('reading/chapters.json');
+            const [chapters, dictionary, commonWords] = await Promise.all([
+                getJSON('reading/chapters.json'),
+                getJSON('json/english.json').catch(() => ({})),
+                getJSON('json/word-suggestions.json').catch(() => [])
+            ]);
+            catalogue = chapters;
+            verbFormDictionary = Object.values(dictionary).flat();
+            verbFormCommonWords = commonWords;
             if (!Array.isArray(catalogue) || !catalogue.length) throw new Error('沒有可閱讀的章節');
             const savedIndex = catalogue.findIndex(item => item.id === storage.currentChapter);
             const index = savedIndex >= 0 && unlocked(savedIndex) ? savedIndex : 0;

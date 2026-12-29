@@ -1375,18 +1375,6 @@
             color: #ffa500;
         }
 
-        .favorite-empty-star {
-            color: #999;
-        }
-
-        .favorite-filled-star {
-            color: #ffa500;
-        }
-
-        .favorite-purple-pentagon {
-            color: #a855f7;
-        }
-
         .modal-tag {
             background: #667eea;
             color: white;
@@ -1883,7 +1871,7 @@
                         <strong style="color: white;">測驗功能：</strong>
                         <div style="margin-left: 10px; color: #b8b8b8;">
                             • 允許重測設定（設定菜單中切換）<br>
-                            • 支援星號篩選和正確率篩選<br>
+                            • 支援標記篩選和正確率篩選<br>
                             • 正確率計算：最近5次中正確的次數/5<br>
                             • 自動轉換舊格式記錄檔為新格式
                         </div>
@@ -1892,7 +1880,7 @@
                     <div>
                         <strong style="color: white;">便捷功能：</strong>
                         <div style="margin-left: 10px; color: #b8b8b8;">
-                            • ★ 標記重要單字<br>
+                            • 使用 □、■、★、⬟ 下拉選單標記單字<br>
                             • 🔊 單字發音（點擊音標或單字）<br>
                             • 正確率追蹤（基於最近5次測驗）<br>
                             • 多語言發音支援<br>
@@ -1911,7 +1899,7 @@
                 <div class="word-modal-header">
                     <div class="word-modal-left">
                         <span id="modalWordIndex" class="modal-index"></span>
-                        <span id="modalWordStar" class="modal-star favorite-empty-star">☆</span>
+                        <span id="modalWordStar" class="modal-star">□</span>
                         <div id="modalWordTag" class="modal-tag">
                             <div class="modal-tag-sheet"></div>
                             <div class="modal-tag-tag"></div>
@@ -2030,6 +2018,7 @@
         </div>
     </div>
 
+    <script src="./lib/study-marker.js"></script>
     <script>
 
         let allWords = [];
@@ -2042,7 +2031,7 @@
         let normalModeTagStates = {}; // 保存 normal 模式 tag 的狀態 {sheetName: {tagName: checked}}
         let quizModeCheckStates = {}; // 保存 quiz 模式 sheet 的狀態 {sheetName: checked}
         let quizModeTagStates = {}; // 保存 quiz 模式 tag 的狀態 {sheetName: {tagName: checked}}
-        let quizModeFilterStates = {}; // 保存 quiz 模式的過濾狀態 {starFilter, accuracyFilter, accuracyThreshold}
+        let quizModeFilterStates = {}; // 保存 quiz 模式的過濾狀態 {markerFilter, accuracyFilter, accuracyThreshold}
         let gaicuoModeCheckStates = {}; // 保存改錯模式 sheet 的狀態 {sheetName: checked}
         let gaicuoModeTagStates = {}; // 保存改錯模式 tag 的狀態 {sheetName: {tagName: checked}}
         let idiomModeCheckStates = {}; // 保存成語模式 sheet 的狀態 {sheetName: checked}
@@ -2206,31 +2195,9 @@
                 // 建立分組下拉選單
                 const container = document.getElementById('sheetGroupsContainer');
 
-                // 添加星號過濾（只在複習模式顯示）
-                const starItem = document.createElement('div');
-                starItem.className = 'tag-checkbox-item';
+                // 添加標記過濾（只在複習模式顯示）
+                const starItem = StudyMarker.filterRow('normal-marker-filter', updateFilter);
                 starItem.id = 'review-star-filter-item';
-                starItem.style.borderBottom = '1px solid #eee';
-                starItem.style.paddingBottom = '10px';
-                starItem.style.marginBottom = '10px';
-                starItem.style.display = 'none';
-
-                const starCheckbox = document.createElement('input');
-                starCheckbox.type = 'checkbox';
-                starCheckbox.id = 'normal-star-filter';
-
-                const starLabel = document.createElement('span');
-                starLabel.textContent = '☆ 有星號';
-
-                starItem.appendChild(starCheckbox);
-                starItem.appendChild(starLabel);
-                starCheckbox.addEventListener('change', updateFilter);
-                starItem.onclick = (e) => {
-                    if (e.target !== starCheckbox) {
-                        starCheckbox.checked = !starCheckbox.checked;
-                        updateFilter();
-                    }
-                };
                 container.appendChild(starItem);
 
                 // 添加正確率過濾（只在複習模式顯示）
@@ -2600,11 +2567,11 @@
                     quizModeTagStates[sheetName][checkbox.value] = checkbox.checked;
                 });
                 // 保存過濾器狀態
-                const starCheckbox = document.getElementById('quiz-star-filter');
+                const markerSelect = document.getElementById('quiz-marker-filter');
                 const accuracyCheckbox = document.getElementById('quiz-accuracy-filter-checkbox');
                 const accuracySelect = document.getElementById('quiz-accuracy-filter-select');
-                if (starCheckbox) {
-                    quizModeFilterStates.starFilter = starCheckbox.checked;
+                if (markerSelect) {
+                    quizModeFilterStates.markerFilter = markerSelect.value;
                 }
                 if (accuracyCheckbox) {
                     quizModeFilterStates.accuracyFilter = accuracyCheckbox.checked;
@@ -2741,7 +2708,7 @@
                 // 隱藏複習模式的過濾器
                 const starFilterItem = document.getElementById('review-star-filter-item');
                 const accuracyFilterItem = document.getElementById('review-accuracy-filter-item');
-                if (starFilterItem) starFilterItem.style.display = 'none';
+                if (starFilterItem) starFilterItem.style.display = 'flex';
                 if (accuracyFilterItem) accuracyFilterItem.style.display = 'none';
 
                 // 恢復 normal 模式的 sheet 和 tag 狀態
@@ -2860,6 +2827,7 @@
             });
 
             // 根據 selected tags 過濾成語
+            const markerFilter = document.getElementById('chinese-list-marker-filter')?.value;
             let visibleCount = 0;
             let displayIndex = 0;
             document.querySelectorAll('.idiom-item').forEach(item => {
@@ -2877,7 +2845,9 @@
                     return;
                 }
 
-                if (sheetTags.has(itemTag)) {
+                const marker = item.querySelector('[data-chinese-marker]');
+                const matchesMarker = !marker || StudyMarker.matches(markerFilter, getChineseFavoriteFromStorage(marker.dataset.chineseMarker));
+                if (sheetTags.has(itemTag) && matchesMarker) {
                     // 成語使用 flex，文章使用 block
                     item.style.display = item.classList.contains('story-item') ? 'block' : 'flex';
                     displayIndex++;
@@ -2961,13 +2931,13 @@
             });
             if (currentMode === 'review') {
                 // 複習模式：根據勾選的過濾器顯示
-                const starCheckbox = document.getElementById('normal-star-filter');
+                const markerSelect = document.getElementById('normal-marker-filter');
                 const accuracyCheckbox = document.getElementById('normal-accuracy-filter-checkbox');
                 const accuracySelect = document.getElementById('normal-accuracy-filter-select');
 
                 let displayText = '';
-                if (starCheckbox && starCheckbox.checked) {
-                    displayText += '星號';
+                if (markerSelect && markerSelect.value !== 'all') {
+                    displayText += StudyMarker.filterLabel(markerSelect.value);
                 }
                 if (accuracyCheckbox && accuracyCheckbox.checked && accuracySelect) {
                     if (displayText) displayText += ' ; ';
@@ -3024,13 +2994,10 @@
                 }
             });
 
-            // 檢查星號和正確率過濾（只在複習模式中）
-            let filterByStar = false;
+            // 標記過濾及複習模式的正確率過濾
+            const markerFilter = document.getElementById('normal-marker-filter')?.value;
             let filterByAccuracy = null;
             if (currentMode === 'review') {
-                const starCheckbox = document.getElementById('normal-star-filter');
-                filterByStar = starCheckbox ? starCheckbox.checked : false;
-
                 const accuracyCheckbox = document.getElementById('normal-accuracy-filter-checkbox');
                 const accuracySelect = document.getElementById('normal-accuracy-filter-select');
                 if (accuracyCheckbox && accuracyCheckbox.checked && accuracySelect) {
@@ -3042,38 +3009,16 @@
             // 根據模式和選中的sheet+tag過濾單字
             let filteredWords;
             if (currentMode === 'review') {
-                // 複習模式：根據勾選的過濾器篩選
-                // 如果都沒勾選，不顯示任何單字
-                if (!filterByStar && filterByAccuracy === null) {
-                    filteredWords = [];
-                } else {
-                    filteredWords = allWords.filter(word => {
-                        const wordKey = `${word.sheet}/${word.tag}/${word.單字}`;
-
-                        // 如果勾選星號過濾，檢查是否有星號
-                        if (filterByStar) {
-                            if (getFavoriteFromStorage(wordKey) !== true) {
-                                return false;
-                            }
-                        }
-
-                        // 如果勾選正確率過濾，檢查是否符合條件
-                        if (filterByAccuracy !== null) {
-                            const historyKey = `${word.sheet}/${word.tag}/${word.單字}`;
-                            const hasHistory = getQuizHistoryFromStorage(historyKey) !== null;
-                            if (!hasHistory) {
-                                return false;
-                            }
-                            const correctCount = getQuizHistory(historyKey);
-                            const accuracy = calculateAccuracy(correctCount);
-                            if (!(accuracy <= filterByAccuracy)) {
-                                return false;
-                            }
-                        }
-
-                        return true;
-                    });
-                }
+                // 複習模式：依標記及正確率篩選
+                filteredWords = allWords.filter(word => {
+                    const wordKey = `${word.sheet}/${word.tag}/${word.單字}`;
+                    if (!StudyMarker.matches(markerFilter, getFavoriteFromStorage(wordKey))) return false;
+                    if (filterByAccuracy === null) return true;
+                    const hasHistory = getQuizHistoryFromStorage(wordKey) !== null;
+                    if (!hasHistory) return false;
+                    const accuracy = calculateAccuracy(getQuizHistory(wordKey));
+                    return accuracy <= filterByAccuracy;
+                });
 
                 // 複習模式：如果勾選正確率過濾，按正確率從低到高排序
                 if (filterByAccuracy !== null) {
@@ -3100,10 +3045,10 @@
                     if (!(sheetTags && sheetTags.has(word.tag))) {
                         return false;
                     }
-                    // 如果勾選星號過濾，只顯示有星號的
-                    if (filterByStar) {
+                    // 如果勾選標記過濾，只顯示符合標記的
+                    if (markerFilter) {
                         const wordKey = `${word.sheet}/${word.tag}/${word.單字}`;
-                        if (getFavoriteFromStorage(wordKey) !== true) {
+                        if (!StudyMarker.matches(markerFilter, getFavoriteFromStorage(wordKey))) {
                             return false;
                         }
                     }
@@ -3475,30 +3420,7 @@
             container.innerHTML = '';
 
             // 添加星號選項
-            const starItem = document.createElement('div');
-            starItem.className = 'tag-checkbox-item';
-            starItem.style.borderBottom = '1px solid #eee';
-            starItem.style.paddingBottom = '10px';
-            starItem.style.marginBottom = '10px';
-
-            const starCheckbox = document.createElement('input');
-            starCheckbox.type = 'checkbox';
-            starCheckbox.id = 'quiz-star-filter';
-            starCheckbox.dataset.isStar = 'true';
-            starCheckbox.addEventListener('change', updateQuizDropdownButton);
-
-            const starLabel = document.createElement('span');
-            starLabel.textContent = '☆ 僅限有星號';
-
-            starItem.appendChild(starCheckbox);
-            starItem.appendChild(starLabel);
-            starItem.onclick = (e) => {
-                if (e.target !== starCheckbox) {
-                    // 只有點擊非checkbox的地方時才手動切換
-                    starCheckbox.checked = !starCheckbox.checked;
-                    updateQuizDropdownButton();
-                }
-            };
+            const starItem = StudyMarker.filterRow('quiz-marker-filter', updateQuizDropdownButton);
             container.appendChild(starItem);
 
             // 添加正確率過濾 checkbox + 下拉菜單
@@ -3688,12 +3610,12 @@
 
             // 恢復過濾器狀態
             if (Object.keys(quizModeFilterStates).length > 0) {
-                const starCheckbox = document.getElementById('quiz-star-filter');
+                const markerSelect = document.getElementById('quiz-marker-filter');
                 const accuracyCheckbox = document.getElementById('quiz-accuracy-filter-checkbox');
                 const accuracySelect = document.getElementById('quiz-accuracy-filter-select');
 
-                if (starCheckbox && 'starFilter' in quizModeFilterStates) {
-                    starCheckbox.checked = quizModeFilterStates.starFilter;
+                if (markerSelect && 'markerFilter' in quizModeFilterStates) {
+                    markerSelect.value = quizModeFilterStates.markerFilter;
                 }
                 if (accuracyCheckbox && 'accuracyFilter' in quizModeFilterStates) {
                     accuracyCheckbox.checked = quizModeFilterStates.accuracyFilter;
@@ -3727,9 +3649,9 @@
             const stats = document.getElementById('stats');
             if (!btn) return;
 
-            // 檢查星號篩選
-            const starCheckbox = document.getElementById('quiz-star-filter');
-            const filterByStar = starCheckbox ? starCheckbox.checked : false;
+            // 檢查標記篩選
+            const markerSelect = document.getElementById('quiz-marker-filter');
+            const markerFilter = markerSelect?.value;
 
             // 只在 quiz mode 容器中查詢 sheet checkbox
             const quizContainer = document.getElementById('quizSheetGroupsContainer');
@@ -3771,10 +3693,10 @@
                     if (!selectedSheetTags.get(word.sheet).has(word.tag)) {
                         return false;
                     }
-                    // 如果勾選星號篩選，只包含有星號的單字
-                    if (filterByStar) {
+                    // 如果勾選標記篩選，只包含符合標記的單字
+                    if (markerFilter) {
                         const wordKey = `${word.sheet}/${word.tag}/${word.單字}`;
-                        if (getFavoriteFromStorage(wordKey) !== true) {
+                        if (!StudyMarker.matches(markerFilter, getFavoriteFromStorage(wordKey))) {
                             return false;
                         }
                     }
@@ -3850,9 +3772,9 @@
                 });
 
                 // 清除星號和正確率篩選
-                const starCheckbox = document.getElementById('quiz-star-filter');
+                const markerSelect = document.getElementById('quiz-marker-filter');
                 const accuracyCheckbox = document.getElementById('quiz-accuracy-filter-checkbox');
-                if (starCheckbox) starCheckbox.checked = false;
+                if (markerSelect) markerSelect.value = 'all';
                 if (accuracyCheckbox) accuracyCheckbox.checked = false;
 
                 // 更新下拉按鈕顯示
@@ -3864,9 +3786,9 @@
         }
 
         function startQuiz() {
-            // 檢查星號篩選
-            const starCheckbox = document.getElementById('quiz-star-filter');
-            const filterByStar = starCheckbox ? starCheckbox.checked : false;
+            // 檢查標記篩選
+            const markerSelect = document.getElementById('quiz-marker-filter');
+            const markerFilter = markerSelect?.value;
 
             // 只在 quiz mode 容器中查詢 sheet checkbox
             const quizContainer = document.getElementById('quizSheetGroupsContainer');
@@ -3912,10 +3834,10 @@
                 if (!selectedSheetTags.get(word.sheet).has(word.tag)) {
                     return false;
                 }
-                // 如果勾選星號篩選，只包含有星號的單字
-                if (filterByStar) {
+                // 如果勾選標記篩選，只包含符合標記的單字
+                if (markerFilter) {
                     const wordKey = `${word.sheet}/${word.tag}/${word.單字}`;
-                    if (getFavoriteFromStorage(wordKey) !== true) {
+                    if (!StudyMarker.matches(markerFilter, getFavoriteFromStorage(wordKey))) {
                         return false;
                     }
                 }
@@ -4815,10 +4737,7 @@
                     const data = JSON.parse(chineseData);
                     if (data.favorite && data.favorite[favoriteKey] !== undefined) {
                         const value = data.favorite[favoriteKey];
-                        if (typeof value === 'string') {
-                            return value === 'true';
-                        }
-                        return value;
+                        return StudyMarker.normalize(value);
                     }
                 }
             } catch (e) {
@@ -4862,11 +4781,10 @@
 
         // 成語/改錯測驗模式的星號、正確率篩選（參考 english.html 測驗模式的選擇單元）
         function getChineseQuizFilter() {
-            const starCheckbox = document.getElementById('chinese-quiz-star-filter');
+            const markerSelect = document.getElementById('chinese-quiz-marker-filter');
             const accuracyCheckbox = document.getElementById('chinese-quiz-accuracy-filter-checkbox');
             const accuracySelect = document.getElementById('chinese-quiz-accuracy-filter-select');
 
-            const filterByStar = starCheckbox ? starCheckbox.checked : false;
             let filterByAccuracy = null; // true = 只顯示答對, false = 只顯示答錯
             let showUntested = false; // 只顯示沒測過的
             let showAll = false; // 顯示全部
@@ -4883,12 +4801,12 @@
                 }
             }
 
-            const active = filterByStar || filterByAccuracy !== null || showUntested || showAll;
+            const active = Boolean(markerSelect) || filterByAccuracy !== null || showUntested || showAll;
 
             const test = (sheetName, item) => {
                 const key = `${sheetName}/${item.成語}`;
 
-                if (filterByStar && getChineseFavoriteFromStorage(key) !== true) {
+                if (!StudyMarker.matches(markerSelect?.value, getChineseFavoriteFromStorage(key))) {
                     return false;
                 }
 
@@ -4902,8 +4820,8 @@
                 if (showAll) {
                     return true;
                 }
-                // 只勾選星號、未指定正確率條件 => 已通過上面的星號檢查
-                return filterByStar;
+                // 未指定正確率時只依標記篩選
+                return true;
             };
 
             return { active, test };
@@ -4916,11 +4834,7 @@
                     const data = JSON.parse(englishData);
                     if (data.favorite && data.favorite[favoriteKey] !== undefined) {
                         const value = data.favorite[favoriteKey];
-                        if (value === 'pink' || value === 'triangle' || value === 'pentagon') return 'pentagon';
-                        if (typeof value === 'string') {
-                            return value === 'true';
-                        }
-                        return value;
+                        return StudyMarker.normalize(value);
                     }
                 }
             } catch (e) {
@@ -4928,7 +4842,7 @@
             }
             // 向後相容：嘗試從舊格式讀取並轉換為boolean
             const oldValue = localStorage.getItem(`favorite_${favoriteKey}`);
-            return oldValue === 'true' ? true : false;
+            return StudyMarker.normalize(oldValue);
         }
 
         function saveFavoriteToStorage(favoriteKey, value) {
@@ -4965,33 +4879,30 @@
             }
         }
 
-        function renderFavoriteMarker(marker, value) {
-            marker.textContent = value === 'pentagon' ? '⬟' : (value === true ? '★' : '☆');
-            marker.classList.toggle('favorite-empty-star', value !== true && value !== 'pentagon');
-            marker.classList.toggle('favorite-filled-star', value === true);
-            marker.classList.toggle('favorite-purple-pentagon', value === 'pentagon');
-        }
-
         function setupFavoriteMarker(marker, wordKey) {
             marker.classList.add('favorite-marker');
             marker.dataset.wordKey = wordKey;
-            renderFavoriteMarker(marker, getFavoriteFromStorage(wordKey));
-            marker.onclick = (e) => {
-                e.stopPropagation();
-                const current = getFavoriteFromStorage(wordKey);
-                if (current === true) {
-                    saveFavoriteToStorage(wordKey, 'pentagon');
-                } else if (current === 'pentagon') {
-                    deleteFavoriteFromStorage(wordKey);
-                } else {
-                    saveFavoriteToStorage(wordKey, true);
-                }
-                const value = getFavoriteFromStorage(wordKey);
+            StudyMarker.mount(marker, () => getFavoriteFromStorage(wordKey), value => {
+                if (value) saveFavoriteToStorage(wordKey, value);
+                else deleteFavoriteFromStorage(wordKey);
                 document.querySelectorAll('.favorite-marker').forEach(item => {
-                    if (item.dataset.wordKey === wordKey) renderFavoriteMarker(item, value);
+                    if (item.dataset.wordKey === wordKey) item.refreshMarker?.();
                 });
-            };
+            });
         }
+
+        function setupChineseMarker(marker, favoriteKey, onChange) {
+            marker.dataset.chineseMarker = favoriteKey;
+            StudyMarker.mount(marker, () => getChineseFavoriteFromStorage(favoriteKey), value => {
+                if (value) saveChineseFavoriteToStorage(favoriteKey, value);
+                else deleteChineseFavoriteFromStorage(favoriteKey);
+                document.querySelectorAll('[data-chinese-marker]').forEach(item => {
+                    if (item.dataset.chineseMarker === favoriteKey) item.refreshMarker?.();
+                });
+                onChange?.();
+            });
+        }
+
 
         function getCustomWords() {
             const stored = localStorage.getItem('customWords');
@@ -5733,6 +5644,8 @@
                     submenu.remove();
                 });
 
+                container.appendChild(StudyMarker.filterRow('chinese-list-marker-filter', updateChineseIdiomFilter));
+
                 // 生成所有 sheet 的複選框和對應的 tag 子菜單
                 Object.entries(data.成語).forEach(([sheetName, sheetData]) => {
                     // 該 sheet 的所有 tags
@@ -5945,14 +5858,13 @@
 
                         // 檢查收藏狀態
                         const favoriteKey = `${sheetName}/${item.成語}`;
-                        const isFavorited = getChineseFavoriteFromStorage(favoriteKey) === true;
 
                         // 檢查是否是特殊成語"寧為雞首，不為牛後"
                         if (item.成語 === '寧為雞首，不為牛後') {
                             html += `
                                 <div class="idiom-item" data-sheet="${sheetName}" data-tag="${item.tag || ''}">
                                     <div style="flex: 0 0 40px; text-align: center; font-size: 1.5em; color: #999; padding: 12px 8px; user-select: none; font-weight: 500;">${itemIndex}</div>
-                                    <div style="flex: 0 0 30px; text-align: center; font-size: 1.5em; cursor: pointer; color: #ffa500;" onclick="event.stopPropagation(); const el = this; el.textContent = el.textContent === '☆' ? '★' : '☆'; el.style.color = '#ffa500'; if (el.textContent === '★') { saveChineseFavoriteToStorage('${favoriteKey}', true); } else { deleteChineseFavoriteFromStorage('${favoriteKey}'); }">${isFavorited ? '★' : '☆'}</div>
+                                    <div style="flex: 0 0 30px; text-align: center;" data-chinese-marker="${favoriteKey}"></div>
                                     <div style="flex: 0 0 100px; display: flex; flex-direction: column; align-items: center; gap: 0;">
                                         <div style="background: #667eea; color: white; padding: 6px 10px; border-radius: 3px; font-size: 0.85em; font-weight: 600; width: 100%; text-align: center; display: flex; flex-direction: column; align-items: center;">
                                             <div>${sheetName}</div>
@@ -5974,7 +5886,7 @@
                                 <div class="idiom-item" data-sheet="${sheetName}" data-tag="${item.tag || ''}" style="flex-direction: column;">
                                     <div style="display: flex; width: 100%; margin-bottom: 10px;">
                                         <div style="flex: 0 0 40px; text-align: center; font-size: 1.5em; color: #999; padding: 12px 8px; user-select: none; font-weight: 500;">${itemIndex}</div>
-                                        <div style="flex: 0 0 30px; text-align: center; font-size: 1.5em; cursor: pointer; color: #ffa500;" onclick="event.stopPropagation(); const el = this; el.textContent = el.textContent === '☆' ? '★' : '☆'; el.style.color = '#ffa500'; if (el.textContent === '★') { saveChineseFavoriteToStorage('${favoriteKey}', true); } else { deleteChineseFavoriteFromStorage('${favoriteKey}'); }">${isFavorited ? '★' : '☆'}</div>
+                                        <div style="flex: 0 0 30px; text-align: center;" data-chinese-marker="${favoriteKey}"></div>
                                         <div style="flex: 0 0 100px; display: flex; flex-direction: column; align-items: center; gap: 0;">
                                             <div style="background: #667eea; color: white; padding: 6px 10px; border-radius: 3px; font-size: 0.85em; font-weight: 600; width: 100%; text-align: center; display: flex; flex-direction: column; align-items: center;">
                                             <div>${sheetName}</div>
@@ -5993,7 +5905,7 @@
                             html += `
                                 <div class="idiom-item" data-sheet="${sheetName}" data-tag="${item.tag || ''}">
                                     <div style="flex: 0 0 40px; text-align: center; font-size: 1.5em; color: #999; padding: 12px 8px; user-select: none; font-weight: 500;">${itemIndex}</div>
-                                    <div style="flex: 0 0 30px; text-align: center; font-size: 1.5em; cursor: pointer; color: #ffa500;" onclick="event.stopPropagation(); const el = this; el.textContent = el.textContent === '☆' ? '★' : '☆'; el.style.color = '#ffa500'; if (el.textContent === '★') { saveChineseFavoriteToStorage('${favoriteKey}', true); } else { deleteChineseFavoriteFromStorage('${favoriteKey}'); }">${isFavorited ? '★' : '☆'}</div>
+                                    <div style="flex: 0 0 30px; text-align: center;" data-chinese-marker="${favoriteKey}"></div>
                                     <div style="flex: 0 0 100px; display: flex; flex-direction: column; align-items: center; gap: 0;">
                                         <div style="background: #667eea; color: white; padding: 6px 10px; border-radius: 3px; font-size: 0.85em; font-weight: 600; width: 100%; text-align: center; display: flex; flex-direction: column; align-items: center;">
                                             <div>${sheetName}</div>
@@ -6016,6 +5928,7 @@
 
                 document.getElementById('chineseContent').innerHTML = html;
                 document.getElementById('chineseModeSelect').value = 'idioms';
+                document.querySelectorAll('[data-chinese-marker]').forEach(marker => setupChineseMarker(marker, marker.dataset.chineseMarker, updateChineseIdiomFilter));
 
                 // 初始化篩選
                 updateChineseIdiomFilter();
@@ -6102,6 +6015,8 @@
                 document.getElementById('tagFilterContainer').style.display = 'flex';
                 document.getElementById('quizTagFilterContainer').style.display = 'none';
                 document.getElementById('chineseQuizModeContainer').style.display = 'none';
+
+                container.appendChild(StudyMarker.filterRow('chinese-list-marker-filter', updateChineseGaicuoFilter));
 
                 // 生成所有 sheet 的複選框和對應的 tag 子菜單
                 Object.entries(data.改錯).forEach(([sheetName, sheetData]) => {
@@ -6281,6 +6196,7 @@
                     return;
                 }
 
+                const markerFilter = document.getElementById('chinese-list-marker-filter')?.value;
                 let html = '';
                 let totalCount = 0;
                 let selectedSheetCount = 0;
@@ -6305,7 +6221,7 @@
 
                     const filteredItems = sheetData.filter(item => {
                         const selectedTags = chineseSelectedTags.get(sheetName) || new Set();
-                        return selectedTags.has(item.tag || '');
+                        return selectedTags.has(item.tag || '') && StudyMarker.matches(markerFilter, getChineseFavoriteFromStorage(`${sheetName}/${item.成語}`));
                     });
 
                     filteredItems.forEach((item, index) => {
@@ -6353,7 +6269,7 @@
                         html += `
                             <div class="idiom-item" data-sheet="${sheetName}" data-tag="${item.tag || ''}">
                                 <div style="flex: 0 0 40px; text-align: center; font-size: 1.5em; color: #999; padding: 12px 8px; user-select: none; font-weight: 500;">${totalCount}</div>
-                                <div style="flex: 0 0 30px; text-align: center; font-size: 1.5em; cursor: pointer; color: #ffa500;" onclick="event.stopPropagation(); const el = this; el.textContent = el.textContent === '☆' ? '★' : '☆'; el.style.color = '#ffa500';">☆</div>
+                                <div style="flex: 0 0 30px; text-align: center;" data-chinese-marker="${quizKey}"></div>
                                 <div style="flex: 0 0 100px; display: flex; flex-direction: column; align-items: center; gap: 0;">
                                     <div style="background: #667eea; color: white; padding: 6px 10px; border-radius: 3px; font-size: 0.85em; font-weight: 600; width: 100%; text-align: center; display: flex; flex-direction: column; align-items: center;">
                                         <div>${sheetName}</div>
@@ -6375,6 +6291,7 @@
 
                 const contentContainer = document.getElementById('chineseContent');
                 contentContainer.innerHTML = html;
+                contentContainer.querySelectorAll('[data-chinese-marker]').forEach(marker => setupChineseMarker(marker, marker.dataset.chineseMarker, updateChineseGaicuoFilter));
                 contentContainer.style.display = 'flex';
                 contentContainer.style.flexDirection = 'column';
                 contentContainer.style.gap = '0';
@@ -6500,30 +6417,8 @@
                     submenu.remove();
                 });
 
-                // 添加星號篩選
-                const starFilterItem = document.createElement('div');
-                starFilterItem.className = 'tag-checkbox-item';
-                starFilterItem.style.borderBottom = '1px solid #eee';
-                starFilterItem.style.paddingBottom = '10px';
-                starFilterItem.style.marginBottom = '10px';
-
-                const starCheckbox = document.createElement('input');
-                starCheckbox.type = 'checkbox';
-                starCheckbox.id = 'chinese-review-star-filter';
-
-                const starLabel = document.createElement('span');
-                starLabel.textContent = '★ 已收藏';
-
-                starFilterItem.appendChild(starCheckbox);
-                starFilterItem.appendChild(starLabel);
-                starFilterItem.style.cursor = 'pointer';
-                starFilterItem.onclick = (e) => {
-                    if (!e.target.closest('input')) {
-                        starCheckbox.checked = !starCheckbox.checked;
-                        starCheckbox.dispatchEvent(new Event('change', { bubbles: true }));
-                    }
-                };
-                container.appendChild(starFilterItem);
+                // 添加標記篩選
+                container.appendChild(StudyMarker.filterRow('chinese-review-marker-filter'));
 
                 // 添加正確率篩選
                 const accuracyFilterContainer = document.createElement('div');
@@ -6624,12 +6519,11 @@
 
                             // 檢查收藏狀態
                             const favoriteKey = `${sheetName}/${item.成語}`;
-                            const isFavorited = getChineseFavoriteFromStorage(favoriteKey) === true;
 
                             html += `
-                                <div class="idiom-item" data-sheet="${sheetName}" data-tag="${item.tag || ''}" data-favorite-key="${favoriteKey}" data-favorite="${isFavorited}" data-accuracy="${accuracyValue}" data-type="idiom">
+                                <div class="idiom-item" data-sheet="${sheetName}" data-tag="${item.tag || ''}" data-favorite-key="${favoriteKey}" data-accuracy="${accuracyValue}" data-type="idiom">
                                     <div style="flex: 0 0 40px; text-align: center; font-size: 1.5em; color: #999; padding: 12px 8px; user-select: none; font-weight: 500;">${idiomIndex}</div>
-                                    <div style="flex: 0 0 30px; text-align: center; font-size: 1.5em; cursor: pointer; color: #ffa500;" class="review-star-btn" onclick="event.stopPropagation(); const el = this; el.textContent = el.textContent === '☆' ? '★' : '☆'; el.style.color = '#ffa500'; const parent = el.closest('.idiom-item'); if (el.textContent === '★') { saveChineseFavoriteToStorage(parent.dataset.favoriteKey, 'true'); parent.dataset.favorite = 'true'; } else { deleteChineseFavoriteFromStorage(parent.dataset.favoriteKey); parent.dataset.favorite = 'false'; } updateChineseReviewFilter();">${isFavorited ? '★' : '☆'}</div>
+                                    <div style="flex: 0 0 30px; text-align: center;" data-chinese-marker="${favoriteKey}"></div>
                                     <div style="flex: 0 0 100px; display: flex; flex-direction: column; align-items: center; gap: 0;">
                                         <div style="background: #667eea; color: white; padding: 6px 10px; border-radius: 3px; font-size: 0.85em; font-weight: 600; width: 100%; text-align: center; display: flex; flex-direction: column; align-items: center;">
                                             <div>${sheetName}</div>
@@ -6673,7 +6567,6 @@
 
                             // 檢查收藏狀態
                             const favoriteKey = `${sheetName}/${item.成語}`;
-                            const isFavorited = getChineseFavoriteFromStorage(favoriteKey) === true;
 
                             // 在成語中高亮正確字（答案）- 紅色粗體
                             let idiomDisplay = item.成語 || '';
@@ -6688,9 +6581,9 @@
                             }
 
                             html += `
-                                <div class="idiom-item" data-sheet="${sheetName}" data-tag="${item.tag || ''}" data-favorite-key="${favoriteKey}" data-favorite="${isFavorited}" data-accuracy="${accuracyValue}" data-type="gaicuo">
+                                <div class="idiom-item" data-sheet="${sheetName}" data-tag="${item.tag || ''}" data-favorite-key="${favoriteKey}" data-accuracy="${accuracyValue}" data-type="gaicuo">
                                     <div style="flex: 0 0 40px; text-align: center; font-size: 1.5em; color: #999; padding: 12px 8px; user-select: none; font-weight: 500;">${gaicuoIndex}</div>
-                                    <div style="flex: 0 0 30px; text-align: center; font-size: 1.5em; cursor: pointer; color: #ffa500;" class="review-star-btn" onclick="event.stopPropagation(); const el = this; el.textContent = el.textContent === '☆' ? '★' : '☆'; el.style.color = '#ffa500'; const parent = el.closest('.idiom-item'); if (el.textContent === '★') { saveChineseFavoriteToStorage(parent.dataset.favoriteKey, 'true'); parent.dataset.favorite = 'true'; } else { deleteChineseFavoriteFromStorage(parent.dataset.favoriteKey); parent.dataset.favorite = 'false'; } updateChineseReviewFilter();">${isFavorited ? '★' : '☆'}</div>
+                                    <div style="flex: 0 0 30px; text-align: center;" data-chinese-marker="${favoriteKey}"></div>
                                     <div style="flex: 0 0 100px; display: flex; flex-direction: column; align-items: center; gap: 0;">
                                         <div style="background: #ff9800; color: white; padding: 6px 10px; border-radius: 3px; font-size: 0.85em; font-weight: 600; width: 100%; text-align: center; display: flex; flex-direction: column; align-items: center;">
                                             <div>${sheetName}</div>
@@ -6711,10 +6604,11 @@
 
                 document.getElementById('chineseContent').innerHTML = html;
                 document.getElementById('chineseModeSelect').value = 'review';
+                document.querySelectorAll('[data-chinese-marker]').forEach(marker => setupChineseMarker(marker, marker.dataset.chineseMarker, updateChineseReviewFilter));
 
                 // 過濾函數
                 function updateChineseReviewFilter() {
-                    const starCheckbox = document.getElementById('chinese-review-star-filter');
+                    const markerSelect = document.getElementById('chinese-review-marker-filter');
                     const accuracyCheckbox = document.getElementById('chinese-review-accuracy-filter-checkbox');
                     const typeSelect = document.getElementById('chinese-review-type-filter');
                     const typeValue = typeSelect ? typeSelect.value : 'both';
@@ -6733,17 +6627,10 @@
                             shouldDisplay = false;
                         }
 
-                        // 如果星號和正確率都未勾選，不顯示任何項目
-                        if (shouldDisplay && (!starCheckbox?.checked && !accuracyCheckbox?.checked)) {
-                            shouldDisplay = false;
-                        }
 
-                        // 星號篩選
-                        if (shouldDisplay && starCheckbox && starCheckbox.checked) {
-                            const isFav = item.dataset.favorite === 'true';
-                            if (!isFav) {
-                                shouldDisplay = false;
-                            }
+                        // 標記篩選
+                        if (shouldDisplay && !StudyMarker.matches(markerSelect?.value, getChineseFavoriteFromStorage(item.dataset.favoriteKey))) {
+                            shouldDisplay = false;
                         }
 
                         // 正確率篩選（只檢查 =0）
@@ -6768,12 +6655,12 @@
                 }
 
                 // 篩選事件監聽
-                const reviewStarCheckbox = document.getElementById('chinese-review-star-filter');
+                const reviewMarkerSelect = document.getElementById('chinese-review-marker-filter');
                 const reviewAccuracyCheckbox = document.getElementById('chinese-review-accuracy-filter-checkbox');
                 const reviewTypeSelect = document.getElementById('chinese-review-type-filter');
 
-                if (reviewStarCheckbox) {
-                    reviewStarCheckbox.addEventListener('change', updateChineseReviewFilter);
+                if (reviewMarkerSelect) {
+                    reviewMarkerSelect.addEventListener('change', updateChineseReviewFilter);
                 }
                 if (reviewAccuracyCheckbox) {
                     reviewAccuracyCheckbox.addEventListener('change', updateChineseReviewFilter);
@@ -6866,7 +6753,7 @@
                         html += `
                             <div class="idiom-item" data-sheet="${sheetName}" data-tag="${item.tag || ''}">
                                 <div style="flex: 0 0 40px; text-align: center; font-size: 1.5em; color: #999; padding: 12px 8px; user-select: none; font-weight: 500;">${itemIndex + 1}</div>
-                                <div style="flex: 0 0 30px; text-align: center; font-size: 1.5em; cursor: pointer; color: #ffa500;">☆</div>
+                                <div style="flex: 0 0 30px; text-align: center;" data-chinese-marker="${quizKey}"></div>
                                 <div style="flex: 0 0 100px; display: flex; flex-direction: column; align-items: center; gap: 0;">
                                     <div style="background: #667eea; color: white; padding: 6px 10px; border-radius: 3px; font-size: 0.85em; font-weight: 600; width: 100%; text-align: center; display: flex; flex-direction: column; align-items: center;">
                                         <div>${sheetName}</div>
@@ -6909,7 +6796,7 @@
                         html += `
                             <div class="idiom-item" data-sheet="${sheetName}" data-tag="${item.tag || ''}">
                                 <div style="flex: 0 0 40px; text-align: center; font-size: 1.5em; color: #999; padding: 12px 8px; user-select: none; font-weight: 500;">${itemIndex + 1}</div>
-                                <div style="flex: 0 0 30px; text-align: center; font-size: 1.5em; cursor: pointer; color: #ffa500;">☆</div>
+                                <div style="flex: 0 0 30px; text-align: center;" data-chinese-marker="${quizKey}"></div>
                                 <div style="flex: 0 0 100px; display: flex; flex-direction: column; align-items: center; gap: 0;">
                                     <div style="background: #ff9800; color: white; padding: 6px 10px; border-radius: 3px; font-size: 0.85em; font-weight: 600; width: 100%; text-align: center; display: flex; flex-direction: column; align-items: center;">
                                         <div>${sheetName}</div>
@@ -6941,6 +6828,7 @@
                     </div>
                 `;
                 document.getElementById('chineseContent').innerHTML = html;
+                document.querySelectorAll('[data-chinese-marker]').forEach(marker => setupChineseMarker(marker, marker.dataset.chineseMarker));
 
                 // 更新計數顯示
                 const display = document.getElementById('tagCountDisplay');
@@ -7664,32 +7552,8 @@
                     submenu.remove();
                 });
 
-                // 添加星號篩選
-                const quizStarItem = document.createElement('div');
-                quizStarItem.className = 'tag-checkbox-item';
-                quizStarItem.style.borderBottom = '1px solid #eee';
-                quizStarItem.style.paddingBottom = '10px';
-                quizStarItem.style.marginBottom = '10px';
-
-                const quizStarCheckbox = document.createElement('input');
-                quizStarCheckbox.type = 'checkbox';
-                quizStarCheckbox.id = 'chinese-quiz-star-filter';
-                quizStarCheckbox.addEventListener('change', () => {
-                    if (window.calculateQuizCount) window.calculateQuizCount();
-                });
-
-                const quizStarLabel = document.createElement('span');
-                quizStarLabel.textContent = '☆ 僅限有星號';
-
-                quizStarItem.appendChild(quizStarCheckbox);
-                quizStarItem.appendChild(quizStarLabel);
-                quizStarItem.onclick = (e) => {
-                    if (e.target !== quizStarCheckbox) {
-                        quizStarCheckbox.checked = !quizStarCheckbox.checked;
-                        quizStarCheckbox.dispatchEvent(new Event('change', { bubbles: true }));
-                    }
-                };
-                container.appendChild(quizStarItem);
+                // 添加標記篩選
+                container.appendChild(StudyMarker.filterRow('chinese-quiz-marker-filter', () => window.calculateQuizCount?.()));
 
                 // 添加正確率過濾 checkbox + 下拉菜單
                 const quizAccuracyFilterContainer = document.createElement('div');
@@ -8745,25 +8609,9 @@
                 // 星號
                 const sheetName = result.word.sheet || currentChineseSheet;
                 const favoriteKey = `${sheetName}/${result.word.成語}`;
-                const isFavorited = getChineseFavoriteFromStorage(favoriteKey) === true;
                 const starDiv = document.createElement('div');
-                starDiv.textContent = isFavorited ? '★' : '☆';
                 starDiv.style.flex = '0 0 40px';
-                starDiv.style.textAlign = 'center';
-                starDiv.style.fontSize = '1.5em';
-                starDiv.style.cursor = 'pointer';
-                starDiv.style.color = '#ffa500';
-                starDiv.onclick = (e) => {
-                    e.stopPropagation();
-                    const currentIsFav = getChineseFavoriteFromStorage(favoriteKey) === true;
-                    if (currentIsFav) {
-                        deleteChineseFavoriteFromStorage(favoriteKey);
-                        starDiv.textContent = '☆';
-                    } else {
-                        saveChineseFavoriteToStorage(favoriteKey, 'true');
-                        starDiv.textContent = '★';
-                    }
-                };
+                setupChineseMarker(starDiv, favoriteKey);
 
                 // sheet和tag
                 const sheetDiv = document.createElement('div');
@@ -9214,19 +9062,7 @@
                 starDiv.style.cursor = 'pointer';
                 starDiv.style.color = '#ffa500';
                 const favoriteKey = `${articleQuizData.sheetName}/${result.idiom.成語}`;
-                const isFavorited = getChineseFavoriteFromStorage(favoriteKey) === true;
-                starDiv.textContent = isFavorited ? '★' : '☆';
-                starDiv.onclick = (e) => {
-                    e.stopPropagation();
-                    const currentIsFav = getChineseFavoriteFromStorage(favoriteKey) === true;
-                    if (currentIsFav) {
-                        deleteChineseFavoriteFromStorage(favoriteKey);
-                        starDiv.textContent = '☆';
-                    } else {
-                        saveChineseFavoriteToStorage(favoriteKey, 'true');
-                        starDiv.textContent = '★';
-                    }
-                };
+                setupChineseMarker(starDiv, favoriteKey);
 
                 // sheet和tag
                 const sheetDiv = document.createElement('div');
