@@ -1088,7 +1088,7 @@
         }
 
         function goToReading() {
-            window.location.href = './reading-worlds.html';
+            window.location.href = './reading.html';
         }
 
         function toggleSettingsMenu() {
@@ -1109,7 +1109,7 @@
         }
 
         function showAbout() {
-            alert('學習系統\n版本：2026.12.29\n\n功能：\n• 英文學習\n• 中文成語與改錯\n• 數學練習\n• 閱讀：異世界單字連載');
+            alert('學習系統\n版本：2026.12.29\n\n功能：\n• 英文學習\n• 中文成語與改錯\n• 數學練習\n• 閱讀：生活與知識文章');
         }
 
         function showPronunciationSettings() {
@@ -1968,7 +1968,7 @@
                 const allData = {};
                 for (let i = 0; i < localStorage.length; i++) {
                     const key = localStorage.key(i);
-                    if (!key.startsWith('_')) {
+                    if (!key.startsWith('_') && key !== 'reading') {
                         const val = localStorage.getItem(key);
                         try {
                             // 若原本就是 JSON 字串則轉回物件，避免雙重轉義
@@ -2122,6 +2122,7 @@
 
                     // 匯入新數據 (確保型別正確轉換為字串)
                     Object.entries(data).forEach(([key, value]) => {
+                        if (key === 'reading') return;
                         const valueToStore = (typeof value === 'object' && value !== null)
                             ? JSON.stringify(value)
                             : String(value);
@@ -2210,6 +2211,7 @@
         const STORAGE_VERSION = '1.0';
 
         function initializeLocalStorage() {
+            localStorage.removeItem('reading');
             const version = localStorage.getItem('_storageVersion');
             if (!version || version !== STORAGE_VERSION) {
                 migrateLocalStorage(version);
@@ -2234,7 +2236,7 @@
                 const keysToDelete = [];
                 for (let i = 0; i < localStorage.length; i++) {
                     const key = localStorage.key(i);
-                    if (key && !key.startsWith('_') && key !== '_storageVersion') {
+                    if (key && !key.startsWith('_') && key !== '_storageVersion' && key !== 'readingRealWorld') {
                         keysToDelete.push(key);
                     }
                 }
