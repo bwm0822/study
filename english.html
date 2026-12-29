@@ -2011,6 +2011,12 @@
             color: #b8b8b8;
         }
 
+        /* 只排版畫面附近的單字列，減少操作工具列時的首次排版成本。 */
+        #wordsContainer > .word-row[data-filtered-index] {
+            content-visibility: auto;
+            contain-intrinsic-block-size: auto 72px;
+        }
+
         .word-row:nth-child(odd) {
             background: #2a2a52;
         }
@@ -2861,6 +2867,10 @@
         }
 
         @media (max-width: 768px) {
+            #wordsContainer > .word-row[data-filtered-index] {
+                contain-intrinsic-block-size: auto 160px;
+            }
+
             .word-index,
             .word-star {
                 flex-basis: 32px;
@@ -2901,6 +2911,10 @@
         }
 
         @media (max-width: 480px) {
+            #wordsContainer > .word-row[data-filtered-index] {
+                contain-intrinsic-block-size: auto 220px;
+            }
+
             .word-row {
                 flex-wrap: wrap;
             }
@@ -4492,29 +4506,44 @@
             const groupKey = `${sheetName}|${tag}`;
             const headerRow = container.querySelector(`[data-group-tag="${groupKey}"]`);
 
-            if (headerRow) {
-                // 快速平滑滾動到標題行
-                const rect = headerRow.getBoundingClientRect();
-                const containerRect = container.getBoundingClientRect();
-                const targetTop = container.scrollTop + (rect.top - containerRect.top);
-                const startTop = container.scrollTop;
-                const distance = targetTop - startTop;
-                const duration = 300; // 300ms動畫時間
-                const startTime = Date.now();
+            if (headerRow) scrollWordListTo(headerRow);
+        }
 
-                const animate = () => {
-                    const elapsed = Date.now() - startTime;
-                    const progress = Math.min(elapsed / duration, 1);
-                    // 使用easeOut緩動函數
-                    const easeProgress = 1 - Math.pow(1 - progress, 3);
-                    container.scrollTop = startTop + distance * easeProgress;
+        let wordListScrollFrame;
 
-                    if (progress < 1) {
-                        requestAnimationFrame(animate);
-                    }
-                };
-                animate();
-            }
+        function scrollWordListTo(element, center = false) {
+            const container = document.getElementById('wordsContainer');
+            cancelAnimationFrame(wordListScrollFrame);
+
+            const getTargetTop = () => {
+                const rect = element.getBoundingClientRect();
+                const offset = center ? (container.clientHeight - rect.height) / 2 : 0;
+                return container.scrollTop + rect.top - container.getBoundingClientRect().top - offset;
+            };
+            const startTop = container.scrollTop;
+            const startTime = performance.now();
+            const duration = 300;
+            let correctionFrames = 0;
+
+            const settle = () => {
+                if (!element.isConnected) return;
+                container.scrollTop = getTargetTop();
+                if (++correctionFrames < 6) wordListScrollFrame = requestAnimationFrame(settle);
+            };
+
+            const animate = () => {
+                if (!element.isConnected) return;
+                const progress = Math.min((performance.now() - startTime) / duration, 1);
+                const easeProgress = 1 - Math.pow(1 - progress, 3);
+                // 畫面外的單字列在捲動時重新排版，持續校正目標位置。
+                container.scrollTop = startTop + (getTargetTop() - startTop) * easeProgress;
+                if (progress < 1) {
+                    wordListScrollFrame = requestAnimationFrame(animate);
+                } else {
+                    wordListScrollFrame = requestAnimationFrame(settle);
+                }
+            };
+            animate();
         }
 
         function toggleQuizDropdown() {
@@ -6787,9 +6816,15 @@
                     if (!(sheetTags && sheetTags.has(word.tag))) {
                         return false;
                     }
+                    // 搜尋先比對單字，減少不符合的單字讀取學習紀錄。
+                    if (currentMode === 'normal' && searchKeyword && !word.單字.toLowerCase().startsWith(searchKeyword)) {
+                        return false;
+                    }
                     // 如果勾選標記過濾，只顯示符合標記的
-                    const wordKey = `${word.sheet}/${word.tag}/${word.單字}`;
-                    if (!StudyMarker.matches(markerFilter, getFavoriteFromStorage(wordKey))) return false;
+                    if (markerFilter != null && markerFilter !== 'all') {
+                        const wordKey = `${word.sheet}/${word.tag}/${word.單字}`;
+                        if (!StudyMarker.matches(markerFilter, getFavoriteFromStorage(wordKey))) return false;
+                    }
                     // 如果勾選正確率過濾，檢查是否符合條件
                     if (filterByAccuracy !== null) {
                         const historyKey = `${word.sheet}/${word.tag}/${word.單字}`;
@@ -6800,12 +6835,6 @@
                         const correctCount = getQuizHistory(historyKey);
                         const accuracy = calculateAccuracy(correctCount);
                         if (!(accuracy <= filterByAccuracy)) {
-                            return false;
-                        }
-                    }
-                    // 搜尋過濾：只檢查單字（只在一般模式使用）
-                    if (currentMode === 'normal' && searchKeyword) {
-                        if (!word.單字.toLowerCase().startsWith(searchKeyword)) {
                             return false;
                         }
                     }
@@ -9193,7 +9222,11 @@
                 if (wordRow) {
                     const group = wordRow.closest('details.analysis-word');
                     if (group) group.open = true;
-                    wordRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    if (wordRow.parentElement.id === 'wordsContainer') {
+                        scrollWordListTo(wordRow, true);
+                    } else {
+                        wordRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
                     wordRow.style.backgroundColor = '#5a5a72';
                     setTimeout(() => {
                         wordRow.style.backgroundColor = '';
@@ -9983,15 +10016,26 @@
             renderCustomWords();
         }
 
+        // 相同的學習紀錄只解析一次。每次讀取仍檢查原始資料，兼顧跨分頁同步。
+        let cachedEnglishRecordRaw;
+        let cachedEnglishRecord;
+
+        function readEnglishRecord() {
+            const raw = localStorage.getItem('english');
+            if (raw !== cachedEnglishRecordRaw) {
+                const data = raw ? JSON.parse(raw) : null;
+                cachedEnglishRecordRaw = raw;
+                cachedEnglishRecord = data;
+            }
+            return cachedEnglishRecord;
+        }
+
         // Quiz 歷史記錄管理函數
         function getQuizHistoryFromStorage(quizKey) {
             try {
-                const englishData = localStorage.getItem('english');
-                if (englishData) {
-                    const data = JSON.parse(englishData);
-                    if (data.quiz && data.quiz[quizKey] !== undefined) {
-                        return data.quiz[quizKey];
-                    }
+                const data = readEnglishRecord();
+                if (data?.quiz && data.quiz[quizKey] !== undefined) {
+                    return data.quiz[quizKey];
                 }
             } catch (e) {
                 console.error('讀取quiz歷史失敗:', e);
@@ -10035,13 +10079,9 @@
 
         function getFavoriteFromStorage(favoriteKey) {
             try {
-                const englishData = localStorage.getItem('english');
-                if (englishData) {
-                    const data = JSON.parse(englishData);
-                    if (data.favorite && data.favorite[favoriteKey] !== undefined) {
-                        const value = data.favorite[favoriteKey];
-                        return StudyMarker.normalize(value);
-                    }
+                const data = readEnglishRecord();
+                if (data?.favorite && data.favorite[favoriteKey] !== undefined) {
+                    return StudyMarker.normalize(data.favorite[favoriteKey]);
                 }
             } catch (e) {
                 console.error('讀取favorite失敗:', e);
@@ -10103,10 +10143,11 @@
 
         function getFavoriteFilter(mode) {
             const select = document.getElementById(`${mode}-marker-filter`);
+            const selected = select?.value;
             return {
                 active: Boolean(select),
                 matches(wordKey) {
-                    return StudyMarker.matches(select?.value, getFavoriteFromStorage(wordKey));
+                    return selected == null || selected === 'all' || StudyMarker.matches(selected, getFavoriteFromStorage(wordKey));
                 }
             };
         }
