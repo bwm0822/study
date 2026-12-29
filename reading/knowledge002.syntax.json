@@ -650,7 +650,8 @@
                     ]
                   ],
                   {
-                    "zh": "它們是彩色畫作"
+                    "zh": "它們是彩色畫作",
+                    "clauseFunction": { "role": "O", "targets": ["think"] }
                   }
                 ]
               ],

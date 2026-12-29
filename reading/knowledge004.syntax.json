@@ -51,7 +51,8 @@
             ]
           ],
           {
-            "zh": "隨著越來越多人搬進擁擠的城市"
+            "zh": "隨著越來越多人搬進擁擠的城市",
+            "modifies": ["finding enough farmland to feed everyone becomes a big challenge"]
           }
         ],
         [
@@ -623,7 +624,8 @@
             ]
           ],
           {
-            "zh": "因為水在封閉系統中被收集、清潔並重複使用"
+            "zh": "因為水在封閉系統中被收集、清潔並重複使用",
+            "modifies": ["vertical farms use up to 90% less water than regular outdoor farms"]
           }
         ],
         [

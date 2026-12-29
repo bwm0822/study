@@ -90,6 +90,7 @@ function parseAlignment(english, chinese, annotation, context) {
 
 const syntaxRoles = new Set(['S', 'V', 'O', 'IO', 'DO', 'C', 'OC', 'M', 'Main', 'AdvCl', 'NounCl', 'RelCl', 'Compare', 'PP', 'Inf', 'Ger', 'Part', 'Conj', 'App', 'Voc', 'Excl']);
 const objectRoles = new Set(['O', 'IO', 'DO']);
+const nounClauseRoles = new Set(['S', 'O', 'IO', 'DO', 'C', 'OC']);
 
 function locateSyntaxTargets(sentence, references, context, relation) {
     if (!Array.isArray(references)) throw new Error(`${context} ${relation}格式錯誤`);
@@ -130,10 +131,21 @@ function locateSyntaxParts(text, parts, context, requireCoverage = false, senten
         }
         const modifies = locateSyntaxTargets(sentence, detail.modifies ?? [], `${context} / ${phrase}`, '修飾對象');
         const objectOf = locateSyntaxTargets(sentence, detail.objectOf ?? [], `${context} / ${phrase}`, '受詞對應');
+        let clauseFunction;
+        if (detail.clauseFunction) {
+            const { role: functionRole, targets = [] } = detail.clauseFunction;
+            if (role !== 'NounCl' || !nounClauseRoles.has(functionRole)) {
+                throw new Error(`${context} 名詞子句功能有誤：${phrase}`);
+            }
+            clauseFunction = { role: functionRole, targets: locateSyntaxTargets(sentence, targets, `${context} / ${phrase}`, '名詞子句對應') };
+            if (objectRoles.has(functionRole) && !clauseFunction.targets.length) {
+                throw new Error(`${context} 名詞子句缺少受詞對應：${phrase}`);
+            }
+        }
         if (objectRoles.has(role) !== Boolean(objectOf.length)) {
             throw new Error(`${context} 受詞對應資料有誤：${phrase}`);
         }
-        if ([...modifies, ...objectOf].some(target => target.start < base + cursor && target.end > base + start)) {
+        if ([...modifies, ...objectOf, ...(clauseFunction?.targets || [])].some(target => target.start < base + cursor && target.end > base + start)) {
             throw new Error(`${context} 對應範圍與成分重疊：${phrase}`);
         }
         const clause = ['Main', 'AdvCl', 'NounCl', 'RelCl', 'Compare'].includes(role);
@@ -141,6 +153,7 @@ function locateSyntaxParts(text, parts, context, requireCoverage = false, senten
             role, start, end: cursor, note, zh: detail.zh,
             ...(modifies.length ? { modifies } : {}),
             ...(objectOf.length ? { objectOf } : {}),
+            ...(clauseFunction ? { clauseFunction } : {}),
             ...(children ? { children: locateSyntaxParts(phrase, children, `${context} / ${phrase}`, clause, sentence, base + start) } : {})
         };
     });

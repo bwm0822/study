@@ -7239,6 +7239,15 @@
                                 "end": 54,
                                 "note": "間接問句作 showing 的受詞。",
                                 "zh": "附近哪些商店還有折扣餐點",
+                                "clauseFunction": {
+                                  "role": "O",
+                                  "targets": [
+                                    {
+                                      "start": 60,
+                                      "end": 67
+                                    }
+                                  ]
+                                },
                                 "children": [
                                   {
                                     "role": "S",
@@ -11552,6 +11561,15 @@
                         "end": 35,
                         "note": "疑問詞 how 引導名詞子句。",
                         "zh": "它的製作方式",
+                        "clauseFunction": {
+                          "role": "O",
+                          "targets": [
+                            {
+                              "start": 41,
+                              "end": 43
+                            }
+                          ]
+                        },
                         "children": [
                           {
                             "role": "M",
@@ -14290,6 +14308,15 @@
                             "end": 43,
                             "note": "think 的受詞子句，省略 that。",
                             "zh": "它們是彩色畫作",
+                            "clauseFunction": {
+                              "role": "O",
+                              "targets": [
+                                {
+                                  "start": 118,
+                                  "end": 123
+                                }
+                              ]
+                            },
                             "children": [
                               {
                                 "role": "S",
@@ -17511,6 +17538,12 @@
                     "end": 39,
                     "note": "描述主要情況發展的背景。",
                     "zh": "隨著越來越多人搬進擁擠的城市",
+                    "modifies": [
+                      {
+                        "start": 41,
+                        "end": 105
+                      }
+                    ],
                     "children": [
                       {
                         "role": "Conj",
@@ -18657,6 +18690,12 @@
                     "end": 70,
                     "note": "原因副詞子句。",
                     "zh": "因為水在封閉系統中被收集、清潔並重複使用",
+                    "modifies": [
+                      {
+                        "start": 72,
+                        "end": 138
+                      }
+                    ],
                     "children": [
                       {
                         "role": "Conj",
@@ -20837,14 +20876,17 @@
                         "role": "NounCl",
                         "start": 13,
                         "end": 35,
-                        "note": "名詞子句，充當名詞成分。",
+                        "note": "名詞子句，作 make sure 的內容補語。",
                         "zh": "建築物安全",
-                        "modifies": [
-                          {
-                            "start": 0,
-                            "end": 12
-                          }
-                        ],
+                        "clauseFunction": {
+                          "role": "C",
+                          "targets": [
+                            {
+                              "start": 3,
+                              "end": 12
+                            }
+                          ]
+                        },
                         "children": [
                           {
                             "role": "S",

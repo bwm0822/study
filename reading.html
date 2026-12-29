@@ -106,6 +106,14 @@
         .translation-word.word-selected { background: #ffdf55; color: #191919; border-radius: 3px; }
         .syntax-button { display: inline-block; vertical-align: middle; margin-inline-start: 6px; padding: 2px 6px; border: 1px solid var(--gold); border-radius: 3px; background: var(--gold); color: #242030; font-size: 14px; font-weight: 700; line-height: 1.3; white-space: nowrap; }
         .syntax-button:hover { background: #ffe3a2; }
+        .syntax-relations { margin-bottom: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+        .syntax-relations h3 { margin: 0 0 8px; font-size: 17px; color: var(--gold); }
+        .syntax-relation + .syntax-relation { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+        .syntax-relation p { margin: 4px 0; overflow-wrap: anywhere; }
+        .syntax-relation-label { color: var(--muted); font-size: .9em; margin-inline-end: 6px; }
+        .syntax-relation-clause, .syntax-relation-target { padding: 1px 3px; border-radius: 3px; color: #000; }
+        .syntax-relation-clause { background: #80e3e4; }
+        .syntax-relation-target { background: var(--gold); }
         .syntax-layout { position: relative; display: flow-root; --syntax-above: 0px; --syntax-below: 0px; padding-top: max(0px, calc((var(--syntax-above) - var(--syntax-below)) / 2)); padding-bottom: max(0px, calc((var(--syntax-below) - var(--syntax-above)) / 2)); }
         .syntax-layout > .sentence { line-height: calc(1.65em + var(--syntax-above) + var(--syntax-below)); cursor: default; }
         .syntax-layout .reading-word { line-height: 1.65; }
@@ -117,11 +125,13 @@
         .syntax-label.syntax-highlighted, .syntax-text.syntax-highlighted, .translation-word.syntax-highlighted { background: var(--syntax-highlight-color); color: #000; }
         .syntax-detail { font-size: 22px; }
         .syntax-detail p { margin: 8px 0; overflow-wrap: anywhere; }
+        .syntax-detail .syntax-layout > .sentence { font-size: inherit; color: var(--ink); }
+        .syntax-detail .syntax-relations { margin: 12px 0; font-size: 16px; }
         .syntax-detail .syntax-phrase { color: var(--ink); font-weight: 650; }
         .syntax-detail .syntax-role-badge { display: inline-block; max-width: 100%; padding: 3px 8px; border-radius: 4px; background: var(--syntax-role-color); color: #000; font-size: 16px; font-weight: 650; line-height: 1.4; }
         .syntax-detail .syntax-translation { color: var(--ink); }
-        .syntax-detail .syntax-selected { background: var(--syntax-role-color); color: #000; }
-        .syntax-detail .syntax-modified { background: var(--gold); color: #000; }
+        .syntax-context .syntax-selected { background: var(--syntax-role-color); color: #000; }
+        .syntax-context .syntax-modified { background: var(--gold); color: #000; }
         .syntax-detail .syntax-pattern { color: var(--gold); font-weight: 650; }
         .syntax-detail .syntax-context { color: var(--muted); }
         .syntax-subject { --syntax-role-color: #9dcaff; color: var(--syntax-role-color); }
@@ -187,7 +197,7 @@
         .quiz-scroll .question-card { margin: 0; padding: clamp(10px, 2vw, 18px); border: 0; }
         .quiz-scroll .quiz-summary { margin: 8px; }
         dialog { width: min(620px, calc(100vw - 24px)); max-height: 86dvh; padding: 0; border: 1px solid #77718e; border-radius: 14px; background: #20223a; color: var(--ink); box-shadow: 0 15px 60px #000a; }
-        #syntaxAnalysis { width: min(840px, calc(100vw - 24px)); scrollbar-gutter: stable; }
+        #syntaxAnalysis, #detail:has(.syntax-detail) { width: min(840px, calc(100vw - 24px)); scrollbar-gutter: stable; }
         dialog::backdrop { background: #080913bc; }
         .modal-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 13px 16px; position: sticky; top: 0; z-index: 1; background: #272945; border-bottom: 1px solid var(--line); }
         .modal-header h2 { margin: 0; font-size: 19px; }
@@ -358,7 +368,7 @@
     </main>
 </div>
 <div id="fullWordMenu" class="word-menu" role="group" aria-label="單字操作" hidden></div>
-<dialog id="syntaxAnalysis" aria-labelledby="syntaxTitle"><div class="modal-header"><h2 id="syntaxTitle">文法分析</h2><button id="closeSyntax" aria-label="關閉文法分析">×</button></div><div class="modal-body" id="syntaxBody"></div></dialog>
+<dialog id="syntaxAnalysis" aria-labelledby="syntaxTitle"><div class="modal-header"><h2 id="syntaxTitle" tabindex="-1">文法分析</h2><button id="closeSyntax" aria-label="關閉文法分析">×</button></div><div class="modal-body" id="syntaxBody"></div><div id="syntaxPartMenu" class="word-menu" role="group" aria-label="文法成分操作" hidden></div></dialog>
 <dialog id="detail"><div class="modal-header"><h2 id="detailTitle"></h2><div id="detailActions"></div><button id="closeDetail" aria-label="關閉">×</button></div><div class="modal-body" id="detailBody"></div></dialog>
 <script src="./lib/word-lookup.js"></script>
 <script src="./lib/study-marker.js"></script>
@@ -880,10 +890,20 @@
         if (menu.parentElement !== document.body) document.body.append(menu);
     }
     function alignedTranslationNodes(links, start, end) {
-        return new Set(links.filter(link => link.enStart < end && link.enEnd > start).flatMap(link => link.nodes));
+        return new Set(links.filter(link => link.requiresContainment
+            ? link.enStart >= start && link.enEnd <= end
+            : link.enStart < end && link.enEnd > start).flatMap(link => link.nodes));
+    }
+    function positionReadingMenu(menu, rect) {
+        const margin = 8, gap = 5;
+        const left = Math.max(margin, Math.min(rect.left + (rect.width - menu.offsetWidth) / 2, window.innerWidth - menu.offsetWidth - margin));
+        const above = rect.top - menu.offsetHeight - gap;
+        const top = above >= margin ? above : Math.max(margin, Math.min(rect.bottom + gap, window.innerHeight - menu.offsetHeight - margin));
+        menu.style.left = `${left}px`;
+        menu.style.top = `${top}px`;
     }
     function showReadingWordMenu(word, passage, vocabulary, grammar) {
-        pause(); closeFullWordMenu();
+        pause(); closeFullWordMenu(); closeSyntaxPartMenu();
         fullWordMenuAnchor = word;
         word.setAttribute('aria-expanded', 'true');
         const menu = $('fullWordMenu'), mode = readerMode;
@@ -892,7 +912,7 @@
         // Prefer an explicitly marked phrase when it overlaps a broader translation group.
         const phrase = vocabulary.filter(item => item.start < wordStart || item.end > wordEnd)
             .sort((a, b) => (b.end - b.start) - (a.end - a.start))[0];
-        const alignment = (passage.alignment || []).find(link => link.enStart < wordEnd && link.enEnd > wordStart);
+        const alignment = (passage.alignment || []).find(link => !link.requiresContainment && link.enStart < wordEnd && link.enEnd > wordStart);
         const rangeStart = phrase?.start ?? alignment?.enStart ?? wordStart;
         const rangeEnd = phrase?.end ?? alignment?.enEnd ?? wordEnd;
         const words = [...passage.target.querySelectorAll('.reading-word')]
@@ -950,20 +970,11 @@
         menu.append(play);
         updateLookupStyles();
         menu.hidden = false;
-        function positionMenu() {
-            const rect = word.getBoundingClientRect();
-            const margin = 8, gap = 5;
-            const left = Math.max(margin, Math.min(rect.left + (rect.width - menu.offsetWidth) / 2, window.innerWidth - menu.offsetWidth - margin));
-            const above = rect.top - menu.offsetHeight - gap;
-            const top = above >= margin ? above : Math.max(margin, Math.min(rect.bottom + gap, window.innerHeight - menu.offsetHeight - margin));
-            menu.style.left = `${left}px`;
-            menu.style.top = `${top}px`;
-        }
-        positionMenu();
+        positionReadingMenu(menu, word.getBoundingClientRect());
         if (!dictionaryLoaded && dictionaryReady) dictionaryReady.then(() => {
             if (menu.hidden || fullWordMenuAnchor !== word || !lookupButtons[0].control.isConnected) return;
             updateLookupStyles();
-            positionMenu();
+            positionReadingMenu(menu, word.getBoundingClientRect());
         });
         menu.firstElementChild.focus({ preventScroll: true });
     }
@@ -1011,8 +1022,8 @@
             return;
         }
         const segments = renderTextSegments(target, text, alignment.flatMap(({ zhStart, zhEnd }) => [zhStart, zhEnd]), 'translation-word');
-        translationLinks.set(source, alignment.map(({ enStart, enEnd, zhStart, zhEnd }) => ({
-            enStart, enEnd,
+        translationLinks.set(source, alignment.map(({ enStart, enEnd, zhStart, zhEnd, requiresContainment }) => ({
+            enStart, enEnd, requiresContainment,
             nodes: segments.filter(segment => segment.start < zhEnd && segment.end > zhStart).map(segment => segment.node)
         })));
     }
@@ -1099,15 +1110,20 @@
         for (const analysis of line.syntax) {
             const sentenceStart = text.indexOf(analysis.text, offset);
             if (sentenceStart < 0) continue;
-            function addParts(entries, base, depth) {
-                for (const part of entries) {
+            function locateParts(entries, base, parent) {
+                return entries.map(part => {
                     const start = base + part.start, end = base + part.end;
-                    parts.push({ role: part.role, note: part.note, zh: part.zh, modifies: part.modifies || [], objectOf: part.objectOf || [],
-                        start, end, sentenceStart, depth, analysis, phrase: text.slice(start, end) });
-                    if (part.children) addParts(part.children, start, depth + 1);
-                }
+                    const located = { role: part.role, note: part.note, zh: part.zh, modifies: part.modifies || [], objectOf: part.objectOf || [],
+                        start, end, sentenceStart, analysis, phrase: text.slice(start, end), clauseFunction: part.clauseFunction };
+                    if (part.role === 'NounCl' && !located.clauseFunction && parent?.start === start && parent.end === end &&
+                        ['S', 'O', 'IO', 'DO', 'C', 'OC'].includes(parent.role)) {
+                        located.clauseFunction = { role: parent.role, targets: parent.objectOf.length ? parent.objectOf : parent.modifies };
+                    }
+                    located.children = locateParts(part.children || [], start, located);
+                    return located;
+                });
             }
-            addParts(analysis.parts, sentenceStart, 0);
+            parts.push(...locateParts(analysis.parts, sentenceStart));
             offset = sentenceStart + analysis.text.length;
         }
         return parts;
@@ -1126,13 +1142,13 @@
         if (closingClause && withoutEndPunctuation(closingClause[2]) === translation) return `${closingClause[1]}。`;
         return note;
     }
-    function showSyntaxPart(part) {
-        const [label, color, englishLabel] = syntaxRoles[part.role];
-        const content = element('div', undefined, 'syntax-detail');
-        const role = element('p');
-        role.append(element('span', `${label} · ${englishLabel}`, `syntax-role-badge ${color}`));
+    function syntaxClauseFunctionLabel(role) {
+        return role === 'C' ? '補語' : syntaxRoles[role][0].split(' ')[0];
+    }
+    function syntaxContextSentence(part) {
+        const color = syntaxRoles[part.role][1];
         const selected = { start: part.start - part.sentenceStart, end: part.end - part.sentenceStart };
-        const related = [...part.modifies, ...part.objectOf];
+        const related = [...part.modifies, ...part.objectOf, ...(part.clauseFunction?.targets || [])];
         const ranges = [selected, ...related];
         const sentence = element('p', undefined, `syntax-context ${color}`);
         const segments = renderTextSegments(sentence, part.analysis.text, ranges.flatMap(range => [range.start, range.end]), '');
@@ -1140,7 +1156,14 @@
             if (segment.start >= selected.start && segment.end <= selected.end) segment.node.classList.add('syntax-selected');
             else if (related.some(target => segment.start >= target.start && segment.end <= target.end)) segment.node.classList.add('syntax-modified');
         }
-        content.append(element('p', part.phrase, 'syntax-phrase'), element('p', part.zh || '', 'syntax-translation'), role);
+        return sentence;
+    }
+    function syntaxPartContent(part, phrase, translations, relations = null) {
+        const [label, color, englishLabel] = syntaxRoles[part.role];
+        const content = element('div', undefined, 'syntax-detail');
+        const role = element('p');
+        role.append(element('span', `${label} · ${englishLabel}`, `syntax-role-badge ${color}`));
+        content.append(phrase, ...translations, role);
         const objectLabel = label.split(' ')[0];
         const governing = [...part.objectOf].sort((a, b) => a.start - b.start)
             .map(({ start, end }) => part.analysis.text.slice(start, end)).join(' … ');
@@ -1155,8 +1178,21 @@
         if (governing) {
             content.append(element('p', `「${part.phrase}」是「${governing}」的${objectLabel}。`));
         }
-        content.append(sentence, element('p', part.analysis.pattern, 'syntax-pattern'), element('p', part.analysis.note, 'syntax-context'));
-        modal(label, content);
+        if (part.clauseFunction) {
+            const { role, targets } = part.clauseFunction;
+            const functionLabel = syntaxClauseFunctionLabel(role);
+            const reference = targets.map(target => `「${part.analysis.text.slice(target.start, target.end)}」`).join('、');
+            content.append(element('p', `文法功能：作${reference ? `${reference}的` : ''}${functionLabel}。`));
+        }
+        if (relations) content.append(relations);
+        content.append(syntaxContextSentence(part), element('p', part.analysis.pattern, 'syntax-pattern'), element('p', part.analysis.note, 'syntax-context'));
+        return content;
+    }
+    function showSyntaxPart(part, line) {
+        const translated = syntaxScopeTranslation(line, part.start, part.end, part.zh);
+        const phrase = element('p', part.phrase, 'syntax-phrase');
+        const translation = element('p', translated.text, 'syntax-translation');
+        modal(syntaxRoles[part.role][0], syntaxPartContent(part, phrase, [translation]));
     }
     function withSyntaxButton(sentence, line) {
         if (!storage.showSyntax || !line.syntax?.length) return sentence;
@@ -1169,26 +1205,196 @@
         return sentence;
     }
     function showSyntaxAnalysis(line) {
-        pause(); closeFullWordMenu();
+        renderSyntaxLevel(line, syntaxPartsForLine(line), []);
+    }
+    function syntaxTranslationGap(left, right, zhStart, zhEnd) {
+        return { enStart: Math.min(left.enStart, right.enStart), enEnd: Math.max(left.enEnd, right.enEnd),
+            zhStart, zhEnd, requiresContainment: true };
+    }
+    function syntaxFullTranslation(line) {
+        const alignment = [...(line.alignment || [])];
+        const ordered = [...alignment].sort((a, b) => a.zhStart - b.zhStart || a.zhEnd - b.zhEnd);
+        let previous;
+        for (const link of ordered) {
+            if (previous && link.zhStart > previous.zhEnd) {
+                alignment.push(syntaxTranslationGap(previous, link, previous.zhEnd, link.zhStart));
+            }
+            if (!previous || link.zhEnd > previous.zhEnd) previous = link;
+        }
+        return { text: line.zh, alignment };
+    }
+    function syntaxScopeTranslation(line, start, end, fallback = '') {
+        const allLinks = line.alignment || [];
+        const links = allLinks.filter(link => link.enStart < end && link.enEnd > start)
+            .sort((a, b) => a.zhStart - b.zhStart || a.zhEnd - b.zhEnd);
+        if (!links.length) {
+            return { text: fallback, alignment: fallback ? [{ enStart: 0, enEnd: end - start, zhStart: 0, zhEnd: fallback.length }] : [] };
+        }
+        const excluded = allLinks.filter(link => link.enStart >= end || link.enEnd <= start);
+        let text = '', previousEnd = 0, offset = 0, previous;
+        const alignment = [];
+        const localize = link => ({ enStart: Math.max(link.enStart, start) - start, enEnd: Math.min(link.enEnd, end) - start });
+        for (const link of links) {
+            const local = localize(link);
+            if (link.zhStart >= previousEnd) {
+                const gap = line.zh.slice(previousEnd, link.zhStart);
+                if (previous && gap) {
+                    const belongsOutside = excluded.some(other => other.zhStart < link.zhStart && other.zhEnd > previousEnd);
+                    if (belongsOutside) text += '…';
+                    else {
+                        const gapStart = text.length;
+                        text += gap;
+                        alignment.push(syntaxTranslationGap(localize(previous), local, gapStart, text.length));
+                    }
+                }
+                offset = text.length - link.zhStart;
+            }
+            if (link.zhEnd > previousEnd) {
+                text += line.zh.slice(Math.max(link.zhStart, previousEnd), link.zhEnd);
+                previousEnd = link.zhEnd;
+                previous = link;
+            }
+            alignment.push({ ...local, zhStart: link.zhStart + offset, zhEnd: link.zhEnd + offset });
+        }
+        return { text, alignment };
+    }
+    function syntaxIsClause(part) {
+        return syntaxRoles[part.role][1] === 'syntax-clause';
+    }
+    function syntaxDescendants(parts) {
+        return parts.flatMap(part => [part, ...syntaxDescendants(part.children)]);
+    }
+    function syntaxRelationContext(part, targets, sentenceRoots, allParts, omitClause) {
+        const text = part.analysis.text, offset = part.sentenceStart;
+        const references = targets.length ? targets : [{ start: part.start - offset, end: part.end - offset }];
+        const contexts = references.map(target => {
+            const start = target.start + offset, end = target.end + offset;
+            const enclosing = allParts.filter(candidate => candidate !== part &&
+                (syntaxIsClause(candidate) || (!omitClause && ['Inf', 'Ger', 'Part'].includes(candidate.role) &&
+                    candidate.start <= part.start && candidate.end >= part.end)) &&
+                candidate.start <= start && candidate.end >= end &&
+                !(candidate.start >= part.start && candidate.end <= part.end))
+                .sort((a, b) => a.end - a.start - (b.end - b.start))[0];
+            // The main clause is sometimes recorded as its S/V/O constituents without a Main node.
+            const firstCore = sentenceRoots.find(candidate => ['S', 'V'].includes(candidate.role));
+            const containingRoot = sentenceRoots.find(candidate => candidate.start <= start && candidate.end >= end);
+            const lastCore = sentenceRoots.findLast(candidate => !syntaxIsClause(candidate));
+            const contextStart = enclosing?.start ?? Math.min(firstCore?.start ?? start, containingRoot?.start ?? start);
+            let contextEnd = enclosing?.end ?? Math.max(lastCore?.end ?? end, end);
+            const suffix = text.slice(contextEnd - offset).match(/^[.!?…]+(?=["”’)]*$)/u);
+            if (suffix) contextEnd += suffix[0].length;
+            if (omitClause && part.start >= contextStart && part.end <= contextEnd) {
+                let before = text.slice(contextStart - offset, part.start - offset).trimEnd();
+                let after = text.slice(part.end - offset, contextEnd - offset).trimStart();
+                const trailingDelimiter = /[,;—–]$/u.test(before);
+                if (trailingDelimiter) before = before.replace(/[\s,;—–]+$/u, '');
+                if (!before || trailingDelimiter) after = after.replace(/^[\s,;—–]+/u, '');
+                return [before, after].filter(Boolean).join(/^[,;—–.!?…"”’)]/u.test(after) ? '' : ' ').trim();
+            }
+            return text.slice(contextStart - offset, contextEnd - offset).trim();
+        });
+        return [...new Set(contexts.filter(Boolean))];
+    }
+    function renderSyntaxRelations(rootParts, current) {
+        const allParts = syntaxDescendants(rootParts);
+        let clauses;
+        if (current) {
+            const nested = syntaxDescendants(current.children).filter(syntaxIsClause);
+            if (!syntaxIsClause(current) || !nested.length) return null;
+            clauses = [current, ...nested];
+        } else {
+            // A sentence without explicit Main nodes has an implicit main-clause scope.
+            const implicitRoots = rootParts.filter(part => !rootParts.some(root => root.analysis === part.analysis && root.role === 'Main'));
+            clauses = syntaxDescendants(implicitRoots).filter(syntaxIsClause);
+        }
+        const panel = element('section', undefined, 'syntax-relations');
+        panel.append(element('h3', '子句關係'));
+        for (const part of clauses) {
+            if (part.role === 'Main') continue;
+            const nounFunction = part.clauseFunction;
+            const isNounClause = part.role === 'NounCl';
+            const targets = nounFunction?.targets ?? part.modifies;
+            const relation = element('div', undefined, 'syntax-relation');
+            const clause = element('p');
+            clause.append(element('span', syntaxRoles[part.role][0], 'syntax-relation-label'),
+                element('span', part.phrase, 'syntax-relation-clause'));
+            relation.append(clause);
+            const targetRow = element('p');
+            targetRow.append(element('span', isNounClause ? '文法功能' : targets.length ? '修飾對象' : '子句功能', 'syntax-relation-label'));
+            if (nounFunction) targetRow.append(document.createTextNode('作'));
+            for (const [index, target] of targets.entries()) {
+                if (index) targetRow.append(document.createTextNode('、'));
+                targetRow.append(element('span', part.analysis.text.slice(target.start, target.end), 'syntax-relation-target'));
+            }
+            if (nounFunction) targetRow.append(document.createTextNode(`${targets.length ? '的' : ''}${syntaxClauseFunctionLabel(nounFunction.role)}`));
+            else if (isNounClause || !targets.length) targetRow.append(document.createTextNode(`${targets.length ? '　' : ''}${part.note}`));
+            relation.append(targetRow);
+            const sentenceRoots = rootParts.filter(root => root.analysis === part.analysis);
+            const contexts = targets.length || isNounClause ? syntaxRelationContext(part, targets, sentenceRoots,
+                allParts.filter(candidate => candidate.analysis === part.analysis), !isNounClause) : [];
+            for (const context of contexts) {
+                const row = element('p');
+                row.append(element('span', '所屬子句', 'syntax-relation-label'), document.createTextNode(context));
+                relation.append(row);
+            }
+            panel.append(relation);
+        }
+        return panel.children.length > 1 ? panel : null;
+    }
+    function renderSyntaxLevel(line, rootParts, path) {
+        pause(); closeFullWordMenu(); closeSyntaxPartMenu();
+        const current = path.at(-1), text = plain(line.en);
+        const start = current?.start ?? 0, end = current?.end ?? text.length;
+        const source = text.slice(start, end);
+        const parts = (current?.children || rootParts).map(part => ({
+            source: part, role: part.role, phrase: part.phrase, start: part.start - start, end: part.end - start
+        }));
+        const marks = (line.marks || legacyMarks(line.en)).filter(mark => mark.start < end && mark.end > start &&
+            (mark.vocabulary === undefined || (mark.start >= start && mark.end <= end)))
+            .map(mark => ({ ...mark, start: Math.max(mark.start, start) - start, end: Math.min(mark.end, end) - start }));
+        const translated = current ? syntaxScopeTranslation(line, start, end, current.zh) : syntaxFullTranslation(line);
         const sentence = element('div', undefined, 'sentence');
-        const parts = syntaxPartsForLine(line);
-        fillSentence(sentence, line.en, line.marks, {
-            target: sentence, text: line.en, alignment: line.alignment, speaker: line.speaker, syntaxAnalysis: true
+        fillSentence(sentence, source, marks, {
+            target: sentence, text: source, alignment: translated.alignment, speaker: line.speaker, syntaxAnalysis: true
         });
         const segments = splitSyntaxText(sentence, parts);
         const layout = element('div', undefined, 'syntax-layout');
         const overlay = element('div', undefined, 'syntax-overlay');
         layout.append(sentence, overlay);
-        syntaxLayout = { layout, sentence, overlay, parts, segments, highlighted: [] };
-        $('syntaxBody').replaceChildren(layout);
-        if (storage.showChinese && line.zh) {
-            const translation = element('div', undefined, 'translation');
-            renderAlignedTranslation(sentence, translation, line.zh, line.alignment);
-            $('syntaxBody').append(translation);
+        const selectPart = ({ source: part }) => part.children.length
+            ? renderSyntaxLevel(line, rootParts, [...path, part]) : showSyntaxPart(part, line);
+        const returnToParent = current ? () => renderSyntaxLevel(line, rootParts, path.slice(0, -1)) : null;
+        syntaxLayout = { layout, sentence, overlay, parts, segments, selectPart, highlighted: [], returnToParent };
+        const body = $('syntaxBody');
+        $('syntaxTitle').textContent = current ? syntaxRoles[current.role][0] : '文法分析';
+        const closeLabel = current ? '返回上一層' : '關閉文法分析';
+        $('closeSyntax').setAttribute('aria-label', closeLabel);
+        $('closeSyntax').title = closeLabel;
+        const relations = renderSyntaxRelations(rootParts, current);
+        const translations = [];
+        if (current) {
+            if (storage.showChinese && translated.text) {
+                const translation = element('p', undefined, 'syntax-translation');
+                renderAlignedTranslation(sentence, translation, translated.text, translated.alignment);
+                translations.push(translation);
+            }
+            body.replaceChildren(syntaxPartContent(current, layout, translations, relations));
+        } else {
+            body.replaceChildren();
+            if (relations) body.append(relations);
+            body.append(layout);
         }
-        $('syntaxAnalysis').showModal();
+        if (storage.showChinese && translated.text && !current) {
+            const translation = element('div', undefined, 'translation');
+            renderAlignedTranslation(sentence, translation, translated.text, translated.alignment);
+            body.append(translation);
+        }
+        const dialog = $('syntaxAnalysis');
+        if (!dialog.open) dialog.showModal();
+        dialog.scrollTop = 0;
         layoutSyntaxLine(syntaxLayout);
         syntaxLayoutWidth = layout.clientWidth;
+        $('syntaxTitle').focus({ preventScroll: true });
     }
     function splitSyntaxText(sentence, parts) {
         const offsets = parts.flatMap(({ start, end }) => [start, end]);
@@ -1217,6 +1423,42 @@
         entry.layout.parentElement.style.setProperty('--syntax-highlight-color', color);
         entry.highlighted = [...english, ...translated, ...entry.labelsByPart.get(part)];
         for (const node of entry.highlighted) node.classList.add('syntax-highlighted');
+    }
+    function closeSyntaxPartMenu(restoreFocus = false) {
+        const menu = $('syntaxPartMenu');
+        if (menu.hidden) return;
+        menu.hidden = true;
+        menu.replaceChildren();
+        const entry = syntaxLayout;
+        if (!entry?.selectedPart) return;
+        for (const label of entry.labelsByPart.get(entry.selectedPart) || []) label.setAttribute('aria-expanded', 'false');
+        const anchor = entry.selectionAnchor;
+        entry.selectedPart = null;
+        entry.selectionAnchor = null;
+        highlightSyntaxPart(entry, null);
+        if (restoreFocus) anchor?.focus({ preventScroll: true });
+    }
+    function showSyntaxPartMenu(entry, part, anchor, color, textRect) {
+        pause(); closeFullWordMenu();
+        if (entry.selectedPart === part) {
+            closeSyntaxPartMenu(true);
+            return;
+        }
+        closeSyntaxPartMenu();
+        entry.selectedPart = part;
+        entry.selectionAnchor = anchor;
+        highlightSyntaxPart(entry, part, color);
+        for (const label of entry.labelsByPart.get(part) || []) label.setAttribute('aria-expanded', 'true');
+        const menu = $('syntaxPartMenu');
+        const analyze = button('分析', () => {
+            closeSyntaxPartMenu(true);
+            entry.selectPart(part);
+        });
+        analyze.setAttribute('aria-label', `分析 ${part.phrase}`);
+        menu.replaceChildren(analyze);
+        menu.hidden = false;
+        positionReadingMenu(menu, textRect);
+        analyze.focus({ preventScroll: true });
     }
     // Measure the actual rendered text so constituents that wrap across lines
     // have exact bounds on each visual line.
@@ -1256,24 +1498,19 @@
         }
         return rows;
     }
-    // Inner constituents occupy the tracks nearest the text on each side.
+    // Adjacent constituents may need separate tracks when their labels overlap.
     function arrangeSyntaxRows(rows, width, labelWidths) {
         const maxTracks = { above: 0, below: 0 };
         for (const row of rows) {
             const placed = [];
-            const segments = [...row.segments.values()].sort((a, b) => b.part.depth - a.part.depth || a.left - b.left);
+            const segments = [...row.segments.values()].sort((a, b) => a.left - b.left);
             for (const segment of segments) {
                 const { part, left, right } = segment;
                 const side = syntaxRoles[part.role][1] === 'syntax-clause' ? 'above' : 'below';
-                const labelWidth = labelWidths.get(part.role);
+                const labelWidth = labelWidths.get(part);
                 const labelLeft = Math.max(0, Math.min((left + right - labelWidth) / 2, width - labelWidth));
                 const spanLeft = Math.min(left, labelLeft), spanRight = Math.max(right, labelLeft + labelWidth);
                 let track = 0;
-                for (const other of placed) {
-                    if (other.side === side && other.part.depth > part.depth && other.part.start >= part.start && other.part.end <= part.end) {
-                        track = Math.max(track, other.track + 1);
-                    }
-                }
                 while (placed.some(other => other.side === side && other.track === track && spanLeft < other.spanRight + 3 && spanRight + 3 > other.spanLeft)) track++;
                 Object.assign(segment, { side, track, labelLeft, spanLeft, spanRight });
                 placed.push(segment);
@@ -1282,8 +1519,12 @@
         }
         return maxTracks;
     }
+    function syntaxLabel(part) {
+        return syntaxRoles[part.role][0] + (part.source.children.length ? ' ›' : '');
+    }
     function layoutSyntaxLine(entry) {
         const { layout, overlay, parts } = entry;
+        closeSyntaxPartMenu();
         highlightSyntaxPart(entry, null);
         entry.labelsByPart = new Map();
         overlay.replaceChildren();
@@ -1291,14 +1532,13 @@
         layout.style.setProperty('--syntax-below', '0px');
         if (!parts.length) return;
         const labels = new Map();
-        for (const { role } of parts) {
-            if (labels.has(role)) continue;
-            const sample = element('span', syntaxRoles[role][0], 'syntax-label');
+        for (const part of parts) {
+            const sample = element('span', syntaxLabel(part), 'syntax-label');
             sample.style.visibility = 'hidden';
-            labels.set(role, sample);
+            labels.set(part, sample);
             overlay.append(sample);
         }
-        const labelWidths = new Map([...labels].map(([role, label]) => [role, label.getBoundingClientRect().width]));
+        const labelWidths = new Map([...labels].map(([part, label]) => [part, label.getBoundingClientRect().width]));
         const trackHeight = Math.max(...[...labels.values()].map(label => label.getBoundingClientRect().height)) + 5;
         overlay.replaceChildren();
         const tracks = arrangeSyntaxRows(measureSyntaxRows(entry), layout.clientWidth, labelWidths);
@@ -1329,20 +1569,28 @@
                     underline.style.borderInlineStartWidth = '0';
                 }
                 previousUnderlines.set(part, underline);
-                const openDetail = () => {
-                    highlightSyntaxPart(entry, null);
-                    showSyntaxPart(part);
+                const selectPart = () => {
+                    const bounds = layout.getBoundingClientRect();
+                    const textRect = { left: bounds.left + left, width: right - left,
+                        top: bounds.top + row.top, bottom: bounds.top + row.bottom };
+                    showSyntaxPartMenu(entry, part, label, getComputedStyle(underline).color, textRect);
                 };
-                const label = button(text, openDetail, `syntax-label ${color}`);
-                underline.onclick = openDetail;
-                label.setAttribute('aria-label', `${text}：${part.phrase}`);
+                const label = button(syntaxLabel(part), selectPart, `syntax-label ${color}`);
+                underline.onclick = selectPart;
+                label.setAttribute('aria-label', `${text}：${part.phrase}，顯示分析按鈕`);
+                label.setAttribute('aria-controls', 'syntaxPartMenu');
+                label.setAttribute('aria-expanded', 'false');
                 Object.assign(label.style, { left: `${labelLeft}px`, top: `${above ? top - trackHeight + 5 : top + 4}px` });
                 const partLabels = entry.labelsByPart.get(part) || [];
                 partLabels.push(label);
                 entry.labelsByPart.set(part, partLabels);
                 for (const node of [underline, label]) {
-                    node.onpointerenter = () => highlightSyntaxPart(entry, part, getComputedStyle(underline).color);
-                    node.onpointerleave = () => highlightSyntaxPart(entry, null);
+                    node.onpointerenter = () => {
+                        if (!entry.selectedPart) highlightSyntaxPart(entry, part, getComputedStyle(underline).color);
+                    };
+                    node.onpointerleave = () => {
+                        if (!entry.selectedPart) highlightSyntaxPart(entry, null);
+                    };
                 }
                 overlay.append(underline, label);
             }
@@ -1805,14 +2053,26 @@
         save();
     };
     $('closeDetail').onclick = () => $('detail').close(); $('detail').addEventListener('close', cancelSpeech);
-    $('closeSyntax').onclick = () => $('syntaxAnalysis').close();
+    $('closeSyntax').onclick = () => {
+        if (syntaxLayout?.returnToParent) syntaxLayout.returnToParent();
+        else $('syntaxAnalysis').close();
+    };
+    $('syntaxAnalysis').addEventListener('cancel', event => {
+        if (!$('syntaxPartMenu').hidden) {
+            event.preventDefault();
+            closeSyntaxPartMenu(true);
+        } else if (syntaxLayout?.returnToParent) {
+            event.preventDefault();
+            syntaxLayout.returnToParent();
+        }
+    });
     $('syntaxAnalysis').addEventListener('close', () => {
         if (!$('syntaxAnalysis').open) {
-            closeFullWordMenu(); cancelSpeech();
+            closeFullWordMenu(); closeSyntaxPartMenu(); cancelSpeech();
             syntaxLayout = null; $('syntaxBody').replaceChildren();
         }
     });
-    $('syntaxAnalysis').addEventListener('scroll', () => closeFullWordMenu(), { passive: true });
+    $('syntaxAnalysis').addEventListener('scroll', () => { closeFullWordMenu(); closeSyntaxPartMenu(); }, { passive: true });
     $('showChinese').checked = storage.showChinese; $('showChinese').onchange = () => { pause(); storage.showChinese = $('showChinese').checked; save(); renderReaderText(); };
     $('showMarks').checked = storage.showMarks; $('showMarks').onchange = () => { storage.showMarks = $('showMarks').checked; save(); pause(); renderReaderText(); };
     $('showSyntax').checked = storage.showSyntax; $('showSyntax').onchange = () => { pause(); storage.showSyntax = $('showSyntax').checked; save(); renderReaderText(true); };
@@ -1833,14 +2093,19 @@
     };
     $('finishQuiz').onclick = () => selectReaderMode('quiz');
     $('reread').onclick = () => openArticle(article, true);
-    document.addEventListener('pointerdown', event => {
+    function dismissReadingMenusOutside(event) {
         if (!$('fullWordMenu').contains(event.target)) closeFullWordMenu();
-    });
-    document.addEventListener('focusin', event => {
-        if (!$('fullWordMenu').contains(event.target)) closeFullWordMenu();
-    });
+        if (!$('syntaxPartMenu').contains(event.target) && !event.target.closest?.('.syntax-label, .syntax-underline')) closeSyntaxPartMenu();
+    }
+    document.addEventListener('pointerdown', dismissReadingMenusOutside);
+    document.addEventListener('focusin', dismissReadingMenusOutside);
     document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && !$('fullWordMenu').hidden) { event.preventDefault(); closeFullWordMenu(true); }
+        if (event.key !== 'Escape') return;
+        if (!$('fullWordMenu').hidden) {
+            event.preventDefault(); closeFullWordMenu(true);
+        } else if (!$('syntaxPartMenu').hidden) {
+            event.preventDefault(); closeSyntaxPartMenu(true);
+        }
     });
     function refreshSyntaxLayoutOnResize() {
         if ($('syntaxAnalysis').open && syntaxLayout && syntaxLayout.layout.clientWidth !== syntaxLayoutWidth) {
@@ -1848,8 +2113,8 @@
             syntaxLayoutWidth = syntaxLayout.layout.clientWidth;
         }
     }
-    window.addEventListener('resize', () => { closeFullWordMenu(); refreshSyntaxLayoutOnResize(); });
-    window.addEventListener('scroll', () => closeFullWordMenu(), { passive: true });
+    window.addEventListener('resize', () => { closeFullWordMenu(); closeSyntaxPartMenu(); refreshSyntaxLayoutOnResize(); });
+    window.addEventListener('scroll', () => { closeFullWordMenu(); closeSyntaxPartMenu(); }, { passive: true });
     const syntaxResizeObserver = new ResizeObserver(refreshSyntaxLayoutOnResize);
     syntaxResizeObserver.observe($('syntaxBody'));
     window.addEventListener('storage', event => {

@@ -930,7 +930,8 @@
                 ]
               ],
               {
-                "zh": "它的製作方式"
+                "zh": "它的製作方式",
+                "clauseFunction": { "role": "O", "targets": ["on"] }
               }
             ]
           ],

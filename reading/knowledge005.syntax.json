@@ -371,7 +371,7 @@
             [
               "NounCl",
               "the buildings are safe",
-              "名詞子句，充當名詞成分。",
+              "名詞子句，作 make sure 的內容補語。",
               [
                 [
                   "S",
@@ -403,9 +403,7 @@
               ],
               {
                 "zh": "建築物安全",
-                "modifies": [
-                  "To make sure"
-                ]
+                "clauseFunction": { "role": "C", "targets": ["make sure"] }
               }
             ]
           ],

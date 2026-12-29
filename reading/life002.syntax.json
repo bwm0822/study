@@ -585,7 +585,8 @@
                         ]
                       ],
                       {
-                        "zh": "附近哪些商店還有折扣餐點"
+                        "zh": "附近哪些商店還有折扣餐點",
+                        "clauseFunction": { "role": "O", "targets": ["showing"] }
                       }
                     ]
                   ],
