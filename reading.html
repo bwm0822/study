@@ -2098,7 +2098,10 @@
         if (!$('syntaxPartMenu').contains(event.target) && !event.target.closest?.('.syntax-label, .syntax-underline')) closeSyntaxPartMenu();
     }
     document.addEventListener('pointerdown', dismissReadingMenusOutside);
-    document.addEventListener('focusin', dismissReadingMenusOutside);
+    document.addEventListener('focusin', event => {
+        // iPad WebKit may focus the dialog itself before dispatching a menu button's click.
+        if (event.target !== $('syntaxAnalysis')) dismissReadingMenusOutside(event);
+    });
     document.addEventListener('keydown', event => {
         if (event.key !== 'Escape') return;
         if (!$('fullWordMenu').hidden) {
