@@ -18,13 +18,16 @@
         button:disabled { opacity: .45; cursor: default; }
         .primary { background: var(--gold); color: #242030; border-color: #ffe9a5; font-weight: 700; }
         .primary:hover { background: #ffe3a2; }
-        .wrap { max-width: 1120px; margin: auto; padding: 18px clamp(10px, 3vw, 28px) 32px; }
-        header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 18px; font-size: 18px; }
-        .back { color: var(--muted); text-decoration: none; white-space: nowrap; }
-        .library-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+        .wrap { padding: 10px 0 32px; }
+        .wrap > main { width: 100%; max-width: 1120px; margin-inline: auto; padding-inline: clamp(10px, 3vw, 28px); }
+        .top-bar { display: flex; align-items: center; flex-wrap: wrap; flex: none; gap: 15px; margin: 0 10px 10px; font: 16px 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .home-btn { background: #4CAF50; color: white; border: none; border-radius: 4px; padding: 6px 12px; font-size: 1.1em; font-weight: 600; text-decoration: none; white-space: nowrap; }
+        .home-btn:hover { background: #45a049; }
+        .top-bar button { padding: 6px 12px; font-size: 1.1em; white-space: nowrap; }
+        .library-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 15px; min-width: 0; margin-inline-start: auto; justify-content: flex-end; }
+        .reader-top { display: contents; }
         .library-actions label { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); white-space: nowrap; cursor: pointer; }
         .library-actions input { margin: 0; accent-color: var(--gold); }
-        .learning-info { padding: 7px 10px; white-space: nowrap; }
         body.library-view { overflow: hidden; }
         .library-view .wrap { height: 100dvh; display: flex; flex-direction: column; padding-bottom: env(safe-area-inset-bottom, 0px); }
         .library-view main, .library-view #library { display: flex; flex-direction: column; flex: 1; min-height: 0; }
@@ -55,9 +58,7 @@
         progress::-moz-progress-bar { background: var(--gold); border-radius: 5px; }
         .empty { color: var(--muted); text-align: center; background: var(--paper); border: 1px dashed var(--line); border-radius: 12px; padding: 34px 8px; }
         .reader, .finish { max-width: 840px; margin: auto; }
-        .reader-top { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
-        .reader-top button { white-space: nowrap; font-size: 18px; }
-        .reader-modes { display: flex; flex: 1; gap: 6px; min-width: 0; }
+        .reader-modes { display: flex; flex: 1; flex-wrap: wrap; gap: 6px; min-width: 0; }
         .reader-modes button { flex: 1; }
         .reader-modes button[aria-pressed="true"] { background: var(--gold); color: #242030; border-color: #ffe9a5; font-weight: 700; }
         .stage { position: relative; overflow: hidden; width: 100%; aspect-ratio: 3/2; max-height: 52vh; border: 2px solid #696088; border-radius: 14px 14px 0 0; background: #1d1938; isolation: isolate; }
@@ -167,9 +168,12 @@
         .quiz-summary { margin-top: 16px; }
         .quiz-summary p { margin: 6px 0; }
         .question-meta { margin: 0 0 6px; color: var(--muted); font-size: 14px; }
-        body.windowed-reader { overflow: hidden; }
-        .windowed-reader .wrap { height: 100dvh; display: flex; flex-direction: column; padding-bottom: 10px; }
-        .windowed-reader main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+        body.reader-view { overflow: hidden; }
+        .reader-view .wrap { height: 100dvh; display: flex; flex-direction: column; }
+        .reader-view main { flex: 1; min-height: 0; }
+        .reader-view:not(.windowed-reader) main { overflow-y: auto; overscroll-behavior: contain; }
+        .windowed-reader .wrap { padding-bottom: 10px; }
+        .windowed-reader main { display: flex; flex-direction: column; }
         .windowed-reader .reader { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; margin: 0 auto; }
         .windowed-reader .reader > :not(#readerPanes) { flex: none; }
         .reader-panes { flex: 1; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr); }
@@ -286,11 +290,11 @@
             .stat-total .stat-ratio { color: var(--gold); }
         }
         @media (max-width: 520px) {
-            .wrap { padding: 10px 9px 24px; }
-            header { margin-bottom: 7px; gap: 6px; }
-            .library-actions { gap: 5px; }
+            .wrap { padding-bottom: 24px; }
+            .wrap > main { padding-inline: 9px; }
+            .top-bar, .library-actions { gap: 6px; }
             .library-actions label { gap: 2px; }
-            .learning-info { padding: 6px 5px; }
+            .top-bar button { padding-inline: 5px; }
             .card { border-radius: 9px; }
             .status { font-size: 11px; }
             .stage { max-height: none; }
@@ -299,17 +303,16 @@
             .reader-controls button, .reader-controls select { padding: 6px; }
             .reader-controls input { margin: 0; }
             .reader-controls label { gap: 2px; }
-            .reader-top, .reader-modes { gap: 4px; }
-            .reader-top button { padding-inline: 6px; }
+            .reader-modes { gap: 4px; }
         }
         @media (max-width: 430px) {
-            header { font-size: 15px; gap: 4px; }
-            .library-actions { gap: 4px; }
+            .top-bar { font-size: 15px; }
+            .top-bar, .library-actions { gap: 4px; }
         }
         @media (max-width: 350px) {
-            header { font-size: 13px; gap: 3px; }
-            .library-actions { gap: 3px; }
-            .learning-info { padding-inline: 3px; }
+            .top-bar { font-size: 13px; }
+            .top-bar, .library-actions { gap: 3px; }
+            .top-bar button { padding-inline: 3px; }
         }
         @media (max-width: 360px) {
             .reader-controls { gap: 3px; padding-inline: 1px; font-size: 11px; }
@@ -317,15 +320,14 @@
             .reader-controls label { gap: 1px; }
         }
         @media (max-height: 540px) {
-            .library-view .wrap { padding-top: 5px; }
-            .library-view header { margin-bottom: 6px; }
+            .top-bar { margin-bottom: 6px; }
             .library-view .shelf h1 { margin-bottom: 4px; font-size: 20px; }
             .card-info { padding: 6px 8px; }
             .card-en { font-size: clamp(14px, 2.4vw, 19px); }
             .status { margin-top: 3px; }
-            .windowed-reader .wrap { padding-top: 5px; padding-bottom: 5px; }
-            .windowed-reader .reader-top, .windowed-reader .reader-controls { margin-bottom: 4px; }
-            .windowed-reader .reader-top button, .windowed-reader .reader-controls button, .windowed-reader .reader-controls select { padding-block: 3px; }
+            .windowed-reader .wrap { padding-bottom: 5px; }
+            .windowed-reader .reader-controls { margin-bottom: 4px; }
+            .windowed-reader .reader-controls button, .windowed-reader .reader-controls select { padding-block: 3px; }
             dialog:has(.achievement-content) .modal-body { padding-block: 10px; }
             .achievement-stats { gap: 4px 16px; margin-bottom: 8px; padding-bottom: 8px; }
             .achievement-content h3 { margin-bottom: 4px; }
@@ -335,16 +337,16 @@
 </head>
 <body class="library-view">
 <div class="wrap">
-    <header id="libraryHeader">
-        <a class="back" href="index.html">← 主頁</a>
-        <div class="library-actions"><span id="libraryMarkerFilter"></span><label><input type="checkbox" id="showCardChinese" aria-label="顯示圖卡中文標題"> 中譯</label><button id="libraryStats" class="learning-info">統計</button><button id="learningInfo" class="learning-info">成就</button></div>
+    <header class="top-bar">
+        <a class="home-btn" id="homeButton" href="./index.html">首頁</a>
+        <div class="library-actions" id="libraryHeader"><span id="libraryMarkerFilter"></span><label><input type="checkbox" id="showCardChinese" aria-label="顯示圖卡中文標題"> 中譯</label><button id="libraryStats">統計</button><button id="learningInfo">成就</button></div>
+        <div class="reader-top" id="readerHeader" hidden><button data-library>返回</button><div class="reader-modes" role="group" aria-label="閱讀模式"><button type="button" data-reader-mode="line" aria-pressed="true">逐句</button><button type="button" data-reader-mode="full" aria-pressed="false">全文</button><button type="button" data-reader-mode="quiz" aria-pressed="false">測驗</button><button type="button" data-reader-mode="stats" aria-pressed="false">統計</button></div></div>
     </header>
     <main>
         <section id="library">
             <div class="shelves"><section class="shelf"><h1>生活</h1><div class="cards" id="lifeCards" tabindex="0" role="region" aria-label="生活文章"><p class="empty">載入中…</p></div></section><section class="shelf knowledge"><h1>知識</h1><div class="cards" id="knowledgeCards" tabindex="0" role="region" aria-label="知識文章"><p class="empty">載入中…</p></div></section></div>
         </section>
         <section class="reader" id="reader" hidden>
-            <div class="reader-top"><button data-library>← 返回</button><div class="reader-modes" role="group" aria-label="閱讀模式"><button type="button" data-reader-mode="line" aria-pressed="true">逐句</button><button type="button" data-reader-mode="full" aria-pressed="false">全文</button><button type="button" data-reader-mode="quiz" aria-pressed="false">測驗</button><button type="button" data-reader-mode="stats" aria-pressed="false">統計</button></div></div>
             <div id="lineReader"><div class="stage"><img class="stage-bg" id="sceneImage" alt=""><div class="scene-name" id="sceneName"></div><div id="actors" class="actors"></div></div>
                 <div class="dialogue"><p id="speaker" class="speaker"></p><div id="lineSentenceHost"><div id="englishSentence" class="sentence"></div></div><div id="chineseSentence" class="translation" hidden></div></div>
             </div>
@@ -480,9 +482,13 @@
     function showView(view) {
         closeFullWordMenu();
         for (const id of ['library', 'reader', 'finish']) $(id).hidden = id !== view;
+        $('homeButton').hidden = view === 'reader';
         $('libraryHeader').hidden = view === 'reader';
+        $('readerHeader').hidden = view !== 'reader';
         document.body.classList.toggle('library-view', view === 'library');
+        document.body.classList.toggle('reader-view', view === 'reader');
         document.body.classList.toggle('windowed-reader', view === 'reader' && readerMode !== 'line');
+        $('reader').parentElement.scrollTop = 0;
         window.scrollTo({ top: 0, behavior: 'instant' });
     }
     function cancelSpeech() {
